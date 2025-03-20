@@ -1,96 +1,105 @@
 ﻿<!DOCTYPE html>
 
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Printed Flags</title>
-    <link rel="stylesheet" href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css">
-</head>
-<body>
-    <nav>
-        <img id="sidebarButton" class="Logo" src="../assets/Logo.png" alt="Logo">
-        <a href="#OfferFlagMast">Offerte vlag - mast</a>
-        <a href="#OfferPrintedFlag">Offerte bedrukte vlag</a>
-        <a href="#OrderFlagMast">Order vlag - mast</a>
-        <a href="#OrderPrintedFlag">Order bedruke vlag</a>
-        <a href="#RentingContract">Huurcontract</a>
-        <a href="#Invoice">Factuur</a>
-        <a href="#Reminder">Herinnering</a>
-    </nav>
-    <section id="Sidebar" class="Sidebar">
-        <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
-        <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
-        <a class="Mainoptions" href="#SearchInvoice">Zoek factuur</a>
-        <a class="Mainoptions" href="#SearchOrder">Zoek order</a>
-        <a class="Logout" href="#Login">Afmelden</a>
-    </section>
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Create Printed Flags</title>
+      <link
+         rel="stylesheet"
+         href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css"
+      />
+      <link rel="stylesheet" href="../css/MenuTemplate.css" />
+   </head>
+   <body>
+      <nav>
+         <img
+            id="sidebarButton"
+            class="Logo"
+            src="../assets/Logo.png"
+            alt="Logo"
+         />
+         <a href="#OfferFlagMast">Offerte vlag - mast</a>
+         <a href="#OfferPrintedFlag">Offerte bedrukte vlag</a>
+         <a href="#OrderFlagMast">Order vlag - mast</a>
+         <a href="#OrderPrintedFlag">Order bedruke vlag</a>
+         <a href="#RentingContract">Huurcontract</a>
+         <a href="#Invoice">Factuur</a>
+         <a href="#Reminder">Herinnering</a>
+      </nav>
+      <section id="Sidebar" class="Sidebar">
+         <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
+         <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
+         <a class="Mainoptions" href="#SearchInvoice">Zoek factuur</a>
+         <a class="Mainoptions" href="#SearchOrder">Zoek order</a>
+         <a class="Logout" href="#Login">Afmelden</a>
+      </section>
 
-    <div id="page-container">
-
-        <section id="table-section">
-
+      <div id="page-container">
+         <section id="table-section">
             <div id="search-container">
-                <input type="text" id="search-client" placeholder="Zoek klant...">
+               <input
+                  type="text"
+                  id="search-client"
+                  placeholder="Zoek klant..."
+               />
             </div>
 
             <table id="client-table">
-                <thead>
-                    <tr>
-                        <th>Datum</th>
-                        <th>Referentie</th>
-                        <th>Contactpersoon</th>
-                        <th>E-mailadres</th>
-                        <th>Beheer</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </tbody>
+               <thead>
+                  <tr>
+                     <th>Datum</th>
+                     <th>Referentie</th>
+                     <th>Contactpersoon</th>
+                     <th>E-mailadres</th>
+                     <th>Beheer</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+               </tbody>
             </table>
-        </section>
+         </section>
 
-        <div class="new-quote-button-container">
+         <div class="new-quote-button-container">
             <button class="new-quote-button">Nieuwe prijsopgave...</button>
-        </div>
-
-    </div>
-</body>
-
+         </div>
+      </div>
+   </body>
 </html>
 
 <script>
-    const sidebar = document.getElementById('Sidebar');
-    const sidebarButton = document.getElementById('sidebarButton');
+   const sidebar = document.getElementById("Sidebar");
+   const sidebarButton = document.getElementById("sidebarButton");
 
-    sidebarButton.addEventListener('click', () => {
-        sidebar.classList.toggle('active');
-    });
+   sidebarButton.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+   });
 </script>

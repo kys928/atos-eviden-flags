@@ -35,57 +35,66 @@
          <a class="Mainoptions" href="#SearchOrder">Zoek order</a>
          <a class="Logout" href="#Login">Afmelden</a>
       </section>
-      <form action="">
-         <section id="search-section">
-            <input type="text" id="search-client" placeholder="Zoek klant..." />
-            <button type="submit">Search</button>
-         </section>
-      </form>
       <div id="page-container">
-         <table id="table-section">
-            <tr id="client-table">
-               <th>Datum</th>
-               <th>Referentie</th>
-               <th>Contactperson</th>
-               <th>Email gestuurd door</th>
-               <th>Werknemer</th>
-            </tr>
-            <tr>
-               <td>2023-03-01</td>
-               <td>REF12345</td>
-               <td>John Doe</td>
-               <td>johndoe@example.com</td>
-               <td>Jane Smith</td>
-            </tr>
-            <tr>
-               <td>2023-03-02</td>
-               <td>REF12346</td>
-               <td>Mary Johnson</td>
-               <td>maryj@example.com</td>
-               <td>Robert Brown</td>
-            </tr>
-            <tr>
-               <td>2023-03-03</td>
-               <td>REF12347</td>
-               <td>James Williams</td>
-               <td>jamesw@example.com</td>
-               <td>Emily Davis</td>
-            </tr>
-            <tr>
-               <td>2023-03-04</td>
-               <td>REF12348</td>
-               <td>Patricia Miller</td>
-               <td>patriciam@example.com</td>
-               <td>Michael Wilson</td>
-            </tr>
-            <tr>
-               <td>2023-03-05</td>
-               <td>REF12349</td>
-               <td>Christopher Garcia</td>
-               <td>chrisg@example.com</td>
-               <td>Elizabeth Martinez</td>
-            </tr>
-         </table>
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Datum</th>
+                     <th>Referentie</th>
+                     <th>Contactpersoon</th>
+                     <th>Email gestuurd door</th>
+                     <th>Werknemer</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>2023-03-01</td>
+                     <td>REF12345</td>
+                     <td>John Doe</td>
+                     <td>johndoe@example.com</td>
+                     <td>Jane Smith</td>
+                  </tr>
+                  <tr>
+                     <td>2023-03-02</td>
+                     <td>REF12346</td>
+                     <td>Mary Johnson</td>
+                     <td>maryj@example.com</td>
+                     <td>Robert Brown</td>
+                  </tr>
+                  <tr>
+                     <td>2023-03-03</td>
+                     <td>REF12347</td>
+                     <td>James Williams</td>
+                     <td>jamesw@example.com</td>
+                     <td>Emily Davis</td>
+                  </tr>
+                  <tr>
+                     <td>2023-03-04</td>
+                     <td>REF12348</td>
+                     <td>Patricia Miller</td>
+                     <td>patriciam@example.com</td>
+                     <td>Michael Wilson</td>
+                  </tr>
+                  <tr>
+                     <td>2023-03-05</td>
+                     <td>REF12349</td>
+                     <td>Christopher Garcia</td>
+                     <td>chrisg@example.com</td>
+                     <td>Elizabeth Martinez</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
       </div>
    </body>
 </html>

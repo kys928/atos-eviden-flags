@@ -1,0 +1,11 @@
+form {
+   width: 100%;
+}
+
+form button {
+   border: 1px solid #64a5ff;
+   background-color: #1d2540;
+   color: #9ab3ff;
+   height: 100%;
+   border-radius: 5px;
+}
