@@ -8,14 +8,32 @@
     <link rel="stylesheet" href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css">
 </head>
 <body>
+    <nav>
+        <img id="sidebarButton" class="Logo" src="../assets/Logo.png" alt="Logo">
+        <a href="#OfferFlagMast">Offerte vlag - mast</a>
+        <a href="#OfferPrintedFlag">Offerte bedrukte vlag</a>
+        <a href="#OrderFlagMast">Order vlag - mast</a>
+        <a href="#OrderPrintedFlag">Order bedruke vlag</a>
+        <a href="#RentingContract">Huurcontract</a>
+        <a href="#Invoice">Factuur</a>
+        <a href="#Reminder">Herinnering</a>
+    </nav>
+    <section id="Sidebar" class="Sidebar">
+        <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
+        <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
+        <a class="Mainoptions" href="#SearchInvoice">Zoek factuur</a>
+        <a class="Mainoptions" href="#SearchOrder">Zoek order</a>
+        <a class="Logout" href="#Login">Afmelden</a>
+    </section>
 
     <div id="page-container">
 
-        <section id="search-section">
-            <input type="text" id="search-client" placeholder="Zoek klant...">
-        </section>
-
         <section id="table-section">
+
+            <div id="search-container">
+                <input type="text" id="search-client" placeholder="Zoek klant...">
+            </div>
+
             <table id="client-table">
                 <thead>
                     <tr>
@@ -65,4 +83,14 @@
 
     </div>
 </body>
+
 </html>
+
+<script>
+    const sidebar = document.getElementById('Sidebar');
+    const sidebarButton = document.getElementById('sidebarButton');
+
+    sidebarButton.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+    });
+</script>
