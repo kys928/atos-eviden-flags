@@ -1,0 +1,125 @@
+﻿body {
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    text-align: center;
+    color: white;
+}
+
+#page-container {
+    max-width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+#page-title {
+    color: #64a5ff;
+    font-size: 24px;
+}
+
+#search-section {
+    margin-bottom: 20px;
+}
+
+    #search-section label {
+        font-size: 16px;
+        margin-right: 10px;
+    }
+
+#search-client {
+    width: 60%;
+    padding: 10px;
+    border: 1px solid #64a5ff;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #1d2540;
+    color: white;
+    outline: none;
+}
+
+    #search-client::placeholder {
+        color: #9ab3ff;
+    }
+
+    #search-client:focus {
+        border-color: white;
+    }
+#table-section {
+    display: flex;
+    justify-content: center;
+}
+
+#client-table {
+    width: 80%;
+    border-collapse: collapse;
+    background-color: #add8e6; 
+    border-radius: 10px;
+    overflow: hidden;;
+}
+
+    #client-table thead th {
+        background-color: #64a5ff;
+        color: white;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-bottom: 2px solid #1d2540;
+    }
+    #client-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ccc;
+        border: 1px solid #ccc;
+        color: black;
+    }
+    #client-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    #client-table tbody tr:nth-child(odd) {
+        background-color: #e0efff;
+    }
+
+    #client-table tbody tr:hover {
+        background-color: #c0dfff;
+        cursor: pointer;
+    }
+
+.new-quote-button {
+    background-color: #64a5ff;
+    color: white;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
+    width: auto;
+}
+
+    .new-quote-button:hover {
+        background-color: #528bd4;
+    }
+
+.new-quote-button-container {
+    display: flex;
+    justify-content: flex-start; 
+    margin-top: 20px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media screen and (max-width: 768px) {
+    #search-client {
+        width: 90%;
+    }
+
+    #client-table {
+        width: 100%;
+    }
+}
+
