@@ -1,0 +1,204 @@
+body {
+   margin: 0;
+   padding: 0 !important;
+   background-color: #353535;
+   color: white;
+   text-align: center;
+}
+
+nav {
+   display: flex;
+   flex-flow: row nowrap;
+   justify-content: flex-start;
+   align-items: center;
+   background-color: #313759;
+   border: 0.2rem solid #74b9fd;
+   border-radius: 1rem;
+   z-index: 1;
+}
+
+nav a {
+   color: #74b9fd;
+   padding: 1rem 1.5rem;
+   font-size: 1.4rem;
+   text-decoration: none;
+}
+
+nav a:hover {
+   color: white;
+}
+
+.Logo {
+   width: 9rem;
+   height: 3rem;
+   cursor: pointer;
+}
+
+.Sidebar {
+   display: flex;
+   flex-flow: column nowrap;
+   justify-content: center;
+   align-items: left;
+   background-color: #313759;
+   border: 0.2rem solid #74b9fd;
+   border-radius: 1rem;
+   position: fixed;
+   height: 88%;
+   width: 15rem;
+   z-index: 10;
+   font-size: 2rem;
+   transition: left 0.3s ease;
+   left: -16rem;
+   margin-left: 0.5rem;
+   margin-top: 0.3rem;
+}
+
+.Sidebar.active {
+   left: 0;
+}
+
+.Sidebar a {
+   color: white;
+   padding: 0.5rem 1rem;
+   text-decoration: none;
+}
+
+.Sidebar a:hover {
+   color: #74b9fd;
+}
+
+.Logout {
+   margin-top: auto;
+}
+
+#page-container {
+   max-width: 90%;
+   margin: auto;
+   padding: 20px;
+}
+
+#page-title {
+   color: #64a5ff;
+   font-size: 24px;
+}
+
+#search-section {
+   margin-bottom: 20px;
+}
+
+#search-section label {
+   font-size: 16px;
+   margin-right: 10px;
+}
+
+#search-container {
+   display: flex;
+   justify-content: center;
+   width: 80%;
+   margin: 0 auto 15px auto;
+}
+
+form {
+   width: 100%;
+}
+
+#search-client {
+   width: 60%;
+   padding: 10px;
+   border: 1px solid #64a5ff;
+   border-radius: 5px;
+   font-size: 16px;
+   background-color: #1d2540;
+   color: white;
+   outline: none;
+}
+
+#search-client::placeholder {
+   color: #9ab3ff;
+}
+
+#search-client:focus {
+   border-color: white;
+}
+
+#table-section {
+   display: flex;
+   justify-content: center;
+   flex-direction: column;
+   align-items: center;
+}
+
+#client-table {
+   width: 80%;
+   border-collapse: collapse;
+   background-color: #add8e6;
+   border-radius: 10px;
+   overflow: hidden;
+}
+
+#client-table thead th {
+   background-color: #64a5ff;
+   color: white;
+   padding: 12px;
+   font-size: 16px;
+   border: 1px solid #ccc;
+   border-bottom: 2px solid #1d2540;
+}
+
+#client-table td {
+   padding: 12px;
+   text-align: left;
+   border-bottom: 1px solid #ccc;
+   border: 1px solid #ccc;
+   color: black;
+}
+
+#client-table tbody tr:nth-child(even) {
+   background-color: #f9f9f9;
+}
+
+#client-table tbody tr:nth-child(odd) {
+   background-color: #e0efff;
+}
+
+#client-table tbody tr:hover {
+   background-color: #c0dfff;
+   cursor: pointer;
+}
+
+.printed-button {
+   background-color: #64a5ff;
+   color: white;
+   font-size: 14px;
+   border: 1px solid #ccc;
+   padding: 8px 15px;
+   border-radius: 4px;
+   cursor: pointer;
+   text-align: center;
+   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+   width: auto;
+   margin-right: 10px;
+}
+
+.printed-button:hover {
+   background-color: #528bd4;
+}
+
+.printed-button-container {
+   display: flex;
+   justify-content: flex-start;
+   margin-top: 20px;
+   width: 80%;
+   margin-left: auto;
+   margin-right: auto;
+   gap: 10px;
+}
+
+@media screen and (max-width: 768px) {
+   #search-client {
+       width: 90%;
+   }
+   #client-table {
+       width: 100%;
+   }
+}
