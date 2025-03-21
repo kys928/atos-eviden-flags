@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Create Printed Flags</title>
+      <link
+         rel="stylesheet"
+         href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css"
+      />
+      <link rel="stylesheet" href="../css/MenuTemplate.css" />
+   </head>
+   <body>
+      <nav>
+         <img
+            id="sidebarButton"
+            class="Logo"
+            src="../assets/Logo.png"
+            alt="Logo"
+         />
+      </nav>
+
+
+      <section id="Sidebar" class="Sidebar">
+         <a class="Mainoptions" href="../pages/CreateFlagOfferKlanten.html"
+            >Klanten</a
+         >
+         <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
+         <a class="Mainoptions" href="../pages/SearchInvoice.html">Zoek factuur</a>
+         <a class="Mainoptions" href="../pages/SearchOrder.html">Zoek order</a>
+         <a class="Logout" href="#Login">Afmelden</a>
+      </section>
+
+      <div id="page-container">
+         <section id="table-section">
+            <div id="search-container">
+               <input
+                  type="text"
+                  id="search-client"
+                  placeholder="Zoek order..."
+               />
+            </div>
+
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>OrderNummer</th>
+                     <th>Order datum</th>
+                     <th>Klant</th>
+                     <th>Naam vlag</th>
+                     <th>Materiaal</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+                  <tr>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                     <td></td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+      </div>
+   </body>
+</html>
+
+<script>
+   const sidebar = document.getElementById("Sidebar");
+   const sidebarButton = document.getElementById("sidebarButton");
+
+   sidebarButton.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+   });
+</script>
