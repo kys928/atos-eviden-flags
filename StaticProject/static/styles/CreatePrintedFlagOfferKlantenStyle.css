@@ -111,7 +111,7 @@ form {
    text-align: center;
    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
    display: block;
-   width: auto;
+   width: 30%;
 }
 
 .new-quote-button:hover {
@@ -120,11 +120,9 @@ form {
 
 .new-quote-button-container {
    display: flex;
-   justify-content: flex-start;
+   justify-content: center;
    margin-top: 20px;
-   width: 80%;
-   margin-left: auto;
-   margin-right: auto;
+   width: 100%;
 }
 
 @media screen and (max-width: 768px) {
