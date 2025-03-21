@@ -9,3 +9,9 @@ form button {
    height: 100%;
    border-radius: 5px;
 }
+
+.new-quote-button-container {
+   display: flex;
+   justify-content: space-between !important;
+   width: 100%;
+}
