@@ -57,6 +57,10 @@ body {
     color: #000;
 }
 
+.login-box input::placeholder {
+    color: #000;
+}
+
 .login-box button {
     width: 100%;
     padding: 10px;
