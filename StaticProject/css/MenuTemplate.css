@@ -1,8 +1,8 @@
 
 @font-face {
    font-family: 'Funnel Display';
-   src: url('StaticProject\fonts\FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
-        url('StaticProject\fonts\FunnelDisplay-VariableFont_wght.ttf') format('woff');
+   src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
+        url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff');
    font-weight: normal;
    font-style: normal;
  }
