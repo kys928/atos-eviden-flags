@@ -137,3 +137,15 @@ button:hover,
       width: 100%;
    }
 }
+
+nav a.active {
+    color: white;
+    font-weight: bold;
+}
+
+.Sidebar a.active {
+    color: white !important;
+    font-weight: bold !important;
+    background-color: #3c4a80;
+    border-radius: 0.5rem;
+}
