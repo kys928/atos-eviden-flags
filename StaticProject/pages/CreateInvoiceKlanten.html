@@ -16,7 +16,7 @@
       <nav>
          <img
             id="sidebarButton"
-            class="Logo"
+            class="logo"
             src="../assets/Logo.png"
             alt="Logo"
          />
@@ -30,12 +30,14 @@
          <a href="../pages/CreateInvoiceKlanten.html">Factuur</a>
          <a href="../pages/CreatReminderKlanten.html">Herinnering</a>
       </nav>
-      <section id="Sidebar" class="Sidebar">
+      <section class="sidebar">
          <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
          <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
-         <a class="Mainoptions" href="../pages/SearchInvoice.html">Zoek factuur</a>
+         <a class="Mainoptions" href="../pages/SearchInvoice.html"
+            >Zoek factuur</a
+         >
          <a class="Mainoptions" href="../pages/SearchOrder.html">Zoek order</a>
-         <a class="Logout" href="#Login">Afmelden</a>
+         <a class="Logout" href="../index.html">Afmelden</a>
       </section>
       <div id="page-container">
          <section id="table-section">
@@ -75,7 +77,7 @@
                </tbody>
             </table>
          </section>
-         <section class="buttonsthatneedtobehorizontal">
+         <section class="horizontal-buttons">
             <div class="new-quote-button-container">
                <button class="new-quote-button">Nieuwe factuur...</button>
             </div>
@@ -83,7 +85,9 @@
                <button class="new-quote-button">Factuur bedrukte vlag</button>
             </div>
             <div class="new-quote-button-container">
-               <button class="new-quote-button">Factuur vlaggen en masten</button>
+               <button class="new-quote-button">
+                  Factuur vlaggen en masten
+               </button>
             </div>
             <div class="new-quote-button-container">
                <button class="new-quote-button">Factuur huurcontract</button>
@@ -94,7 +98,7 @@
 </html>
 
 <script>
-   const sidebar = document.getElementById("Sidebar");
+   const sidebar = document.getElementById("sidebar");
    const sidebarButton = document.getElementById("sidebarButton");
 
    sidebarButton.addEventListener("click", () => {

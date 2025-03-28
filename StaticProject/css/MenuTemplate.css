@@ -1,11 +1,10 @@
-
 @font-face {
-   font-family: 'Funnel Display';
-   src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
-        url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff');
+   font-family: "Funnel Display";
+   src: url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff2"),
+      url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff");
    font-weight: normal;
    font-style: normal;
- }
+}
 
 body {
    font-family: "Funnel Display", sans-serif;
@@ -40,19 +39,19 @@ nav a:hover {
    color: white;
 }
 
-.Logo {
+.logo {
    width: 9rem;
    height: 3rem;
    cursor: pointer;
 }
 
-.Sidebar .Logo {
+.sidebar .logo {
    margin-top: 0.5rem;
    margin-left: 0.5rem;
    margin-bottom: 7rem;
 }
 
-.Sidebar {
+.sidebar {
    display: flex;
    flex-flow: column nowrap;
    justify-content: center;
@@ -71,25 +70,25 @@ nav a:hover {
    margin-top: 0.3rem;
 }
 
-.Sidebar.active {
+.sidebar.active {
    left: 0;
 }
 
-.Sidebar a {
+.sidebar a {
    color: white;
    padding: 0.5rem 1rem 0.5rem 1rem;
    text-decoration: none;
 }
 
-.Sidebar a:hover {
+.sidebar a:hover {
    color: #74b9fd;
 }
 
-.Logout {
+.logout {
    margin-top: auto;
 }
 
-.buttonsthatneedtobehorizontal.new-quote-button-container{
+.horizontal-buttons.new-quote-button-container {
    display: flex;
    flex-flow: row wrap;
 }
