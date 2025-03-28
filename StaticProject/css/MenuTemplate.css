@@ -40,6 +40,7 @@ nav a:hover {
    color: white;
 }
 
+
 .Logo {
    width: 9rem;
    height: 3rem;
@@ -87,4 +88,16 @@ nav a:hover {
 
 .Logout {
    margin-top: auto;
+}
+
+.buttonsthatneedtobehorizontal.new-quote-button-container{
+   display: flex;
+   flex-flow: row wrap;
+}
+
+nav a:active {
+    color: #2d3436; !important
+    font-weight: bold; !important
+    background-color: #3c4a80; !important
+    border-radius: 0.5rem; !important
 }
