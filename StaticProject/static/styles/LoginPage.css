@@ -1,5 +1,16 @@
+@font-face {
+    font-family: 'Funnel Display';
+    src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
+         url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Funnel Display", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
     background-color: #353535;
     color: #00f;
     text-align: center;
