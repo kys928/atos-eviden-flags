@@ -1,4 +1,16 @@
+@font-face {
+   font-family: 'Funnel Display';
+   src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
+        url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff');
+   font-weight: normal;
+   font-style: normal;
+ }
+
 body {
+   font-family: "Funnel Display", sans-serif;
+   font-optical-sizing: auto;
+   font-weight: 300;
+   font-style: normal;
    margin: 0;
    padding: 0 !important;
    background-color: #353535;
@@ -166,7 +178,7 @@ form {
    cursor: pointer;
 }
 
-.printed-button {
+.new-quote-button {
    background-color: #64a5ff;
    color: white;
    font-size: 14px;
@@ -176,15 +188,15 @@ form {
    cursor: pointer;
    text-align: center;
    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-   width: auto;
+   width: 20%;
    margin-right: 10px;
 }
 
-.printed-button:hover {
+.new-quote-button:hover {
    background-color: #528bd4;
 }
 
-.printed-button-container {
+.new-quote-button-container {
    display: flex;
    justify-content: flex-start;
    margin-top: 20px;

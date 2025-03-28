@@ -1,4 +1,17 @@
+
+@font-face {
+   font-family: 'Funnel Display';
+   src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff2'),
+        url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('woff');
+   font-weight: normal;
+   font-style: normal;
+ }
+
 body {
+   font-family: "Funnel Display", sans-serif;
+   font-optical-sizing: auto;
+   font-weight: 300;
+   font-style: normal;
    background-color: #353535;
    color: white;
    margin: 0;
@@ -74,9 +87,4 @@ nav a:hover {
 
 .Logout {
    margin-top: auto;
-}
-
-.buttonsthatneedtobehorizontal.new-quote-button-container{
-   display: flex;
-   flex-flow: row wrap;
 }
