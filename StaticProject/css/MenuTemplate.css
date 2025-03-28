@@ -88,8 +88,3 @@ nav a:hover {
 .Logout {
    margin-top: auto;
 }
-
-.buttonsthatneedtobehorizontal.new-quote-button-container{
-   display: flex;
-   flex-flow: row wrap;
-}
