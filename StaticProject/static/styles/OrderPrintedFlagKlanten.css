@@ -40,6 +40,11 @@ nav a:hover {
    color: white;
 }
 
+section a.active {
+    color: white;
+    font-weight: bold;
+}
+
 .Logo {
    width: 9rem;
    height: 3rem;
@@ -70,7 +75,7 @@ nav a:hover {
 }
 
 .Sidebar a {
-   color: white;
+   color: #74b9fd;
    padding: 0.5rem 1rem;
    text-decoration: none;
 }
@@ -213,4 +218,16 @@ form {
    #client-table {
        width: 100%;
    }
+}
+
+nav a.active {
+    color: white;
+    font-weight: bold;
+}
+
+.Sidebar a.active {
+    color: white !important;
+    font-weight: bold !important;
+    background-color: #3c4a80;
+    border-radius: 0.5rem;
 }
