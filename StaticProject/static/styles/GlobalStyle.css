@@ -1,0 +1,139 @@
+/* Global Styles */
+@font-face {
+   font-family: "Funnel Display";
+   src: url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff2"),
+      url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff");
+   font-weight: normal;
+   font-style: normal;
+}
+
+body {
+   font-family: "Funnel Display", sans-serif;
+   font-optical-sizing: auto;
+   font-weight: 300;
+   font-style: normal;
+   margin: 0;
+   padding: 0.5rem;
+   background-color: #353535;
+   color: white;
+   text-align: center;
+}
+
+form {
+   width: 100%;
+}
+
+button,
+.new-quote-button {
+   background-color: #64a5ff;
+   color: white;
+   font-size: 14px;
+   border: 1px solid #ccc;
+   padding: 8px 15px;
+   border-radius: 4px;
+   cursor: pointer;
+   text-align: center;
+   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+   width: auto;
+}
+
+button:hover,
+.new-quote-button:hover {
+   background-color: #528bd4;
+}
+
+#search-client {
+   width: 60%;
+   padding: 10px;
+   border: 1px solid #64a5ff;
+   border-radius: 5px;
+   font-size: 16px;
+   background-color: #1d2540;
+   color: white;
+   outline: none;
+   margin-top: 1rem;
+   margin-bottom: 2.5rem;
+}
+
+#search-client::placeholder {
+   color: #9ab3ff;
+}
+
+#search-client:focus {
+   border-color: white;
+}
+
+#client-table {
+   width: 80%;
+   border-collapse: collapse;
+   background-color: #add8e6;
+   border-radius: 10px;
+   overflow: hidden;
+   margin: auto;
+}
+
+#client-table thead th {
+   background-color: #64a5ff;
+   color: white;
+   padding: 12px;
+   font-size: 16px;
+   border: 1px solid #ccc;
+   border-bottom: 2px solid #1d2540;
+}
+
+#client-table td {
+   padding: 12px;
+   text-align: left;
+   border-bottom: 1px solid #ccc;
+   border: 1px solid #ccc;
+   color: black;
+}
+
+#client-table tbody tr:nth-child(even) {
+   background-color: #f9f9f9;
+}
+
+#client-table tbody tr:nth-child(odd) {
+   background-color: #e0efff;
+}
+
+#client-table tbody tr:hover {
+   background-color: #c0dfff;
+   cursor: pointer;
+}
+
+.page-container {
+   max-width: 90%;
+   margin: auto;
+   padding: 20px;
+}
+
+.page-title {
+   color: #64a5ff;
+   font-size: 24px;
+}
+
+.button-container {
+   display: flex;
+   flex-direction: row;
+   justify-content: flex-start;
+   margin-top: 20px;
+   width: 80%;
+   margin-left: auto;
+   margin-right: auto;
+   gap: 10px;
+}
+
+.button-container button {
+   width: 14%;
+   border-radius: 10px;
+}
+
+@media screen and (max-width: 768px) {
+   #search-client {
+      width: 90%;
+   }
+   #client-table {
+      width: 100%;
+   }
+}

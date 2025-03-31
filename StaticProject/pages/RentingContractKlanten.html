@@ -6,19 +6,16 @@
       <meta http-equiv="X-UA-Compatible" content="ie=edge" />
       <title>Offerte vlag - mast</title>
       <link rel="stylesheet" href="../static/styles/CreateFlagOfferStyle.css" />
-      <link rel="stylesheet" href="../css/MenuTemplate.css" />
-      <link
-         rel="stylesheet"
-         href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css"
-      />
+      <link rel="stylesheet" href="../static/styles/MenuStyle.css" />
+      <link rel="stylesheet" href="../static/styles/GlobalStyle.css" />
    </head>
    <body>
       <nav>
          <img
             id="sidebarButton"
-            class="Logo"
-            src="../assets/Logo.png"
-            alt="Logo"
+            class="logo"
+            src="../static/img/logo.png"
+            alt="logo"
          />
          <a href="../pages/CreateFlagOfferKlanten.html">Offerte vlag - mast</a>
          <a href="../pages/CreatePrintedFlagOfferKlanten.html"
@@ -26,16 +23,20 @@
          >
          <a href="../pages/CreateFlagMastOrderPage.html">Order vlag - mast</a>
          <a href="../pages/OrderPrintedFlagKlanten.html">Order bedruke vlag</a>
-         <a href="../pages/RentingContractKlanten.html">Huurcontract</a>
+         <a class="active" href="../pages/RentingContractKlanten.html"
+            >Huurcontract</a
+         >
          <a href="../pages/CreateInvoiceKlanten.html">Factuur</a>
          <a href="../pages/CreatReminderKlanten.html">Herinnering</a>
       </nav>
-      <section id="Sidebar" class="Sidebar">
-         <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
-         <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
-         <a class="Mainoptions" href="../pages/SearchInvoice.html">Zoek factuur</a>
-         <a class="Mainoptions" href="../pages/SearchOrder.html">Zoek order</a>
-         <a class="Logout" href="#Login">Afmelden</a>
+      <section id="sidebar" class="sidebar">
+         <a class="active" href="../pages/CreateFlagOfferKlanten.html"
+            >Klanten</a
+         >
+         <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
+         <a href="SearchInvoice.html">Zoek factuur</a>
+         <a href="SearchOrder.html">Zoek order</a>
+         <a class="logout" href="../index.html">Afmelden</a>
       </section>
       <div id="page-container">
          <section id="table-section">
@@ -75,15 +76,15 @@
                </tbody>
             </table>
          </section>
-         <div class="new-quote-button-container">
-            <button class="new-quote-button">Nieuw huurcontract...</button>
+         <div class="button-container">
+            <button>Nieuw huurcontract...</button>
          </div>
       </div>
    </body>
 </html>
 
 <script>
-   const sidebar = document.getElementById("Sidebar");
+   const sidebar = document.getElementById("sidebar");
    const sidebarButton = document.getElementById("sidebarButton");
 
    sidebarButton.addEventListener("click", () => {
