@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+      <title>Offerte vlag - mast</title>
+      <link rel="stylesheet" href="../static/styles/CreateFlagOfferStyle.css" />
+      <link rel="stylesheet" href="../static/styles/MenuStyle.css" />
+      <link rel="stylesheet" href="../static/styles/GlobalStyle.css" />
+   </head>
+   <body>
+      <nav>
+         <img
+            id="sidebarButton"
+            class="logo"
+            src="../static/img/logo.png"
+            alt="logo"
+         />
+         <a href="../pages/CreateFlagOfferKlanten.html">Offerte vlag - mast</a>
+         <a href="../pages/CreatePrintedFlagOfferKlanten.html"
+            >Offerte bedrukte vlag</a
+         >
+         <a href="../pages/CreateFlagMastOrderPage.html">Order vlag - mast</a>
+         <a href="../pages/OrderPrintedFlagKlanten.html">Order bedruke vlag</a>
+         <a href="../pages/RentingContractKlanten.html">Huurcontract</a>
+         <a href="../pages/CreateInvoiceKlanten.html">Factuur</a>
+         <a href="../pages/CreatReminderKlanten.html">Herinnering</a>
+      </nav>
+      <section id="sidebar" class="sidebar">
+         <a class="active" href="../pages/CreateFlagOfferKlanten.html"
+            >Klanten</a
+         >
+         <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
+         <a href="SearchInvoice.html">Zoek factuur</a>
+         <a href="SearchOrder.html">Zoek order</a>
+         <a class="logout" href="../index.html">Afmelden</a>
+      </section>
+      <div id="page-container">
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Orderdatum</th>
+                     <th>Afleverdatum</th>
+                     <th>Print</th>
+                     <th>Factuur</th>
+                     <th>Totaal</th>
+                     <th>Referentie</th>
+                     <th>Contactpersoon</th>
+                     <th>E-mail</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>2/13/2025</td>
+                     <td>3/15/2025</td>
+                     <td>Ja</td>
+                     <td>Nee</td>
+                     <td>€ 61.71</td>
+                     <td>Duikvlag 2025</td>
+                     <td>Hans</td>
+                     <td>Hans.vanDrunen@outlook.com</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+      </div>
+   </body>
+</html>
+
+<script>
+   const sidebar = document.getElementById("sidebar");
+   const sidebarButton = document.getElementById("sidebarButton");
+
+   sidebarButton.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+   });
+</script>

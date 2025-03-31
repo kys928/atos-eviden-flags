@@ -1,40 +1,45 @@
-﻿body {
+/* Global Styles */
+@font-face {
+   font-family: "Funnel Display";
+   src: url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff2"),
+      url("../fonts/FunnelDisplay-VariableFont_wght.ttf") format("woff");
+   font-weight: normal;
+   font-style: normal;
+}
+
+body {
+   font-family: "Funnel Display", sans-serif;
+   font-optical-sizing: auto;
+   font-weight: 300;
+   font-style: normal;
    margin: 0;
-   padding: 0 !important;
-   background-color: #333;
-   text-align: center;
+   padding: 0.5rem;
+   background-color: #353535;
    color: white;
-}
-
-#page-container {
-   max-width: 90%;
-   margin: auto;
-   padding: 20px;
-}
-
-#page-title {
-   color: #64a5ff;
-   font-size: 24px;
-}
-
-#search-section {
-   margin-bottom: 20px;
-}
-
-#search-section label {
-   font-size: 16px;
-   margin-right: 10px;
-}
-
-#search-container {
-   display: flex;
-   justify-content: center;
-   width: 80%;
-   margin: 0 auto 15px auto;
+   text-align: center;
 }
 
 form {
    width: 100%;
+}
+
+button,
+.new-quote-button {
+   background-color: #64a5ff;
+   color: white;
+   font-size: 14px;
+   border: 1px solid #ccc;
+   padding: 8px 15px;
+   border-radius: 4px;
+   cursor: pointer;
+   text-align: center;
+   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+   width: auto;
+}
+
+button:hover,
+.new-quote-button:hover {
+   background-color: #528bd4;
 }
 
 #search-client {
@@ -46,6 +51,8 @@ form {
    background-color: #1d2540;
    color: white;
    outline: none;
+   margin-top: 1rem;
+   margin-bottom: 2.5rem;
 }
 
 #search-client::placeholder {
@@ -56,19 +63,13 @@ form {
    border-color: white;
 }
 
-#table-section {
-   display: flex;
-   justify-content: center;
-   flex-direction: column;
-   align-items: center;
-}
-
 #client-table {
    width: 80%;
    border-collapse: collapse;
    background-color: #add8e6;
    border-radius: 10px;
    overflow: hidden;
+   margin: auto;
 }
 
 #client-table thead th {
@@ -79,6 +80,7 @@ form {
    border: 1px solid #ccc;
    border-bottom: 2px solid #1d2540;
 }
+
 #client-table td {
    padding: 12px;
    text-align: left;
@@ -86,6 +88,7 @@ form {
    border: 1px solid #ccc;
    color: black;
 }
+
 #client-table tbody tr:nth-child(even) {
    background-color: #f9f9f9;
 }
@@ -99,26 +102,20 @@ form {
    cursor: pointer;
 }
 
-.new-quote-button {
-   background-color: #64a5ff;
-   color: white;
-   font-size: 14px;
-   border: 1px solid #ccc;
-   padding: 8px 15px;
-   border-radius: 4px;
-   cursor: pointer;
-   text-align: center;
-   box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-   width: 20%;
-   margin-right: 10px;
+.page-container {
+   max-width: 90%;
+   margin: auto;
+   padding: 20px;
 }
 
-.new-quote-button:hover {
-   background-color: #528bd4;
+.page-title {
+   color: #64a5ff;
+   font-size: 24px;
 }
 
-.new-quote-button-container {
+.button-container {
    display: flex;
+   flex-direction: row;
    justify-content: flex-start;
    margin-top: 20px;
    width: 80%;
@@ -127,24 +124,28 @@ form {
    gap: 10px;
 }
 
+.button-container button {
+   width: 14%;
+   border-radius: 10px;
+}
+
 @media screen and (max-width: 768px) {
    #search-client {
       width: 90%;
    }
-
    #client-table {
       width: 100%;
    }
 }
 
 nav a.active {
-    color: white;
-    font-weight: bold;
+   color: white;
+   font-weight: bold;
 }
 
 .Sidebar a.active {
-    color: white !important;
-    font-weight: bold !important;
-    background-color: #3c4a80;
-    border-radius: 0.5rem;
+   color: white !important;
+   font-weight: bold !important;
+   background-color: #3c4a80;
+   border-radius: 0.5rem;
 }
