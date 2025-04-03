@@ -11,9 +11,14 @@ nav {
 
 nav a {
    color: #74b9fd;
-   padding: 1rem 1.5rem;
+   height: 2rem;
+   padding: 0.5rem 1.5rem;
    font-size: 1.4rem;
    text-decoration: none;
+   text-align: center;
+   display: flex;
+   align-items: center;
+   justify-content: center;
 }
 
 nav a:hover {
@@ -62,6 +67,8 @@ nav a:hover {
    -ms-user-select: none;
    user-select: none;
    margin-left: 0.5rem;
+   padding-top: 0.3rem;
+   padding-bottom: 0.3rem;
 }
 
 .sidebar .logo {
