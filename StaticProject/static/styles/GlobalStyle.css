@@ -60,7 +60,7 @@ button:hover,
 }
 
 #search-client:focus {
-   border-color: white;
+   border-color: #64a5ff;
 }
 
 #client-table {
