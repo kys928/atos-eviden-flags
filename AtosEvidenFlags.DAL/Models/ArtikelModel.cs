@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
     public class ArtikelModel
     {
-        
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public required int ArtikelId { get; set; }
 
         [Required]
@@ -18,15 +20,12 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public required string Artikelnummer { get; set; }
 
-        [Required]
         [MaxLength(50)]
         public required string Omschrijving { get; set; }
 
-        [Required]
-        [MaxLength(50)]
+        [MaxLength(255)]
         public required string OmschrijvingLang { get; set; }
 
-        [Required]
         [MaxLength(50)]
         public required string OmschrijvingVoorKoppeling { get; set; }
 
@@ -50,13 +49,8 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         [MaxLength(50)]
-        public required string Webwinkel { get; set; }
-
-        [Required]
-        [MaxLength(50)]
         public required string VoorraadArtikel { get; set; }
 
-        [Required]
         [MaxLength(50)]
         public required string Afbeelding { get; set; }
 

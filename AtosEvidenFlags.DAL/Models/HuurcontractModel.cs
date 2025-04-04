@@ -38,11 +38,9 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(255)]
         public string Betaling { get; private set; }
 
-        [Required]
         [MaxLength(50)]
         public string Bijzonderheden { get; private set; }
 
-        [Required]
         public string Notities { get; private set; }
 
         [Required]

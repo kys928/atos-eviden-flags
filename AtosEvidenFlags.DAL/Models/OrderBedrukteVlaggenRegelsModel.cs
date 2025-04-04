@@ -46,14 +46,11 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public double BTW { get; private set; }
 
-        [Required]
         public string Notities { get; private set; }
 
-        [Required]
         [MaxLength(70)]
         public string ExtraLevering { get; private set; }
 
-        [Required]
         public decimal ExtraLeveringPrijs { get; private set; }
     }
 }
