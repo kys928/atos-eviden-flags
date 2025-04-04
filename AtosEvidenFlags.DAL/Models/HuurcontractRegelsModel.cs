@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace AtosEvidenFlags.DAL.Models
+{
+    public class HuurcontractRegelsModel
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int HuurcontractRegelId { get; private set; }
+
+        //TODO Foreign key references Huurcontract
+        [Required]
+        public int HuurcontractId { get; private set; }
+
+        [Required]
+        [MaxLength(20)]
+        public string Artikelnummer { get; private set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Omschrijving { get; private set; }
+
+        [Required]
+        public int Hoeveelheid { get; private set; }
+
+        [Required]
+        public double Prijs { get; private set; }
+
+        [Required]
+        public string Notities { get; private set; }
+
+        [Required]
+        public int Sorteervolgorde { get; private set; }
+    }
+}
