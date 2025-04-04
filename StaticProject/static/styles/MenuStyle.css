@@ -3,21 +3,26 @@ nav {
    flex-flow: row nowrap;
    justify-content: flex-start;
    align-items: center;
-   background-color: #313759;
-   border: 0.2rem solid #74b9fd;
+   background-color: var(--nav-background-color);
+   border: 0.2rem solid var(--nav-border-color);
    border-radius: 1rem;
    z-index: 1;
 }
 
 nav a {
-   color: #74b9fd;
-   padding: 1rem 1.5rem;
+   color: var(--nav-border-color);
+   height: 2rem;
+   padding: 0.5rem 1.5rem;
    font-size: 1.4rem;
    text-decoration: none;
+   text-align: center;
+   display: flex;
+   align-items: center;
+   justify-content: center;
 }
 
 nav a:hover {
-   color: #3198ff;
+   color: var(--nav-hover-color);
 }
 
 .sidebar {
@@ -25,8 +30,8 @@ nav a:hover {
    flex-flow: column nowrap;
    justify-content: center;
    align-items: flex-start;
-   background-color: #313759;
-   border: 0.2rem solid #74b9fd;
+   background-color: var(--nav-background-color);
+   border: 0.2rem solid var(--nav-border-color);
    border-radius: 1rem;
    position: fixed;
    height: 88%;
@@ -44,13 +49,13 @@ nav a:hover {
 }
 
 .sidebar a {
-   color: white;
+   color: var(--text-color);
    padding: 0.5rem 1rem;
    text-decoration: none;
 }
 
 .sidebar a:hover {
-   color: #3198f9;
+   color: var(--nav-hover-color);
 }
 
 .logo {
@@ -62,6 +67,8 @@ nav a:hover {
    -ms-user-select: none;
    user-select: none;
    margin-left: 0.5rem;
+   padding-top: 0.3rem;
+   padding-bottom: 0.3rem;
 }
 
 .sidebar .logo {
@@ -75,13 +82,13 @@ nav a:hover {
 }
 
 .sidebar .not-implemented {
-   color: rgb(194, 194, 194);
+   color: var(--inactive-text-color);
 }
 
 nav .active {
-   color: white;
+   color: var(--text-color);
 }
 
 .sidebar .active {
-   color: #74b9fd;
+   color: var(--nav-border-color);
 }

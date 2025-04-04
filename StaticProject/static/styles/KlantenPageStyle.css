@@ -1,0 +1,42 @@
+.client-data-field {
+   font-size: 1.2rem;
+   height: 1.7rem;
+   margin-left: 10%;
+   margin-right: 10%;
+   width: 80%;
+   margin-bottom: 2%;
+   border-radius: 4px;
+   border: 1px solid var(--primary-color);
+   background-color: var(--secondary-color);
+   color: var(--input-placeholder-color);
+}
+
+textarea {
+   border: 1px solid var(--primary-color);
+   background-color: var(--secondary-color);
+   color: var(--input-placeholder-color);
+   font-size: 1rem;
+}
+
+tr {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-evenly;
+}
+
+tr td {
+   display: flex;
+   flex-direction: column;
+   width: 30%;
+   flex-wrap: wrap;
+   align-items: center;
+}
+
+td label {
+   align-self: flex-start;
+   margin-left: 10%;
+}
+
+label {
+   color: var(--text-color);
+}

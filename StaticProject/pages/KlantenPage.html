@@ -5,122 +5,211 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta http-equiv="X-UA-Compatible" content="ie=edge" />
       <title>Klanten</title>
-      <link rel="stylesheet" href="../static/styles/CreateFlagOfferStyle.css" />
-      
-      <link rel="stylesheet" href="../static/styles/CreatePrintedFlagOfferKlantenStyle.css" />
-
-
+      <link rel="stylesheet" href="../static/styles/GlobalStyle.css" />
+      <link rel="stylesheet" href="../static/styles/Colors.css" />
+      <link rel="stylesheet" href="../static/styles/MenuStyle.css" />
+      <link rel="stylesheet" href="../static/styles/KlantenPageStyle.css" />
    </head>
    <body>
-    <nav>
-        <img
-           id="sidebarButton"
-           class="Logo"
-           src="../assets/Logo.png"
-           alt="Logo"
-        />
-        <a href="#OfferFlagMast">Offerte vlag - mast</a>
-        <a href="#OfferPrintedFlag">Offerte bedrukte vlag</a>
-        <a href="#OrderFlagMast">Order vlag - mast</a>
-        <a href="#OrderPrintedFlag">Order bedruke vlag</a>
-        <a href="#RentingContract">Huurcontract</a>
-        <a href="#Invoice">Factuur</a>
-        <a href="#Reminder">Herinnering</a>
-     </nav>
-
-     
-     <section id="Sidebar" class="Sidebar">
-        <a class="Mainoptions" href="#OfferFlagMast">Klanten</a>
-        <a class="Mainoptions" href="#Onderhoud">Onderhoud</a>
-        <a class="Mainoptions" href="#SearchInvoice">Zoek factuur</a>
-        <a class="Mainoptions" href="#SearchOrder">Zoek order</a>
-        <a class="Logout" href="#Login">Afmelden</a>
-     </section>
+      <nav>
+         <img
+            id="sidebarButton"
+            class="logo"
+            src="../static/img/logo.png"
+            alt="logo"
+         />
+         <a class="active" href="../pages/KlantenPage.html">Klanten</a>
+         <a href="../pages/CreateFlagOfferKlanten.html">Offerte vlag - mast</a>
+         <a href="../pages/CreatePrintedFlagOfferKlanten.html"
+            >Offerte bedrukte vlag</a
+         >
+         <a href="../pages/CreateFlagMastOrderPage.html">Order vlag - mast</a>
+         <a href="../pages/OrderPrintedFlagKlanten.html">Order bedruke vlag</a>
+         <a href="../pages/RentingContractKlanten.html">Huurcontract</a>
+         <a href="../pages/CreateInvoiceKlanten.html">Factuur</a>
+         <a href="../pages/CreatReminderKlanten.html">Herinnering</a>
+      </nav>
+      <section id="sidebar" class="sidebar">
+         <a class="active" href="../pages/KlantenPage.html">Klanten</a>
+         <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
+         <a href="SearchInvoice.html">Zoek factuur</a>
+         <a href="SearchOrder.html">Zoek order</a>
+         <a class="logout" href="../index.html">Afmelden</a>
+      </section>
       <main>
          <header>
             <h1>Klanteninformatie</h1>
          </header>
+         <section id="search-container">
+            <form action="">
+               <input
+                  type="text"
+                  id="search-client"
+                  placeholder="Zoek klant..."
+               />
+            </form>
+         </section>
          <form action="#" method="POST">
-            <label for="zoeken">Zoeken:</label>
-            <input type="text" id="zoeken">
-            <button type="submit">Zoeken</button>
-            <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                   
-                    <td style="vertical-align: top;">
-                        <label for="naam">Naam:</label>
-                        <input type="text" id="naam" name="naam" readonly/><br>
-        
-                        <label for="adres">Adres:</label>
-                        <input type="text" id="adres" name="adres" readonly/><br>
-        
-                        <label for="postcode">Postcode:</label>
-                        <input type="text" id="postcode" name="postcode" readonly/><br>
-        
-                        <label for="woonadres">Woonadres:</label>
-                        <input type="text" id="woonadres" name="woonadres" readonly/><br>
-                    </td>
-        
-                   
-                    <td style="vertical-align: top; padding-right: 10px;">
-                        <label for="openstaand_bedrag">Openstaand bedrag:</label>
-                        <input type="text" id="openstaand_bedrag" name="openstaand_bedrag" /><br>
-        
-                        <label for="telefoonnummer">Telefoonnummer:</label>
-                        <input type="text" id="telefoonnummer" name="telefoonnummer" /><br>
-        
-                        <label for="mobiel">Mobiel:</label>
-                        <input type="text" id="mobiel" name="mobiel" /><br>
-        
-                        <label for="email">E-mail adres:</label>
-                        <input type="email" id="email" name="email" /><br>
-                    </td>
+            <table style="width: 100%; border-collapse: collapse">
+               <tr>
+                  <td style="vertical-align: top">
+                     <label for="naam">Naam:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="naam"
+                        name="naam"
+                        readonly
+                     />
 
+                     <label for="adres">Adres:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="adres"
+                        name="adres"
+                        readonly
+                     />
 
-                    <td style="vertical-align: top; padding-right: 10px;">
-                        <label for="naam">Naam:</label>
-                        <input type="text" id="naam" name="naam" readonly/><br>
+                     <label for="postcode">Postcode:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="postcode"
+                        name="postcode"
+                        readonly
+                     />
 
-                        <label for="adres">Adres:</label>
-                        <input type="text" id="adres" name="adres" readonly/><br>
-        
-                        <label for="postcode">Postcode:</label>
-                        <input type="text" id="postcode" name="postcode" readonly/><br>
-        
-                        <label for="woonplaats">Woonadres:</label>
-                        <input type="text" id="woonplaats" name="woonplaats" readonly/><br>
+                     <label for="woonadres">Woonadres:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="woonadres"
+                        name="woonadres"
+                        readonly
+                     />
+                  </td>
 
-                        <lable for="factuur_tav">Factuur tav:</lable>
-                        <input type="text" id="factuur_tav" name="woonplaats" readonly/><br>
+                  <td style="vertical-align: top">
+                     <label for="openstaand_bedrag">Openstaand bedrag:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="openstaand_bedrag"
+                        name="openstaand_bedrag"
+                     />
 
-                        <lable for="Digi_factuur">Digi factuur:</lable>
-                        <input type="text" id="Digi_factuur" name="Digi_factuur" readonly/><br>
+                     <label for="telefoonnummer">Telefoonnummer:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="telefoonnummer"
+                        name="telefoonnummer"
+                     />
 
-                        <lable for="Btw-Vat_nr">Btw-Vat nr:</lable>
-                        <input type="text" id="Btw-Vat_nr" name="Btw-Vat_nr" readonly/><br>
-                        
-                        <lable for="Notities_contact">Notities Contact:</lable>
-                        <input type="text" id="Notities_contact" name="Notities_contact" readonly/><br>
+                     <label for="mobiel">Mobiel:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="mobiel"
+                        name="mobiel"
+                     />
 
-                    </td>
-                </tr>
+                     <label for="email">E-mail adres:</label>
+                     <input
+                        class="client-data-field"
+                        type="email"
+                        id="email"
+                        name="email"
+                     />
+                  </td>
 
-                
+                  <td style="vertical-align: top">
+                     <label for="naam">Naam:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="naam"
+                        name="naam"
+                        readonly
+                     />
+
+                     <label for="adres">Adres:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="adres"
+                        name="adres"
+                        readonly
+                     />
+
+                     <label for="postcode">Postcode:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="postcode"
+                        name="postcode"
+                        readonly
+                     />
+
+                     <label for="woonplaats">Woonadres:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="woonplaats"
+                        name="woonplaats"
+                        readonly
+                     />
+
+                     <label for="factuur_tav">Factuur tav:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="factuur_tav"
+                        name="woonplaats"
+                        readonly
+                     />
+
+                     <label for="Digi_factuur">Digi factuur:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="Digi_factuur"
+                        name="Digi_factuur"
+                        readonly
+                     />
+
+                     <label for="Btw-Vat_nr">Btw-Vat nr:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="Btw-Vat_nr"
+                        name="Btw-Vat_nr"
+                        readonly
+                     />
+
+                     <label for="Notities_contact">Notities Contact:</label>
+                     <input
+                        class="client-data-field"
+                        type="text"
+                        id="Notities_contact"
+                        name="Notities_contact"
+                        readonly
+                     />
+                  </td>
+               </tr>
             </table>
             <label for="notes">Notities:</label>
-            <textarea id="notes" name="notes" rows="5" cols="50" readonly></textarea>
-        
-          
-        </form>
-        
+            <textarea id="notes" name="notes" rows="5" cols="50"></textarea>
+         </form>
       </main>
       <script>
-        const sidebar = document.getElementById("Sidebar");
-        const sidebarButton = document.getElementById("sidebarButton");
-     
-        sidebarButton.addEventListener("click", () => {
-           sidebar.classList.toggle("active");
-        });
-     </script>
+         const sidebar = document.getElementById("sidebar");
+         const sidebarButton = document.getElementById("sidebarButton");
+
+         sidebarButton.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+         });
+      </script>
    </body>
 </html>
