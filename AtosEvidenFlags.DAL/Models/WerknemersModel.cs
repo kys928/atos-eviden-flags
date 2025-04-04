@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace AtosEvidenFlags.DAL.Models
+{
+    public class WerknemersModel
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int WerknemerId { get; private set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Werknemer { get; private set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Ondergetekende { get; private set; }
+
+        [Required]
+        public bool Admin { get; private set; }
+    }
+}
