@@ -25,7 +25,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public int Hoeveelheid { get; private set; }
 
-        [Required]
         [MaxLength(70)]
         public string Omschrijving { get; private set; }
 

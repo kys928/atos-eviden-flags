@@ -14,7 +14,6 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int PrijsopgaveId { get; set; }
 
-        [Required]
         [MaxLength(50)]
         public string Bijzonderheden { get; set; }
 
@@ -36,7 +35,6 @@ namespace AtosEvidenFlags.DAL.Models
         //TODO: WerknemerId foreign key
         public int WerknemerId { get; set; }
 
-        [Required]
         public string Notities { get; set; }
 
         [Required]

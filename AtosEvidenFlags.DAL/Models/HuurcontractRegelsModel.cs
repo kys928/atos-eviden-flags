@@ -32,7 +32,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public double Prijs { get; private set; }
 
-        [Required]
         public string Notities { get; private set; }
 
         [Required]

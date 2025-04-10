@@ -68,10 +68,8 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public int HerhaalOrderId { get; private set; }
 
-        [Required]
         public string Notities { get; private set; }
 
-        [Required]
         public string NotitiesInkoop { get; private set; }
 
         [Required]

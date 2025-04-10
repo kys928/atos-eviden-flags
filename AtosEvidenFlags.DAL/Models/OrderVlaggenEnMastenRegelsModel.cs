@@ -35,7 +35,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public decimal Inkoopprijs { get; set; }
 
-        [Required]
         public string Notities { get; set; }
 
         [Required]

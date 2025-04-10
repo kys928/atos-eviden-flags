@@ -1,10 +1,19 @@
 using System.ComponentModel.DataAnnotations;
+<<<<<<< HEAD
+using System.ComponentModel.DataAnnotations.Schema;
+=======
+>>>>>>> 7030a946e9c63212c0f5bfbcd43967936d55426b
 
 namespace AtosEvidenFlags.DAL.Models
 {
     public class ArtikelModel
     {
+<<<<<<< HEAD
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+=======
         
+>>>>>>> 7030a946e9c63212c0f5bfbcd43967936d55426b
         public required int ArtikelId { get; set; }
 
         [Required]
@@ -18,6 +27,14 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public required string Artikelnummer { get; set; }
 
+<<<<<<< HEAD
+        [MaxLength(50)]
+        public required string Omschrijving { get; set; }
+
+        [MaxLength(255)]
+        public required string OmschrijvingLang { get; set; }
+
+=======
         [Required]
         [MaxLength(50)]
         public required string Omschrijving { get; set; }
@@ -27,6 +44,7 @@ namespace AtosEvidenFlags.DAL.Models
         public required string OmschrijvingLang { get; set; }
 
         [Required]
+>>>>>>> 7030a946e9c63212c0f5bfbcd43967936d55426b
         [MaxLength(50)]
         public required string OmschrijvingVoorKoppeling { get; set; }
 
@@ -50,6 +68,10 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         [MaxLength(50)]
+<<<<<<< HEAD
+        public required string VoorraadArtikel { get; set; }
+
+=======
         public required string Webwinkel { get; set; }
 
         [Required]
@@ -57,6 +79,7 @@ namespace AtosEvidenFlags.DAL.Models
         public required string VoorraadArtikel { get; set; }
 
         [Required]
+>>>>>>> 7030a946e9c63212c0f5bfbcd43967936d55426b
         [MaxLength(50)]
         public required string Afbeelding { get; set; }
 

@@ -19,7 +19,6 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public string Afwerking { get; set; }
 
-        [Required]
         [MaxLength(50)]
         public string Bijzonderheden { get; set; }
 
@@ -49,7 +48,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public double BTW { get; set; }
 
-        [Required]
         public string Notities { get; set; }
 
         [Required]
