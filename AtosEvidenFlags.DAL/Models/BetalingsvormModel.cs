@@ -10,6 +10,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public required string Betalingsvorm { get; set; }
-               
+
     }
 }

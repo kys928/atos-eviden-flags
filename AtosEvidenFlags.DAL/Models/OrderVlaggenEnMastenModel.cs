@@ -82,7 +82,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string AfleverNaam { get; set; }
-
         [Required]
         [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; set; }
