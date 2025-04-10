@@ -20,5 +20,7 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         public int Sorteervolgorde { get; set; }
+
+        public ICollection<ArtikelModel> ArtikelModel { get; set; }
     }
 }

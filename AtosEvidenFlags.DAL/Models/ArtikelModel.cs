@@ -10,9 +10,11 @@ namespace AtosEvidenFlags.DAL.Models
         public required int ArtikelId { get; set; }
 
         [Required]
+        [ForeignKey("ArtikelgroepModel")]
         public required int ArtikelGroep { get; set; }
 
         [Required]
+        [ForeignKey("ArtikelsubgroepModel")]
         public required int ArtikelSubgroep { get; set; }
         
         [Key]
