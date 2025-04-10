@@ -25,7 +25,7 @@ namespace AtosEvidenFlags.DAL.Models
         public DateTime Afleverdatum { get; set; }
 
         [Required]
-        //TODO: KlantId foreign key
+        [ForeignKey("KlantModel")]
         public int KlantId { get; set; }
 
         [Required]

@@ -28,7 +28,8 @@ namespace AtosEvidenFlags.DAL.Models
         public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggenModel { get; set; }
         public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
         public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; }
-
         public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMastenModel { get; set; }
+        public ICollection<HerinneringModel> Herinnering { get; set; }
+        public ICollection<HuurcontractModel> Huurcontract { get; set; }
     }
 }

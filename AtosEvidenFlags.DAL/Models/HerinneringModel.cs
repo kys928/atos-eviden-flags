@@ -14,8 +14,8 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int HerinneringId { get; private set; }
 
-        //TODO foreign key references klant
         [Required]
+        [ForeignKey("KlantModel")]
         public int KlantId { get; private set; }
 
         [Required]
@@ -32,8 +32,8 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public string HerinneringText { get; private set; }
 
-        //TODO foreign key references werknemers
         [Required]
+        [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; private set; }
 
         [Required]
@@ -55,5 +55,6 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string EmailAdres { get; private set; }
+        public ICollection<HerinneringFactuurModel> HerinneringFactuur { get; set; }
     }
 }
