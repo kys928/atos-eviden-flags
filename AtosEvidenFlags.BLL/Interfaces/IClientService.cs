@@ -28,6 +28,6 @@ public interface IClientService
     Task GetClientPrintedFlagOffersAsync(int clientId);
     Task GetClientFlagMastOrdersAsync(int clientId);
     Task GetClientPrintedFlagOrdersAsync(int clientId);
-    Task GetRentContract(int clientId);
+    Task GetRentContractAsync(int clientId);
     Task GetClientInvoicesAsync(int clientId);
 }
