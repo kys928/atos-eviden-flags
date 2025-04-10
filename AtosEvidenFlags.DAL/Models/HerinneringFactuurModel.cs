@@ -10,12 +10,12 @@ namespace AtosEvidenFlags.DAL.Models
 {
     public class HerinneringFactuurModel
     {
-        //TODO foreign key references herinnering
         [Required]
+        [ForeignKey("HerinneringModel")]
         public int HerinneringId { get; private set; }
 
-        //TODO foreign key references factuur
         [Required]
+        [ForeignKey("FactuurModel")]
         public int FactuurId { get; private set; }
 
         [Required]

@@ -24,5 +24,7 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         public bool Admin { get; private set; }
+        public ICollection<HerinneringModel> Herinnering { get; set; }
+        public ICollection<HuurcontractModel> Huurcontract { get; set; }
     }
 }
