@@ -84,7 +84,7 @@ namespace AtosEvidenFlags.DAL.Models
         public string AfleverNaam { get; set; }
 
         [Required]
-        //TODO: Foreign key Werknemer
+        [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; set; }
 
         [Required]
@@ -94,5 +94,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string Contactpersoon { get; set; }
+
+        public ICollection<OrderVlaggenEnMastenRegelsModel> OrderVlaggenEnMastenRegelsModel { get; set; }
     }
 }

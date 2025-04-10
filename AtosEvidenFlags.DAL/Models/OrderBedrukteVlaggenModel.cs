@@ -39,8 +39,8 @@ namespace AtosEvidenFlags.DAL.Models
         public string NaamVlag { get; private set; }
 
         [Required]
-        [MaxLength(50)] 
-        public string Materiaal {get; private set;}
+        [MaxLength(50)]
+        public string Materiaal { get; private set; }
 
         [Required]
         [MaxLength(255)]
@@ -89,8 +89,8 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(15)]
         public string Gefactureerd { get; private set; }
 
-        //TODO Foreign key references Werknemer
         [Required]
+        [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; private set; }
 
         [Required]
@@ -116,5 +116,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string Contactpersoon { get; private set; }
+
+        public ICollection<OrderBedrukteVlaggenRegelsModel> OrderBedrukteVlaggenRegelsModel { get; set;}
     }
 }

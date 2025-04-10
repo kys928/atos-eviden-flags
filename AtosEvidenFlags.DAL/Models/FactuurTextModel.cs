@@ -12,11 +12,7 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-<<<<<<< HEAD
         public int FactuurTextId { get; set; }
-=======
-        public int FactruurTextId { get; set; }
->>>>>>> 7030a946e9c63212c0f5bfbcd43967936d55426b
 
         [Required]
         [MaxLength(50)]

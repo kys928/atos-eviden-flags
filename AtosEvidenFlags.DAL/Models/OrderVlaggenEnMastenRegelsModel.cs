@@ -15,7 +15,7 @@ namespace AtosEvidenFlags.DAL.Models
         public int OrderRegelId { get; set; }
 
         [Required]
-        //TODO: OrderId foreign key
+        [ForeignKey("OrderVlaggenEnMastenModel")]
         public int OrderId { get; set; }
 
         [Required]

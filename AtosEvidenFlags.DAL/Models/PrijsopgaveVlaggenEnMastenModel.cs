@@ -14,6 +14,7 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int PrijsopgaveId { get; set; }
 
+        [Required]
         [MaxLength(50)]
         public string Bijzonderheden { get; set; }
 
@@ -21,7 +22,7 @@ namespace AtosEvidenFlags.DAL.Models
         public DateTime DatumPrijsopgave { get; set; }
 
         [Required]
-        //TODO: KlantId foreign key
+        [ForeignKey("KlantModel")]
         public int KlantId { get; set; }
 
         [Required]
@@ -32,9 +33,10 @@ namespace AtosEvidenFlags.DAL.Models
         public double BTW { get; set; }
 
         [Required]
-        //TODO: WerknemerId foreign key
+        [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; set; }
 
+        [Required]
         public string Notities { get; set; }
 
         [Required]
@@ -55,5 +57,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string Template { get; set; }
+
+        public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; }
     }
 }

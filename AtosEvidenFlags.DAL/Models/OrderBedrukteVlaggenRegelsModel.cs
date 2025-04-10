@@ -14,8 +14,8 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int OrderRegelId { get; private set; }
 
-        //TODO foreign key references order bedrukte vlaggen
         [Required]
+        [ForeignKey("OrderBedrukteVlaggenModel")]
         public int OrderId { get; private set; }
 
         [Required]

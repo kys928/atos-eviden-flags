@@ -15,7 +15,7 @@ namespace AtosEvidenFlags.DAL.Models
         public int PrijsopgaveRegelId { get; set; }
 
         [Required]
-        //TODO: Prijsopgave - OrderVlaggenEnMastenRegelsModel foreign key
+        [ForeignKey("PrijsopgaveBedrukteVlaggenModel")]
         public int PrijsopgaveId { get; set; }
 
         [Required]

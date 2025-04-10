@@ -24,5 +24,11 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         public bool Admin { get; private set; }
+
+        public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggenModel { get; set; }
+        public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
+        public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; }
+
+        public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMastenModel { get; set; }
     }
 }
