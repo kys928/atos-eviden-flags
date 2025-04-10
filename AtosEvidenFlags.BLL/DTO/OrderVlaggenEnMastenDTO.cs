@@ -53,7 +53,10 @@ namespace AtosEvidenFlags.BLL.DTO
             AfleverPostcode = x.AfleverPostcode;
             AfleverContactpersoon = x.AfleverContactpersoon;
             AfleverTelefoon = x.AfleverTelefoon;
-
+            AfleverNaam = x.AfleverNaam;
+            WerknemerId = x.WerknemerId;
+            EmailAdres = x.EmailAdres;
+            Contactpersoon = x.Contactpersoon;
         }
     }
 }
