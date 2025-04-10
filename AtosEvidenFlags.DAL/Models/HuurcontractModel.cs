@@ -14,8 +14,8 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int HuurcontractId { get; private set; }
 
-        //TODO foreign key references Klant
         [Required]
+        [ForeignKey("KlantModel")]
         public int KlantId { get; private set; }
 
         [Required]
@@ -77,8 +77,8 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public string OfferteInfo { get; private set; }
 
-        //TODO foreign key references werknemer
         [Required]
+        [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; private set; }
 
         [Required]

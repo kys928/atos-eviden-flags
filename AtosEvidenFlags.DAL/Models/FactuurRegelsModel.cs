@@ -14,8 +14,8 @@ namespace AtosEvidenFlags.DAL.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int FactuurregelId { get; private set; }
 
-        //TODO Foreign key references Factuur
         [Required]
+        [ForeignKey("FactuurModel")]
         public int FactuurId { get; private set; }
 
         [Required]
