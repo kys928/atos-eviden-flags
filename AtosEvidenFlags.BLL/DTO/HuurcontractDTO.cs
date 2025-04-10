@@ -32,12 +32,30 @@ namespace AtosEvidenFlags.BLL.DTO
         public string EmailAdres { get; private set; }
         public string ContactPersoon { get; private set; }
 
-        HuurcontractDTO() { }
-        HuurcontractDTO(HuurcontractModel x) {
+        public HuurcontractDTO() { }
+        public HuurcontractDTO(HuurcontractModel x) {
             HuurcontractId = x.HuurcontractId;
             KlantId = x.KlantId;
             HurenVanaf = x.HurenVanaf;
-
+            HurenTot = x.HurenTot;
+            Orderdatum = x.Orderdatum;
+            Acceptatie = x.Acceptatie;
+            BTW = x.BTW;
+            Betaling = x.Betaling;
+            Bijzonderheden = x.Bijzonderheden;
+            Notities = x.Notities;
+            Geprint = x.Geprint;
+            Afgeleverd = x.Afgeleverd;
+            Gefactureerd = x.Gefactureerd;
+            AfleverAdres = x.AfleverAdres;
+            AfleverWoonplaats = x.AfleverWoonplaats;
+            AfleverContactpersoon = x.AfleverContactpersoon;
+            AfleverTelefoon = x.AfleverTelefoon;
+            AfleverNaam = x.AfleverNaam;
+            OfferteInfo = x.OfferteInfo;
+            WerknemerId = x.WerknemerId;
+            EmailAdres = x.EmailAdres;
+            ContactPersoon = x.ContactPersoon;
         }
     }
 }
