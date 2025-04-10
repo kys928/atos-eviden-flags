@@ -22,7 +22,11 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public string Ondergetekende { get; private set; }
 
-        [Required]
+		[Required]
+		[MaxLength(100)]
+		public string Password { get; private set; }
+
+		[Required]
         public bool Admin { get; private set; }
 
         public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggenModel { get; set; }
