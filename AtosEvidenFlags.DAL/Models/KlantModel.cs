@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -12,84 +12,84 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int KlantId { get; private set; }
+        public int KlantId { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Naam { get; private set; }
+        public string Naam { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Adres { get; private set; }
+        public string Adres { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Woonplaats { get; private set; }
+        public string Woonplaats { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Postcode { get; private set; }
+        public string Postcode { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Telefoon { get; private set; }
+        public string Telefoon { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Fax { get; private set; }
+        public string Fax { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
+        public string EmailAdres { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; private set; }
+        public string Contactpersoon { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string BTWnummer { get; private set; }
+        public string BTWnummer { get; set; }
 
         [Required]
-        public string Notities { get; private set; }
+        public string Notities { get; set; }
 
         [Required]
-        public int Debiteurnummer { get; private set; }
-
-        [Required]
-        [MaxLength(50)]
-        public string FactuurNaam { get; private set; }
+        public int Debiteurnummer { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string FactuurAdres { get; private set; }
+        public string FactuurNaam { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; private set; }
+        public string FactuurAdres { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string FactuurPostcode { get; private set; }
+        public string FactuurWoonplaats { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string FactuurContactpersoon { get; private set; }
-
-        [Required]
-        public string NotitiesContactpersoon { get; private set; }
+        public string FactuurPostcode { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string GevondenIn { get; private set; }
+        public string FactuurContactpersoon { get; set; }
+
+        [Required]
+        public string NotitiesContactpersoon { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string FactuurEmail { get; private set; }
+        public string GevondenIn { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string Geblokkeerd { get; private set; }
+        public string FactuurEmail { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Geblokkeerd { get; set; }
 
         public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
         public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; }
