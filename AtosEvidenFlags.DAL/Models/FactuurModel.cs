@@ -23,8 +23,8 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public int Huurcontract { get; private set; }
 
-        //TODO Foreign key referencing Klant
         [Required]
+        [ForeignKey("KlantModel")]
         public int KlantId { get; private set; }
 
         [Required]

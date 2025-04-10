@@ -10,5 +10,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public required string Omschrijving { get; set; }
+
+        public ICollection<ArtikelModel> ArtikelModel { get; set; }
     }
 }
