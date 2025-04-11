@@ -1,17 +1,24 @@
 using System.ComponentModel.DataAnnotations;
+using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 
-public class ClientService
+public class ClientService : IClientService
 {
     /* private readonly IClientRepository _clientRepository; */
+    private readonly IClientManager _clientManager;
+
+    public ClientService(IClientManager clientManager)
+    {
+        this._clientManager = clientManager;
+    }
 
     /* public ClientService(IClientRepository clientRepository) */
     /* { */
     /*     this._clientRepository = clientRepository; */
     /* } */
 
-    public bool CreateClientAsync(
-        /* public async Task CreateClientAsync( */
+    public async Task CreateClientAsync(
         string name,
         string address,
         string residence,
@@ -68,7 +75,6 @@ public class ClientService
         /*         } */
         /*         catch { } */
         // For Unit Testing
-        return true;
     }
 
     public async Task DeleteClientAsync(int clientId)
@@ -81,14 +87,23 @@ public class ClientService
         catch { }
     }
 
-    public async Task GetClientInfoAsync(int clientId)
+    public async Task<KlantDTO> GetClientInfoAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
-        try
+        return await Task.Run(() =>
         {
-            /* await _clientRepository.GetClientInfoAsync(clientId); */
-        }
-        catch { }
+            var client = _clientManager.GetClientById(clientId);
+            if (client == null)
+            {
+                throw new ArgumentException($"Client with ID {clientId} not found.");
+            }
+
+            return client;
+        });
+        /* try */
+        /*     { */
+        /*         /1* await _clientRepository.GetClientInfoAsync(clientId); *1/ */
+        /*     } */
+        /*     catch { } */
     }
 
     public async Task GetClientFlagMastOffersAsync(int clientId)

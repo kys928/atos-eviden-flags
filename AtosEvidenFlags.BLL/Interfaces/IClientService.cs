@@ -1,3 +1,5 @@
+using AtosEvidenFlags.BLL.DTO;
+
 public interface IClientService
 {
     Task CreateClientAsync(
@@ -23,7 +25,7 @@ public interface IClientService
         string blocked
     );
     Task DeleteClientAsync(int clientId);
-    Task GetClientInfoAsync(int clientId);
+    Task<KlantDTO> GetClientInfoAsync(int clientId);
     Task GetClientFlagMastOffersAsync(int clientId);
     Task GetClientPrintedFlagOffersAsync(int clientId);
     Task GetClientFlagMastOrdersAsync(int clientId);

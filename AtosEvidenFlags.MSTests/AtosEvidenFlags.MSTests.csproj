@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AtosEvidenFlags.BLL\AtosEvidenFlags.BLL.csproj" />
+    <ProjectReference Include="..\AtosEvidenFlags.DAL\AtosEvidenFlags.DAL.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,6 @@
 ﻿using System;
 using AtosEvidenFlags.BLL;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AtosEvidenFlags.MSTests
@@ -7,13 +8,11 @@ namespace AtosEvidenFlags.MSTests
     [TestClass]
     public class ClientTests
     {
-        private ClientService _clientService;
+        private static IClientManager _clientManager = new IClientManager();
+        private ClientService _clientService = new ClientService(_clientManager);
 
         [TestInitialize]
-        public void Setup()
-        {
-            _clientService = new ClientService();
-        }
+        public void Setup() { }
 
         [TestMethod]
         public void ReturnClientInfoAsync_ReturnsNames() { }
