@@ -1,6 +1,7 @@
 ﻿using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.DAL.Repositories.Interfaces;
+using AtosEvidenFlags.BLL.DTO;
+//using AtosEvidenFlags.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
 namespace AtosEvidenFlags.BLL.Implementations
