@@ -12,15 +12,15 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int WerknemerId { get; private set; }
+        public int WerknemerId { get;  set; }
 
         [Required]
         [MaxLength(50)]
-        public string Werknemer { get; private set; }
+        public string Werknemer { get;  set; }
 
         [Required]
         [MaxLength(50)]
-        public string Ondergetekende { get; private set; }
+        public string Ondergetekende { get;  set; }
 
 		[Required]
 		[MaxLength(100)]

@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 public class ApplicationDbContext : DbContext
 {
-	public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+	public DbSet<WerknemersModel> WerknemersModel { get; set; }
 
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
 	public DbSet<ArtikelgroepModel> Artikelgroep { get; set; }
 	public DbSet<ArtikelModel> Artikel { get; set; }
 	public DbSet<ArtikelsubgroepModel> Artikelsubgroep { get; set; }
@@ -36,5 +40,4 @@ public class ApplicationDbContext : DbContext
 	public DbSet<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMasten { get; set; }
 	public DbSet<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegels { get; set; }
 	public DbSet<VlagformaatModel> Vlagformaat { get; set; }
-	public DbSet<WerknemersModel> Weknemers { get; set; }
 }
