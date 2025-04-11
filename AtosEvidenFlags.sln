@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.DAL", "Atos
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.UnitTests", "AtosEvidenFlags.UnitTests\AtosEvidenFlags.UnitTests.csproj", "{E05E9D43-6FDC-45EE-AB96-B34B98F74AF7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.MSTests", "AtosEvidenFlags.MSTests\AtosEvidenFlags.MSTests.csproj", "{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{E05E9D43-6FDC-45EE-AB96-B34B98F74AF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E05E9D43-6FDC-45EE-AB96-B34B98F74AF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E05E9D43-6FDC-45EE-AB96-B34B98F74AF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -1,6 +1,10 @@
+using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 
-public class ClientManager
+namespace AtosEvidenFlags.MSTests;
+
+public class ClientManager : IClientManager
 {
     public List<KlantModel> clients;
 
@@ -101,5 +105,36 @@ public class ClientManager
                 Geblokkeerd = "No",
             },
         };
+    }
+
+    public KlantDTO? GetClientById(int clientId)
+    {
+        var model = clients.FirstOrDefault(c => c.Debiteurnummer == clientId);
+
+        return model == null
+            ? null
+            : new KlantDTO
+            {
+                Naam = model.Naam,
+                Adres = model.Adres,
+                Woonplaats = model.Woonplaats,
+                Postcode = model.Postcode,
+                Telefoon = model.Telefoon,
+                Fax = model.Fax,
+                EmailAdres = model.EmailAdres,
+                Contactpersoon = model.Contactpersoon,
+                BTWnummer = model.BTWnummer,
+                Notities = model.Notities,
+                Debiteurnummer = model.Debiteurnummer,
+                FactuurNaam = model.FactuurNaam,
+                FactuurAdres = model.FactuurAdres,
+                FactuurWoonplaats = model.FactuurWoonplaats,
+                FactuurPostcode = model.FactuurPostcode,
+                FactuurContactpersoon = model.FactuurContactpersoon,
+                NotitiesContactpersoon = model.NotitiesContactpersoon,
+                GevondenIn = model.GevondenIn,
+                FactuurEmail = model.FactuurEmail,
+                Geblokkeerd = model.Geblokkeerd,
+            };
     }
 }
