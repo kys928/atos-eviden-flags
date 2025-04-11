@@ -23,8 +23,8 @@ public class ApplicationDbContext : DbContext
 	public DbSet<HerinneringTextModel> HerinneringText { get; set; }
 	public DbSet<HuurcontractModel> Huurcontract { get; set; }
 	public DbSet<HuurcontractRegelsModel> HuurcontractRegels { get; set; }
-	public DbSet<KeizenModel> Keizen { get; set; }
-	public DbSet<KeizenIIModel> KeizenII { get; set; }
+	// public DbSet<KeizenModel> Keizen { get; set; }
+	// public DbSet<KeizenIIModel> KeizenII { get; set; }
 	public DbSet<KlantModel> Klant { get; set; }
 	public DbSet<LeverancierModel> Leverancier { get; set; }
 	public DbSet<LeveringModel> Levering { get; set; }
