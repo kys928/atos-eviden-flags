@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.DAL.Models;
 
-public class ClientService : IClientService
+public class ClientService
 {
     /* private readonly IClientRepository _clientRepository; */
 
@@ -97,16 +97,6 @@ public class ClientService : IClientService
         try
         {
             /* await _clientRepository.GetClientFlagMastOffersAsync(clientId); */
-        }
-        catch { }
-    }
-
-    public async Task GetClientPrintedFlagOffersAsync(int clientId)
-    {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
-        try
-        {
-            /* await _clientRepository.GetClientPrintedFlagOffersAsync(clientId); */
         }
         catch { }
     }

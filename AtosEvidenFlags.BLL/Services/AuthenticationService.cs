@@ -1,12 +1,12 @@
 ﻿using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.BLL.DTO;
-//using AtosEvidenFlags.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 
 namespace AtosEvidenFlags.BLL.Implementations
 {
-	public class AuthenticationService : IAuthenticationService
+	public class AuthenticationService : AtosEvidenFlags.BLL.Interfaces.IAuthenticationService
 	{
 		private readonly IClientRepository _clientRepository;
 		private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
