@@ -9,10 +9,10 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class WerknemersDTO
     {
-        public int WerknemerId { get; private set; }
-        public string Werknemer { get; private set; }
-        public string Ondergetekende { get; private set; }
-        public bool Admin { get; private set; }
+        public int WerknemerId { get; set; }
+        public string Werknemer { get; set; }
+        public string Ondergetekende { get; set; }
+        public bool Admin { get; set; }
 
         public WerknemersDTO() { }
         public WerknemersDTO(WerknemersModel x) {
