@@ -9,8 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.BLL", "Atos
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.DAL", "AtosEvidenFlags.DAL\AtosEvidenFlags.DAL.csproj", "{A007D9C3-2F03-4025-A0E7-97DFFE3D7F85}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.UnitTests", "AtosEvidenFlags.UnitTests\AtosEvidenFlags.UnitTests.csproj", "{E05E9D43-6FDC-45EE-AB96-B34B98F74AF7}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AtosEvidenFlags.MSTests", "AtosEvidenFlags.MSTests\AtosEvidenFlags.MSTests.csproj", "{9CCADE38-E95A-42D4-BD59-19CA1E8DD155}"
 EndProject
 Global
