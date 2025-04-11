@@ -39,3 +39,17 @@
 /* 	} */
 /* } */
 
+				if (result == PasswordVerificationResult.Success)
+				{
+					return new WerknemersDTO
+					{
+						WerknemerId = user.WerknemerId,
+						Werknemer = user.Werknemer,
+						Admin = user.Admin
+					};
+				}
+			}
+			return null;
+		}
+	}
+}
