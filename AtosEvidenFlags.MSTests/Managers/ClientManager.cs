@@ -14,6 +14,7 @@ public class ClientManager : IClientManager
         {
             new KlantModel
             {
+                KlantId = 1,
                 Naam = "John Doe",
                 Adres = "Main Street 1",
                 Woonplaats = "Amsterdam",
@@ -37,6 +38,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 2,
                 Naam = "Alice Smith",
                 Adres = "Second Street 2",
                 Woonplaats = "Rotterdam",
@@ -60,6 +62,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 3,
                 Naam = "Bob Johnson",
                 Adres = "Third Street 3",
                 Woonplaats = "Utrecht",
@@ -83,6 +86,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 4,
                 Naam = "Charlie Brown",
                 Adres = "Fourth Street 4",
                 Woonplaats = "The Hague",
@@ -115,6 +119,7 @@ public class ClientManager : IClientManager
             ? null
             : new KlantDTO
             {
+                KlantId = model.KlantId,
                 Naam = model.Naam,
                 Adres = model.Adres,
                 Woonplaats = model.Woonplaats,

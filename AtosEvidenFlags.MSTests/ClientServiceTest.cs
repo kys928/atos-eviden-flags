@@ -8,21 +8,35 @@ namespace AtosEvidenFlags.MSTests
     [TestClass]
     public class ClientTests
     {
-        private static IClientManager _clientManager = new IClientManager();
-        private ClientService _clientService = new ClientService(_clientManager);
+        private IClientManager _clientManager;
+        private ClientService _clientService;
 
         [TestInitialize]
-        public void Setup() { }
+        public void Setup()
+        {
+            _clientManager = new ClientManager();
+            _clientService = new ClientService(_clientManager);
+        }
 
         [TestMethod]
-        public void ReturnClientInfoAsync_ReturnsNames() { }
-
-        [TestMethod]
-        public void CreateClientAsync_WithValidClient_ReturnsTrue()
+        public async Task GetClientInfoAsync_ReturnsCorrectClient()
         {
             // Arrange
+            var clientId = 1001; // This should match one of the Debiteurnummer values in your ClientManager
+            var expectedName = "John Doe";
+
             // Act
-            var result = _clientService.CreateClientAsync(
+            var result = await _clientService.GetClientInfoAsync(clientId);
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(expectedName, result.Naam);
+        }
+
+        [TestMethod]
+        public async Task CreateClientAsync_WithValidClient_DoesNotThrow()
+        {
+            await _clientService.CreateClientAsync(
                 name: "John",
                 address: "Main Street",
                 residence: "Amsterdam",
@@ -44,17 +58,14 @@ namespace AtosEvidenFlags.MSTests
                 invoiceEmail: "invoice@example.com",
                 blocked: "No"
             );
-
-            // Assert
-            Assert.IsTrue(result);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
-        public void CreateClientAsync_WithTooLongName_ThrowsArgumentException()
+        public async void CreateClientAsync_WithTooLongName_ThrowsArgumentException()
         {
-            // Act
-            _clientService.CreateClientAsync(
+            await _clientService.CreateClientAsync(
+                // Creates a string of 51 Xs, the limit is 50
                 name: new string('x', 51),
                 address: "Main Street",
                 residence: "Amsterdam",
