@@ -14,6 +14,7 @@ public class ClientManager : IClientManager
         {
             new KlantModel
             {
+                KlantId = 1,
                 Naam = "John Doe",
                 Adres = "Main Street 1",
                 Woonplaats = "Amsterdam",
@@ -37,6 +38,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 2,
                 Naam = "Alice Smith",
                 Adres = "Second Street 2",
                 Woonplaats = "Rotterdam",
@@ -60,6 +62,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 3,
                 Naam = "Bob Johnson",
                 Adres = "Third Street 3",
                 Woonplaats = "Utrecht",
@@ -83,6 +86,7 @@ public class ClientManager : IClientManager
             },
             new KlantModel
             {
+                KlantId = 4,
                 Naam = "Charlie Brown",
                 Adres = "Fourth Street 4",
                 Woonplaats = "The Hague",
@@ -107,34 +111,10 @@ public class ClientManager : IClientManager
         };
     }
 
-    public KlantDTO? GetClientById(int clientId)
+    public KlantModel? GetClientById(int clientId)
     {
-        var model = clients.FirstOrDefault(c => c.Debiteurnummer == clientId);
+        var model = clients.FirstOrDefault(c => c.KlantId == clientId);
 
-        return model == null
-            ? null
-            : new KlantDTO
-            {
-                Naam = model.Naam,
-                Adres = model.Adres,
-                Woonplaats = model.Woonplaats,
-                Postcode = model.Postcode,
-                Telefoon = model.Telefoon,
-                Fax = model.Fax,
-                EmailAdres = model.EmailAdres,
-                Contactpersoon = model.Contactpersoon,
-                BTWnummer = model.BTWnummer,
-                Notities = model.Notities,
-                Debiteurnummer = model.Debiteurnummer,
-                FactuurNaam = model.FactuurNaam,
-                FactuurAdres = model.FactuurAdres,
-                FactuurWoonplaats = model.FactuurWoonplaats,
-                FactuurPostcode = model.FactuurPostcode,
-                FactuurContactpersoon = model.FactuurContactpersoon,
-                NotitiesContactpersoon = model.NotitiesContactpersoon,
-                GevondenIn = model.GevondenIn,
-                FactuurEmail = model.FactuurEmail,
-                Geblokkeerd = model.Geblokkeerd,
-            };
+        return model;
     }
 }

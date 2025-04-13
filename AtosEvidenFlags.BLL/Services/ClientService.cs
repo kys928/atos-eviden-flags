@@ -91,13 +91,41 @@ public class ClientService : IClientService
     {
         return await Task.Run(() =>
         {
+            if (clientId < 1)
+            {
+                throw new InvalidOperationException("ID cannot be negative");
+            }
+            // For the Unit Test I'm calling the manager (the mock repository)
             var client = _clientManager.GetClientById(clientId);
             if (client == null)
             {
                 throw new ArgumentException($"Client with ID {clientId} not found.");
             }
 
-            return client;
+            return new KlantDTO
+            {
+                KlantId = client.KlantId,
+                Naam = client.Naam,
+                Adres = client.Adres,
+                Woonplaats = client.Woonplaats,
+                Postcode = client.Postcode,
+                Telefoon = client.Telefoon,
+                Fax = client.Fax,
+                EmailAdres = client.EmailAdres,
+                Contactpersoon = client.Contactpersoon,
+                BTWnummer = client.BTWnummer,
+                Notities = client.Notities,
+                Debiteurnummer = client.Debiteurnummer,
+                FactuurNaam = client.FactuurNaam,
+                FactuurAdres = client.FactuurAdres,
+                FactuurWoonplaats = client.FactuurWoonplaats,
+                FactuurPostcode = client.FactuurPostcode,
+                FactuurContactpersoon = client.FactuurContactpersoon,
+                NotitiesContactpersoon = client.NotitiesContactpersoon,
+                GevondenIn = client.GevondenIn,
+                FactuurEmail = client.FactuurEmail,
+                Geblokkeerd = client.Geblokkeerd,
+            };
         });
         /* try */
         /*     { */
@@ -166,9 +194,9 @@ public class ClientService : IClientService
         catch { }
     }
 
-    private bool ValidateFields(object model)
+    private bool ValidateFields(object client)
     {
-        var properties = model.GetType().GetProperties();
+        var properties = client.GetType().GetProperties();
         foreach (var prop in properties)
         {
             var maxLengthAttr =
@@ -177,7 +205,7 @@ public class ClientService : IClientService
 
             if (maxLengthAttr != null)
             {
-                var value = prop.GetValue(model) as string;
+                var value = prop.GetValue(client) as string;
                 if (value != null && value.Length > maxLengthAttr.Length)
                 {
                     Console.WriteLine(
