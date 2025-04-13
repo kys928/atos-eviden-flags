@@ -1,15 +1,12 @@
-﻿using System;
-using AtosEvidenFlags.BLL;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 
 namespace AtosEvidenFlags.MSTests
 {
     [TestClass]
     public class ClientTests
     {
-        private IClientManager _clientManager;
-        private ClientService _clientService;
+        private IClientManager? _clientManager;
+        private ClientService? _clientService;
 
         [TestInitialize]
         public void Setup()
@@ -18,25 +15,11 @@ namespace AtosEvidenFlags.MSTests
             _clientService = new ClientService(_clientManager);
         }
 
-        [TestMethod]
-        public async Task GetClientInfoAsync_ReturnsCorrectClient()
-        {
-            // Arrange
-            var clientId = 1001; // This should match one of the Debiteurnummer values in your ClientManager
-            var expectedName = "John Doe";
-
-            // Act
-            var result = await _clientService.GetClientInfoAsync(clientId);
-
-            // Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(expectedName, result.Naam);
-        }
-
+        // Test for creating a client with valid properties
         [TestMethod]
         public async Task CreateClientAsync_WithValidClient_DoesNotThrow()
         {
-            await _clientService.CreateClientAsync(
+            await _clientService!.CreateClientAsync(
                 name: "John",
                 address: "Main Street",
                 residence: "Amsterdam",
@@ -60,11 +43,12 @@ namespace AtosEvidenFlags.MSTests
             );
         }
 
+        // Test that ensures property can't be over valid length
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
-        public async void CreateClientAsync_WithTooLongName_ThrowsArgumentException()
+        public async Task CreateClientAsync_WithTooLongName_ThrowsArgumentException()
         {
-            await _clientService.CreateClientAsync(
+            await _clientService!.CreateClientAsync(
                 // Creates a string of 51 Xs, the limit is 50
                 name: new string('x', 51),
                 address: "Main Street",
@@ -87,6 +71,46 @@ namespace AtosEvidenFlags.MSTests
                 invoiceEmail: "invoice@example.com",
                 blocked: "No"
             );
+        }
+
+        // Test to return correct client
+        [TestMethod]
+        public async Task GetClientInfoAsync_WithExistentClientId_ReturnsCorrectClient()
+        {
+            // Arrange
+            var clientId = 1;
+            var expectedName = "John Doe";
+
+            // Act
+            var result = await _clientService!.GetClientInfoAsync(clientId);
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(expectedName, result.Naam);
+        }
+
+        // Test for clientID nonexistent
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public async Task GetClientInfoAsync_WithNonExistentClientId_ThrowsArgumentException()
+        {
+            // Arrange
+            var clientId = 10000;
+
+            // Act
+            var result = await _clientService!.GetClientInfoAsync(clientId);
+        }
+
+        // Test for Invalid clientID (negative clientID)
+        [TestMethod]
+        [ExpectedException(typeof(InvalidOperationException))]
+        public async Task GetClientInfoAsync_WithInvalidClientId_ThrowsInvalidOperationException()
+        {
+            // Arrange
+            var clientId = -1;
+
+            // Act
+            var result = await _clientService!.GetClientInfoAsync(clientId);
         }
     }
 }

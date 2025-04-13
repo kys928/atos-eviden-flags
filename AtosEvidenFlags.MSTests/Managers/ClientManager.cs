@@ -111,35 +111,10 @@ public class ClientManager : IClientManager
         };
     }
 
-    public KlantDTO? GetClientById(int clientId)
+    public KlantModel? GetClientById(int clientId)
     {
-        var model = clients.FirstOrDefault(c => c.Debiteurnummer == clientId);
+        var model = clients.FirstOrDefault(c => c.KlantId == clientId);
 
-        return model == null
-            ? null
-            : new KlantDTO
-            {
-                KlantId = model.KlantId,
-                Naam = model.Naam,
-                Adres = model.Adres,
-                Woonplaats = model.Woonplaats,
-                Postcode = model.Postcode,
-                Telefoon = model.Telefoon,
-                Fax = model.Fax,
-                EmailAdres = model.EmailAdres,
-                Contactpersoon = model.Contactpersoon,
-                BTWnummer = model.BTWnummer,
-                Notities = model.Notities,
-                Debiteurnummer = model.Debiteurnummer,
-                FactuurNaam = model.FactuurNaam,
-                FactuurAdres = model.FactuurAdres,
-                FactuurWoonplaats = model.FactuurWoonplaats,
-                FactuurPostcode = model.FactuurPostcode,
-                FactuurContactpersoon = model.FactuurContactpersoon,
-                NotitiesContactpersoon = model.NotitiesContactpersoon,
-                GevondenIn = model.GevondenIn,
-                FactuurEmail = model.FactuurEmail,
-                Geblokkeerd = model.Geblokkeerd,
-            };
+        return model;
     }
 }

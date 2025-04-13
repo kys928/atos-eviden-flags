@@ -1,8 +1,8 @@
-using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 
 public interface IClientManager
 {
-    KlantDTO GetClientById(int clientId);
+    KlantModel GetClientById(int clientId);
 }
