@@ -24,10 +24,10 @@ namespace AtosEvidenFlags.DAL.Models
 
 		[Required]
 		[MaxLength(100)]
-		public string Password { get; private set; }
+		public string Password { get; set; }
 
 		[Required]
-        public bool Admin { get; private set; }
+        public bool Admin { get; set; }
 
         public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggenModel { get; set; }
         public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
