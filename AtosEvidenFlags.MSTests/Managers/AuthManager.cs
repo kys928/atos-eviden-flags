@@ -55,9 +55,11 @@ namespace AtosEvidenFlags.MSTests
 			return werknemers;
 		}
 
-		public WerknemersModel? GetWerknemerById(int werknemerId)
+		public async Task<WerknemersModel?> GetWerknemerById(int werknemerId)
 		{
-			return werknemers.FirstOrDefault(w => w.WerknemerId == werknemerId);
+			return await Task.FromResult(
+				werknemers.FirstOrDefault(w => w.WerknemerId == werknemerId)
+			);
 		}
 
 		public WerknemersModel? GetWerknemerByName(string name)
