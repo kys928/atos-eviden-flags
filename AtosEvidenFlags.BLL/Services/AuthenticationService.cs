@@ -2,7 +2,7 @@ using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.DAL.Repositories.Interfaces;
+using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 
 namespace AtosEvidenFlags.BLL.Implementations
@@ -36,7 +36,7 @@ namespace AtosEvidenFlags.BLL.Implementations
 				throw new ArgumentException("Password cannot be empty.");
 			}
 
-			var user = await _authManager.GetByIdAsync(werknemerId);
+			var user = await _authManager.GetWerknemerById(werknemerId);
 
 			if (user == null)
 			{
