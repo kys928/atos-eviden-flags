@@ -1,95 +1,83 @@
-﻿using System;
-using AtosEvidenFlags.BLL.Implementations;
-using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.DAL.Models;
-using Microsoft.AspNetCore.Identity;
+﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.BLL.Services;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 
-namespace AtosEvidenFlags.MSTests.ServicesTests
+namespace AtosEvidenFlags.MSTests
 {
 	[TestClass]
-	public class AuthenticationServiceTest
+	public class AuthTests
 	{
-		private AuthenticationService _authService;
-		private Mock<IPasswordHasher<WerknemersModel>> _passwordHasherMock;
+		private IAuthManager? _authManager;
+		private AuthService? _authService;
 
 		[TestInitialize]
 		public void Setup()
 		{
-			_passwordHasherMock = new Mock<IPasswordHasher<WerknemersModel>>();
-			_authService = new AuthenticationService(_passwordHasherMock.Object);
+			_authManager = new AuthManager();
+			_authService = new AuthService(_authManager);
 		}
 
+		// Test login with correct credentials
 		[TestMethod]
-		public void Authenticate_ReturnsNull_WhenUserNotFound()
+		public async Task LoginAsync_WithCorrectCredentials_ReturnsTrue()
 		{
-			int werknemerId = 1;
-			string password = "password";
+			// Arrange
+			string username = "john.doe";
+			string password = "password123";
 
-			var result = _authService.Authenticate(werknemerId, password);
+			// Act
+			var result = await _authService!.LoginAsync(username, password);
 
-			Assert.IsNull(result, "Expected result to be null when user is not found.");
+			// Assert
+			Assert.IsTrue(result);
 		}
 
+		// Test login with incorrect password
 		[TestMethod]
-		public void Authenticate_ReturnsDTO_WhenPasswordMatches()
+		public async Task LoginAsync_WithIncorrectPassword_ReturnsFalse()
 		{
-			var user = new WerknemersModel
-			{
-				WerknemerId = 1,
-				Werknemer = "John Doe",
-				Admin = true,
-				Password = "hashedPassword"
-			};
+			// Arrange
+			string username = "john.doe";
+			string password = "wrongpassword";
 
-			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "password"))
-				.Returns(PasswordVerificationResult.Success);
+			// Act
+			var result = await _authService!.LoginAsync(username, password);
 
-			var result = _authService.Authenticate(1, "password");
-
-			Assert.IsNotNull(result, "Expected a valid result when the password matches.");
-			Assert.AreEqual(1, result.WerknemerId);
-			Assert.AreEqual("John Doe", result.Werknemer);
-			Assert.IsTrue(result.Admin);
+			// Assert
+			Assert.IsFalse(result);
 		}
 
+		// Test login with non-existent user
 		[TestMethod]
-		public void Authenticate_ReturnsNull_WhenPasswordDoesNotMatch()
+		public async Task LoginAsync_WithNonExistentUsername_ReturnsFalse()
 		{
-			var user = new WerknemersModel
-			{
-				WerknemerId = 1,
-				Werknemer = "John Doe",
-				Admin = true,
-				Password = "hashedPassword"
-			};
+			// Arrange
+			string username = "non.existent";
+			string password = "anyPassword";
 
-			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "wrongpassword"))
-				.Returns(PasswordVerificationResult.Failed);
+			// Act
+			var result = await _authService!.LoginAsync(username, password);
 
-			var result = _authService.Authenticate(1, "wrongpassword");
-
-			Assert.IsNull(result, "Expected result to be null when the password does not match.");
+			// Assert
+			Assert.IsFalse(result);
 		}
 
+		// Test login with empty username
 		[TestMethod]
-		public void Authenticate_ReturnsNull_WhenPasswordIsIncorrect()
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithEmptyUsername_ThrowsArgumentException()
 		{
-			var user = new WerknemersModel
-			{
-				WerknemerId = 1,
-				Werknemer = "John Doe",
-				Admin = true,
-				Password = "hashedPassword"
-			};
+			// Act
+			await _authService!.LoginAsync("", "password123");
+		}
 
-			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "incorrectPassword"))
-				.Returns(PasswordVerificationResult.Failed);
-
-			var result = _authService.Authenticate(1, "incorrectPassword");
-
-			Assert.IsNull(result, "Expected result to be null when password is incorrect.");
+		// Test login with empty password
+		[TestMethod]
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithEmptyPassword_ThrowsArgumentException()
+		{
+			// Act
+			await _authService!.LoginAsync("john.doe", "");
 		}
 	}
 }
