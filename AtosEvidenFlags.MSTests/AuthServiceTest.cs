@@ -52,7 +52,7 @@ namespace AtosEvidenFlags.MSTests
 		public async Task LoginAsync_WithNonExistentUsername_ReturnsFalse()
 		{
 			// Arrange
-			string username = "non.existent";
+			string username = "nonexistent";
 			string password = "anyPassword";
 
 			// Act
