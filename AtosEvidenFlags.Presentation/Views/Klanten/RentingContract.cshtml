@@ -1,0 +1,47 @@
+@{
+   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+   ViewData["Title"] = "Renting Contract";
+}
+
+      <div id="page-container">
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Orderdatum</th>
+                     <th>Huren vanaf</th>
+                     <th>Huren tot</th>
+                     <th>Referentie</th>
+                     <th>Geprint</th>
+                     <th>Afgeleverd</th>
+                     <th>Gefactureerd</th>
+                     <th>Contactpersoon</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>2023-03-01</td>
+                     <td>2023-03-01</td>
+                     <td>2023-05-01</td>
+                     <td>John Doe</td>
+                     <td>Ja</td>
+                     <td>Ja</td>
+                     <td>Nee</td>
+                     <td>Karel Janssen</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+         <div class="button-container">
+            <button>Nieuw huurcontract...</button>
+         </div>
+      </div>

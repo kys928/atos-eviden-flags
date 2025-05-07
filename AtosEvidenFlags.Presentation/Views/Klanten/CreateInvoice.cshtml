@@ -1,0 +1,50 @@
+
+@{
+   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+   ViewData["Title"] = "Create Invoice";
+}
+      <div id="page-container">
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Factuurnummer</th>
+                     <th>Factuurdatum</th>
+                     <th>Geprint</th>
+                     <th>Referentie</th>
+                     <th>Totaal</th>
+                     <th>Vervaldatum</th>
+                     <th>Openstaand</th>
+                     <th>Verstuurd</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>02</td>
+                     <td>2023-03-01</td>
+                     <td>2023-05-01</td>
+                     <td>Ja</td>
+                     <td>6120€</td>
+                     <td>2023-05-01</td>
+                     <td>60€</td>
+                     <td>Nee</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+         <section class="button-container">
+            <button>Nieuwe factuur...</button>
+            <button>Factuur bedrukte vlag</button>
+            <button>Factuur vlaggen en masten</button>
+            <button>Factuur huurcontract</button>
+         </section>
+      </div>

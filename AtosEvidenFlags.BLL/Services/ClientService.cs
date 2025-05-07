@@ -18,53 +18,8 @@ public class ClientService : IClientService
     /*     this._clientRepository = clientRepository; */
     /* } */
 
-    public async Task CreateClientAsync(
-        string name,
-        string address,
-        string residence,
-        string postcode,
-        string phoneNumber,
-        string fax,
-        string email,
-        string contactPerson,
-        string BTWNumber,
-        string notes,
-        int debitNumber,
-        string nameOnInvoice,
-        string invoiceAddress,
-        string invoiceResidence,
-        string invoicePostcode,
-        string invoiceContactPerson,
-        string notesContactPerson,
-        string foundIn,
-        string invoiceEmail,
-        string blocked
-    )
+    public async Task CreateClientAsync(KlantModel client)
     {
-        KlantModel client = new KlantModel
-        {
-            Naam = name,
-            Adres = address,
-            Woonplaats = residence,
-            Postcode = postcode,
-            Telefoon = phoneNumber,
-            Fax = fax,
-            EmailAdres = email,
-            Contactpersoon = contactPerson,
-            BTWnummer = BTWNumber,
-            Notities = notes,
-            Debiteurnummer = debitNumber,
-            FactuurNaam = nameOnInvoice,
-            FactuurAdres = invoiceAddress,
-            FactuurWoonplaats = invoiceResidence,
-            FactuurPostcode = invoicePostcode,
-            FactuurContactpersoon = invoiceContactPerson,
-            NotitiesContactpersoon = notesContactPerson,
-            GevondenIn = foundIn,
-            FactuurEmail = invoiceEmail,
-            Geblokkeerd = blocked,
-        };
-
         if (!ValidateFields(client))
         {
             throw new ArgumentException("One or more fields exceed their maximum allowed length.");
