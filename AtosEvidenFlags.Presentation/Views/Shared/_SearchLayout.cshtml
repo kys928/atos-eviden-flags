@@ -1,0 +1,47 @@
+@{
+   var stylesheet = ViewData["Stylesheet"]?.ToString()?.Trim();
+   var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Create Printed Flags</title>
+      <link rel="stylesheet" href="~/css/GlobalStyle.css" />
+      <link rel="stylesheet" href="~/css/Colors.css" />
+      <link rel="stylesheet" href="~/css/MenuStyle.css" />
+   </head>
+   <body>
+      <nav>
+         <img
+            id="sidebarButton"
+            class="logo"
+            src="~/img/logo.png"
+            alt="logo"
+         />
+      </nav>
+
+       <section id="sidebar" class="sidebar">
+          <a asp-action="Klanten" asp-controller="Klanten">Klanten</a>
+          <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
+          <a class="@(currentAction == "SearchInvoice" ? "active" : "")" asp-action="SearchInvoice" asp-controller="Search">Zoek factuur</a>
+          <a class="@(currentAction == "SearchOrder" ? "active" : "")" asp-action="SearchOrder" asp-controller="Search">Zoek order</a>
+          <a class="logout" asp-action="Login" asp-controller="Account">Afmelden</a>
+       </section>
+      <main role="main">
+         @RenderBody()
+      </main>
+   </body>
+</html>
+
+<script>
+   const sidebar = document.getElementById("sidebar");
+   const sidebarButton = document.getElementById("sidebarButton");
+
+   sidebarButton.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+   });
+</script>

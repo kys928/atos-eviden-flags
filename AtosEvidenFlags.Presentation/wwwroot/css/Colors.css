@@ -1,0 +1,25 @@
+:root {
+  --primary-color: #64a5ff;
+  --primary-hover-color: #528bd4;
+  --secondary-color: #1d2540;
+  --text-color: white;
+  --input-placeholder-color: #9ab3ff;
+  --light-border-color: #ccc;
+  --dark-background-color: #353535;
+  --nav-background-color: #313759;
+  --nav-border-color: #74b9fd;
+  --nav-hover-color: #3198ff;
+  --table-header-bg: #64a5ff;
+  --table-header-text: white;
+  --table-row-even: #f9f9f9;
+  --table-row-odd: #e0efff;
+  --table-hover-bg: #c0dfff;
+  --table-row-text: black;
+  --search-bar-bg: #1d2540;
+  --login-box-bg: #313759;
+  --login-box-border: #0073e6;
+  --login-input-bg: #74b9fd;
+  --forgot-password-color: #00ccff;
+  --login-text-color: #000;
+  --inactive-text-color: #c2c2c2;
+}
