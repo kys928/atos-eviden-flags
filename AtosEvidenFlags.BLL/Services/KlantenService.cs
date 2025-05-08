@@ -1,12 +1,13 @@
 using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
-public class ClientService : IClientService
+public class KlantenService : IKlantenService
 {
-    private readonly IClientRepository _clientRepository;
+    private readonly IKlantenRepo _clientRepository;
 
-    public ClientService(IClientRepository clientRepository)
+    public KlantenService(IKlantenRepo clientRepository)
     {
         this._clientRepository = clientRepository;
     }
@@ -71,58 +72,43 @@ public class ClientService : IClientService
         };
     }
 
-    public async Task GetClientFlagMastOffersAsync(int clientId)
+    public async Task<KlantDTO> GetClientAsync(string clientName)
     {
-        try
+        if (string.IsNullOrWhiteSpace(clientName))
         {
-            await _clientRepository.GetClientFlagMastOffersAsync(clientId);
+            throw new ArgumentException("Client name must not be empty.");
         }
-        catch { }
-    }
 
-    public async Task GetClientPrintedFlagOffersAsync(int clientId)
-    {
-        try
+        var client = await _clientRepository.GetClientAsync(clientName);
+        if (client == null)
         {
-            await _clientRepository.GetClientPrintedFlagOffersAsync(clientId);
+            throw new ArgumentException($"Client with name '{clientName}' not found.");
         }
-        catch { }
-    }
 
-    public async Task GetClientFlagMastOrdersAsync(int clientId)
-    {
-        try
+        return new KlantDTO
         {
-            await _clientRepository.GetClientFlagMastOrdersAsync(clientId);
-        }
-        catch { }
-    }
-
-    public async Task GetClientPrintedFlagOrdersAsync(int clientId)
-    {
-        try
-        {
-            await _clientRepository.GetClientPrintedFlagOrdersAsync(clientId);
-        }
-        catch { }
-    }
-
-    public async Task GetRentContractAsync(int clientId)
-    {
-        try
-        {
-            await _clientRepository.GetRentContract(clientId);
-        }
-        catch { }
-    }
-
-    public async Task GetClientInvoicesAsync(int clientId)
-    {
-        try
-        {
-            await _clientRepository.GetClientInvoicesAsync(clientId);
-        }
-        catch { }
+            KlantId = client.KlantId,
+            Naam = client.Naam,
+            Adres = client.Adres,
+            Woonplaats = client.Woonplaats,
+            Postcode = client.Postcode,
+            Telefoon = client.Telefoon,
+            Fax = client.Fax,
+            EmailAdres = client.EmailAdres,
+            Contactpersoon = client.Contactpersoon,
+            BTWnummer = client.BTWnummer,
+            Notities = client.Notities,
+            Debiteurnummer = client.Debiteurnummer,
+            FactuurNaam = client.FactuurNaam,
+            FactuurAdres = client.FactuurAdres,
+            FactuurWoonplaats = client.FactuurWoonplaats,
+            FactuurPostcode = client.FactuurPostcode,
+            FactuurContactpersoon = client.FactuurContactpersoon,
+            NotitiesContactpersoon = client.NotitiesContactpersoon,
+            GevondenIn = client.GevondenIn,
+            FactuurEmail = client.FactuurEmail,
+            Geblokkeerd = client.Geblokkeerd,
+        };
     }
 
     private bool ValidateFields(object client)

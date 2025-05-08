@@ -1,18 +1,23 @@
+@model KlantenViewModel
+
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Klanten";
    ViewData["Stylesheet"] = "KlantenPageStyle";
+   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
 }
 
 <header>
    <h1>Klanteninformatie</h1>
 </header>
 <section id="search-container">
-   <form action="">
+   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+      <input type="text" value="@currentAction" name="currentAction"/>
       <input
          type="text"
          id="search-client"
          placeholder="Zoek klant..."
+         name="clientName"
       />
    </form>
 </section>
@@ -26,6 +31,7 @@
                type="text"
                id="naam"
                name="naam"
+               value="@Model?.Client?.Naam ?? string.Empty"
                readonly
             />
 
@@ -35,6 +41,7 @@
                type="text"
                id="adres"
                name="adres"
+               value="@Model?.Client?.Adres ?? string.Empty"
                readonly
             />
 
@@ -44,6 +51,7 @@
                type="text"
                id="postcode"
                name="postcode"
+               value="@Model?.Client?.Postcode ?? string.Empty"
                readonly
             />
 

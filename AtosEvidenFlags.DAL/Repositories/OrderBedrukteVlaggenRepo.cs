@@ -22,7 +22,7 @@ public class OrderBedrukteVlaggenRepo : IOrderBedrukteVlaggenRepo
             .FirstOrDefaultAsync(o => o.OrderId == orderId);
     }
 
-    public async Task AddClientAsync(OrderBedrukteVlaggenModel order)
+    public async Task AddOrderAsync(OrderBedrukteVlaggenModel order)
     {
         _context.OrderBedrukteVlaggen.Add(order);
         await _context.SaveChangesAsync();

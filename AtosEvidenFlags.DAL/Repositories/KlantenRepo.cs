@@ -2,6 +2,7 @@ namespace AtosEvidenFlags.DAL.Repositories;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,6 +35,26 @@ public class KlantenRepo : IKlantenRepo
         return client;
     }
 
+    public async Task<KlantModel> GetClientAsync(string clientName)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.Factuur)
+            .Include(k => k.Herinnering)
+            .Include(k => k.Huurcontract)
+            .Include(k => k.OrderBedrukteVlaggen)
+            .Include(k => k.PrijsopgaveBedrukteVlaggenModel)
+            .Include(k => k.PrijsopgaveVlaggenEnMastenModel)
+            .Include(k => k.OrderVlaggenEnMastenModel)
+            .FirstOrDefaultAsync(k => k.Naam == clientName);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
     public async Task AddClientAsync(KlantModel client)
     {
         _context.Klant.Add(client);
@@ -56,9 +77,10 @@ public class KlantenRepo : IKlantenRepo
         await _context.SaveChangesAsync();
     }
 
-    public async Task<bool> UpdateClientAsync(KlantModel client)
+    public async Task UpdateClientAsync(KlantModel client)
     {
         _context.Klant.Update(client);
-        return await _context.SaveChangesAsync() > 0;
+        await _context.SaveChangesAsync();
+        return;
     }
 }
