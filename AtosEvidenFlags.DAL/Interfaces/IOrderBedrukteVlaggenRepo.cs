@@ -1,6 +1,6 @@
 using AtosEvidenFlags.DAL.Models;
 
-namespace AtosEvidenFlags.DAL.Repositories;
+namespace AtosEvidenFlags.DAL.Interfaces;
 
 public interface IOrderBedrukteVlaggenRepo
 {
