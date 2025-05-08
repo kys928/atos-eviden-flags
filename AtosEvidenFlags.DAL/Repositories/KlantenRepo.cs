@@ -37,56 +37,28 @@ public class KlantenRepo : IKlantenRepo
     public async Task AddClientAsync(KlantModel client)
     {
         _context.Klant.Add(client);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
         return;
     }
 
-    public async Task<WerknemersModel> GetClientAsync(string employeeEmail)
+    public async Task<List<KlantModel>> GetAllClientsAsync()
     {
-        return await _context.WerknemersModel.FirstOrDefaultAsync(e =>
-            e.Werknemer == employeeEmail
-        );
+        return await _context.Klant.ToListAsync();
     }
 
-    public async Task<WerknemersModel> GetEmployeeAsync(string employeeEmail)
+    public async Task DeleteClientAsync(int clientId)
     {
-        return await _context.WerknemersModel.FirstOrDefaultAsync(e =>
-            e.Werknemer == employeeEmail
-        );
+        var client = await _context.Klant.FindAsync(clientId);
+        if (client == null)
+            return;
+
+        _context.Klant.Remove(client);
+        await _context.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<WerknemersModel>> GetAllEmployeesAsync()
+    public async Task<bool> UpdateClientAsync(KlantModel client)
     {
-        return await _context.WerknemersModel.ToListAsync();
-    }
-
-    public async Task<bool> CreateEmployeeAsync(WerknemersModel employee)
-    {
-        _context.WerknemersModel.Add(employee);
+        _context.Klant.Update(client);
         return await _context.SaveChangesAsync() > 0;
-    }
-
-    public async Task<bool> UpdateEmployeeAsync(WerknemersModel employee)
-    {
-        _context.WerknemersModel.Update(employee);
-        return await _context.SaveChangesAsync() > 0;
-    }
-
-    public async Task<bool> DeleteEmployeeAsync(int employeeId)
-    {
-        var employee = await GetEmployeeAsync(employeeId);
-        if (employee == null)
-        {
-            return false;
-        }
-        _context.WerknemersModel.Remove(employee);
-        return await _context.SaveChangesAsync() > 0;
-    }
-
-    public async Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee)
-    {
-        return await _context.WerknemersModel.FirstOrDefaultAsync(e =>
-            e.WerknemerId == employee.WerknemerId && e.Werknemer == employee.Werknemer
-        );
     }
 }
