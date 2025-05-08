@@ -1,70 +1,108 @@
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Create Offer";
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Create Offer";
 }
 
-      <div id="page-container">
-         <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>Datum</th>
-                     <th>Referentie</th>
-                     <th>Contactpersoon</th>
-                     <th>Email gestuurd door</th>
-                     <th>Werknemer</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>2023-03-01</td>
-                     <td>REF12345</td>
-                     <td>John Doe</td>
-                     <td>johndoe@example.com</td>
-                     <td>Jane Smith</td>
-                  </tr>
-                  <tr>
-                     <td>2023-03-02</td>
-                     <td>REF12346</td>
-                     <td>Mary Johnson</td>
-                     <td>maryj@example.com</td>
-                     <td>Robert Brown</td>
-                  </tr>
-                  <tr>
-                     <td>2023-03-03</td>
-                     <td>REF12347</td>
-                     <td>James Williams</td>
-                     <td>jamesw@example.com</td>
-                     <td>Emily Davis</td>
-                  </tr>
-                  <tr>
-                     <td>2023-03-04</td>
-                     <td>REF12348</td>
-                     <td>Patricia Miller</td>
-                     <td>patriciam@example.com</td>
-                     <td>Michael Wilson</td>
-                  </tr>
-                  <tr>
-                     <td>2023-03-05</td>
-                     <td>REF12349</td>
-                     <td>Christopher Garcia</td>
-                     <td>chrisg@example.com</td>
-                     <td>Elizabeth Martinez</td>
-                  </tr>
-               </tbody>
+<div id="page-container">
+    <section id="table-section">
+        <section id="search-container">
+            <form action="">
+                <input type="text" id="search-client" placeholder="Zoek klant..." />
+            </form>
+        </section>
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Referentie</th>
+                    <th>Contactpersoon</th>
+                    <th>Email gestuurd door</th>
+                    <th>Werknemer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>2023-03-01</td><td>REF12345</td><td>John Doe</td><td>johndoe@example.com</td><td>Jane Smith</td></tr>
+                <tr><td>2023-03-02</td><td>REF12346</td><td>Mary Johnson</td><td>maryj@example.com</td><td>Robert Brown</td></tr>
+                <tr><td>2023-03-03</td><td>REF12347</td><td>James Williams</td><td>jamesw@example.com</td><td>Emily Davis</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <div class="button-container">
+        <button onclick="openModal()">Nieuwe prijsopgave...</button>
+        <button>Voorbeeld Offerte</button>
+    </div>
+</div>
+
+<div id="offerModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe prijsopgave</h2>
+        <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Contactpersoon:</label>
+            <input type="text" class="form-control" />
+            <label>Prijsopgave</label>
+            <input type="text" class="form-control" />
+            <label>Datum</label>
+            <input type="date" class="form-control" />
+            <button type="submit">Wijzig klant...</button>
+            <label>Afgehandeld door</label>
+            <select class="form-select"></select>
+            <label>Levertijd</label>
+            <select class="form-select"></select>
+            <label>Referentie</label>
+            <select class="form-select"></select>
+            <label>Notities:</label>
+            <textarea rows="4" class="form-control"></textarea>
+            <button type="submit">Opslaan</button>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Artikel</th>
+                        <th>Omschrijving</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                        <th>Sortee</th>
+                        <th>Marge</th>
+                        <th>Inkoop</th>
+                        <th>Totaal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
             </table>
-         </section>
-         <div class="button-container">
-            <button>Nieuwe prijsopgave...</button>
-            <button>Voorbeeld Offerte</button>
-         </div>
-      </div>
+            <label>Controlegetal</label>
+            <input type="number" class="form-control" />
+            <label>Netto totaal</label>
+            <input type="number" class="form-control" />
+            <label>B.T.W.%</label>
+            <input type="number" class="form-control" />
+            <label>B.T.W. bedrag</label>
+            <input type="number" class="form-control" />
+            <label>Voor</label>
+            <select class="form-select"></select>
+            <label>Totaal</label>
+            <input type="number" class="form-control" />
+            <button type="button">Prijsopgave afdrukken</button>
+            <button type="button">Prijsopgave mailen</button>
+            <button type="button">Prijsopgave Gmail</button>
+            <label>Geprint</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('offerModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('offerModal').style.display = 'none';
+    }
+</script>

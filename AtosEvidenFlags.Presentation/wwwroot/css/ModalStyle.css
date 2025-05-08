@@ -1,0 +1,103 @@
+﻿.bottombutton.modal {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 9999;
+}
+
+.bottombutton .modal-content {
+    background-color: var(--dark-background-color);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 10px;
+    width: 80vw;
+    height: 90vh;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    position: relative;
+    overflow-y: auto;
+}
+
+    .bottombutton .modal-content .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-color);
+    }
+
+    .bottombutton .modal-content form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .bottombutton .modal-content input,
+    .bottombutton .modal-content textarea,
+    .bottombutton .modal-content select {
+        background-color: var(--secondary-color);
+        border: 1px solid var(--primary-color);
+        color: var(--text-color);
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+        .bottombutton .modal-content input:focus,
+        .bottombutton .modal-content textarea:focus,
+        .bottombutton .modal-content select:focus {
+            outline: none;
+            border-color: var(--primary-hover-color);
+        }
+
+    .bottombutton .modal-content table {
+        width: 100%;
+        margin-top: 10px;
+        border-collapse: collapse;
+        background-color: var(--dark-background-color);
+    }
+
+        .bottombutton .modal-content table th,
+        .bottombutton .modal-content table td {
+            padding: 8px;
+            border: 1px solid var(--light-border-color);
+            text-align: left;
+            color: var(--text-color);
+        }
+
+        .bottombutton .modal-content table th {
+            background-color: var(--table-header-bg);
+        }
+
+        .bottombutton .modal-content table tr:nth-child(even) {
+            background-color: var(--table-row-even);
+        }
+
+        .bottombutton .modal-content table tr:nth-child(odd) {
+            background-color: var(--table-row-odd);
+        }
+
+    .bottombutton .modal-content .btn {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-align: center;
+        font-size: 16px;
+        margin-top: 10px;
+        transition: background-color 0.3s;
+    }
+
+        .bottombutton .modal-content .btn:hover {
+            background-color: var(--primary-hover-color);
+        }

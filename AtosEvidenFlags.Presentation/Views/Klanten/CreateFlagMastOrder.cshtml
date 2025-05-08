@@ -40,5 +40,95 @@
                   </tr>
                </tbody>
             </table>
+        <div class="button-container">
+            <button onclick="openModal()">Nieuwe order</button>
+            <button>Prijsopgave...</button>
+        </div>
          </section>
       </div>
+
+
+<div id="offerModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe prijsopgave</h2>
+        <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Contactpersoon:</label>
+            <input type="text" class="form-control" />
+            <label>OrderId</label>
+            <input type="text" class="form-control" />
+            <label>Betaling</label>
+            <select class="form-select"></select>
+            <label>Ordernummer</label>
+            <input type="text" class="form-control" />
+            <label>Red-Ordernr</label>
+            <select class="form-select"></select>
+            <label>Order Datum</label>
+            <input type="date" class="form-control" />
+            <label>Werkenemer</label>
+            <select class="form-select"></select>
+            <label>Aflever Datum</label>
+            <input type="date" class="form-control" />
+            <label>Notities:</label>
+            <textarea rows="4" class="form-control"></textarea>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Artikel</th>
+                        <th>Omschrijving</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                        <th>Volgorde</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <label>Naam:</label>
+            <input type="text" class="form-control" />
+            <label>Netto totaal</label>
+            <input type="text" class="form-control" />
+            <label>Aflever adres:</label>
+            <input type="text" class="form-control" />
+            <label>B.T.W.%</label>
+            <input type="number" class="form-control" />
+            <label>B.T.W. bedrag</label>
+            <input type="number" class="form-control" />
+            <label>T.a.v.</label>
+            <input type="text" class="form-control" />
+            <label>Totaal</label>
+            <input type="number" class="form-control" />
+            <label>Postcode/woonplaats:</label>
+            <input type="text" class="form-control" />
+            <input type="text" class="form-control" />
+            <label>Telefoonnummer:</label>
+            <input type="text" class="form-control" />
+            <button type="button">Order afdrukken</button>
+            <button type="button">Orderbevestiging e-mailen</button>
+            <button type="button">Naar kalender</button>
+            <label>Geprint</label>
+            <select class="form-select">
+            <option value="Nee">Nee</option>
+            <option value="Ja">Ja</option>
+            </select>
+            <label>Factuur</label>
+            <select class="form-select">
+            <option value="Nee">Nee</option>
+            <option value="Ja">Ja</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('offerModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('offerModal').style.display = 'none';
+    }
+</script>
