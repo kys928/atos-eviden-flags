@@ -5,7 +5,7 @@ public interface IClientService
 {
     Task CreateClientAsync(KlantModel client);
     Task DeleteClientAsync(int clientId);
-    Task<KlantDTO> GetClientInfoAsync(int clientId);
+    Task<KlantDTO> GetClientAsync(int clientId);
     Task GetClientFlagMastOffersAsync(int clientId);
     Task GetClientPrintedFlagOffersAsync(int clientId);
     Task GetClientFlagMastOrdersAsync(int clientId);
