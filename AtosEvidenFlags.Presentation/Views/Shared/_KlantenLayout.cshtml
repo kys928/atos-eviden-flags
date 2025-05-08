@@ -1,0 +1,55 @@
+﻿@{
+   var stylesheet = ViewData["Stylesheet"]?.ToString()?.Trim();
+   var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>@ViewData["Title"] - AtosEvidenFlags.Presentation</title>
+   <script type="importmap"></script>
+   <link rel="stylesheet" href="~/css/GlobalStyle.css">
+   <link rel="stylesheet" href="~/css/Colors.css">
+   <link rel="stylesheet" href="~/css/MenuStyle.css">
+   <link rel="stylesheet" href="~/AtosEvidenFlags.Presentation.styles.css" asp-append-version="true" />
+   <link rel="stylesheet" href="~/css/@(stylesheet).css" asp-append-version="true">
+</head>
+
+<body>
+   <nav>
+      <img id="sidebarButton" class="logo" src="~/img/logo.png" alt="logo" />
+      <a class="@(currentAction == "Klanten" ? "active" : "")" asp-action="Klanten" asp-controller="Klanten">Klanten</a>
+      <a class="@(currentAction == "CreateFlagMastOffer" ? "active" : "")" asp-action="CreateFlagMastOffer" asp-controller="Klanten">Offerte vlag - mast</a>
+      <a class="@(currentAction == "CreatePrintedFlagOffer" ? "active" : "")" asp-action="CreatePrintedFlagOffer" asp-controller="Klanten">Offerte bedrukte vlag</a>
+      <a class="@(currentAction == "CreateFlagMastOrder" ? "active" : "")" asp-action="CreateFlagMastOrder" asp-controller="Klanten">Order vlag - mast</a>
+      <a class="@(currentAction == "CreatePrintedFlagOrder" ? "active" : "")" asp-action="CreatePrintedFlagOrder" asp-controller="Klanten">Order bedruke vlag</a>
+      <a class="@(currentAction == "RentingContract" ? "active" : "")" asp-action="RentingContract" asp-controller="Klanten">Huurcontract</a>
+      <a class="@(currentAction == "CreateInvoice" ? "active" : "")" asp-action="CreateInvoice" asp-controller="Klanten">Factuur</a>
+      <a class="@(currentAction == "CreateReminder" ? "active" : "")" asp-action="CreateReminder" asp-controller="Klanten">Herinnering</a>
+   </nav>
+   <section id="sidebar" class="sidebar">
+      <a class="active" asp-action="Klanten" asp-controller="Klanten">Klanten</a>
+      <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
+      <a asp-action="SearchInvoice" asp-controller="Search">Zoek factuur</a>
+      <a asp-action="SearchOrder" asp-controller="Search">Zoek order</a>
+      <a class="logout" asp-action="Login" asp-controller="Account">Afmelden</a>
+   </section>
+   <main role="main">
+      @RenderBody()
+   </main>
+
+   @await RenderSectionAsync("Scripts", required: false)
+      <script>
+         const sidebar = document.getElementById("sidebar");
+         const sidebarButton = document.getElementById("sidebarButton");
+
+         sidebarButton.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+         });
+      </script>
+</body>
+
+</html>

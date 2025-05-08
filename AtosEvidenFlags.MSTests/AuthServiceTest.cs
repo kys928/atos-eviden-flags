@@ -1,95 +1,73 @@
-﻿//using System;
-//using AtosEvidenFlags.BLL.Implementations;
-//using AtosEvidenFlags.BLL.DTO;
-//using AtosEvidenFlags.DAL.Models;
-//using Microsoft.AspNetCore.Identity;
-//using Microsoft.VisualStudio.TestTools.UnitTesting;
-//using Moq;
+﻿using AtosEvidenFlags.BLL.Implementations;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Threading.Tasks;
 
-//namespace AtosEvidenFlags.MSTests.ServicesTests
-//{
-//	[TestClass]
-//	public class AuthenticationServiceTest
-//	{
-//		private AuthenticationService _authService;
-//		private Mock<IPasswordHasher<WerknemersModel>> _passwordHasherMock;
+namespace AtosEvidenFlags.MSTests
+{
+	[TestClass]
+	public class AuthTests
+	{
+		private IAuthManager? _authManager;
+		private AuthenticationService? _authService;
+		private IPasswordHasher<WerknemersModel>? _passwordHasher;
 
-//		[TestInitialize]
-//		public void Setup()
-//		{
-//			_passwordHasherMock = new Mock<IPasswordHasher<WerknemersModel>>();
-//			_authService = new AuthenticationService(_passwordHasherMock.Object);
-//		}
+		[TestInitialize]
+		public void Setup()
+		{
+			_authManager = new AuthManager();
+			_passwordHasher = new PasswordHasher<WerknemersModel>();
+			_authService = new AuthenticationService(_authManager, _passwordHasher);
+		}
 
-//		[TestMethod]
-//		public void Authenticate_ReturnsNull_WhenUserNotFound()
-//		{
-//			int werknemerId = 1;
-//			string password = "password";
+		[TestMethod]
+		public async Task LoginAsync_WithCorrectCredentials_ReturnsUser()
+		{
+			int id = 1;
+			string password = "password123";
 
-//			var result = _authService.Authenticate(werknemerId, password);
+			var result = await _authService!.AuthenticateAsync(id, password);
 
-//			Assert.IsNull(result, "Expected result to be null when user is not found.");
-//		}
+			Assert.IsNotNull(result);
+			Assert.AreEqual(id, result.WerknemerId);
+		}
 
-//		[TestMethod]
-//		public void Authenticate_ReturnsDTO_WhenPasswordMatches()
-//		{
-//			var user = new WerknemersModel
-//			{
-//				WerknemerId = 1,
-//				Werknemer = "John Doe",
-//				Admin = true,
-//				Password = "hashedPassword"
-//			};
+		[TestMethod]
+		[ExpectedException(typeof(UnauthorizedAccessException))]
+		public async Task LoginAsync_WithIncorrectPassword_ThrowsUnauthorized()
+		{
+			int id = 1;
+			string password = "wrongpassword";
 
-//			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "password"))
-//				.Returns(PasswordVerificationResult.Success);
+			await _authService!.AuthenticateAsync(id, password);
+		}
 
-//			var result = _authService.Authenticate(1, "password");
+		[TestMethod]
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithNonExistentUsername_ThrowsArgumentException()
+		{
+			int id = 123123;
+			string password = "anyPassword";
 
-//			Assert.IsNotNull(result, "Expected a valid result when the password matches.");
-//			Assert.AreEqual(1, result.WerknemerId);
-//			Assert.AreEqual("John Doe", result.Werknemer);
-//			Assert.IsTrue(result.Admin);
-//		}
+			await _authService!.AuthenticateAsync(id, password);
+		}
 
-//		[TestMethod]
-//		public void Authenticate_ReturnsNull_WhenPasswordDoesNotMatch()
-//		{
-//			var user = new WerknemersModel
-//			{
-//				WerknemerId = 1,
-//				Werknemer = "John Doe",
-//				Admin = true,
-//				Password = "hashedPassword"
-//			};
+		[TestMethod]
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithEmptyUsername_ThrowsArgumentException()
+		{
+			int id = 0;
+			await _authService!.AuthenticateAsync(id, "password123");
+		}
 
-//			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "wrongpassword"))
-//				.Returns(PasswordVerificationResult.Failed);
-
-//			var result = _authService.Authenticate(1, "wrongpassword");
-
-//			Assert.IsNull(result, "Expected result to be null when the password does not match.");
-//		}
-
-//		[TestMethod]
-//		public void Authenticate_ReturnsNull_WhenPasswordIsIncorrect()
-//		{
-//			var user = new WerknemersModel
-//			{
-//				WerknemerId = 1,
-//				Werknemer = "John Doe",
-//				Admin = true,
-//				Password = "hashedPassword"
-//			};
-
-//			_passwordHasherMock.Setup(p => p.VerifyHashedPassword(user, user.Password, "incorrectPassword"))
-//				.Returns(PasswordVerificationResult.Failed);
-
-//			var result = _authService.Authenticate(1, "incorrectPassword");
-
-//			Assert.IsNull(result, "Expected result to be null when password is incorrect.");
-//		}
-//	}
-//}
+		[TestMethod]
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithEmptyPassword_ThrowsArgumentException()
+		{
+			await _authService!.AuthenticateAsync(1, "");
+		}
+	}
+}

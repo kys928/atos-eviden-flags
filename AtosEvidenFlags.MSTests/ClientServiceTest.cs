@@ -1,4 +1,5 @@
 ﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.MSTests
 {
@@ -19,28 +20,31 @@ namespace AtosEvidenFlags.MSTests
         [TestMethod]
         public async Task CreateClientAsync_WithValidClient_DoesNotThrow()
         {
-            await _clientService!.CreateClientAsync(
-                name: "John",
-                address: "Main Street",
-                residence: "Amsterdam",
-                postcode: "1234AB",
-                phoneNumber: "0123456789",
-                fax: "9876543210",
-                email: "test@example.com",
-                contactPerson: "Jane",
-                BTWNumber: "NL123456789B01",
-                notes: "All good",
-                debitNumber: 1001,
-                nameOnInvoice: "John Invoice",
-                invoiceAddress: "Invoice Street",
-                invoiceResidence: "Utrecht",
-                invoicePostcode: "5678CD",
-                invoiceContactPerson: "Janet",
-                notesContactPerson: "Good contact",
-                foundIn: "Google",
-                invoiceEmail: "invoice@example.com",
-                blocked: "No"
-            );
+            KlantModel client = new KlantModel
+            {
+                Naam = "John",
+                Adres = "Main Street",
+                Woonplaats = "Amsterdam",
+                Postcode = "1234AB",
+                Telefoon = "0123456789",
+                Fax = "9876543210",
+                EmailAdres = "test@example.com",
+                Contactpersoon = "Jane",
+                BTWnummer = "NL123456789B01",
+                Notities = "All good",
+                Debiteurnummer = 1001,
+                FactuurNaam = "John Invoice",
+                FactuurAdres = "Invoice Street",
+                FactuurWoonplaats = "Utrecht",
+                FactuurPostcode = "5678CD",
+                FactuurContactpersoon = "Janet",
+                NotitiesContactpersoon = "Good contact",
+                GevondenIn = "Google",
+                FactuurEmail = "invoice@example.com",
+                Geblokkeerd = "No",
+            };
+
+            await _clientService!.CreateClientAsync(client);
         }
 
         // Test that ensures property can't be over valid length
@@ -48,29 +52,31 @@ namespace AtosEvidenFlags.MSTests
         [ExpectedException(typeof(ArgumentException))]
         public async Task CreateClientAsync_WithTooLongName_ThrowsArgumentException()
         {
-            await _clientService!.CreateClientAsync(
-                // Creates a string of 51 Xs, the limit is 50
-                name: new string('x', 51),
-                address: "Main Street",
-                residence: "Amsterdam",
-                postcode: "1234AB",
-                phoneNumber: "0123456789",
-                fax: "9876543210",
-                email: "test@example.com",
-                contactPerson: "Jane",
-                BTWNumber: "NL123456789B01",
-                notes: "All good",
-                debitNumber: 1001,
-                nameOnInvoice: "John Invoice",
-                invoiceAddress: "Invoice Street",
-                invoiceResidence: "Utrecht",
-                invoicePostcode: "5678CD",
-                invoiceContactPerson: "Janet",
-                notesContactPerson: "Good contact",
-                foundIn: "Google",
-                invoiceEmail: "invoice@example.com",
-                blocked: "No"
-            );
+            KlantModel client = new KlantModel
+            {
+                Naam = new string('x', 51),
+                Adres = "Main Street",
+                Woonplaats = "Amsterdam",
+                Postcode = "1234AB",
+                Telefoon = "0123456789",
+                Fax = "9876543210",
+                EmailAdres = "test@example.com",
+                Contactpersoon = "Jane",
+                BTWnummer = "NL123456789B01",
+                Notities = "All good",
+                Debiteurnummer = 1001,
+                FactuurNaam = "John Invoice",
+                FactuurAdres = "Invoice Street",
+                FactuurWoonplaats = "Utrecht",
+                FactuurPostcode = "5678CD",
+                FactuurContactpersoon = "Janet",
+                NotitiesContactpersoon = "Good contact",
+                GevondenIn = "Google",
+                FactuurEmail = "invoice@example.com",
+                Geblokkeerd = "No",
+            };
+
+            await _clientService!.CreateClientAsync(client);
         }
 
         // Test to return correct client

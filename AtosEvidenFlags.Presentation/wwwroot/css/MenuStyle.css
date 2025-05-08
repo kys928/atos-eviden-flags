@@ -1,0 +1,94 @@
+nav {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: var(--nav-background-color);
+  border: 0.2rem solid var(--nav-border-color);
+  border-radius: 1rem;
+  z-index: 1;
+}
+
+nav a {
+  color: var(--nav-border-color);
+  height: 2rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.4rem;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+nav a:hover {
+  color: var(--nav-hover-color);
+}
+
+.sidebar {
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--nav-background-color);
+  border: 0.2rem solid var(--nav-border-color);
+  border-radius: 1rem;
+  position: fixed;
+  height: 88%;
+  width: 15rem;
+  z-index: 10;
+  font-size: 2rem;
+  transition: left 0.3s ease;
+  left: -16rem;
+  margin-left: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar a {
+  color: var(--text-color);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  color: var(--nav-hover-color);
+}
+
+.logo {
+  width: 9rem;
+  height: 3rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  margin-left: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.sidebar .logo {
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  margin-bottom: 7rem;
+}
+
+.logout {
+  margin-top: auto;
+}
+
+.sidebar .not-implemented {
+  color: var(--inactive-text-color);
+}
+
+nav .active {
+  color: var(--text-color);
+}
+
+.sidebar .active {
+  color: var(--nav-border-color);
+}

@@ -1,0 +1,44 @@
+@{
+   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+   ViewData["Title"] = "Create Order";
+}
+
+      <div id="page-container">
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Orderdatum</th>
+                     <th>Afleverdatum</th>
+                     <th>Print</th>
+                     <th>Factuur</th>
+                     <th>Totaal</th>
+                     <th>Referentie</th>
+                     <th>Contactpersoon</th>
+                     <th>E-mail</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>2/13/2025</td>
+                     <td>3/15/2025</td>
+                     <td>Ja</td>
+                     <td>Nee</td>
+                     <td>€ 61.71</td>
+                     <td>Duikvlag 2025</td>
+                     <td>Hans</td>
+                     <td>Hans.vanDrunen@outlook.com</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+      </div>

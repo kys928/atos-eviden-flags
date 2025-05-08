@@ -1,0 +1,58 @@
+@{
+   Layout = "~/Views/Shared/_SearchLayout.cshtml";
+   ViewData["Title"] = "Search Invoice";
+}
+
+      <div id="page-container">
+         <section id="table-section">
+            <div id="search-container">
+               <input
+                  type="text"
+                  id="search-client"
+                  placeholder="Zoek factuur..."
+               />
+            </div>
+
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Factuurnummer</th>
+                     <th>Klant</th>
+                     <th>Datum</th>
+                     <th>Vervalt</th>
+                     <th>Contactpersoon</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>01</td>
+                     <td>Duikvereniging ad fundum</td>
+                     <td>23-05-2023</td>
+                     <td>23-06-2023</td>
+                     <td>Karel</td>
+                  </tr>
+                  <tr>
+                     <td>02</td>
+                     <td>Duikvereniging ad fundum</td>
+                     <td>23-05-2023</td>
+                     <td>23-06-2023</td>
+                     <td>Karel</td>
+                  </tr>
+                  <tr>
+                     <td>03</td>
+                     <td>Freddy Fazbear's Pizzeria</td>
+                     <td>23-06-2023</td>
+                     <td>25-06-2023</td>
+                     <td>William</td>
+                  </tr>
+                  <tr>
+                     <td>04</td>
+                     <td>Duikvereniging ad fundum</td>
+                     <td>10-05-2023</td>
+                     <td>20-05-2023</td>
+                     <td>Karel</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+      </div>
