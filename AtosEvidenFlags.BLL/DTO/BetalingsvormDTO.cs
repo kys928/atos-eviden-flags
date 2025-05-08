@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -14,7 +9,8 @@ namespace AtosEvidenFlags.BLL.DTO
 
         public BetalingsvormDTO() { }
 
-        public BetalingsvormDTO(BetalingsvormModel x) {
+        public BetalingsvormDTO(BetalingsvormModel x)
+        {
             BetalingsvormId = x.BetalingsvormId;
             Betalingsvorm = x.Betalingsvorm;
         }
