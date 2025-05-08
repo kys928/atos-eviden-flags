@@ -4,8 +4,9 @@ namespace AtosEvidenFlags.DAL.Repositories
    using Microsoft.EntityFrameworkCore;
    using System.Collections.Generic;
    using System.Threading.Tasks;
+   using AtosEvidenFlags.DAL.Interfaces;
 
-   public class PrijsopgaveBedrukteVlaggenRepo
+   public class PrijsopgaveBedrukteVlaggenRepo : IPrijsopgaveVlaggenEnMastenRepo<PrijsopgaveBedrukteVlaggenModel>
    {
       private readonly ApplicationDbContext _context;
 
