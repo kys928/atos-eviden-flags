@@ -1,22 +1,15 @@
 using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 
 public class ClientService : IClientService
 {
-    /* private readonly IClientRepository _clientRepository; */
-    private readonly IClientManager _clientManager;
+    private readonly IClientRepository _clientRepository;
 
-    public ClientService(IClientManager clientManager)
+    public ClientService(IClientRepository clientRepository)
     {
-        this._clientManager = clientManager;
+        this._clientRepository = clientRepository;
     }
-
-    /* public ClientService(IClientRepository clientRepository) */
-    /* { */
-    /*     this._clientRepository = clientRepository; */
-    /* } */
 
     public async Task CreateClientAsync(KlantModel client)
     {
@@ -24,127 +17,110 @@ public class ClientService : IClientService
         {
             throw new ArgumentException("One or more fields exceed their maximum allowed length.");
         }
-        /* try */
-        /*         { */
-        /*             /1* _clientRepository.AddClientAsync(client); *1/ */
-        /*         } */
-        /*         catch { } */
-        // For Unit Testing
-    }
-
-    public async Task DeleteClientAsync(int clientId)
-    {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.DeleteClientAsync(clientId); */
+            await _clientRepository.AddClientAsync(client);
         }
         catch { }
     }
 
-    public async Task<KlantDTO> GetClientInfoAsync(int clientId)
+    public async Task DeleteClientAsync(int clientId)
     {
-        return await Task.Run(() =>
+        try
         {
-            if (clientId < 1)
-            {
-                throw new InvalidOperationException("ID cannot be negative");
-            }
-            // For the Unit Test I'm calling the manager (the mock repository)
-            var client = _clientManager.GetClientById(clientId);
-            if (client == null)
-            {
-                throw new ArgumentException($"Client with ID {clientId} not found.");
-            }
+            await _clientRepository.DeleteClientAsync(clientId);
+        }
+        catch { }
+    }
 
-            return new KlantDTO
-            {
-                KlantId = client.KlantId,
-                Naam = client.Naam,
-                Adres = client.Adres,
-                Woonplaats = client.Woonplaats,
-                Postcode = client.Postcode,
-                Telefoon = client.Telefoon,
-                Fax = client.Fax,
-                EmailAdres = client.EmailAdres,
-                Contactpersoon = client.Contactpersoon,
-                BTWnummer = client.BTWnummer,
-                Notities = client.Notities,
-                Debiteurnummer = client.Debiteurnummer,
-                FactuurNaam = client.FactuurNaam,
-                FactuurAdres = client.FactuurAdres,
-                FactuurWoonplaats = client.FactuurWoonplaats,
-                FactuurPostcode = client.FactuurPostcode,
-                FactuurContactpersoon = client.FactuurContactpersoon,
-                NotitiesContactpersoon = client.NotitiesContactpersoon,
-                GevondenIn = client.GevondenIn,
-                FactuurEmail = client.FactuurEmail,
-                Geblokkeerd = client.Geblokkeerd,
-            };
-        });
-        /* try */
-        /*     { */
-        /*         /1* await _clientRepository.GetClientInfoAsync(clientId); *1/ */
-        /*     } */
-        /*     catch { } */
+    public async Task<KlantDTO> GetClientAsync(int clientId)
+    {
+        if (clientId < 1)
+        {
+            throw new InvalidOperationException("ID cannot be negative");
+        }
+        var client = await _clientRepository.GetClientAsync(clientId);
+        if (client == null)
+        {
+            throw new ArgumentException($"Client with ID {clientId} not found.");
+        }
+
+        return new KlantDTO
+        {
+            KlantId = client.KlantId,
+            Naam = client.Naam,
+            Adres = client.Adres,
+            Woonplaats = client.Woonplaats,
+            Postcode = client.Postcode,
+            Telefoon = client.Telefoon,
+            Fax = client.Fax,
+            EmailAdres = client.EmailAdres,
+            Contactpersoon = client.Contactpersoon,
+            BTWnummer = client.BTWnummer,
+            Notities = client.Notities,
+            Debiteurnummer = client.Debiteurnummer,
+            FactuurNaam = client.FactuurNaam,
+            FactuurAdres = client.FactuurAdres,
+            FactuurWoonplaats = client.FactuurWoonplaats,
+            FactuurPostcode = client.FactuurPostcode,
+            FactuurContactpersoon = client.FactuurContactpersoon,
+            NotitiesContactpersoon = client.NotitiesContactpersoon,
+            GevondenIn = client.GevondenIn,
+            FactuurEmail = client.FactuurEmail,
+            Geblokkeerd = client.Geblokkeerd,
+        };
     }
 
     public async Task GetClientFlagMastOffersAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetClientFlagMastOffersAsync(clientId); */
+            await _clientRepository.GetClientFlagMastOffersAsync(clientId);
         }
         catch { }
     }
 
     public async Task GetClientPrintedFlagOffersAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetClientPrintedFlagOffersAsync(clientId); */
+            await _clientRepository.GetClientPrintedFlagOffersAsync(clientId);
         }
         catch { }
     }
 
     public async Task GetClientFlagMastOrdersAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetClientFlagMastOrdersAsync(clientId); */
+            await _clientRepository.GetClientFlagMastOrdersAsync(clientId);
         }
         catch { }
     }
 
     public async Task GetClientPrintedFlagOrdersAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetClientPrintedFlagOrdersAsync(clientId); */
+            await _clientRepository.GetClientPrintedFlagOrdersAsync(clientId);
         }
         catch { }
     }
 
     public async Task GetRentContractAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetRentContract(clientId); */
+            await _clientRepository.GetRentContract(clientId);
         }
         catch { }
     }
 
     public async Task GetClientInvoicesAsync(int clientId)
     {
-        throw new NotImplementedException("You need to take out placesholders for unit testing");
         try
         {
-            /* await _clientRepository.GetClientInvoicesAsync(clientId); */
+            await _clientRepository.GetClientInvoicesAsync(clientId);
         }
         catch { }
     }
