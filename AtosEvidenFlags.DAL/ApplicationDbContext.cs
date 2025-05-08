@@ -40,4 +40,7 @@ public class ApplicationDbContext : DbContext
 	public DbSet<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMasten { get; set; }
 	public DbSet<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegels { get; set; }
 	public DbSet<VlagformaatModel> Vlagformaat { get; set; }
+	public DbSet<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; }
+	public DbSet<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
+	
 }
