@@ -1,6 +1,10 @@
-﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
-using AtosEvidenFlags.BLL.Services;
+﻿using AtosEvidenFlags.BLL.Implementations;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.MSTests
 {
@@ -8,76 +12,63 @@ namespace AtosEvidenFlags.MSTests
 	public class AuthTests
 	{
 		private IAuthManager? _authManager;
-		private AuthService? _authService;
+		private AuthenticationService? _authService;
+		private IPasswordHasher<WerknemersModel>? _passwordHasher;
 
 		[TestInitialize]
 		public void Setup()
 		{
 			_authManager = new AuthManager();
-			_authService = new AuthService(_authManager);
+			_passwordHasher = new PasswordHasher<WerknemersModel>();
+			_authService = new AuthenticationService(_authManager, _passwordHasher);
 		}
 
-		// Test login with correct credentials
 		[TestMethod]
-		public async Task LoginAsync_WithCorrectCredentials_ReturnsTrue()
+		public async Task LoginAsync_WithCorrectCredentials_ReturnsUser()
 		{
-			// Arrange
-			string username = "john.doe";
+			int id = 1;
 			string password = "password123";
 
-			// Act
-			var result = await _authService!.LoginAsync(username, password);
+			var result = await _authService!.AuthenticateAsync(id, password);
 
-			// Assert
-			Assert.IsTrue(result);
+			Assert.IsNotNull(result);
+			Assert.AreEqual(id, result.WerknemerId);
 		}
 
-		// Test login with incorrect password
 		[TestMethod]
-		public async Task LoginAsync_WithIncorrectPassword_ReturnsFalse()
+		[ExpectedException(typeof(UnauthorizedAccessException))]
+		public async Task LoginAsync_WithIncorrectPassword_ThrowsUnauthorized()
 		{
-			// Arrange
-			string username = "john.doe";
+			int id = 1;
 			string password = "wrongpassword";
 
-			// Act
-			var result = await _authService!.LoginAsync(username, password);
-
-			// Assert
-			Assert.IsFalse(result);
+			await _authService!.AuthenticateAsync(id, password);
 		}
 
-		// Test login with non-existent user
 		[TestMethod]
-		public async Task LoginAsync_WithNonExistentUsername_ReturnsFalse()
+		[ExpectedException(typeof(ArgumentException))]
+		public async Task LoginAsync_WithNonExistentUsername_ThrowsArgumentException()
 		{
-			// Arrange
-			string username = "nonexistent";
+			int id = 123123;
 			string password = "anyPassword";
 
-			// Act
-			var result = await _authService!.LoginAsync(username, password);
-
-			// Assert
-			Assert.IsFalse(result);
+			await _authService!.AuthenticateAsync(id, password);
 		}
 
-		// Test login with empty username
 		[TestMethod]
 		[ExpectedException(typeof(ArgumentException))]
 		public async Task LoginAsync_WithEmptyUsername_ThrowsArgumentException()
 		{
-			// Act
-			await _authService!.LoginAsync("", "password123");
+			int id = 0;
+			await _authService!.AuthenticateAsync(id, "password123");
 		}
 
-		// Test login with empty password
 		[TestMethod]
 		[ExpectedException(typeof(ArgumentException))]
 		public async Task LoginAsync_WithEmptyPassword_ThrowsArgumentException()
 		{
-			// Act
-			await _authService!.LoginAsync("john.doe", "");
+			await _authService!.AuthenticateAsync(1, "");
 		}
 	}
+}
 }*/

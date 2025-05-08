@@ -1,0 +1,171 @@
+@{
+   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+   ViewData["Title"] = "Klanten";
+   ViewData["Stylesheet"] = "KlantenPageStyle";
+}
+
+<header>
+   <h1>Klanteninformatie</h1>
+</header>
+<section id="search-container">
+   <form action="">
+      <input
+         type="text"
+         id="search-client"
+         placeholder="Zoek klant..."
+      />
+   </form>
+</section>
+<form asp-action="Klanten" asp-controller="Klanten" method="POST">
+   <table style="width: 100%; border-collapse: collapse">
+      <tr>
+         <td style="vertical-align: top">
+            <label for="naam">Naam:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="naam"
+               name="naam"
+               readonly
+            />
+
+            <label for="adres">Adres:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="adres"
+               name="adres"
+               readonly
+            />
+
+            <label for="postcode">Postcode:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="postcode"
+               name="postcode"
+               readonly
+            />
+
+            <label for="woonadres">Woonadres:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="woonadres"
+               name="woonadres"
+               readonly
+            />
+         </td>
+
+         <td style="vertical-align: top">
+            <label for="openstaand_bedrag">Openstaand bedrag:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="openstaand_bedrag"
+               name="openstaand_bedrag"
+            />
+
+            <label for="telefoonnummer">Telefoonnummer:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="telefoonnummer"
+               name="telefoonnummer"
+            />
+
+            <label for="mobiel">Mobiel:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="mobiel"
+               name="mobiel"
+            />
+
+            <label for="email">E-mail adres:</label>
+            <input
+               class="client-data-field"
+               type="email"
+               id="email"
+               name="email"
+            />
+         </td>
+
+         <td style="vertical-align: top">
+            <label for="naam">Naam:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="naam"
+               name="naam"
+               readonly
+            />
+
+            <label for="adres">Adres:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="adres"
+               name="adres"
+               readonly
+            />
+
+            <label for="postcode">Postcode:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="postcode"
+               name="postcode"
+               readonly
+            />
+
+            <label for="woonplaats">Woonadres:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="woonplaats"
+               name="woonplaats"
+               readonly
+            />
+
+            <label for="factuur_tav">Factuur tav:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="factuur_tav"
+               name="woonplaats"
+               readonly
+            />
+
+            <label for="Digi_factuur">Digi factuur:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="Digi_factuur"
+               name="Digi_factuur"
+               readonly
+            />
+
+            <label for="Btw-Vat_nr">Btw-Vat nr:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="Btw-Vat_nr"
+               name="Btw-Vat_nr"
+               readonly
+            />
+
+            <label for="Notities_contact">Notities Contact:</label>
+            <input
+               class="client-data-field"
+               type="text"
+               id="Notities_contact"
+               name="Notities_contact"
+               readonly
+            />
+         </td>
+      </tr>
+   </table>
+   <label for="notes">Notities:</label>
+   <textarea id="notes" name="notes" rows="5" cols="50"></textarea>
+</form>
