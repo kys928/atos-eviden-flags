@@ -12,52 +12,52 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int PrijsopgaveId { get; set; }
+        public int PrijsopgaveId { get; set; } //OfferId
 
         [Required]
         [MaxLength(50)]
-        public string Bijzonderheden { get; set; }
+        public string Bijzonderheden { get; set; } //Special requirements
 
         [Required]
-        public DateTime DatumPrijsopgave { get; set; }
+        public DateTime DatumPrijsopgave { get; set; } //Offer date
 
         [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; set; }
+        public int KlantId { get; set; } //ClientId
 
         [Required]
         [MaxLength(50)]
-        public string Levertijd { get; set; }
+        public string Levertijd { get; set; }   //Delivery time
 
         [Required]
-        public double BTW { get; set; }
+        public double BTW { get; set; } //VAT
 
         [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; set; }
+        public int WerknemerId { get; set; }        //EmployeeId
 
         [Required]
-        public string Notities { get; set; }
-
-        [Required]
-        [MaxLength(50)]
-        public string Geprint { get; set; }
-
-        [Required]
-        public string OfferteInfo { get; set; }
+        public string Notities { get; set; }    //Notes
 
         [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; set; }
+        public string Geprint { get; set; } //Printed
+
+        [Required]
+        public string OfferteInfo { get; set; }   //Offer info
 
         [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; set; }
+        public string EmailAdres { get; set; }  //Email address
 
         [Required]
         [MaxLength(50)]
-        public string Template { get; set; }
+        public string Contactpersoon { get; set; }  //Contact person
 
-        public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; }
+        [Required]
+        [MaxLength(50)]
+        public string Template { get; set; }    //Template
+
+        public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; }   //Offer lines
     }
 }
