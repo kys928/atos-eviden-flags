@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
 public class KlantenService : IKlantenService
