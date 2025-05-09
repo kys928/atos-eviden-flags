@@ -42,6 +42,103 @@
             </table>
          </section>
          <div class="button-container">
-            <button>Nieuw huurcontract...</button>
+            <button onclick="openModal()">Nieuwe huurcontract...</button>
          </div>
       </div>
+
+
+<div id="firstModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe prijsopgave</h2>
+        <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Contactpersoon:</label>
+            <input type="text" class="form-control" />
+            <label>Huurcontract</label>
+            <input type="text" class="form-control" />
+            <label>Bevestiging</label>
+            <select class="form-select"></select>
+            <label>Order Datum</label>
+            <input type="date" class="form-control" />
+            <label>Betaling</label>
+            <select class="form-select"></select>
+            <label>Huren Vanaf</label>
+            <input type="date" class="form-control" />
+            <label>Referentie</label>
+            <select class="form-select"></select>
+            <label>Huren tot</label>
+            <input type="date" class="form-control" />
+            <label>Notities:</label>
+            <textarea rows="4" class="form-control"></textarea>
+            <label>Algehondeld</label>
+            <select class="form-select"></select>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Omschrijving</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                        <th>Volgorde</th>
+                        <th>Notities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <label>Aflever aan</label>
+            <input type="text" class="form-control" />
+            <label>Netto totaal</label>
+            <input type="text" class="form-control" />
+            <label>Adres</label>
+            <input type="text" class="form-control" />
+            <label>BTW</label>
+            <input type="text" class="form-control" />
+            <label>BTW bedrag:</label>
+            <input type="text" class="form-control" />
+            <label>T.a.v.</label>
+            <input type="text" class="form-control" />
+            <label>Totaal</label>
+            <input type="text" class="form-control" />
+            <label>Postcode</label>
+            <input type="text" class="form-control" />
+            <label>Woonplaats</label>
+            <input type="text" class="form-control" />
+            <label>Telefoonnummer</label>
+            <input type="text" class="form-control" />
+            <button type="button">Offerte afdrukken</button>
+            <button type="button">Offerte e-ailen</button>
+            <button type="button">Huurcontract afdrukten</button>
+            <button type="button">Huurcontract e-mailen</button>
+            <label>Offerte</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <label>Order</label>
+            <select class="form-select">
+            <option value="Nee">Nee</option>
+            <option value="Ja">Ja</option>
+            </select>
+            <label>Factuur</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <button type="button">pakbon afdrukken</button>
+            <button type="button">Contract en pakbon afdrukken</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('firstModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('firstModal').style.display = 'none';
+    }
+</script>

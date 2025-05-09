@@ -75,5 +75,68 @@
                   </tr>
                </tbody>
             </table>
+        <div class="button-container">
+            <button onclick="openModal()">Nieuwe herrinering</button>
+        </div>
          </section>
       </div>
+
+<div id="offerModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe herrinering</h2>
+        <form>
+            <label>Herinnering</label>
+            <input type="text" class="form-control" />
+            <button type="button">Wijzig klant...</button>
+            <label>Datum</label>
+            <input type="date" class="form-control" />
+            <label>Onderwerp</label>
+            <select class="form-select"></select>
+            <label>Naam</label>
+            <input type="text" class="form-control" />
+            <label>Adres</label>
+            <input type="text" class="form-control" />
+            <label>Postcode</label>
+            <input type="text" class="form-control" />
+            <label>Woonplaats:</label>
+            <input type="text" class="form-control" />
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Ter attentie van</label>
+            <input type="text" class="form-control" />
+            <label>Afgehandeld</label>
+            <select class="form-select"></select>
+            <label>Notities:</label>
+            <textarea rows="10" class="form-control"></textarea>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Factuur</th>
+                        <th>Datum</th>
+                        <th>Vervaldatum</th>
+                        <th>Referentie</th>
+                        <th>F.Bedrag</th>
+                        <th>Openstaar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <label>Totaal van deze herinnering</label>
+            <input type="text" class="form-control" />
+            <button type="button">Herinnering afdrukken...</button>
+            <button type="button">Herinnering mailen</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('offerModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('offerModal').style.display = 'none';
+    }
+</script>
