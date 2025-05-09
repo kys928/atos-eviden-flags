@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -15,7 +10,8 @@ namespace AtosEvidenFlags.BLL.DTO
 
         public ArtikelsubgroepDTO() { }
 
-        public ArtikelsubgroepDTO(ArtikelsubgroepModel x) {
+        public ArtikelsubgroepDTO(ArtikelsubgroepModel x)
+        {
             ArtikelsubgroepId = x.ArtikelsubgroepId;
             Omschrijving = x.Omschrijving;
             Sorteervolgorde = x.Sorteervolgorde;

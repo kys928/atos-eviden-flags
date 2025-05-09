@@ -13,58 +13,58 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int PrijsopgaveId { get; set; }
+        public int PrijsopgaveId { get; set; } // Offer ID
 
         [Required]
         [MaxLength(50)]
-        public string Afwerking { get; set; }
+        public string Afwerking { get; set; }  // Finishing
 
         [MaxLength(50)]
-        public string Bijzonderheden { get; set; }
+        public string Bijzonderheden { get; set; }  // Special features
 
         [Required]
-        public DateTime DatumPrijsopgave { get; set; }
+        public DateTime DatumPrijsopgave { get; set; }  // Offer date
 
         [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; set; }
+        public int KlantId { get; set; }    // Customer ID
 
         [Required]
         [MaxLength(50)]
-        public string Levertijd { get; set; }
+        public string Levertijd { get; set; }   // Delivery time
 
         [Required]
         [MaxLength(50)]
-        public string Materiaal { get; set; }
+        public string Materiaal { get; set; }   // Material
 
         [Required]
         [MaxLength(50)]
-        public string Verpakking { get; set; }
+        public string Verpakking { get; set; }  // Packaging
 
         [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; set; }
+        public int WerknemerId { get; set; }    // Employee ID
 
         [Required]
-        public double BTW { get; set; }
+        public double BTW { get; set; } // VAT
 
-        public string Notities { get; set; }
-
-        [Required]
-        [MaxLength(50)]
-        public string Geprint { get; set; }
-
-        [Required]
-        public string OfferteInfo { get; set; }
+        public string Notities { get; set; }    // Notes
 
         [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; set; }
+        public string Geprint { get; set; } // Printed
+
+        [Required]
+        public string OfferteInfo { get; set; }   // Offer info
 
         [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; set; }
+        public string EmailAdres { get; set; }  // Email address
 
-        public ICollection<PrijsopgaveBedrukteVlaggenRegelsModel> PrijsopgaveBedrukteVlaggenRegelsModel { get; set; }
+        [Required]
+        [MaxLength(50)]
+        public string Contactpersoon { get; set; }      // Contact person
+
+        public ICollection<PrijsopgaveBedrukteVlaggenRegelsModel> PrijsopgaveBedrukteVlaggenRegelsModel { get; set; }   // for later
     }
 }
