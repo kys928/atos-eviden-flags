@@ -28,7 +28,7 @@ public class PrijsopgaveVlaggenEnMastenRegelConfiguration : IEntityTypeConfigura
 			.HasPrecision(10, 2);
 
 		entity.HasOne(d => d.Prijsopgave)
-			.WithMany(p => p.prijsopgavevlaggenenmastenregels)
+			.WithMany(p => p.PrijsopgaveVlaggenEnMastenRegelsModel)
 			.HasForeignKey(d => d.PrijsopgaveId)
 			.HasConstraintName("FK_PrijsopgaveRegels_Prijsopgave");
 	}

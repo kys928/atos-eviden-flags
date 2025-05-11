@@ -19,7 +19,7 @@ public class FactuurregelConfiguration : IEntityTypeConfiguration<FactuurRegelsM
 			  .HasMaxLength(70);
 
 		entity.HasOne(d => d.Factuur)
-			  .WithMany(p => p.factuurregels)
+			  .WithMany(p => p.Factuurregels)
 			  .HasForeignKey(d => d.FactuurId)
 			  .HasConstraintName("FK_Factuurregels_Factuur");
 	}

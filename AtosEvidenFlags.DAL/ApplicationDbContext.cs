@@ -33,6 +33,14 @@ public class ApplicationDbContext : DbContext
             .Entity<HerinneringTextModel>()
             .Property(ht => ht.HerinneringTextBrief)
             .HasColumnType("TEXT");
+
+        modelBuilder
+            .Entity<PrijsopgaveBedrukteVlaggenModel>()
+            .ToTable("PrijsopgaveBedrukteVlaggen");
+        modelBuilder
+            .Entity<PrijsopgaveVlaggenEnMastenModel>()
+            .ToTable("PrijsopgaveVlaggenEnMasten");
+        modelBuilder.Entity<OrderVlaggenEnMastenModel>().ToTable("OrderVlaggenEnMasten");
     }
 
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;

@@ -16,7 +16,7 @@ public class DruktypeConfiguration : IEntityTypeConfiguration<DruktypeModel>
 		entity.Property(e => e.TypeCode).HasMaxLength(50);
 
 		entity.HasOne(d => d.Leverancier)
-			  .WithMany(p => p.druktypes)
+			  .WithMany(p => p.Druktypes)
 			  .HasForeignKey(d => d.LeverancierId)
 			  .OnDelete(DeleteBehavior.ClientSetNull)
 			  .HasConstraintName("FK_Druktype_Leverancier");

@@ -18,13 +18,14 @@ public class KlantenRepo : IKlantenRepo
     public async Task<KlantModel?> GetClientAsync(int clientID)
     {
         KlantModel? client = await _context
-            .Klant.Include(k => k.Factuur)
-            .Include(k => k.Herinnering)
-            .Include(k => k.Huurcontract)
-            .Include(k => k.OrderBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveBedrukteVlaggen)
+            .Klant
+            /* .Klant.Include(k => k.Factuur) */
+            /* .Include(k => k.Herinnering) */
+            /* .Include(k => k.Huurcontract) */
+            /* .Include(k => k.OrderBedrukteVlaggen) */
+            /* .Include(k => k.PrijsopgaveBedrukteVlaggen) */
             .Include(k => k.PrijsopgaveVlaggenEnMasten)
-            .Include(k => k.OrderVlaggenEnMasten)
+            /* .Include(k => k.OrderVlaggenEnMasten) */
             .FirstOrDefaultAsync(k => k.KlantId == clientID);
 
         if (client == null)
@@ -38,13 +39,14 @@ public class KlantenRepo : IKlantenRepo
     public async Task<KlantModel?> GetClientAsync(string clientName)
     {
         KlantModel? client = await _context
-            .Klant.Include(k => k.Factuur)
-            .Include(k => k.Herinnering)
-            .Include(k => k.Huurcontract)
-            .Include(k => k.OrderBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveBedrukteVlaggen)
+            .Klant
+            /* .Klant.Include(k => k.Factuur) */
+            /* .Include(k => k.Herinnering) */
+            /* .Include(k => k.Huurcontract) */
+            /* .Include(k => k.OrderBedrukteVlaggen) */
+            /* .Include(k => k.PrijsopgaveBedrukteVlaggen) */
             .Include(k => k.PrijsopgaveVlaggenEnMasten)
-            .Include(k => k.OrderVlaggenEnMasten)
+            /* .Include(k => k.OrderVlaggenEnMasten) */
             .FirstOrDefaultAsync(k => k.Naam == clientName);
 
         return client;

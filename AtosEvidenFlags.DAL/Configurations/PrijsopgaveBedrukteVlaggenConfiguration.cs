@@ -65,7 +65,7 @@ public class PrijsopgaveBedrukteVlaggenConfiguration : IEntityTypeConfiguration<
 			.HasConstraintName("FK_PrijsopgaveBedrukteVlaggen_KlantId");
 
 		entity.HasOne(d => d.Werknemer)
-			.WithMany(p => p.prijsopgavebedruktevlaggens)
+			.WithMany(p => p.PrijsopgaveBedrukteVlaggenModel)
 			.HasForeignKey(d => d.WerknemerId)
 			.OnDelete(DeleteBehavior.ClientSetNull)
 			.HasConstraintName("FK_Prijsopgave_Werknemer");

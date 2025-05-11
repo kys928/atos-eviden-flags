@@ -84,7 +84,7 @@ public class HuurcontractConfiguration : IEntityTypeConfiguration<HuurcontractMo
 			.HasConstraintName("FK_Huurcontract_KlantId");
 
 		entity.HasOne(d => d.Werknemer)
-			.WithMany(p => p.huurcontracts)
+			.WithMany(p => p.Huurcontract)
 			.HasForeignKey(d => d.WerknemerId)
 			.HasConstraintName("FK_Huurcontract_Werknemer");
 	}
