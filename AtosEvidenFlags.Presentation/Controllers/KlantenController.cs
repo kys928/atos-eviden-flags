@@ -18,9 +18,10 @@ public class KlantenController : Controller
     }
 
     [HttpGet]
-    public IActionResult Klanten()
+    public async Task<IActionResult> Klanten()
     {
-        return View();
+        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync() };
+        return View(model);
     }
 
     [HttpPost]
@@ -39,13 +40,28 @@ public class KlantenController : Controller
     {
         if (string.IsNullOrWhiteSpace(clientName))
         {
+            HttpContext.Session.SetString("ClientId", "");
             return RedirectToAction(currentAction);
         }
-        KlantDTO client = await _clientService.GetClientAsync(clientName);
 
-        KlantenViewModel model = new KlantenViewModel { Client = client };
+        try
+        {
+            KlantDTO client = await _clientService.GetClientAsync(clientName);
+            // Store client ID in session if client is found
+            HttpContext.Session.SetString("ClientId", client.KlantId.ToString());
+        }
+        catch (ArgumentException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
 
-        return RedirectToAction(currentAction, model);
+        return RedirectToAction(currentAction);
     }
 
     [HttpGet]
@@ -88,6 +104,18 @@ public class KlantenController : Controller
     public IActionResult CreateReminder()
     {
         return View();
+    }
+
+    private async Task<KlantDTO?> GetClientFromSessionAsync()
+    {
+        string? clientIdStr = HttpContext.Session.GetString("ClientId");
+
+        if (int.TryParse(clientIdStr, out int clientId))
+        {
+            return await _clientService.GetClientAsync(clientId);
+        }
+
+        return null;
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
