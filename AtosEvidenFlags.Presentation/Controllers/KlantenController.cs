@@ -59,10 +59,31 @@ public class KlantenController : Controller
 			HttpContext.Session.SetString("ClientId", "");
 		}
 
-		return RedirectToAction(currentAction);
-	}
-	[HttpGet]
-	public IActionResult CreateFlagMastOffer() => View();
+        return RedirectToAction(currentAction);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> CreateFlagMastOffer()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId;
+        }
+
+        List<PrijsopgaveVlaggenEnMastenDTO> offers =
+            await _clientService.GetClientFlagMastOffersAsync(clientId);
+
+        KlantenViewModel model = new KlantenViewModel { FlagMastOffers = offers };
+
+        return View(model);
+    }
 
 	[HttpGet]
 	public IActionResult CreatePrintedFlagOffer() => View();

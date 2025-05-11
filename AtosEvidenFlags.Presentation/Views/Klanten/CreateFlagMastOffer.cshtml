@@ -1,14 +1,25 @@
+@model KlantenViewModel
+
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
     ViewData["Title"] = "Create Offer";
+   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
 }
+<p>@(Model.FlagMastOffers == null ? "Offers is null" : "Offers count: " + Model.FlagMastOffers.Count)</p>
 
 <div id="page-container">
     <section id="table-section">
         <section id="search-container">
-            <form action="">
-                <input type="text" id="search-client" placeholder="Zoek klant..." />
-            </form>
+   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+      <input
+         type="text"
+         id="search-client"
+         name="clientName"
+         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
+      />
+      <button type="submit" style="display:none;">Submit</button>
+   </form>
         </section>
         <table id="client-table">
             <thead>
@@ -21,9 +32,16 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>2023-03-01</td><td>REF12345</td><td>John Doe</td><td>johndoe@example.com</td><td>Jane Smith</td></tr>
-                <tr><td>2023-03-02</td><td>REF12346</td><td>Mary Johnson</td><td>maryj@example.com</td><td>Robert Brown</td></tr>
-                <tr><td>2023-03-03</td><td>REF12347</td><td>James Williams</td><td>jamesw@example.com</td><td>Emily Davis</td></tr>
+               @foreach (var offer in Model.FlagMastOffers)
+               {
+               <tr>
+                  <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
+                  <td>@offer.OfferteInfo</td>
+                  <td>@offer.Contactpersoon</td>
+                  <td>@offer.EmailAdres</td>
+                  <td>@offer.WerknemerId</td>
+               </tr>
+               }
             </tbody>
         </table>
     </section>
