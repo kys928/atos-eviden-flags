@@ -71,7 +71,7 @@ public class OrderVlaggenEnMastenConfiguration : IEntityTypeConfiguration<OrderV
 			.HasConstraintName("FK_OrderVlaggenEnMasten_Klant_KlantId");
 
 		entity.HasOne(d => d.Werknemer)
-			.WithMany(p => p.ordervlaggenenmastens)
+			.WithMany(p => p.OrderVlaggenEnMastenModel)
 			.HasForeignKey(d => d.WerknemerId)
 			.OnDelete(DeleteBehavior.ClientSetNull)
 			.HasConstraintName("FK_OrderVlaggenEnMasten_Werknemer");

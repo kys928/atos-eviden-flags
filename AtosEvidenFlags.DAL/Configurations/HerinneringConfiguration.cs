@@ -45,7 +45,7 @@ public class HerinneringConfiguration : IEntityTypeConfiguration<HerinneringMode
 			  .HasConstraintName("FK_Herinnering_KlantId");
 
 		entity.HasOne(d => d.Werknemer)
-			  .WithMany(p => p.herinnerings)
+			  .WithMany(p => p.Herinnerings)
 			  .HasForeignKey(d => d.WerknemerId)
 			  .OnDelete(DeleteBehavior.ClientSetNull)
 			  .HasConstraintName("FK_Herinnering_WerknemerId");

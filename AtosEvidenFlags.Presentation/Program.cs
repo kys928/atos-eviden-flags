@@ -1,8 +1,8 @@
+using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
-using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.BLL.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Inject Services
 builder.Services.AddScoped<IKlantenService, KlantenService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -20,9 +21,6 @@ builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
-
-
-
 // Register ApplicationDbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(
@@ -30,6 +28,17 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))
     )
 );
+
+builder
+    .Services.AddAuthentication("Cookies")
+    .AddCookie(
+        "Cookies",
+        options =>
+        {
+            options.LoginPath = "/Klanten/Klanten"; // Change this to your actual login path
+            options.AccessDeniedPath = "/Account/AccessDenied";
+        }
+    );
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -81,6 +90,7 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseSession();
 app.UseAuthorization();
+app.UseAuthentication();
 
 //app.MapStaticAssets();
 

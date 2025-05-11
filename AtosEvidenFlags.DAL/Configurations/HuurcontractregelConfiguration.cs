@@ -24,7 +24,7 @@ public class HuurcontractregelConfiguration : IEntityTypeConfiguration<Huurcontr
 			.HasMaxLength(50);
 
 		entity.HasOne(d => d.Huurcontract)
-			.WithMany(p => p.huurcontractregels)
+			.WithMany(p => p.Huurcontractregels)
 			.HasForeignKey(d => d.HuurcontractId)
 			.HasConstraintName("FK_Huurcontractregels_Huurcontract");
 	}

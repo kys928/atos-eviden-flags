@@ -86,9 +86,9 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public string Geblokkeerd { get; set; }
 
-        public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; }
-        public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; }
-        public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMastenModel { get; set; }
+        public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggen { get; set; }
+        public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMasten { get; set; }
+        public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMasten { get; set; }
         public ICollection<FactuurModel> Factuur { get; set; }
         public ICollection<HerinneringModel> Herinnering { get; set; }
         public ICollection<HuurcontractModel> Huurcontract { get; set; }

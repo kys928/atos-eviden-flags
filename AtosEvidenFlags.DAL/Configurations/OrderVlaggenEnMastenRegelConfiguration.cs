@@ -20,7 +20,7 @@ public class OrderVlaggenEnMastenRegelConfiguration : IEntityTypeConfiguration<O
 			.HasMaxLength(50);
 
 		entity.HasOne(d => d.Order)
-			.WithMany(p => p.ordervlaggenenmastenregels)
+			.WithMany(p => p.OrderVlaggenEnMastenRegelsModel)
 			.HasForeignKey(d => d.OrderId)
 			.HasConstraintName("FK_OrderRegels_Order");
 	}
