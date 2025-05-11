@@ -13,7 +13,7 @@ public class ApplicationDbContext : DbContext
         if (!options.IsConfigured)
         {
             options.UseMySql(
-                "Server=localhost;Database=eviden_flags;User=root;Password=Stefano123;",
+                "Server=localhost;Database=atosevidendb;User=root;Password=Dalemski_0547264949;",
                 new MySqlServerVersion(new Version(8, 0, 0)) // adjust version as needed
             );
         }

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,11 +11,13 @@ public class KlantenController : Controller
     private readonly ILogger<KlantenController> _logger;
 
     private readonly IKlantenService _clientService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _offerPrintedFlagService;
 
-    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService)
+    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService, IPrijsopgaveBedrukteVlaggenService offerPrintedFlagService)
     {
         _logger = logger;
         _clientService = clientService;
+        _offerPrintedFlagService = offerPrintedFlagService; 
     }
 
     [HttpGet]
@@ -71,8 +74,13 @@ public class KlantenController : Controller
     }
 
     [HttpGet]
-    public IActionResult CreatePrintedFlagOffer()
+    public async Task<IActionResult> CreatePrintedFlagOfferAsync()
     {
+        // var allOffers = await _offerPrintedFlagService.GetAllOffers();
+        // var model = new OfferteBedrukteVlagViewModel
+        // {
+        //     Offers = allOffers.ToList()
+        // };
         return View();
     }
 
