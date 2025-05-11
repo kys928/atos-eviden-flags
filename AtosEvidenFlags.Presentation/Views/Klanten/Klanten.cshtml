@@ -12,13 +12,14 @@
 </header>
 <section id="search-container">
    <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input type="text" value="@currentAction" name="currentAction"/>
+      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
       <input
          type="text"
          id="search-client"
-         placeholder="Zoek klant..."
          name="clientName"
+         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
       />
+      <button type="submit" style="display:none;">Submit</button>
    </form>
 </section>
 <form asp-action="Klanten" asp-controller="Klanten" method="POST">
@@ -31,7 +32,7 @@
                type="text"
                id="naam"
                name="naam"
-               value="@Model?.Client?.Naam ?? string.Empty"
+               value="@(Model?.Client?.Naam ?? string.Empty)"
                readonly
             />
 
@@ -41,7 +42,7 @@
                type="text"
                id="adres"
                name="adres"
-               value="@Model?.Client?.Adres ?? string.Empty"
+               value="@(Model?.Client?.Adres ?? string.Empty)"
                readonly
             />
 
@@ -51,7 +52,7 @@
                type="text"
                id="postcode"
                name="postcode"
-               value="@Model?.Client?.Postcode ?? string.Empty"
+               value="@(Model?.Client?.Postcode ?? string.Empty)"
                readonly
             />
 

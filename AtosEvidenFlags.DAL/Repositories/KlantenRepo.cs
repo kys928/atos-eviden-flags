@@ -15,17 +15,17 @@ public class KlantenRepo : IKlantenRepo
         _context = context;
     }
 
-    public async Task<KlantModel> GetClientAsync(int clientID)
+    public async Task<KlantModel?> GetClientAsync(int clientID)
     {
-        KlantModel? client = await _context
-            .Klant.Include(k => k.Factuur)
-            .Include(k => k.Herinnering)
-            .Include(k => k.Huurcontract)
-            .Include(k => k.OrderBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveBedrukteVlaggenModel)
-            .Include(k => k.PrijsopgaveVlaggenEnMastenModel)
-            .Include(k => k.OrderVlaggenEnMastenModel)
-            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+        KlantModel? client = await _context.Klant.FirstOrDefaultAsync(k => k.KlantId == clientID);
+        /* .Klant.Include(k => k.Factuur) */
+        /* .Include(k => k.Herinnering) */
+        /* .Include(k => k.Huurcontract) */
+        /* .Include(k => k.OrderBedrukteVlaggen) */
+        /* .Include(k => k.PrijsopgaveBedrukteVlaggenModel) */
+        /* .Include(k => k.PrijsopgaveVlaggenEnMastenModel) */
+        /* .Include(k => k.OrderVlaggenEnMastenModel) */
+        /* .FirstOrDefaultAsync(k => k.KlantId == clientID); */
 
         if (client == null)
         {
@@ -35,22 +35,17 @@ public class KlantenRepo : IKlantenRepo
         return client;
     }
 
-    public async Task<KlantModel> GetClientAsync(string clientName)
+    public async Task<KlantModel?> GetClientAsync(string clientName)
     {
-        KlantModel? client = await _context
-            .Klant.Include(k => k.Factuur)
-            .Include(k => k.Herinnering)
-            .Include(k => k.Huurcontract)
-            .Include(k => k.OrderBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveBedrukteVlaggenModel)
-            .Include(k => k.PrijsopgaveVlaggenEnMastenModel)
-            .Include(k => k.OrderVlaggenEnMastenModel)
-            .FirstOrDefaultAsync(k => k.Naam == clientName);
-
-        if (client == null)
-        {
-            client = new KlantModel();
-        }
+        KlantModel? client = await _context.Klant.FirstOrDefaultAsync(k => k.Naam == clientName);
+        /* .Klant.Include(k => k.Factuur) */
+        /* .Include(k => k.Herinnering) */
+        /* .Include(k => k.Huurcontract) */
+        /* .Include(k => k.OrderBedrukteVlaggen) */
+        /* .Include(k => k.PrijsopgaveBedrukteVlaggenModel) */
+        /* .Include(k => k.PrijsopgaveVlaggenEnMastenModel) */
+        /* .Include(k => k.OrderVlaggenEnMastenModel) */
+        /* .FirstOrDefaultAsync(k => k.Naam == clientName); */
 
         return client;
     }

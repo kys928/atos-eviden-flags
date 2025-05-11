@@ -6,9 +6,39 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
 
+    public ApplicationDbContext() { }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+    {
+        if (!options.IsConfigured)
+        {
+            options.UseMySql(
+                "Server=localhost;Database=eviden_flags;User=root;Password=Stefano123;",
+                new MySqlServerVersion(new Version(8, 0, 0)) // adjust version as needed
+            );
+        }
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<ArtikelModel>().HasKey(a => new { a.ArtikelId, a.Artikelnummer });
+
+        modelBuilder
+            .Entity<HerinneringFactuurModel>()
+            .HasKey(hf => new { hf.HerinneringId, hf.FactuurId });
+
+        modelBuilder
+            .Entity<HerinneringTextModel>()
+            .Property(ht => ht.HerinneringTextBrief)
+            .HasColumnType("TEXT");
+    }
+
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;
-    public DbSet<ArtikelModel> Artikel { get; set; } = null!;
+
+    /* public DbSet<ArtikelModel> Artikel { get; set; } = null!; */
     public DbSet<ArtikelsubgroepModel> Artikelsubgroep { get; set; } = null!;
     public DbSet<BeeldmateriaalModel> Beeldmateriaal { get; set; } = null!;
     public DbSet<BetalingsvormModel> Betalingsvorm { get; set; } = null!;

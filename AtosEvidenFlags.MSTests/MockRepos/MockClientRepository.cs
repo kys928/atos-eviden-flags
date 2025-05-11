@@ -1,6 +1,7 @@
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
-public class MockClientRepository : IClientRepository
+public class MockClientRepository : IKlantenRepo
 {
     private readonly List<KlantModel> _clients = new List<KlantModel>
     {
@@ -103,39 +104,8 @@ public class MockClientRepository : IClientRepository
         return Task.FromResult(client);
     }
 
-    public Task GetClientFlagMastOffersAsync(int clientId)
+    public Task UpdateClientAsync(KlantModel client)
     {
-        // Simulate retrieval logic
-        return Task.CompletedTask;
-    }
-
-    public Task GetClientPrintedFlagOffersAsync(int clientId)
-    {
-        // Simulate retrieval logic
-        return Task.CompletedTask;
-    }
-
-    public Task GetClientFlagMastOrdersAsync(int clientId)
-    {
-        // Simulate retrieval logic
-        return Task.CompletedTask;
-    }
-
-    public Task GetClientPrintedFlagOrdersAsync(int clientId)
-    {
-        // Simulate retrieval logic
-        return Task.CompletedTask;
-    }
-
-    public Task GetRentContract(int clientId)
-    {
-        // Simulate retrieval logic
-        return Task.CompletedTask;
-    }
-
-    public Task GetClientInvoicesAsync(int clientId)
-    {
-        // Simulate retrieval logic
         return Task.CompletedTask;
     }
 
