@@ -1,5 +1,9 @@
 using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
+using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 
@@ -7,12 +11,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Inject Services
 builder.Services.AddScoped<IKlantenService, KlantenService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRepo, OrderBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+
+
+
 
 // Register ApplicationDbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
