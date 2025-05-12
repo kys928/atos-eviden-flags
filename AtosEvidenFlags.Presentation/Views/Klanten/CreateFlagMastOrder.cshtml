@@ -42,7 +42,7 @@
             </table>
         <div class="button-container">
             <button onclick="openModal()">Nieuwe order</button>
-            <button>Prijsopgave...</button>
+            <<button onclick="openSecondModal()">Prijsopgave...</button>
         </div>
          </section>
       </div>
@@ -51,7 +51,7 @@
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe prijsopgave</h2>
+        <h2>Nieuwe order</h2>
         <form>
             <label>Email adres:</label>
             <input type="email" class="form-control" />
@@ -123,6 +123,27 @@
     </div>
 </div>
 
+<div id="secondModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeSecondModal()">&times;</span>
+        <h2>Prijsopgave order accessoires</h2>
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Prijsopgave</th>
+                    <th>Datum prijsopgave</th>
+                    <th>Netto</th>
+                    <th>Btw</th>
+                    <th>Bruto</th>
+                    <th>Levertijd</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <script>
     function openModal() {
        document.getElementById('offerModal').style.display = 'flex';
@@ -130,5 +151,13 @@
 
     function closeModal() {
        document.getElementById('offerModal').style.display = 'none';
+    }
+
+    function openSecondModal() {
+        document.getElementById('secondModal').style.display = 'flex';
+    }
+
+    function closeSecondModal() {
+        document.getElementById('secondModal').style.display = 'none';
     }
 </script>

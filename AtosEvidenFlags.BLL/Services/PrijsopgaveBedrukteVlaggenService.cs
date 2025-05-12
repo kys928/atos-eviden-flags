@@ -17,9 +17,9 @@ namespace AtosEvidenFlags.BLL.Services
                return _prijsopgaveBedrukteVlaggenRepo.CreateNewOffer(offerModel);
          }
    
-         public Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers(PrijsopgaveBedrukteVlaggenModel offerModel)
+         public Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers()
          {
-               return _prijsopgaveBedrukteVlaggenRepo.GetAllOffers(offerModel);
+               return _prijsopgaveBedrukteVlaggenRepo.GetAllOffers();
          }
    
          public Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId)

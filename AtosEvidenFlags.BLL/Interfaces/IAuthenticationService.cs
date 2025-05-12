@@ -4,6 +4,6 @@ namespace AtosEvidenFlags.BLL.Interfaces
 {
 	public interface IAuthenticationService
 	{
-		Task<WerknemersDTO> AuthenticateAsync(int werknemerId, string password);
+		Task<WerknemersDTO> AuthenticateAsync(string employeeEmail, string password);
 	}
 }

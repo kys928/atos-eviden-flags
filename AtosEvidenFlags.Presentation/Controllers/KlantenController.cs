@@ -1,14 +1,16 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.Presentation.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
+[Authorize]
 public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
-
     private readonly IKlantenService _clientService;
 
     public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService)
@@ -17,12 +19,15 @@ public class KlantenController : Controller
         _clientService = clientService;
     }
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult Klanten()
+    public async Task<IActionResult> Klanten()
     {
-        return View();
+        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync() };
+        return View(model);
     }
 
+    [AllowAnonymous]
     [HttpPost]
     public IActionResult Klanten(KlantenViewModel model)
     {
@@ -34,60 +39,94 @@ public class KlantenController : Controller
         return View("Klanten", model);
     }
 
+    [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> SearchClient(string clientName, string currentAction)
     {
         if (string.IsNullOrWhiteSpace(clientName))
         {
+            HttpContext.Session.SetString("ClientId", "");
             return RedirectToAction(currentAction);
         }
-        KlantDTO client = await _clientService.GetClientAsync(clientName);
 
-        KlantenViewModel model = new KlantenViewModel { Client = client };
+        try
+        {
+            KlantDTO client = await _clientService.GetClientAsync(clientName);
+            // Store client ID in session if client is found
+            HttpContext.Session.SetString("ClientId", client.KlantId.ToString());
+        }
+        catch (ArgumentException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
 
-        return RedirectToAction(currentAction, model);
+        return RedirectToAction(currentAction);
     }
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreateFlagMastOffer()
+    public async Task<IActionResult> CreateFlagMastOffer()
     {
-        return View();
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId;
+        }
+
+        List<PrijsopgaveVlaggenEnMastenDTO> offers =
+            await _clientService.GetClientFlagMastOffersAsync(clientId);
+
+        KlantenViewModel model = new KlantenViewModel { FlagMastOffers = offers };
+
+        return View(model);
     }
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreatePrintedFlagOffer()
-    {
-        return View();
-    }
+    public IActionResult CreatePrintedFlagOffer() => View();
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreateFlagMastOrder()
-    {
-        return View();
-    }
+    public IActionResult CreateFlagMastOrder() => View();
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreatePrintedFlagOrder()
-    {
-        return View();
-    }
+    public IActionResult CreatePrintedFlagOrder() => View();
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult RentingContract()
-    {
-        return View();
-    }
+    public IActionResult RentingContract() => View();
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreateInvoice()
-    {
-        return View();
-    }
+    public IActionResult CreateInvoice() => View();
 
+    [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreateReminder()
+    public IActionResult CreateReminder() => View();
+
+    private async Task<KlantDTO?> GetClientFromSessionAsync()
     {
-        return View();
+        string? clientIdStr = HttpContext.Session.GetString("ClientId");
+
+        if (int.TryParse(clientIdStr, out int clientId))
+        {
+            return await _clientService.GetClientAsync(clientId);
+        }
+
+        return null;
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -98,3 +137,4 @@ public class KlantenController : Controller
         );
     }
 }
+

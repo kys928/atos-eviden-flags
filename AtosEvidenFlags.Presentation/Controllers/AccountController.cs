@@ -1,34 +1,56 @@
-using System.Diagnostics;
-using AtosEvidenFlags.Presentation.Models;
+using AtosEvidenFlags.BLL.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AtosEvidenFlags.Presentation.Controllers;
-
-public class AccountController : Controller
+namespace AtosEvidenFlags.Presentation.Controllers
 {
-    private readonly ILogger<AccountController> _logger;
-
-    public AccountController(ILogger<AccountController> logger)
+    public class AccountController : Controller
     {
-        _logger = logger;
-    }
+        private readonly ILogger<AccountController> _logger;
+        private readonly IAuthenticationService _authenticationService;
 
-    public IActionResult Login()
-    {
-        return View();
-    }
+        public AccountController(
+            ILogger<AccountController> logger,
+            IAuthenticationService authenticationService
+        )
+        {
+            _logger = logger;
+            _authenticationService = authenticationService;
+        }
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(
-            new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier }
-        );
-    }
+        [HttpPost]
+        public async Task<IActionResult> Login(string employeeUsername, string password)
+        {
+            if (string.IsNullOrWhiteSpace(employeeUsername) || string.IsNullOrWhiteSpace(password))
+            {
+                ViewBag.ErrorMessage = "Username and password cannot be empty.";
+                return View();
+            }
 
+            try
+            {
+                var user = await _authenticationService.AuthenticateAsync(
+                    employeeUsername,
+                    password
+                );
+
+                HttpContext.Session.SetString("UserId", user.WerknemerId.ToString());
+                HttpContext.Session.SetString("UserName", user.Werknemer);
+                HttpContext.Session.SetString("IsAdmin", user.Admin.ToString());
+
+                return RedirectToAction("Klanten", "Klanten");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Login failed.");
+                ViewBag.ErrorMessage = "Invalid username or password.";
+                return View();
+            }
+        }
+    }
 }

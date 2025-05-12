@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Interfaces;
-using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
 public class KlantenService : IKlantenService
@@ -44,6 +43,7 @@ public class KlantenService : IKlantenService
         var client = await _clientRepository.GetClientAsync(clientId);
         if (client == null)
         {
+            Console.WriteLine("IMSUHBDCIBHVU");
             throw new ArgumentException($"Client with ID {clientId} not found.");
         }
 
@@ -77,7 +77,7 @@ public class KlantenService : IKlantenService
     {
         if (string.IsNullOrWhiteSpace(clientName))
         {
-            throw new ArgumentException("Client name must not be empty.");
+            throw new InvalidOperationException("Client name must not be empty.");
         }
 
         var client = await _clientRepository.GetClientAsync(clientName);
@@ -110,6 +110,22 @@ public class KlantenService : IKlantenService
             FactuurEmail = client.FactuurEmail,
             Geblokkeerd = client.Geblokkeerd,
         };
+    }
+
+    public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetClientFlagMastOffersAsync(
+        int clientId
+    )
+    {
+        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+
+        if (client == null || client.PrijsopgaveVlaggenEnMasten == null)
+        {
+            return new List<PrijsopgaveVlaggenEnMastenDTO>();
+        }
+
+        return client
+            .PrijsopgaveVlaggenEnMasten.Select(offer => new PrijsopgaveVlaggenEnMastenDTO(offer))
+            .ToList();
     }
 
     private bool ValidateFields(object client)
