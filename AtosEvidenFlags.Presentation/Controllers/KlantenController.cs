@@ -32,10 +32,10 @@ public class KlantenController : Controller
     {
         if (!ModelState.IsValid)
         {
-            return View("Klanten", model);
+            return View();
         }
 
-        return View("Klanten", model);
+        return View(model);
     }
 
     [AllowAnonymous]
@@ -84,8 +84,9 @@ public class KlantenController : Controller
             clientId = client.KlantId;
         }
 
-        List<PrijsopgaveVlaggenEnMastenDTO> offers =
-            await _clientService.GetClientFlagMastOffersAsync(clientId);
+        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _clientService.GetFlagMastOffersAsync(
+            clientId
+        );
 
         KlantenViewModel model = new KlantenViewModel { FlagMastOffers = offers };
 
@@ -94,19 +95,80 @@ public class KlantenController : Controller
 
     [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreatePrintedFlagOffer() => View();
+    public async Task<IActionResult> CreatePrintedFlagOffer()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId;
+        }
+
+        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
+            clientId
+        );
+
+        KlantenViewModel model = new KlantenViewModel { PrintedOffers = offers };
+
+        return View(model);
+    }
 
     [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreateFlagMastOrder() => View();
+    public async Task<IActionResult> CreateFlagMastOrder()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId;
+        }
+
+        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagMastOrdersAsync(
+            clientId
+        );
+
+        KlantenViewModel model = new KlantenViewModel { FlagMastOrders = orders };
+
+        return View(model);
+    }
 
     [AllowAnonymous]
     [HttpGet]
-    public IActionResult CreatePrintedFlagOrder() => View();
+    public async Task<IActionResult> CreatePrintedFlagOrder()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId;
+        }
+
+        List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
+
+        KlantenViewModel model = new KlantenViewModel { PrintedOrders = orders };
+
+        return View(model);
+    }
 
     [AllowAnonymous]
     [HttpGet]
-    public IActionResult RentingContract() => View();
+    public async Task<IActionResult> RentingContract() => View();
 
     [AllowAnonymous]
     [HttpGet]
@@ -136,4 +198,3 @@ public class KlantenController : Controller
         );
     }
 }
-

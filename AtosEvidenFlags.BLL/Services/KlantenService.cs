@@ -112,9 +112,7 @@ public class KlantenService : IKlantenService
         };
     }
 
-    public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetClientFlagMastOffersAsync(
-        int clientId
-    )
+    public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagMastOffersAsync(int clientId)
     {
         KlantModel client = await _clientRepository.GetClientAsync(clientId);
 
@@ -125,6 +123,48 @@ public class KlantenService : IKlantenService
 
         return client
             .PrijsopgaveVlaggenEnMasten.Select(offer => new PrijsopgaveVlaggenEnMastenDTO(offer))
+            .ToList();
+    }
+
+    public async Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetPrintedOffersAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+
+        if (client == null || client.PrijsopgaveBedrukteVlaggen == null)
+        {
+            return new List<PrijsopgaveBedrukteVlaggenDTO>();
+        }
+
+        return client
+            .PrijsopgaveBedrukteVlaggen.Select(offer => new PrijsopgaveBedrukteVlaggenDTO(offer))
+            .ToList();
+    }
+
+    public async Task<List<OrderVlaggenEnMastenDTO>> GetFlagMastOrdersAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+
+        if (client == null || client.OrderVlaggenEnMasten == null)
+        {
+            return new List<OrderVlaggenEnMastenDTO>();
+        }
+
+        return client
+            .OrderVlaggenEnMasten.Select(order => new OrderVlaggenEnMastenDTO(order))
+            .ToList();
+    }
+
+    public async Task<List<OrderBedrukteVlaggenDTO>> GetPrintedOrdersAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+
+        if (client == null || client.OrderBedrukteVlaggen == null)
+        {
+            return new List<OrderBedrukteVlaggenDTO>();
+        }
+
+        return client
+            .OrderBedrukteVlaggen.Select(order => new OrderBedrukteVlaggenDTO(order))
             .ToList();
     }
 

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -40,9 +40,11 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public double BTW { get; private set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Geprint { get; private set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool DigitaalGeprint { get; private set; }
 
@@ -73,6 +75,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public string FactuurText { get; private set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Betaald { get; private set; }
 
@@ -91,7 +94,11 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public string BTWnummer { get; private set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Verstuurd { get; private set; }
+        public KlantModel Klant { get; set; }
+
+        public ICollection<FactuurRegelsModel> Factuurregels { get; set; }
     }
 }

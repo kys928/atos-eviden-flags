@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -18,7 +13,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public int Sorteervolgorde { get; private set; }
 
         public FactuurRegelsDTO() { }
-        public FactuurRegelsDTO(FactuurRegelsModel x) {
+
+        public FactuurRegelsDTO(FactuurRegelsModel x)
+        {
             FactuurregelId = x.FactuurregelId;
             FactuurId = x.FactuurId;
             Artikelnummer = x.Artikelnummer;

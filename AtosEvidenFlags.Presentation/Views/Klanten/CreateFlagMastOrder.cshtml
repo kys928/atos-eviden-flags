@@ -1,18 +1,24 @@
+@model KlantenViewModel
+
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Create Order";
+   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
 }
 
       <div id="page-container">
          <section id="table-section">
             <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
+   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+      <input
+         type="text"
+         id="search-client"
+         name="clientName"
+         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
+      />
+      <button type="submit" style="display:none;">Submit</button>
+   </form>
             </section>
             <table id="client-table">
                <thead>
@@ -28,21 +34,26 @@
                   </tr>
                </thead>
                <tbody>
-                  <tr>
-                     <td>2/13/2025</td>
-                     <td>3/15/2025</td>
-                     <td>Ja</td>
-                     <td>Nee</td>
-                     <td>€ 61.71</td>
-                     <td>Duikvlag 2025</td>
-                     <td>Hans</td>
-                     <td>Hans.vanDrunen@outlook.com</td>
-                  </tr>
+               @foreach (var order in Model.FlagMastOrders)
+               {
+               <tr>
+                  <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>
+                  <td>@order.Afleverdatum</td>
+                  <td>@order.Geprint</td>
+                  <td>@order.Gefactureerd</td>
+                  <td></td>
+                  <td></td>
+                  <!-- <td>€@order.</td> -->
+                  <!-- <td>@order.</td> -->
+                  <td>@order.Contactpersoon</td>
+                  <td>@order.EmailAdres</td>
+               </tr>
+               }
                </tbody>
             </table>
         <div class="button-container">
             <button onclick="openModal()">Nieuwe order</button>
-            <<button onclick="openSecondModal()">Prijsopgave...</button>
+            <button onclick="openSecondModal()">Prijsopgave...</button>
         </div>
          </section>
       </div>

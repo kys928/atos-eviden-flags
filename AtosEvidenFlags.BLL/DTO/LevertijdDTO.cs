@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -13,7 +8,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public string Levertijd { get; set; }
 
         public LevertijdDTO() { }
-        public LevertijdDTO(LevertijdModel x) {
+
+        public LevertijdDTO(LevertijdModel x)
+        {
             LevertijdId = x.LevertijdId;
             Levertijd = x.Levertijd;
         }

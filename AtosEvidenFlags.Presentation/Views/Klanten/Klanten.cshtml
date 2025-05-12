@@ -81,6 +81,7 @@
                type="text"
                id="telefoonnummer"
                name="telefoonnummer"
+               value="@(Model?.Client?.Telefoon ?? string.Empty)"
             />
 
             <label for="mobiel">Mobiel:</label>
@@ -97,6 +98,7 @@
                type="email"
                id="email"
                name="email"
+               value="@(Model?.Client?.EmailAdres ?? string.Empty)"
             />
          </td>
 
