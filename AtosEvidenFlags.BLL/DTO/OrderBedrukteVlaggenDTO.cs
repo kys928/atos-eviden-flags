@@ -1,10 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -42,7 +36,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public string Contactpersoon { get; private set; }
 
         public OrderBedrukteVlaggenDTO() { }
-        public OrderBedrukteVlaggenDTO(OrderBedrukteVlaggenModel x) {
+
+        public OrderBedrukteVlaggenDTO(OrderBedrukteVlaggenModel x)
+        {
             OrderId = x.OrderId;
             Ordernummer = x.Ordernummer;
             Orderdatum = x.Orderdatum;

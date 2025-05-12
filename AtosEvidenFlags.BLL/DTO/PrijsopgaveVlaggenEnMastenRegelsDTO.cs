@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -19,7 +14,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public int Sorteervolgorde { get; set; }
 
         public PrijsopgaveVlaggenEnMastenRegelsDTO() { }
-        public PrijsopgaveVlaggenEnMastenRegelsDTO(PrijsopgaveVlaggenEnMastenRegelsModel x) {
+
+        public PrijsopgaveVlaggenEnMastenRegelsDTO(PrijsopgaveVlaggenEnMastenRegelsModel x)
+        {
             PrijsopgaveRegelId = x.PrijsopgaveRegelId;
             PrijsopgaveId = x.PrijsopgaveId;
             Hoeveelheid = x.Hoeveelheid;

@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -36,7 +31,8 @@ namespace AtosEvidenFlags.BLL.DTO
 
         public FactuurDTO() { }
 
-        public FactuurDTO(FactuurModel x) {
+        public FactuurDTO(FactuurModel x)
+        {
             FactuurId = x.FactuurId;
             Factuurnummer = x.Factuurnummer;
             Order = x.Order;

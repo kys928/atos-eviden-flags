@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -18,7 +13,8 @@ namespace AtosEvidenFlags.BLL.DTO
 
         public DruktypeDTO() { }
 
-        public DruktypeDTO(DruktypeModel x) {
+        public DruktypeDTO(DruktypeModel x)
+        {
             TypeId = x.TypeId;
             Type = x.Type;
             TypeCode = x.TypeCode;

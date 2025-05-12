@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -43,6 +43,7 @@ namespace AtosEvidenFlags.DAL.Models
 
         public string Notities { get; private set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Geprint { get; private set; }
 
@@ -88,5 +89,10 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string ContactPersoon { get; private set; }
+
+        public KlantModel Klant { get; set; }
+        public WerknemersModel Werknemer { get; set; }
+
+        public ICollection<HuurcontractRegelsModel> Huurcontractregels { get; set; }
     }
 }

@@ -25,5 +25,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [ForeignKey("LeverancierModel")]
         public required int LeverancierId { get; set; }
+
+        public LeverancierModel Leverancier { get; set; }
     }
 }
