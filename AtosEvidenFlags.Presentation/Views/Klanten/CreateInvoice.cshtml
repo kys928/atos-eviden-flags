@@ -42,9 +42,192 @@
             </table>
          </section>
          <section class="button-container">
-            <button>Nieuwe factuur...</button>
-            <button>Factuur bedrukte vlag</button>
-            <button>Factuur vlaggen en masten</button>
-            <button>Factuur huurcontract</button>
+            <button onclick="openModal()">Nieuwe factuur...</button>
+            <button onclick="openModal()">Factuur bedrukte vlag</button>
+            <button onclick="openModal()">Factuur vlaggen en masten</button>
+            <button onclick="openModal()">Factuur huurcontract</button>
          </section>
       </div>
+
+      <div id="createFactuurModal" class="modal bottombutton" style="display:none;">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Factuur voor Duikvereniging Ad Fundum! uit Drunen</h2>
+            <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Factuur ID</label>
+            <input type="number" class="form-control" />
+            <label>Referentie</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Factuurnummer</label>
+            <input type="number" class="form-control" />
+            <label>Betaling</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Factuurdatum</label>
+            <input type="date" class="form-control" />
+            <label>Vervaldatum</label>
+            <input type="date" class="form-control" />
+            <label>Factuur Text</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <button type="button">Wijzig klant...</button>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Aantal</th>
+                        <th>Artikelnumer</th>
+                        <th>Omschrijving</th>
+                        <th>Prijs</th>
+                        <th>S</th>
+                        <th>Totaal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <label>Factuur aan</label>
+            <input type="text" class="form-control" />
+            <label>Adres</label>
+            <input type="text" class="form-control" />
+            <label>Postcode / woonplaats</label>
+            <input type="text" class="form-control" />
+            <input type="text" class="form-control" />
+            <label>T.a.v.</label>
+            <input type="number" class="form-control" />
+            <label>BTW</label>
+            <input type="number" class="form-control" />
+            <input type="number" class="form-control" />
+            <label>Netto totaal</label>
+            <input type="number" class="form-control" />
+            <label>BTW bedrag</label>
+            <input type="number" class="form-control" />
+            <label>Totaal</label>
+            <input type="number" class="form-control" />
+            <button type="button">Factuur afdrukken</button>
+            <button type="button">Order Vlag en Mast</button>
+            <button type="button">Digitaal versturen</button>
+            <button type="button">Order bedrukte vlag</button>
+            <label>Betaald</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <label>Geprint</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <label>Digitaal geprint</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <button type="button">Factuurr Verstuurd</button>
+            </form>
+          </div>
+      </div>
+
+<div id="bedrukteModal" class="modal bottombutton" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Herhaal Order</h2>
+            <form>
+                <table class="table mt-3">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Ordernummer</th>
+                            <th>Orderdatum</th>
+                            <th>Produktiedatum</th>
+                            <th>Naam van de vlag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </form>
+        </div>  
+</div>
+
+<div id="vlagenModal" class="modal bottombutton" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Herhaal Order</h2>
+        <form>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Referentie</th>
+                        <th>Ordernummer</th>
+                        <th>Orderdatum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+
+<div id="huurcontractenModal" class="modal bottombutton" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Herhaal Order</h2>
+        <form>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Huurcontract</th>
+                        <th>Datum contract</th>
+                        <th>Gehuurd vanaf</th>
+                        <th>Gehuurd tot</th>
+                        <th>Bijzonderheden</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('createFactuurModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('createFactuurModal').style.display = 'none';
+    }
+    function openModal() {
+       document.getElementById('bedrukteModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('bedrukteModal').style.display = 'none';
+    }
+    function openModal() {
+       document.getElementById('vlagenModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('vlagenModal').style.display = 'none';
+    }
+    function openModal() {
+       document.getElementById('huurcontractenModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('huurcontractenModal').style.display = 'none';
+    }
+</script>
