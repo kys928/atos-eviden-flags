@@ -17,6 +17,7 @@ namespace AtosEvidenFlags.BLL.DTO
         public string EmailAdres { get; set; }
         public string Contactpersoon { get; set; }
         public string Template { get; set; }
+        public string Referentie { get; set; } //Reference
 
         public PrijsopgaveVlaggenEnMastenDTO() { }
 

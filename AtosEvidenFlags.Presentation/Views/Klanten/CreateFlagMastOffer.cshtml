@@ -1,4 +1,4 @@
-@model KlantenViewModel
+@model OfferteVlagMastViewModel
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -29,14 +29,23 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var offer in Model.FlagMastOffers)
+                 @if (Model.AllOffers != null && Model.AllOffers.Any())
+                {
+                    foreach (var offer in Model.AllOffers)
+                    {
+                        <tr>
+                            <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
+                            <td>@offer.OfferteInfo</td>
+                            <td>@offer.Contactpersoon</td>
+                            <td>@offer.EmailAdres</td>
+                            <td>@offer.WerknemerId</td>
+                        </tr>
+                    }
+                }
+                else
                 {
                     <tr>
-                        <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
-                        <td>@offer.OfferteInfo</td>
-                        <td>@offer.Contactpersoon</td>
-                        <td>@offer.EmailAdres</td>
-                        <td>@offer.WerknemerId</td>
+                        <td colspan="5">No offers available.</td>
                     </tr>
                 }
             </tbody>
@@ -53,34 +62,43 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe prijsopgave</h2>
-        <form>
+        <form asp-action="NewFlagMastOffer" asp-controller="Klanten" method="post">
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input type="email" class="form-control" />
+                    <input asp-for="NewOffer.EmailAdres" type="email" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input type="text" class="form-control" />
+                    <input asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Prijsopgave</label>
-                    <input type="text" class="form-control" />
+                    <input asp-for="NewOffer.PrijsopgaveId" type="text" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Datum</label>
-                    <input type="date" class="form-control" />
+                    <input asp-for="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Afgehandeld door</label>
-                    <select class="form-select"></select>
+                    <select asp-for="NewOffer.WerknemerId" class="form-select"></select>
+                    <option value="">Selecteer...</option>
+                    @foreach (var employee in Model.AllOffers)
+                    {
+                        <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
+                    }
                 </div>
                 <div class="form-pair">
                     <label>Levertijd</label>
-                    <select class="form-select"></select>
+                    <select asp-for="NewOffer.Levertijd" class="form-select"></select>
+                    @foreach (var deliveryTime in Model.AllOffers)
+                    {
+                        <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
+                    }
                 </div>
             </div>
 
@@ -91,7 +109,7 @@
                 </div>
                 <div class="form-pair notes-row">
                     <label>Notities:</label>
-                    <textarea rows="2" class="form-control"></textarea>
+                    <textarea asp-for="NewOffer.Notities" rows="2" class="form-control"></textarea>
                     <button type="submit">Opslaan</button>
                 </div>
             </div>
@@ -125,7 +143,7 @@
                 </div>
                 <div class="form-pair">
                     <label>B.T.W.%</label>
-                    <input type="number" class="form-control" />
+                    <input asp-for="NewOffer.BTW" type="number" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>B.T.W. bedrag</label>
@@ -153,7 +171,7 @@
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Geprint</label>
-                    <select class="form-select">
+                    <select asp-for="NewOffer.Geprint" class="form-select">
                         <option value="Nee">Nee</option>
                         <option value="Ja">Ja</option>
                     </select>

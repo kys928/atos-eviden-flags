@@ -20,11 +20,9 @@ namespace AtosEvidenFlags.DAL.Repositories
                await _context.SaveChangesAsync();
                return offerModel;
          }
-         public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers(PrijsopgaveVlaggenEnMastenModel offerModel)
+         public async Task<List<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers()
          {
-               return await _context.PrijsopgaveVlaggenEnMastenModel
-                   .Where(o => o.KlantId == offerModel.KlantId)
-                   .ToListAsync();
+               return await _context.PrijsopgaveVlaggenEnMastenModel.ToListAsync();
          }
 
          public async Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId)
