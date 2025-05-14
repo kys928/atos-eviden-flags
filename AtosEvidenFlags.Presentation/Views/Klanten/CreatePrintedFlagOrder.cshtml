@@ -3,7 +3,7 @@
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Create Order";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+   var currentAction = ViewContext.RouteData. Values["action"]?.ToString();
 }
 
       <div id="page-container">
@@ -55,15 +55,15 @@
          </section>
 
          <div class="button-container">
-            <button onclick="openModal()">Nieuwe order</button>
-            <button onclick="openModal()">Herhaal order</button>
-            <button onclick="openModal()">Prijsopgave...</button>
+            <button onclick="openFirstModal()">Nieuwe order</button>
+            <button onclick="openSecondModal()">Herhaal order</button>
+            <button onclick="openThirdModal()">Prijsopgave...</button>
          </div>
       </div>
 
   <div id="createOfferModal" class="modal bottombutton" style="display:none;">
       <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeFirstModal()">&times;</span>
         <h2>Nieuwe order</h2>
         <form>
             <label>Email adres:</label>
@@ -187,9 +187,9 @@
       </div>
   </div> 
 
-  <div id="herhaalModel" class="modal bottombutton" style="display: none;">
+  <div id="secondModal" class="modal bottombutton" style="display: none;">
       <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeSecondModal()">&times;</span>
         <h2>Herhaal Order</h2>
         <form>
             <table class="table mt-3">
@@ -209,9 +209,9 @@
       </div>
   </div>
 
-<div id="prijsopgaveModel" class="modal bottombutton" style="display: none;">
+<div id="thirdModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeThirdModal()">&times;</span>
         <h2>Prijsopgave order bedrukte vlaggen</h2>
         <form>
             <table class="table mt-3">
@@ -235,27 +235,27 @@
   
 
 <script>
-    function openModal() {
+    function openFirstModal() {
        document.getElementById('createOfferModal').style.display = 'flex';
     }
 
-    function closeModal() {
+    function closeFirstModal() {
        document.getElementById('createOfferModal').style.display = 'none';
     }
 
-    function openModal() {
-       document.getElementById('herhaalModel').style.display = 'flex';
+    function openSecondModal() {
+       document.getElementById('secondModal').style.display = 'flex';
     }
 
-    function closeModal() {
-       document.getElementById('herhaalModel').style.display = 'none';
+    function closeSecondModal() {
+       document.getElementById('secondModal').style.display = 'none';
     }
 
-     function openModal() {
-       document.getElementById('prijsopgaveModel').style.display = 'flex';
+     function openThirdModal() {
+       document.getElementById('thirdModal').style.display = 'flex';
     }
 
-    function closeModal() {
-       document.getElementById('prijsopgaveModel').style.display = 'none';
+    function closeThirdModal() {
+       document.getElementById('thirdModal').style.display = 'none';
     }
 </script>

@@ -32,16 +32,16 @@
             </table>
          </section>
          <section class="button-container">
-            <button onclick="openModal()">Nieuwe factuur...</button>
-            <button onclick="openModal()">Factuur bedrukte vlag</button>
-            <button onclick="openModal()">Factuur vlaggen en masten</button>
-            <button onclick="openModal()">Factuur huurcontract</button>
+            <button onclick="openFirstModal()">Nieuwe factuur...</button>
+            <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
+            <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
+            <button onclick="openFourthModal()">Factuur huurcontract</button>
          </section>
       </div>
 
-      <div id="createFactuurModal" class="modal bottombutton" style="display:none;">
+      <div id="FirstModal" class="modal bottombutton" style="display:none;">
           <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
+            <span class="close" onclick="closeFirstModal()">&times;</span>
             <h2>Factuur voor Duikvereniging Ad Fundum! uit Drunen</h2>
             <form>
             <label>Email adres:</label>
@@ -126,9 +126,9 @@
           </div>
       </div>
 
-<div id="bedrukteModal" class="modal bottombutton" style="display:none;">
+<div id="SecondModal" class="modal bottombutton" style="display:none;">
         <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
+            <span class="close" onclick="closeSecondModal()">&times;</span>
             <h2>Herhaal Order</h2>
             <form>
                 <table class="table mt-3">
@@ -148,9 +148,9 @@
         </div>  
 </div>
 
-<div id="vlagenModal" class="modal bottombutton" style="display:none;">
+<div id="ThirdModal" class="modal bottombutton" style="display:none;">
     <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeThirdModal()">&times;</span>
         <h2>Herhaal Order</h2>
         <form>
             <table class="table mt-3">
@@ -169,9 +169,9 @@
     </div>
 </div>
 
-<div id="huurcontractenModal" class="modal bottombutton" style="display:none;">
+<div id="FourthModal" class="modal bottombutton" style="display:none;">
     <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeFourthModal()">&times;</span>
         <h2>Herhaal Order</h2>
         <form>
             <table class="table mt-3">
@@ -192,32 +192,31 @@
 </div>
 
 <script>
-    function openModal() {
-       document.getElementById('createFactuurModal').style.display = 'flex';
+    function openFirstModal() {
+       document.getElementById('FirstModal').style.display = 'flex';
     }
 
-    function closeModal() {
-       document.getElementById('createFactuurModal').style.display = 'none';
+    function closeFirstModal() {
+       document.getElementById('FirstModal').style.display = 'none';
     }
-    function openModal() {
-       document.getElementById('bedrukteModal').style.display = 'flex';
-    }
-
-    function closeModal() {
-       document.getElementById('bedrukteModal').style.display = 'none';
-    }
-    function openModal() {
-       document.getElementById('vlagenModal').style.display = 'flex';
+    function openSecondModal() {
+       document.getElementById('SecondModal').style.display = 'flex';
     }
 
-    function closeModal() {
-       document.getElementById('vlagenModal').style.display = 'none';
+    function closeSecondModal() {
+       document.getElementById('SecondModal').style.display = 'none';
     }
-    function openModal() {
-       document.getElementById('huurcontractenModal').style.display = 'flex';
+    function openThirdModal() {
+       document.getElementById('ThirdModal').style.display = 'flex';
     }
 
-    function closeModal() {
-       document.getElementById('huurcontractenModal').style.display = 'none';
+    function closeThirdModal() {
+       document.getElementById('ThirdModal').style.display = 'none';
+    }
+    function openFourthModal() {
+       document.getElementById('FourthModal').style.display = 'flex';
+    }
+    function closeFourthModal() {
+       document.getElementById('FourthModal').style.display = 'none';
     }
 </script>

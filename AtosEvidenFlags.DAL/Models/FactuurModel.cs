@@ -96,7 +96,7 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool Verstuurd { get; private set; }
+        public bool Verstuurd { get; set; }
         public KlantModel Klant { get; set; }
 
         public ICollection<FactuurRegelsModel> Factuurregels { get; set; }
