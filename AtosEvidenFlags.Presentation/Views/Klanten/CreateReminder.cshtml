@@ -36,30 +36,83 @@
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe herrinering</h2>
         <form>
-            <label>Herinnering</label>
-            <input type="text" class="form-control" />
-            <button type="button">Wijzig klant...</button>
-            <label>Datum</label>
-            <input type="date" class="form-control" />
-            <label>Onderwerp</label>
-            <select class="form-select"></select>
-            <label>Naam</label>
-            <input type="text" class="form-control" />
-            <label>Adres</label>
-            <input type="text" class="form-control" />
-            <label>Postcode</label>
-            <input type="text" class="form-control" />
-            <label>Woonplaats:</label>
-            <input type="text" class="form-control" />
-            <label>Email adres:</label>
-            <input type="email" class="form-control" />
-            <label>Ter attentie van</label>
-            <input type="text" class="form-control" />
-            <label>Afgehandeld</label>
-            <select class="form-select"></select>
-            <label>Notities:</label>
-            <textarea rows="10" class="form-control"></textarea>
-            <table class="table mt-3">
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Herinnering</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label> </label>
+                    <button type="button">Wijzig klant...</button>
+
+                </div>
+                <div class="form-pair">
+                    <label>Datum</label>
+                    <input type="date" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Onderwerp</label>
+                    <select class="form-select"></select>
+
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Naam</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Adres</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Postcode</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Woonplaats:</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Email adres:</label>
+                    <input type="email" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Ter attentie van</label>
+                    <input type="text" class="form-control" />
+
+                </div>
+                <div class="form-pair">
+                    <label>Afgehandeld</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair">
+
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair notes-row">
+                    <label>Notities:</label>
+                    <textarea rows="2" class="form-control"></textarea>
+                </div>
+                <div class="form-pair">
+                    <button type="submit">Opslaan</button>
+                </div>
+            </div>
+
+            <table class="table mt-3 full-width">
                 <thead>
                     <tr>
                         <th>Factuur</th>
@@ -73,10 +126,21 @@
                 <tbody>
                 </tbody>
             </table>
-            <label>Totaal van deze herinnering</label>
-            <input type="text" class="form-control" />
-            <button type="button">Herinnering afdrukken...</button>
-            <button type="button">Herinnering mailen</button>
+
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Totaal van deze herinnering</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button">Herinnering afdrukken...</button>
+                <button type="button">Herinnering mailen</button>
+            </div>
         </form>
     </div>
 </div>
