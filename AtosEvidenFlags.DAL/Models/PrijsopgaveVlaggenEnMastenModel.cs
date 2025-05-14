@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -27,37 +27,40 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         [MaxLength(50)]
-        public string Levertijd { get; set; }   //Delivery time
+        public string Levertijd { get; set; } //Delivery time
 
         [Required]
         public double BTW { get; set; } //VAT
 
         [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; set; }        //EmployeeId
+        public int WerknemerId { get; set; } //EmployeeId
 
         [Required]
-        public string Notities { get; set; }    //Notes
+        public string Notities { get; set; } //Notes
 
         [Required]
         [MaxLength(50)]
         public string Geprint { get; set; } //Printed
 
         [Required]
-        public string OfferteInfo { get; set; }   //Offer info
+        public string OfferteInfo { get; set; } //Offer info
 
         [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; set; }  //Email address
+        public string EmailAdres { get; set; } //Email address
 
         [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; set; }  //Contact person
+        public string Contactpersoon { get; set; } //Contact person
 
         [Required]
         [MaxLength(50)]
-        public string Template { get; set; }    //Template
+        public string Template { get; set; } //Template
 
-        public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; }   //Offer lines
+        public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; } //Offer lines
+
+        public virtual WerknemersModel Werknemer { get; set; }
+        public virtual KlantModel Klant { get; set; }
     }
 }

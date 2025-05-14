@@ -7,5 +7,9 @@ public interface IKlantenService
     Task DeleteClientAsync(int clientId);
     Task<KlantDTO> GetClientAsync(int clientId);
     Task<KlantDTO> GetClientAsync(string clientName);
-    Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetClientFlagMastOffersAsync(int clientId);
+
+    Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagMastOffersAsync(int clientId);
+    Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetPrintedOffersAsync(int clientId);
+    Task<List<OrderVlaggenEnMastenDTO>> GetFlagMastOrdersAsync(int clientId);
+    Task<List<OrderBedrukteVlaggenDTO>> GetPrintedOrdersAsync(int clientId);
 }

@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -25,7 +20,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public int KassaBonnummer { get; private set; }
 
         public MyCompanyInformationDTO() { }
-        public MyCompanyInformationDTO(MyCompanyInformationModel x) {
+
+        public MyCompanyInformationDTO(MyCompanyInformationModel x)
+        {
             SetupId = x.SetupId;
             SalesTaxRate = x.SalesTaxRate;
             CompanyName = x.CompanyName;

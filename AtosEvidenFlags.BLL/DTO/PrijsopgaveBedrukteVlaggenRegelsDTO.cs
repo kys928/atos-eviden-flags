@@ -1,13 +1,9 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
-    public class PrijsopgaveBedrukteVlaggenRegelsDTO {
+    public class PrijsopgaveBedrukteVlaggenRegelsDTO
+    {
         public int PrijsopgaveRegelId { get; set; }
         public int PrijsopgaveId { get; set; }
         public string Formaat { get; set; }
@@ -18,7 +14,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public decimal Inkoopprijs { get; set; }
 
         public PrijsopgaveBedrukteVlaggenRegelsDTO() { }
-        public PrijsopgaveBedrukteVlaggenRegelsDTO(PrijsopgaveBedrukteVlaggenRegelsModel x) {
+
+        public PrijsopgaveBedrukteVlaggenRegelsDTO(PrijsopgaveBedrukteVlaggenRegelsModel x)
+        {
             PrijsopgaveRegelId = x.PrijsopgaveRegelId;
             PrijsopgaveId = x.PrijsopgaveId;
             Formaat = x.Formaat;

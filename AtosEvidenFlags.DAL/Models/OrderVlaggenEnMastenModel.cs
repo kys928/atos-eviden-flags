@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -82,6 +77,7 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         [MaxLength(50)]
         public string AfleverNaam { get; set; }
+
         [Required]
         [ForeignKey("WerknemersModel")]
         public int WerknemerId { get; set; }
@@ -95,5 +91,8 @@ namespace AtosEvidenFlags.DAL.Models
         public string Contactpersoon { get; set; }
 
         public ICollection<OrderVlaggenEnMastenRegelsModel> OrderVlaggenEnMastenRegelsModel { get; set; }
+        public KlantModel Klant { get; set; }
+        public WerknemersModel Werknemer { get; set; }
+        /* public OrderVlaggenEnMastenModel Order { get; set; } */
     }
 }

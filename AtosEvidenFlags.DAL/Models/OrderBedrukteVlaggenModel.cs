@@ -71,12 +71,15 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(50)]
         public required string Bijzonderheden { get; set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Geprint { get; set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool ProduktieKlaar { get; set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
         public bool Afgeleverd { get; set; }
 
@@ -113,5 +116,9 @@ namespace AtosEvidenFlags.DAL.Models
         public required string Contactpersoon { get; set; }
 
         public required ICollection<OrderBedrukteVlaggenRegelsModel> OrderBedrukteVlaggenRegelsModel { get; set; }
+
+        public KlantModel Klant { get; set; }
+
+        public WerknemersModel Werknemer { get; set; }
     }
 }

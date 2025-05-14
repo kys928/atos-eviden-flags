@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -52,5 +52,7 @@ namespace AtosEvidenFlags.DAL.Models
         public string ExtraLevering { get; private set; }
 
         public decimal ExtraLeveringPrijs { get; private set; }
+
+        public OrderBedrukteVlaggenModel Order { get; set; }
     }
 }

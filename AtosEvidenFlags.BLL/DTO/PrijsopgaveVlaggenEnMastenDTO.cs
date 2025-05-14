@@ -1,9 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
@@ -24,7 +19,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public string Template { get; set; }
 
         public PrijsopgaveVlaggenEnMastenDTO() { }
-        public PrijsopgaveVlaggenEnMastenDTO(PrijsopgaveVlaggenEnMastenModel x) {
+
+        public PrijsopgaveVlaggenEnMastenDTO(PrijsopgaveVlaggenEnMastenModel x)
+        {
             PrijsopgaveId = x.PrijsopgaveId;
             Bijzonderheden = x.Bijzonderheden;
             DatumPrijsopgave = x.DatumPrijsopgave;
