@@ -1,9 +1,11 @@
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IKlantenService, KlantenService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
+builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -18,6 +21,7 @@ builder.Services.AddScoped<IOrderBedrukteVlaggenRepo, OrderBedrukteVlaggenRepo>(
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
 
 // Register ApplicationDbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

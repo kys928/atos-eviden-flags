@@ -12,11 +12,14 @@ public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
+    private readonly IOfferteVlagMastService _offerService;
 
-    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService)
+    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService,
+        IOfferteVlagMastService offerService)
     {
         _logger = logger;
         _clientService = clientService;
+        _offerService = offerService;
     }
 
     [AllowAnonymous]
@@ -73,25 +76,42 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
-        KlantDTO client = await GetClientFromSessionAsync();
-
-        int clientId;
-        if (client == null)
+        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        OfferteVlagMastViewModel model = new OfferteVlagMastViewModel
         {
-            clientId = 0;
-        }
-        else
-        {
-            clientId = client.KlantId;
-        }
-
-        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _clientService.GetFlagMastOffersAsync(
-            clientId
-        );
-
-        KlantenViewModel model = new KlantenViewModel { FlagMastOffers = offers };
+            AllOffers = offers,
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO() 
+        };
 
         return View(model);
+    }
+    
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            model.NewOffer.Template = "Test";
+            model.NewOffer.OfferteInfo = "Test";
+            model.NewOffer.Levertijd = "Hans";
+            model.NewOffer.Bijzonderheden = "";
+            model.NewOffer.Referentie = "Test";
+            model.NewOffer.KlantId= 37361;
+            model.NewOffer.WerknemerId = 9;
+            PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(model.NewOffer);
+            TempData["ServiceResponse"] = "Offer created successfully.";
+            return RedirectToAction("CreateFlagMastOffer");        }
+        catch (Exception ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            return RedirectToAction("CreateFlagMastOffer");
+        }
     }
 
     [AllowAnonymous]
@@ -119,30 +139,6 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
-    [HttpGet]
-    public async Task<IActionResult> CreateFlagMastOrder()
-    {
-        KlantDTO client = await GetClientFromSessionAsync();
-
-        int clientId;
-        if (client == null)
-        {
-            clientId = 0;
-        }
-        else
-        {
-            clientId = client.KlantId;
-        }
-
-        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagMastOrdersAsync(
-            clientId
-        );
-
-        KlantenViewModel model = new KlantenViewModel { FlagMastOrders = orders };
-
-        return View(model);
-    }
 
     [AllowAnonymous]
     [HttpGet]

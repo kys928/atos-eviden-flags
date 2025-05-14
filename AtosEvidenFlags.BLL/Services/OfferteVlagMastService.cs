@@ -1,9 +1,12 @@
+using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 
+
 namespace AtosEvidenFlags.BLL.Services
 {
-   public class OfferteVlagMastService
+   public class OfferteVlagMastService: IOfferteVlagMastService
    {
       private readonly PrijsopgaveVlaggenEnMastenRepo _prijsopgaveVlaggenEnMastenRepo;
 
@@ -12,17 +15,38 @@ namespace AtosEvidenFlags.BLL.Services
          _prijsopgaveVlaggenEnMastenRepo = prijsopgaveVlaggenEnMastenRepo;
       }
 
-      public Task<PrijsopgaveVlaggenEnMastenModel> CreateNewOffer(PrijsopgaveVlaggenEnMastenModel offerModel)
+      public async Task<PrijsopgaveVlaggenEnMastenDTO> CreateNewOffer(PrijsopgaveVlaggenEnMastenDTO offerModel)
       {
-         return _prijsopgaveVlaggenEnMastenRepo.CreateNewOffer(offerModel);
+         var newOffer = new PrijsopgaveVlaggenEnMastenModel
+         {
+         PrijsopgaveId = offerModel.PrijsopgaveId,
+         Bijzonderheden = offerModel.Bijzonderheden,
+         DatumPrijsopgave = offerModel.DatumPrijsopgave,
+         KlantId = offerModel.KlantId,
+         Levertijd = offerModel.Levertijd,
+         BTW = offerModel.BTW,
+         WerknemerId = offerModel.WerknemerId,
+         Notities = offerModel.Notities,
+         Geprint = offerModel.Geprint,
+         OfferteInfo = offerModel.OfferteInfo,
+         EmailAdres = offerModel.EmailAdres,
+         Contactpersoon = offerModel.Contactpersoon,
+         Template = offerModel.Template,
+         Referentie = offerModel.Referentie
+         };
+
+         var createdOffer = await _prijsopgaveVlaggenEnMastenRepo.CreateNewOffer(newOffer);
+         return new PrijsopgaveVlaggenEnMastenDTO(createdOffer);
       }
-      public Task<IEnumerable<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers(PrijsopgaveVlaggenEnMastenModel offerModel)
+      public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetAllOffers()
       {
-         return _prijsopgaveVlaggenEnMastenRepo.GetAllOffers(offerModel);
+         List<PrijsopgaveVlaggenEnMastenModel> offers = await _prijsopgaveVlaggenEnMastenRepo.GetAllOffers();
+         return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
+
       }
-      public Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId)
-      {
-         return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
-      }
+      // public Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
+      // {
+      //    return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
+      // }
    }
 }
