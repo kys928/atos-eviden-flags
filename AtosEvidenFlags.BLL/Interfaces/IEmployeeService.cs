@@ -9,6 +9,6 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task<IEnumerable<WerknemersModel>> GetAllEmployeesAsync();
         Task<bool> UpdateEmployeeAsync(WerknemersModel employee);
         Task<bool> DeleteEmployeeAsync(int employeeId);
-        Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee);
+        //Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee);
     }
 }

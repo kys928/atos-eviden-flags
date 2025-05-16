@@ -51,9 +51,9 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         [MaxLength(50)]
-        public string Template { get; set; } //Template
+        public string? Template { get; set; } //Template
 
-        public string Referentie { get; set; } //Reference
+        public string? Referentie { get; set; } //Reference
 
         public ICollection<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegelsModel { get; set; } =
             new List<PrijsopgaveVlaggenEnMastenRegelsModel>(); // Offer lines

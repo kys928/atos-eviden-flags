@@ -4,8 +4,8 @@ using CsvHelper.TypeConversion;
 
 public class DutchBooleanConverter : BooleanConverter
 {
-    public override object ConvertFromString(
-        string text,
+    public override object? ConvertFromString(
+        string? text,
         IReaderRow row,
         MemberMapData memberMapData
     )

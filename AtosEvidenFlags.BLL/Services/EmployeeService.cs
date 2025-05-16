@@ -1,13 +1,13 @@
+using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using AtosEvidenFlags.DAL.Interfaces;
-
 
 namespace AtosEvidenFlags.BLL.Services
 {
@@ -36,6 +36,7 @@ namespace AtosEvidenFlags.BLL.Services
             _employeeRepository.CreateEmployeeAsync(newEmployee);
         }
        
+
         private bool ValidateFields(object employee)
         {
             var properties = employee.GetType().GetProperties();
@@ -88,7 +89,6 @@ namespace AtosEvidenFlags.BLL.Services
             
         //}
 
-        
         public async Task<WerknemersModel> GetEmployeeAsync(int employeeId)
         {
             return await _employeeRepository.GetEmployeeAsync(employeeId);
@@ -114,9 +114,9 @@ namespace AtosEvidenFlags.BLL.Services
             return await _employeeRepository.DeleteEmployeeAsync(employeeId);
         }
 
-        public async Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee)
-        {
-            return await _employeeRepository.GetEmployeeInfo(employee);
-        }
+        //public async Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee)
+        //{
+        //    return await _employeeRepository.GetEmployeeInfo(employee);
+        //}
     }
 }
