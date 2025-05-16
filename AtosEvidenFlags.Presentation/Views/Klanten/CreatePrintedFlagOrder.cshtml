@@ -38,11 +38,8 @@
                @foreach (var order in Model.PrintedOrders)
                {
                <tr>
-<<<<<<< HEAD
                   <td>@(((TempData["ServiceResponse"] as DateTime?)?.ToString("yyyy-MM-dd")) ?? "Zoek klant...")</td>
-=======
                   <td>@order.Orderdatum?.ToString("yyyy-MM-dd")</td>
->>>>>>> 20e7ab1a5b22f1a5312a6c8fd5595c2d1bf77a40
                   <td>@order.Afleverdatum</td>
                   <td>@order.NaamVlag</td>
                   <td></td>
