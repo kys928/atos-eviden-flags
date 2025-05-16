@@ -1,9 +1,11 @@
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
 using AtosEvidenFlags.DAL.Models;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Microsoft.EntityFrameworkCore;
 
 namespace MigrationTool.Tools;
 
@@ -104,24 +106,24 @@ public class ImportCSVHelper
             Path.Combine(csvFolderPath, "Order vlaggen en masten regels.csv"),
             db
         );
+        /* await ImportCSVAsync<PrijslijstModel>( */
+        /*     Path.Combine(csvFolderPath, "Prijslijst.csv"), */
+        /*     db */
+        /* ); */
         await ImportCSVAsync<PrijsopgaveBedrukteVlaggenModel>(
-            Path.Combine(csvFolderPath, "Prijslijst.csv"),
+            Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen.csv"),
             db
         );
         await ImportCSVAsync<PrijsopgaveBedrukteVlaggenRegelsModel>(
             Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen regels.csv"),
             db
         );
-        await ImportCSVAsync<PrijsopgaveBedrukteVlaggenModel>(
-            Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen.csv"),
+        await ImportCSVAsync<PrijsopgaveVlaggenEnMastenModel>(
+            Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten.csv"),
             db
         );
         await ImportCSVAsync<PrijsopgaveVlaggenEnMastenRegelsModel>(
             Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten regels.csv"),
-            db
-        );
-        await ImportCSVAsync<PrijsopgaveVlaggenEnMastenModel>(
-            Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten.csv"),
             db
         );
         /* await ImportCSVAsync<ReferentieTextModel>( */
