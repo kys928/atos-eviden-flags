@@ -198,6 +198,30 @@ public class KlantenController : Controller
             return RedirectToAction("CreateFlagMastOffer");
         }
     }
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
+    {
+        var offer = await _offerService.GetOfferById(PrijsopgaveId);
+
+        if (offer == null)
+        {
+            TempData["Error"] = "Offer not found.";
+            return RedirectToAction("CreateFlagMastOffer");
+        }
+
+        var allOffers = await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+
+        // Pass the selected offer and all offers to the view model
+        var model = new OfferteVlagMastViewModel
+        {
+            AllOffers = allOffers,
+            SelectedOffer = offer, 
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO()
+        };
+
+        return View("CreateFlagMastOffer", model);
+    }
 
     [HttpPost]
     public async Task<IActionResult> EditFlagMastOffer(int prijsopgaveId)

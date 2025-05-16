@@ -29,20 +29,17 @@
                 </tr>
             </thead>
             <tbody>
-            @if (Model.AllOffers != null && Model.AllOffers.Any())
-            {
-                foreach (var offer in Model.AllOffers)
+                  @if (Model.AllOffers != null && Model.AllOffers.Any())
                 {
-                    <form method="post" asp-action="EditFlagMastOffer" asp-controller="Klanten" style="cursor: pointer;" onclick="openEditModal(); this.submit();">
-                        <input type="hidden" name="PrijsopgaveId" value="@offer.PrijsopgaveId" />
-                        <tr>
+                    foreach (var offer in Model.AllOffers)
+                    {
+                        <tr onclick="openOfferDetailsModal(@offer.PrijsopgaveId)" style="cursor: pointer;">
                             <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
                             <td>@offer.OfferteInfo</td>
                             <td>@offer.Contactpersoon</td>
                             <td>@offer.EmailAdres</td>
                             <td>@offer.WerknemerId</td>
                         </tr>
-                    </form>
                 }
             }
             else
@@ -309,6 +306,33 @@
     </div>
 </div>
 
+<div id="offerDetailsModal" class="modal">
+    <div class="modal-content">   
+        <div id="offerDetailsContent">
+            @if (Model.SelectedOffer != null)
+            {
+                <span class="close" onclick="closeOfferDetailsModal()" style="cursor: pointer;">&times;</span>
+                <h2>Offer Details</h2>
+                <p><strong>Prijsopgave ID:</strong> @Model.SelectedOffer.PrijsopgaveId</p>
+                <p><strong>Bijzonderheden:</strong> @Model.SelectedOffer.Bijzonderheden</p>
+                <p><strong>Datum Prijsopgave:</strong> @Model.SelectedOffer.DatumPrijsopgave.ToString("yyyy-MM-dd")</p>
+                <p><strong>Klant ID:</strong> @Model.SelectedOffer.KlantId</p>
+                <p><strong>Levertijd:</strong> @Model.SelectedOffer.Levertijd</p>
+                <p><strong>BTW:</strong> @Model.SelectedOffer.BTW</p>
+                <p><strong>Werknemer ID:</strong> @Model.SelectedOffer.WerknemerId</p>
+                <p><strong>Notities:</strong> @Model.SelectedOffer.Notities</p>
+                <p><strong>Geprint:</strong> @Model.SelectedOffer.Geprint</p>
+                <p><strong>Offerte Info:</strong> @Model.SelectedOffer.OfferteInfo</p>
+                <p><strong>Email Adres:</strong> @Model.SelectedOffer.EmailAdres</p>
+                <p><strong>Contactpersoon:</strong> @Model.SelectedOffer.Contactpersoon</p>
+                <p><strong>Template:</strong> @Model.SelectedOffer.Template</p>
+                <p><strong>Referentie:</strong> @Model.SelectedOffer.Referentie</p>
+                
+            }
+        </div>
+    </div>
+</div>
+
 <script>
     function openModal() {
         document.getElementById('offerModal').style.display = 'flex';
@@ -316,6 +340,25 @@
 
     function closeModal() {
         document.getElementById('offerModal').style.display = 'none';
+    }
+    function openOfferDetailsModal(offerId) {
+        document.getElementById('offerDetailsModal').style.display = 'flex';
+    }
+
+    function closeOfferDetailsModal() {
+        document.getElementById('offerDetailsModal').style.display = 'none';
+    }
+</script>
+
+<script>
+    function openEditModal() {
+        const modal = document.getElementById('editOfferModal');
+        modal.style.display = 'block';
+    }
+
+    function closeEditModal() {
+        const modal = document.getElementById('editOfferModal');
+        modal.style.display = 'none';
     }
 </script>
 <script>
@@ -329,6 +372,9 @@
         modal.style.display = 'none';
     }
 </script>
+
+
+
 
 
 
