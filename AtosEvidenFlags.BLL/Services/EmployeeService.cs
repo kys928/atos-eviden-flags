@@ -1,6 +1,7 @@
+using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using System.ComponentModel.DataAnnotations;
@@ -88,7 +89,6 @@ namespace AtosEvidenFlags.BLL.Services
             
         //}
 
-        
         public async Task<WerknemersModel> GetEmployeeAsync(int employeeId)
         {
             return await _employeeRepository.GetEmployeeAsync(employeeId);
