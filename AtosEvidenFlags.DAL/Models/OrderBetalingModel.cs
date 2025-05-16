@@ -10,7 +10,7 @@ namespace AtosEvidenFlags.DAL.Models
         public int BetalingId { get; set; }
 
         [Required]
-        [MaxLength(50)]
-        public string Betaling { get; set; }
+        [MaxLength(255)]
+        public string Betaling { get; set; } = string.Empty;
     }
 }

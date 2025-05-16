@@ -46,7 +46,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;
 
-    /* public DbSet<ArtikelModel> Artikel { get; set; } = null!; */
+    public DbSet<ArtikelModel> Artikel { get; set; } = null!;
     public DbSet<ArtikelsubgroepModel> Artikelsubgroep { get; set; } = null!;
     public DbSet<BeeldmateriaalModel> Beeldmateriaal { get; set; } = null!;
     public DbSet<BetalingsvormModel> Betalingsvorm { get; set; } = null!;
@@ -60,8 +60,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<HuurcontractModel> Huurcontract { get; set; } = null!;
     public DbSet<HuurcontractRegelsModel> HuurcontractRegels { get; set; } = null!;
 
-    // public DbSet<KeizenModel> Keizen { get; set; }
-    // public DbSet<KeizenIIModel> KeizenII { get; set; }
+    public DbSet<KiezenModel> Keizen { get; set; }
+    public DbSet<KiezenIIModel> KeizenII { get; set; }
     public DbSet<LeverancierModel> Leverancier { get; set; } = null!;
     public DbSet<LeveringModel> Levering { get; set; } = null!;
     public DbSet<LevertijdModel> LevertijdModel { get; set; } = null!;
