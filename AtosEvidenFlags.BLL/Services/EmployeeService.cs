@@ -1,10 +1,9 @@
+using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
-using System.ComponentModel.DataAnnotations;
-
 
 namespace AtosEvidenFlags.BLL.Services
 {
@@ -13,16 +12,16 @@ namespace AtosEvidenFlags.BLL.Services
         private readonly EmployeeRepository _employeeRepository;
         private readonly IEmployeeManager _employeeManager;
 
-
-      public EmployeeService(EmployeeRepository employeeRepository, IEmployeeManager employeeManager)
+        public EmployeeService(
+            EmployeeRepository employeeRepository,
+            IEmployeeManager employeeManager
+        )
         {
             _employeeManager = employeeManager;
             _employeeRepository = employeeRepository;
         }
 
-      
-
-      public async Task CreateEmployeeAsync(
+        public async Task CreateEmployeeAsync(
             int employeeId,
             string employeeName,
             string employeeSigner,
@@ -36,14 +35,18 @@ namespace AtosEvidenFlags.BLL.Services
                 Werknemer = employeeName,
                 Ondergetekende = employeeSigner,
                 Password = password,
-                Admin = isAdmin
+                Admin = isAdmin,
             };
             if (!ValidateFields(employee))
-        {
-            throw new ArgumentException("One or more fields exceed their maximum allowed length.");
+            {
+                throw new ArgumentException(
+                    "One or more fields exceed their maximum allowed length."
+                );
+            }
+
+            await _employeeRepository.CreateEmployeeAsync(employee);
         }
 
-        }
         private bool ValidateFields(object employee)
         {
             var properties = employee.GetType().GetProperties();
@@ -89,14 +92,11 @@ namespace AtosEvidenFlags.BLL.Services
                     WerknemerId = employee.WerknemerId,
                     Werknemer = employee.Werknemer,
                     Ondergetekende = employee.Ondergetekende,
-                    Admin = employee.Admin
+                    Admin = employee.Admin,
                 };
-                
             });
-            
         }
 
-        
         public async Task<WerknemersModel> GetEmployeeAsync(int employeeId)
         {
             return await _employeeRepository.GetEmployeeAsync(employeeId);
