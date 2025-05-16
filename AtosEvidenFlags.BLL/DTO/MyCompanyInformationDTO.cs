@@ -4,8 +4,8 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class MyCompanyInformationDTO
     {
-        public int SetupId { get; private set; }
-        public double SalesTaxRate { get; private set; }
+        public int? SetupId { get; private set; }
+        public double? SalesTaxRate { get; private set; }
         public string CompanyName { get; private set; }
         public string Address { get; private set; }
         public string City { get; private set; }
@@ -16,8 +16,8 @@ namespace AtosEvidenFlags.BLL.DTO
         public string FaxNumber { get; private set; }
         public string EmailAdres { get; private set; }
         public string DefaultInvoiceDescription { get; private set; }
-        public int Factuurnummer { get; private set; }
-        public int KassaBonnummer { get; private set; }
+        public int? Factuurnummer { get; private set; }
+        public int? KassaBonnummer { get; private set; }
 
         public MyCompanyInformationDTO() { }
 

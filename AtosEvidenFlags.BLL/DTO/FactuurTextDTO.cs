@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class FactuurTextDTO
     {
-        public int FactuurTextId { get; set; }
+        public int? FactuurTextId { get; set; }
         public string FactuurText { get; set; }
 
         public FactuurTextDTO() { }

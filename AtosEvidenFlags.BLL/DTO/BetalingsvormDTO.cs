@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class BetalingsvormDTO
     {
-        public required int BetalingsvormId { get; set; }
+        public required int? BetalingsvormId { get; set; }
         public required string Betalingsvorm { get; set; }
 
         public BetalingsvormDTO() { }

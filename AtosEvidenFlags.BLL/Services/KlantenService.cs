@@ -86,7 +86,7 @@ public class KlantenService : IKlantenService
             throw new ArgumentException($"Client with name '{clientName}' not found.");
         }
 
-        return new KlantDTO(client);   
+        return new KlantDTO(client);
     }
 
     public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagMastOffersAsync(int clientId)
