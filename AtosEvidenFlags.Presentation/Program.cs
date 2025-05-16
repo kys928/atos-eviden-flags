@@ -9,11 +9,16 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
+
 // Inject Services
 builder.Services.AddScoped<IKlantenService, KlantenService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -31,24 +36,29 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
-builder
-    .Services.AddAuthentication("Cookies")
-    .AddCookie(
-        "Cookies",
-        options =>
-        {
-            options.LoginPath = "/Klanten/Klanten"; // Change this to your actual login path
-            options.AccessDeniedPath = "/Account/AccessDenied";
-        }
-    );
+builder.Services.AddAuthentication("Cookies")
+	.AddCookie(
+		"Cookies",
+		options =>
+		{
+			options.LoginPath = "/Account/Login";
+			options.AccessDeniedPath = "/Account/AccessDenied";
+			options.Cookie.HttpOnly = true;
+			options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+			options.Cookie.SameSite = SameSiteMode.Lax;
+		}
+	);
+
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(60); // Adjust timeout
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
+	options.IdleTimeout = TimeSpan.FromMinutes(60);
+	options.Cookie.HttpOnly = true;
+	options.Cookie.IsEssential = true;
+	options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
+
 
 /* builder.Services.AddScoped<CsvImport>(provider => */
 /* 	new CsvImport( */
@@ -91,8 +101,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseSession();
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 
 //app.MapStaticAssets();
 

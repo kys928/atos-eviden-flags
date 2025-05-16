@@ -10,7 +10,7 @@
     <img src="~/img/atos_logo.png" alt="logo" />
 </div>
 <div class="login-box">
-    <form asp-action="Klanten" asp-controller="Klanten">
+    <form asp-action="Login" asp-controller="Account" method="post">
         <input type="text" name="employeeUsername" placeholder="Gebruikersnaam" required />
         <input type="password" name="password" placeholder="Wachtwoord" required />
         <button type="submit">Inloggen</button>
