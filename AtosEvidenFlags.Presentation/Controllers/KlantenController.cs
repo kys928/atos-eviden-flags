@@ -169,7 +169,7 @@ public class KlantenController : Controller
 
     [AllowAnonymous]
     [HttpGet]
-    public async Task<IActionResult> RentingContract() => View();
+    public IActionResult RentingContract() => View();
 
     [AllowAnonymous]
     [HttpGet]
