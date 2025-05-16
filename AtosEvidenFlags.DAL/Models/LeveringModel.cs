@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -12,10 +7,9 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int LeveringId { get; set; }
+        public int? LeveringId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string Levering { get; set; }
+        public string? Levering { get; set; } = string.Empty;
     }
 }

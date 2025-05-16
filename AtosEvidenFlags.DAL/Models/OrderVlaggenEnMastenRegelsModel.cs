@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -20,11 +15,11 @@ namespace AtosEvidenFlags.DAL.Models
 
         [Required]
         [MaxLength(50)]
-        public string Artikelnummer { get; set; }
+        public string Artikelnummer { get; set; } = string.Empty;
 
         [Required]
         [MaxLength(50)]
-        public string Omschrijving { get; set; }
+        public string Omschrijving { get; set; } = string.Empty;
 
         [Required]
         public int Hoeveelheid { get; set; }
@@ -35,11 +30,11 @@ namespace AtosEvidenFlags.DAL.Models
         [Required]
         public decimal Inkoopprijs { get; set; }
 
-        public string Notities { get; set; }
+        public string? Notities { get; set; }
 
         [Required]
         public int Sorteervolgorde { get; set; }
 
-        public OrderVlaggenEnMastenModel Order { get; set; }
+        public OrderVlaggenEnMastenModel? Order { get; set; }
     }
 }

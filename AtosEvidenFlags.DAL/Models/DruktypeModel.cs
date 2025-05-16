@@ -6,26 +6,21 @@ namespace AtosEvidenFlags.DAL.Models
     public class DruktypeModel
     {
         [Key]
-        public required int TypeId { get; set; }
+        public int? TypeId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public required string Type { get; set; }
+        public string? Type { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string TypeCode { get; set; }
+        public string? TypeCode { get; set; } = string.Empty;
 
-        [Required]
-        public required decimal Marge { get; set; }
+        public decimal? Marge { get; set; } = null;
 
-        [Required]
-        public required decimal Korting { get; set; }
+        public decimal? Korting { get; set; } = null;
 
-        [Required]
         [ForeignKey("LeverancierModel")]
-        public required int LeverancierId { get; set; }
+        public int? LeverancierId { get; set; } = null;
 
-        public LeverancierModel Leverancier { get; set; }
+        public LeverancierModel? Leverancier { get; set; } = null;
     }
 }
