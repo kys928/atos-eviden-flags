@@ -1,13 +1,14 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
-[Authorize]
+[SessionAuthorize]
 public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
@@ -25,7 +26,7 @@ public class KlantenController : Controller
         _offerService = offerService;
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
@@ -33,7 +34,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpPost]
     public IActionResult Klanten(KlantenViewModel model)
     {
@@ -45,7 +46,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> SearchClient(string clientName, string currentAction)
     {
@@ -75,7 +76,7 @@ public class KlantenController : Controller
         return RedirectToAction(currentAction);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
@@ -90,7 +91,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
     {
@@ -121,7 +122,7 @@ public class KlantenController : Controller
         }
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
     {
@@ -145,7 +146,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOrder()
     {
@@ -167,15 +168,15 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> RentingContract() => View();
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateInvoice() => View();
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateReminder() => View();
 

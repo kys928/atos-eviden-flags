@@ -41,7 +41,9 @@ public class ApplicationDbContext : DbContext
             .Entity<PrijsopgaveVlaggenEnMastenModel>()
             .ToTable("PrijsopgaveVlaggenEnMasten");
         modelBuilder.Entity<OrderVlaggenEnMastenModel>().ToTable("OrderVlaggenEnMasten");
-    }
+
+		modelBuilder.Entity<WerknemersModel>().ToTable("Werknemer");
+	}
 
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;

@@ -38,7 +38,7 @@
                @foreach (var order in Model.PrintedOrders)
                {
                <tr>
-                  <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>
+                  <td>@order.Orderdatum?.ToString("yyyy-MM-dd")</td>
                   <td>@order.Afleverdatum</td>
                   <td>@order.NaamVlag</td>
                   <td></td>
