@@ -14,8 +14,11 @@ public class KlantenController : Controller
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
 
-    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService,
-        IOfferteVlagMastService offerService)
+    public KlantenController(
+        ILogger<KlantenController> logger,
+        IKlantenService clientService,
+        IOfferteVlagMastService offerService
+    )
     {
         _logger = logger;
         _clientService = clientService;
@@ -76,16 +79,17 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
-        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        List<PrijsopgaveVlaggenEnMastenDTO> offers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
         OfferteVlagMastViewModel model = new OfferteVlagMastViewModel
         {
             AllOffers = offers,
-            NewOffer = new PrijsopgaveVlaggenEnMastenDTO() 
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
         };
 
         return View(model);
     }
-    
+
     [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
@@ -102,11 +106,14 @@ public class KlantenController : Controller
             model.NewOffer.Levertijd = "Hans";
             model.NewOffer.Bijzonderheden = "";
             model.NewOffer.Referentie = "Test";
-            model.NewOffer.KlantId= 37361;
+            model.NewOffer.KlantId = 37361;
             model.NewOffer.WerknemerId = 9;
-            PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(model.NewOffer);
+            PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
+                model.NewOffer
+            );
             TempData["ServiceResponse"] = "Offer created successfully.";
-            return RedirectToAction("CreateFlagMastOffer");        }
+            return RedirectToAction("CreateFlagMastOffer");
+        }
         catch (Exception ex)
         {
             TempData["ServiceResponse"] = ex.Message;
@@ -138,7 +145,6 @@ public class KlantenController : Controller
 
         return View(model);
     }
-
 
     [AllowAnonymous]
     [HttpGet]
@@ -175,9 +181,9 @@ public class KlantenController : Controller
     [HttpGet]
     public IActionResult CreateReminder() => View();
 
-    private async Task<KlantDTO?> GetClientFromSessionAsync()
+    private async Task<KlantDTO> GetClientFromSessionAsync()
     {
-        string? clientIdStr = HttpContext.Session.GetString("ClientId");
+        string clientIdStr = HttpContext.Session.GetString("ClientId");
 
         if (int.TryParse(clientIdStr, out int clientId))
         {

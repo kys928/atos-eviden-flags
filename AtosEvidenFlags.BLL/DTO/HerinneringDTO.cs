@@ -4,13 +4,13 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HerinneringDTO
     {
-        public int HerinneringId { get; private set; }
-        public int KlantId { get; private set; }
+        public int? HerinneringId { get; private set; }
+        public int? KlantId { get; private set; }
         public string BriefTerAttentieVan { get; private set; }
-        public DateTime Herinneringdatum { get; private set; }
+        public DateTime? Herinneringdatum { get; private set; }
         public string Onderwerp { get; private set; }
         public string HerinneringText { get; private set; }
-        public int WerknemerId { get; private set; }
+        public int? WerknemerId { get; private set; }
         public string FactuurAdres { get; private set; }
         public string FactuurWoonplaats { get; private set; }
         public string FactuurPostcode { get; private set; }

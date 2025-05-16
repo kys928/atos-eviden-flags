@@ -4,14 +4,14 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HuurcontractRegelsDTO
     {
-        public int HuurcontractRegelId { get; private set; }
-        public int HuurcontractId { get; private set; }
+        public int? HuurcontractRegelId { get; private set; }
+        public int? HuurcontractId { get; private set; }
         public string Artikelnummer { get; private set; }
         public string Omschrijving { get; private set; }
-        public int Hoeveelheid { get; private set; }
-        public double Prijs { get; private set; }
+        public int? Hoeveelheid { get; private set; }
+        public double? Prijs { get; private set; }
         public string Notities { get; private set; }
-        public int Sorteervolgorde { get; private set; }
+        public int? Sorteervolgorde { get; private set; }
 
         public HuurcontractRegelsDTO() { }
 

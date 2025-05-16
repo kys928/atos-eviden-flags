@@ -4,17 +4,17 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class FactuurDTO
     {
-        public int FactuurId { get; private set; }
-        public int Factuurnummer { get; private set; }
-        public int Order { get; private set; }
-        public int Huurcontract { get; private set; }
-        public int KlantId { get; private set; }
-        public DateTime Factuurdatum { get; private set; }
-        public DateTime Vervaldatum { get; private set; }
+        public int? FactuurId { get; private set; }
+        public int? Factuurnummer { get; private set; }
+        public int? Order { get; private set; }
+        public int? Huurcontract { get; private set; }
+        public int? KlantId { get; private set; }
+        public DateTime? Factuurdatum { get; private set; }
+        public DateTime? Vervaldatum { get; private set; }
         public string Betaling { get; private set; }
-        public double BTW { get; private set; }
-        public bool Geprint { get; private set; }
-        public bool DigitaalGeprint { get; private set; }
+        public double? BTW { get; private set; }
+        public bool? Geprint { get; private set; }
+        public bool? DigitaalGeprint { get; private set; }
         public string FactuurAdres { get; private set; }
         public string FactuurWoonplaats { get; private set; }
         public string FactuurPostcode { get; private set; }
@@ -22,12 +22,12 @@ namespace AtosEvidenFlags.BLL.DTO
         public string FactuurNaam { get; private set; }
         public string FactuurReferentie { get; private set; }
         public string FactuurText { get; private set; }
-        public bool Betaald { get; private set; }
-        public decimal OpenstaandBedrag { get; private set; }
+        public bool? Betaald { get; private set; }
+        public decimal? OpenstaandBedrag { get; private set; }
         public string EmailAdres { get; private set; }
         public string Contactpersoon { get; private set; }
         public string BTWnummer { get; private set; }
-        public bool Verstuurd { get; private set; }
+        public bool? Verstuurd { get; private set; }
 
         public FactuurDTO() { }
 
