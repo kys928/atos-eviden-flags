@@ -113,10 +113,5 @@ namespace AtosEvidenFlags.BLL.Services
         {
             return await _employeeRepository.DeleteEmployeeAsync(employeeId);
         }
-
-        //public async Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee)
-        //{
-        //    return await _employeeRepository.GetEmployeeInfo(employee);
-        //}
     }
 }
