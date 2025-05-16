@@ -154,3 +154,7 @@ src/Razor/benchmarks/Microsoft.AspNetCore.Razor.Microbenchmarks/BenchmarkDotNet.
 
 # testapp modifications
 src/Razor/benchmarks/testapps/ComponentApp/Components/Pages/Generated.razor
+
+### AppSettings Ignore ###
+AtosEvidenFlags.Presentation/appsettings.json
+AtosEvidenFlags.Presentation/appsettings*.json
