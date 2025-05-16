@@ -128,15 +128,14 @@ public class KlantenController : Controller
         KlantDTO client = await GetClientFromSessionAsync();
 
         int clientId;
-        if (client == null)
+        if (client == null || client.KlantId == null)
         {
             clientId = 0;
         }
         else
         {
-            clientId = client.KlantId;
+            clientId = client.KlantId.Value; // Safe because we checked for null
         }
-
         List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
             clientId
         );
@@ -153,15 +152,14 @@ public class KlantenController : Controller
         KlantDTO client = await GetClientFromSessionAsync();
 
         int clientId;
-        if (client == null)
+        if (client == null || client.KlantId == null)
         {
             clientId = 0;
         }
         else
         {
-            clientId = client.KlantId;
+            clientId = client.KlantId.Value;
         }
-
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
         KlantenViewModel model = new KlantenViewModel { PrintedOrders = orders };
