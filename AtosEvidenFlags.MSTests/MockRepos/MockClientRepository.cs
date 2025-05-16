@@ -104,10 +104,19 @@ public class MockClientRepository : IKlantenRepo
         return Task.FromResult(client);
     }
 
+    public Task<KlantModel?> GetClientAsync(string clientName)
+    {
+        var client = _clients.FirstOrDefault(c => c.Naam == clientName);
+        return Task.FromResult(client);
+    }
+
     public Task UpdateClientAsync(KlantModel client)
     {
         return Task.CompletedTask;
     }
 
-    public List<KlantModel> GetAllClients() => _clients;
+    public Task<List<KlantModel>> GetAllClientsAsync()
+    {
+        return Task.FromResult(new List<KlantModel>());
+    }
 }
