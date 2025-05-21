@@ -5,45 +5,35 @@ namespace AtosEvidenFlags.DAL.Models
     public class LeverancierModel
     {
         [Key]
-        public required int LeverancierId { get; set; }
+        public int? LeverancierId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public required string Naam { get; set; }
+        public string? Naam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Adres { get; set; }
+        public string? Adres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Woonplaats { get; set; }
+        public string? Woonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Postcode { get; set; }
+        public string? Postcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Telefoon { get; set; }
+        public string? Telefoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Fax { get; set; }
+        public string? Fax { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
         [EmailAddress]
-        public required string EmailAdres { get; set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public required string Contactpersoon { get; set; }
+        public string? Contactpersoon { get; set; } = string.Empty;
 
-        [Required]
-        public required string Notities { get; set; }
+        public string? Notities { get; set; } = string.Empty;
 
-        public ICollection<DruktypeModel> Druktypes { get; set; }
+        public ICollection<DruktypeModel> Druktypes { get; set; } = new List<DruktypeModel>();
     }
 }
-

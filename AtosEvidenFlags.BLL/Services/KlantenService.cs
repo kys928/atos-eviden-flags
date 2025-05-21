@@ -86,30 +86,7 @@ public class KlantenService : IKlantenService
             throw new ArgumentException($"Client with name '{clientName}' not found.");
         }
 
-        return new KlantDTO
-        {
-            KlantId = client.KlantId,
-            Naam = client.Naam,
-            Adres = client.Adres,
-            Woonplaats = client.Woonplaats,
-            Postcode = client.Postcode,
-            Telefoon = client.Telefoon,
-            Fax = client.Fax,
-            EmailAdres = client.EmailAdres,
-            Contactpersoon = client.Contactpersoon,
-            BTWnummer = client.BTWnummer,
-            Notities = client.Notities,
-            Debiteurnummer = client.Debiteurnummer,
-            FactuurNaam = client.FactuurNaam,
-            FactuurAdres = client.FactuurAdres,
-            FactuurWoonplaats = client.FactuurWoonplaats,
-            FactuurPostcode = client.FactuurPostcode,
-            FactuurContactpersoon = client.FactuurContactpersoon,
-            NotitiesContactpersoon = client.NotitiesContactpersoon,
-            GevondenIn = client.GevondenIn,
-            FactuurEmail = client.FactuurEmail,
-            Geblokkeerd = client.Geblokkeerd,
-        };
+        return new KlantDTO(client);
     }
 
     public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagMastOffersAsync(int clientId)

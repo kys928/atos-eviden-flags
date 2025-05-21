@@ -35,10 +35,56 @@
     }
 
     .bottombutton .modal-content form {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 10px;
     }
+
+    .bottombutton .modal-content .grid-row {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .bottombutton .modal-content .grid-cols-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottombutton .modal-content .grid-cols-4 {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .bottombutton .modal-content .form-pair {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .bottombutton .modal-content .form-pair label {
+            text-align: left;
+            margin-bottom: 5px;
+        }
+
+        .bottombutton .modal-content .form-pair input,
+        .bottombutton .modal-content .form-pair textarea,
+        .bottombutton .modal-content .form-pair select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .bottombutton .modal-content .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .bottombutton .modal-content .button-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        grid-column: 1 / -1;
+    }
+
+        .bottombutton .modal-content .button-row button {
+            flex-grow: 1;
+        }
 
     .bottombutton .modal-content input,
     .bottombutton .modal-content textarea,
@@ -50,13 +96,6 @@
         border-radius: 5px;
         font-size: 14px;
     }
-
-        .bottombutton .modal-content input:focus,
-        .bottombutton .modal-content textarea:focus,
-        .bottombutton .modal-content select:focus {
-            outline: none;
-            border-color: var(--primary-hover-color);
-        }
 
     .bottombutton .modal-content table {
         width: 100%;
@@ -100,4 +139,33 @@
 
         .bottombutton .modal-content .btn:hover {
             background-color: var(--primary-hover-color);
+        }
+
+    .bottombutton .modal-content input:focus,
+    .bottombutton .modal-content textarea:focus,
+    .bottombutton .modal-content select:focus {
+        outline: none;
+        border-color: var(--primary-hover-color);
+    }
+
+    .bottombutton .modal-content .notes-row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .bottombutton .modal-content .notes-row label {
+            grid-column: 1;
+            margin-bottom: 0;
+        }
+
+        .bottombutton .modal-content .notes-row textarea {
+            grid-column: 2;
+            rows: 2;
+        }
+
+        .bottombutton .modal-content .notes-row button {
+            grid-column: 3;
+            margin-top: 0;
         }

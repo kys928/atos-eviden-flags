@@ -1,11 +1,14 @@
 namespace AtosEvidenFlags.BLL.Interfaces
 {
-   using AtosEvidenFlags.DAL.Models;
+    using AtosEvidenFlags.BLL.DTO;
 
-   public interface IOfferteVlagMastService
-   {
-      Task<PrijsopgaveVlaggenEnMastenModel> CreateNewOffer(PrijsopgaveVlaggenEnMastenModel offerModel);
-      Task<IEnumerable<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers(PrijsopgaveVlaggenEnMastenModel offerModel);
-      Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId);
-   }
+    public interface IOfferteVlagMastService
+    {
+        Task<PrijsopgaveVlaggenEnMastenDTO> CreateNewOffer(
+            PrijsopgaveVlaggenEnMastenDTO offerModel
+        );
+        Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetAllOffers();
+        // Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId);
+    }
 }
+

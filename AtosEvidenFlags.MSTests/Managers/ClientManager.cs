@@ -1,4 +1,3 @@
-using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.DAL.Models;
 

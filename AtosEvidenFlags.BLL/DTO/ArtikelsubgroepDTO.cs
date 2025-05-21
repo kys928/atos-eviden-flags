@@ -4,9 +4,9 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class ArtikelsubgroepDTO
     {
-        public int ArtikelsubgroepId { get; set; }
+        public int? ArtikelsubgroepId { get; set; }
         public string Omschrijving { get; set; }
-        public int Sorteervolgorde { get; set; }
+        public int? Sorteervolgorde { get; set; }
 
         public ArtikelsubgroepDTO() { }
 

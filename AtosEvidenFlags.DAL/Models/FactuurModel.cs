@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -12,93 +7,77 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int FactuurId { get; set; }
+        public int? FactuurId { get; set; } = null;
 
-        [Required]
-        public int Factuurnummer { get; set; }
+        public int? Factuurnummer { get; set; } = null;
 
-        [Required]
-        public int Order { get; set; }
+        public int? Order { get; set; } = null;
 
-        [Required]
-        public int Huurcontract { get; set; }
+        public int? Huurcontract { get; set; } = null;
 
-        [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; set; }
+        public int? KlantId { get; set; } = null;
 
         [Required]
-        public DateTime Factuurdatum { get; set; }
+        public DateTime Factuurdatum { get; private set; }
 
         [Required]
-        public DateTime Vervaldatum { get; set; }
+        public DateTime Vervaldatum { get; private set; }
 
-        [Required]
         [MaxLength(255)]
-        public string Betaling { get; set; }
+        public string Betaling { get; private set; }
 
         [Required]
-        public double BTW { get; set; }
+        public double BTW { get; private set; }
 
         [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool Geprint { get; set; }
+        public bool Geprint { get; private set; }
 
         [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool DigitaalGeprint { get; set; }
+        public bool DigitaalGeprint { get; private set; }
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurAdres { get; set; }
+        public string FactuurAdres { get; private set; }
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; set; }
+        public string FactuurWoonplaats { get; private set; }
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurPostcode { get; set; }
+        public string? FactuurPostcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurContactpersoon { get; set; }
+        public string? FactuurContactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurNaam { get; set; }
+        public string? FactuurNaam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurReferentie { get; set; }
+        public string? FactuurReferentie { get; set; } = string.Empty;
 
-        [Required]
-        public string FactuurText { get; set; }
+        public string? FactuurText { get; set; } = string.Empty;
 
         [Column(TypeName = "TINYINT(1)")]
-        [Required]
-        public bool Betaald { get; set; }
+        public bool? Betaald { get; set; } = null;
 
-        [Required]
-        public decimal OpenstaandBedrag { get; set; }
+        public decimal? OpenstaandBedrag { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get;  set; }
+        public string? Contactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string BTWnummer { get; set; }
+        public string? BTWnummer { get; set; } = string.Empty;
 
         [Column(TypeName = "TINYINT(1)")]
-        [Required]
-        public bool Verstuurd { get; set; }
-        public KlantModel Klant { get; set; }
+        public bool? Verstuurd { get; set; } = null;
 
-        public ICollection<FactuurRegelsModel> Factuurregels { get; set; }
+        public KlantModel? Klant { get; set; } = null;
+
+        public ICollection<FactuurRegelsModel>? Factuurregels { get; set; } =
+            new List<FactuurRegelsModel>();
     }
 }

@@ -1,78 +1,63 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AtosEvidenFlags.DAL.Models
+namespace AtosEvidenFlags.DAL.Models;
+
+public class ArtikelModel
 {
-    public class ArtikelModel
-    {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public required int ArtikelId { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int? ArtikelId { get; set; } = 0;
 
-        [Required]
-        [ForeignKey("ArtikelgroepModel")]
-        public required int ArtikelGroep { get; set; }
+    [ForeignKey("ArtikelgroepModel")]
+    public int? ArtikelGroep { get; set; } = 0;
 
-        [Required]
-        [ForeignKey("ArtikelsubgroepModel")]
-        public required int ArtikelSubgroep { get; set; }
-        
-        [Key]
-        [Required]
-        [MaxLength(50)]
-        public required string Artikelnummer { get; set; }
+    [ForeignKey("ArtikelsubgroepModel")]
+    public int? ArtikelSubgroep { get; set; } = 0;
 
-        [MaxLength(50)]
-        public required string Omschrijving { get; set; }
+    [Key]
+    [MaxLength(50)]
+    public string? Artikelnummer { get; set; } = string.Empty;
 
-        [MaxLength(255)]
-        public required string OmschrijvingLang { get; set; }
+    [MaxLength(50)]
+    public string? Omschrijving { get; set; } = string.Empty;
 
-        [MaxLength(50)]
-        public required string OmschrijvingVoorKoppeling { get; set; }
+    [MaxLength(255)]
+    public string? OmschrijvingLang { get; set; } = string.Empty;
 
-        [Required]
-        public required int FormaatId { get; set; }
+    [MaxLength(50)]
+    public string? OmschrijvingVoorKoppeling { get; set; } = string.Empty;
 
-        [Required]
-        public required int MastId { get; set; }
+    public int? FormaatId { get; set; } = 0;
 
-        [Required]
-        [DataType(DataType.Currency)]
-        public required decimal Prijs { get; set; }
+    public int? MastId { get; set; } = 0;
 
-        [Required]
-        [DataType(DataType.Currency)]
-        public required decimal Actieprijs { get; set; }
+    [DataType(DataType.Currency)]
+    public decimal? Prijs { get; set; } = 0.0m;
 
-        [Required]
-        [DataType(DataType.Currency)]
-        public required decimal Inkoopprijs { get; set; }
+    [DataType(DataType.Currency)]
+    public decimal? Actieprijs { get; set; } = 0.0m;
 
-        [Required]
-        [MaxLength(50)]
-        public required string VoorraadArtikel { get; set; }
+    [DataType(DataType.Currency)]
+    public decimal? Inkoopprijs { get; set; } = 0.0m;
 
-        [MaxLength(50)]
-        public required string Afbeelding { get; set; }
+    [MaxLength(50)]
+    public string? VoorraadArtikel { get; set; } = string.Empty;
 
-        [Required]
-        public required int Aantal { get; set; }
+    [MaxLength(50)]
+    public string? Afbeelding { get; set; } = string.Empty;
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        public required DateTime ActieVan { get; set; }
+    public int? Aantal { get; set; } = 0;
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        public required DateTime ActieTot { get; set; }
+    [DataType(DataType.DateTime)]
+    public DateTime? ActieVan { get; set; } = DateTime.MinValue;
 
-        [Required]
-        [MaxLength(50)]
-        public required string Verzendkosten { get; set; }
+    [DataType(DataType.DateTime)]
+    public DateTime? ActieTot { get; set; } = DateTime.MinValue;
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        public required DateTime DatumWijziging { get; set; }
-    }
+    [MaxLength(50)]
+    public string? Verzendkosten { get; set; } = string.Empty;
+
+    [DataType(DataType.DateTime)]
+    public DateTime? DatumWijziging { get; set; } = DateTime.UtcNow;
 }

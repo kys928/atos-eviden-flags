@@ -5,12 +5,11 @@ namespace AtosEvidenFlags.DAL.Models
     public class ArtikelgroepModel
     {
         [Key]
-        public required int ArtikelGroepId { get; set; }
+        public int? ArtikelGroepId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public required string Omschrijving { get; set; }
+        public string? Omschrijving { get; set; } = string.Empty;
 
-        public ICollection<ArtikelModel> ArtikelModel { get; set; }
+        public ICollection<ArtikelModel>? ArtikelModel { get; set; } = new List<ArtikelModel>();
     }
 }

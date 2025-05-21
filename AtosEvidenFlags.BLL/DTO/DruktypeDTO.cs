@@ -4,12 +4,12 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class DruktypeDTO
     {
-        public required int TypeId { get; set; }
+        public required int? TypeId { get; set; }
         public required string Type { get; set; }
         public required string TypeCode { get; set; }
-        public required decimal Marge { get; set; }
-        public required decimal Korting { get; set; }
-        public required int LeverancierId { get; set; }
+        public required decimal? Marge { get; set; }
+        public required decimal? Korting { get; set; }
+        public required int? LeverancierId { get; set; }
 
         public DruktypeDTO() { }
 

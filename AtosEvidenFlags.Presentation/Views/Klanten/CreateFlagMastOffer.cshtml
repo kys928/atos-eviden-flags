@@ -1,24 +1,22 @@
-@model KlantenViewModel
+@model OfferteVlagMastViewModel
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
     ViewData["Title"] = "Create Offer";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
 <div id="page-container">
     <section id="table-section">
         <section id="search-container">
-   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-      <input
-         type="text"
-         id="search-client"
-         name="clientName"
-         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
-      />
-      <button type="submit" style="display:none;">Submit</button>
-   </form>
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text"
+                       id="search-client"
+                       name="clientName"
+                       placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
         </section>
         <table id="client-table">
             <thead>
@@ -31,16 +29,25 @@
                 </tr>
             </thead>
             <tbody>
-               @foreach (var offer in Model.FlagMastOffers)
-               {
-               <tr>
-                  <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
-                  <td>@offer.OfferteInfo</td>
-                  <td>@offer.Contactpersoon</td>
-                  <td>@offer.EmailAdres</td>
-                  <td>@offer.WerknemerId</td>
-               </tr>
-               }
+                 @if (Model.AllOffers != null && Model.AllOffers.Any())
+                {
+                    foreach (var offer in Model.AllOffers)
+                    {
+                        <tr>
+                            <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
+                            <td>@offer.OfferteInfo</td>
+                            <td>@offer.Contactpersoon</td>
+                            <td>@offer.EmailAdres</td>
+                            <td>@offer.WerknemerId</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5">No offers available.</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </section>
@@ -55,26 +62,59 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe prijsopgave</h2>
-        <form>
-            <label>Email adres:</label>
-            <input type="email" class="form-control" />
-            <label>Contactpersoon:</label>
-            <input type="text" class="form-control" />
-            <label>Prijsopgave</label>
-            <input type="text" class="form-control" />
-            <label>Datum</label>
-            <input type="date" class="form-control" />
-            <button type="submit">Wijzig klant...</button>
-            <label>Afgehandeld door</label>
-            <select class="form-select"></select>
-            <label>Levertijd</label>
-            <select class="form-select"></select>
-            <label>Referentie</label>
-            <select class="form-select"></select>
-            <label>Notities:</label>
-            <textarea rows="4" class="form-control"></textarea>
-            <button type="submit">Opslaan</button>
-            <table class="table mt-3">
+        <form asp-action="NewFlagMastOffer" asp-controller="Klanten" method="post">
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Email adres:</label>
+                    <input asp-for="NewOffer.EmailAdres" type="email" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Contactpersoon:</label>
+                    <input asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Prijsopgave</label>
+                    <input asp-for="NewOffer.PrijsopgaveId" type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Datum</label>
+                    <input asp-for="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Afgehandeld door</label>
+                    <select asp-for="NewOffer.WerknemerId" class="form-select"></select>
+                    <option value="">Selecteer...</option>
+                    @foreach (var employee in Model.AllOffers)
+                    {
+                        <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
+                    }
+                </div>
+                <div class="form-pair">
+                    <label>Levertijd</label>
+                    <select asp-for="NewOffer.Levertijd" class="form-select"></select>
+                    @foreach (var deliveryTime in Model.AllOffers)
+                    {
+                        <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
+                    }
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Referentie</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair notes-row">
+                    <label>Notities:</label>
+                    <textarea asp-for="NewOffer.Notities" rows="2" class="form-control"></textarea>
+                    <button type="submit">Opslaan</button>
+                </div>
+            </div>
+
+            <table class="table mt-3 full-width">
                 <thead>
                     <tr>
                         <th>Artikel</th>
@@ -91,26 +131,53 @@
                 <tbody>
                 </tbody>
             </table>
-            <label>Controlegetal</label>
-            <input type="number" class="form-control" />
-            <label>Netto totaal</label>
-            <input type="number" class="form-control" />
-            <label>B.T.W.%</label>
-            <input type="number" class="form-control" />
-            <label>B.T.W. bedrag</label>
-            <input type="number" class="form-control" />
-            <label>Voor</label>
-            <select class="form-select"></select>
-            <label>Totaal</label>
-            <input type="number" class="form-control" />
-            <button type="button">Prijsopgave afdrukken</button>
-            <button type="button">Prijsopgave mailen</button>
-            <button type="button">Prijsopgave Gmail</button>
-            <label>Geprint</label>
-            <select class="form-select">
-                <option value="Nee">Nee</option>
-                <option value="Ja">Ja</option>
-            </select>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Controlegetal</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Netto totaal</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W.%</label>
+                    <input asp-for="NewOffer.BTW" type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W. bedrag</label>
+                    <input type="number" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Voor</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair">
+                    <label>Totaal</label>
+                    <input type="number" class="form-control" />
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button">Prijsopgave afdrukken</button>
+                <button type="button">Prijsopgave mailen</button>
+                <button type="button">Prijsopgave Gmail</button>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Geprint</label>
+                    <select asp-for="NewOffer.Geprint" class="form-select">
+                        <option value="Nee">Nee</option>
+                        <option value="Ja">Ja</option>
+                    </select>
+                </div>
+                <div></div>
+            </div>
         </form>
     </div>
 </div>

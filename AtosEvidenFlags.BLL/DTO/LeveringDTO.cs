@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class LeveringDTO
     {
-        public int LeveringId { get; set; }
+        public int? LeveringId { get; set; }
         public string Levering { get; set; }
 
         public LeveringDTO() { }

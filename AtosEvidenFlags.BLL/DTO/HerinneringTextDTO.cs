@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HerinneringTextDTO
     {
-        public int HerinneringTextId { get; set; }
+        public int? HerinneringTextId { get; set; }
         public string HerinneringText { get; set; }
         public string HerinneringTextBrief { get; set; }
 

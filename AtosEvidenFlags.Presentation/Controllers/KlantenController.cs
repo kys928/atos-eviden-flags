@@ -1,27 +1,34 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
-[Authorize]
+[SessionAuthorize]
 public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
+    private readonly IOfferteVlagMastService _offerService;
     private readonly IEmailService _emailService;
 
-    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService, IEmailService emailService)
+    public KlantenController(
+        ILogger<KlantenController> logger,
+        IKlantenService clientService,
+        IOfferteVlagMastService offerService
+    )
     {
         _logger = logger;
         _clientService = clientService;
         _emailService = emailService;
+        _offerService = offerService;
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
@@ -29,7 +36,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpPost]
     public IActionResult Klanten(KlantenViewModel model)
     {
@@ -41,7 +48,7 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> SearchClient(string clientName, string currentAction)
     {
@@ -71,47 +78,67 @@ public class KlantenController : Controller
         return RedirectToAction(currentAction);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
-        KlantDTO client = await GetClientFromSessionAsync();
-
-        int clientId;
-        if (client == null)
+        List<PrijsopgaveVlaggenEnMastenDTO> offers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        OfferteVlagMastViewModel model = new OfferteVlagMastViewModel
         {
-            clientId = 0;
-        }
-        else
-        {
-            clientId = client.KlantId;
-        }
-
-        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _clientService.GetFlagMastOffersAsync(
-            clientId
-        );
-
-        KlantenViewModel model = new KlantenViewModel { FlagMastOffers = offers };
+            AllOffers = offers,
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
+        };
 
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        try
+        {
+            model.NewOffer.Template = "Test";
+            model.NewOffer.OfferteInfo = "Test";
+            model.NewOffer.Levertijd = "Hans";
+            model.NewOffer.Bijzonderheden = "";
+            model.NewOffer.Referentie = "Test";
+            model.NewOffer.KlantId = 37361;
+            model.NewOffer.WerknemerId = 9;
+            PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
+                model.NewOffer
+            );
+            TempData["ServiceResponse"] = "Offer created successfully.";
+            return RedirectToAction("CreateFlagMastOffer");
+        }
+        catch (Exception ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            return RedirectToAction("CreateFlagMastOffer");
+        }
+    }
+
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
         int clientId;
-        if (client == null)
+        if (client == null || client.KlantId == null)
         {
             clientId = 0;
         }
         else
         {
-            clientId = client.KlantId;
+            clientId = client.KlantId.Value; // Safe because we checked for null
         }
-
         List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
             clientId
         );
@@ -121,47 +148,21 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
-    [HttpGet]
-    public async Task<IActionResult> CreateFlagMastOrder()
-    {
-        KlantDTO client = await GetClientFromSessionAsync();
-
-        int clientId;
-        if (client == null)
-        {
-            clientId = 0;
-        }
-        else
-        {
-            clientId = client.KlantId;
-        }
-
-        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagMastOrdersAsync(
-            clientId
-        );
-
-        KlantenViewModel model = new KlantenViewModel { FlagMastOrders = orders };
-
-        return View(model);
-    }
-
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOrder()
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
         int clientId;
-        if (client == null)
+        if (client == null || client.KlantId == null)
         {
             clientId = 0;
         }
         else
         {
-            clientId = client.KlantId;
+            clientId = client.KlantId.Value;
         }
-
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
         KlantenViewModel model = new KlantenViewModel { PrintedOrders = orders };
@@ -169,21 +170,21 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
-    public async Task<IActionResult> RentingContract() => View();
+    public IActionResult RentingContract() => View();
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateInvoice() => View();
 
-    [AllowAnonymous]
+    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateReminder() => View();
 
-    private async Task<KlantDTO?> GetClientFromSessionAsync()
+    private async Task<KlantDTO> GetClientFromSessionAsync()
     {
-        string? clientIdStr = HttpContext.Session.GetString("ClientId");
+        string clientIdStr = HttpContext.Session.GetString("ClientId");
 
         if (int.TryParse(clientIdStr, out int clientId))
         {

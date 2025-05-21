@@ -5,93 +5,85 @@ namespace AtosEvidenFlags.DAL.Models
 {
     public class KlantModel
     {
-        [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int KlantId { get; set; }
+        [Key]
+        public int? KlantId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string Naam { get; set; }
+        public string? Naam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Adres { get; set; }
+        public string? Adres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Woonplaats { get; set; }
+        public string? Woonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Postcode { get; set; }
+        public string? Postcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Telefoon { get; set; }
+        public string? Telefoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Fax { get; set; }
+        public string? Fax { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; set; }
+        public string? Contactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string BTWnummer { get; set; }
+        public string? BTWnummer { get; set; } = string.Empty;
 
-        [Required]
-        public string Notities { get; set; }
+        public string? Notities { get; set; } = string.Empty;
 
-        [Required]
-        public int Debiteurnummer { get; set; }
+        public int? Debiteurnummer { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurNaam { get; set; }
+        public string? FactuurNaam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurAdres { get; set; }
+        public string? FactuurAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; set; }
+        public string? FactuurWoonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurPostcode { get; set; }
+        public string? FactuurPostcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurContactpersoon { get; set; }
+        public string? FactuurContactpersoon { get; set; } = string.Empty;
 
-        [Required]
-        public string NotitiesContactpersoon { get; set; }
+        public string? NotitiesContactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string GevondenIn { get; set; }
+        public string? GevondenIn { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurEmail { get; set; }
+        public string? FactuurEmail { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Geblokkeerd { get; set; }
+        public string? Geblokkeerd { get; set; } = string.Empty;
 
-        public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggen { get; set; }
-        public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMasten { get; set; }
-        public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMasten { get; set; }
-        public ICollection<FactuurModel> Factuur { get; set; }
-        public ICollection<HerinneringModel> Herinnering { get; set; }
-        public ICollection<HuurcontractModel> Huurcontract { get; set; }
-        public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggen { get; set; }
+        public ICollection<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggen { get; set; } =
+            new List<PrijsopgaveBedrukteVlaggenModel>();
+
+        public ICollection<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMasten { get; set; } =
+            new List<PrijsopgaveVlaggenEnMastenModel>();
+
+        public ICollection<OrderVlaggenEnMastenModel> OrderVlaggenEnMasten { get; set; } =
+            new List<OrderVlaggenEnMastenModel>();
+
+        public ICollection<FactuurModel> Factuur { get; set; } = new List<FactuurModel>();
+
+        public ICollection<HerinneringModel> Herinnering { get; set; } =
+            new List<HerinneringModel>();
+
+        public ICollection<HuurcontractModel> Huurcontract { get; set; } =
+            new List<HuurcontractModel>();
+
+        public ICollection<OrderBedrukteVlaggenModel> OrderBedrukteVlaggen { get; set; } =
+            new List<OrderBedrukteVlaggenModel>();
     }
 }

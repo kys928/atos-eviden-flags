@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO;
 
 public class KlantDTO
 {
-    public int KlantId { get; set; }
+    public int? KlantId { get; set; }
     public string Naam { get; set; }
     public string Adres { get; set; }
     public string Woonplaats { get; set; }
@@ -15,7 +15,7 @@ public class KlantDTO
     public string Contactpersoon { get; set; }
     public string BTWnummer { get; set; }
     public string Notities { get; set; }
-    public int Debiteurnummer { get; set; }
+    public int? Debiteurnummer { get; set; }
     public string FactuurNaam { get; set; }
     public string FactuurAdres { get; set; }
     public string FactuurWoonplaats { get; set; }

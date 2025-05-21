@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class LeverancierDTO
     {
-        public required int LeverancierId { get; set; }
+        public required int? LeverancierId { get; set; }
         public required string Naam { get; set; }
         public required string Adres { get; set; }
         public required string Woonplaats { get; set; }

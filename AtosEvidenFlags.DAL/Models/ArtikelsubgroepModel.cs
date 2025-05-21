@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Models
 {
@@ -12,15 +7,13 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int ArtikelsubgroepId { get; set; }
+        public int? ArtikelsubgroepId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string Omschrijving { get; set; }
+        public string? Omschrijving { get; set; } = string.Empty;
 
-        [Required]
-        public int Sorteervolgorde { get; set; }
+        public int? Sorteervolgorde { get; set; } = null;
 
-        public ICollection<ArtikelModel> ArtikelModel { get; set; }
+        public ICollection<ArtikelModel>? ArtikelModel { get; set; } = new List<ArtikelModel>();
     }
 }
