@@ -915,8 +915,8 @@ namespace AtosEvidenFlags.BLL.Services
             drawer.DrawString(totaalGeenBtw.ToString("0.00"), mainfont, XBrushes.Black, new XPoint(500, klantypos));
             klantypos += 15;
             drawer.DrawString($"Uw betaling graag onder vermelding van: {factuur.Factuurnummer}", mainfont, XBrushes.Black, new XPoint(40, klantypos));
-            drawer.DrawString($"BTW {(factuur.BTW?.ToString("0.00") ?? "")}%: €", mainfont, XBrushes.Black, new XPoint(410, klantypos));
-            double btwnetto = totaalGeenBtw * (factuur.BTW ?? 0) / 100;
+            drawer.DrawString($"BTW {(factuur.BTW.ToString("0.00") ?? "")}%: €", mainfont, XBrushes.Black, new XPoint(410, klantypos));
+            double btwnetto = totaalGeenBtw * factuur.BTW / 100;
             drawer.DrawString(btwnetto.ToString("0.00"), mainfont, XBrushes.Black, new XPoint(500, klantypos));
             klantypos += 15;
             drawer.DrawString("IBAN: NL12 INGB 1234567890 ", bold, XBrushes.Black, new XPoint(40, klantypos));

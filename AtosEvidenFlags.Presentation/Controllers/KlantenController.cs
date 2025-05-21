@@ -93,73 +93,73 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    public async Task<IActionResult> GenerateFlagMastOfferPdf(string KlantId)
-    {
-        if (!int.TryParse(KlantId, out int clientId))
-        {
-            return BadRequest("KlantId must be a valid integer.");
-        }
+    // public async Task<IActionResult> GenerateFlagMastOfferPdf(string KlantId)
+    // {
+    //     if (!int.TryParse(KlantId, out int clientId))
+    //     {
+    //         return BadRequest("KlantId must be a valid integer.");
+    //     }
 
-        KlantDTO client = await _clientService.GetClientAsync(clientId);
+    //     KlantDTO client = await _clientService.GetClientAsync(clientId);
 
-        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers();
-        PrijsopgaveVlaggenEnMastenDTO offer = offers[0];
+    //     List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers();
+    //     PrijsopgaveVlaggenEnMastenDTO offer = offers[0];
 
-        List<ArtikelDTO> artikels = new List<ArtikelDTO>
-        {
-            new ArtikelDTO
-            {
-                ArtikelId = 1,
-                ArtikelGroep = 10,
-                ArtikelSubgroep = 101,
-                Artikelnummer = "VLAG001",
-                Omschrijving = "Nederlandse vlag",
-                OmschrijvingLang = "Vlag van Nederland met standaard afmetingen",
-                OmschrijvingVoorKoppeling = "NL vlag",
-                FormaatId = 5,
-                MastId = 2,
-                Prijs = 49.99m,
-                Actieprijs = 39.99m,
-                Inkoopprijs = 25.00m,
-                VoorraadArtikel = "Ja",
-                Afbeelding = "vlag_nl.jpg",
-                Aantal = 10,
-                ActieVan = DateTime.Today,
-                ActieTot = DateTime.Today.AddDays(10),
-                Verzendkosten = "5.95",
-                DatumWijziging = DateTime.Now,
-            },
-            new ArtikelDTO
-            {
-                ArtikelId = 2,
-                ArtikelGroep = 10,
-                ArtikelSubgroep = 102,
-                Artikelnummer = "MAST002",
-                Omschrijving = "Vlaggenmast aluminium",
-                OmschrijvingLang = "Vlaggenmast van 6 meter, aluminium",
-                OmschrijvingVoorKoppeling = "Mast 6m ALU",
-                FormaatId = null,
-                MastId = 2,
-                Prijs = 120.00m,
-                Actieprijs = 99.99m,
-                Inkoopprijs = 80.00m,
-                VoorraadArtikel = "Ja",
-                Afbeelding = "mast_alu.jpg",
-                Aantal = 5,
-                ActieVan = DateTime.Today.AddDays(-5),
-                ActieTot = DateTime.Today.AddDays(5),
-                Verzendkosten = "10.00",
-                DatumWijziging = DateTime.Now,
-            },
-        };
-        Console.WriteLine($"Klant: {client.KlantId}");
-        Console.WriteLine($"Offer: {offer.PrijsopgaveId}");
-        Console.WriteLine($"Artikel: {artikels[0].ArtikelId}");
-        Console.WriteLine($"PDFService: {_pdfService.GetType()}");
+    //     List<ArtikelDTO> artikels = new List<ArtikelDTO>
+    //     {
+    //         new ArtikelDTO
+    //         {
+    //             ArtikelId = 1,
+    //             ArtikelGroep = 10,
+    //             ArtikelSubgroep = 101,
+    //             Artikelnummer = "VLAG001",
+    //             Omschrijving = "Nederlandse vlag",
+    //             OmschrijvingLang = "Vlag van Nederland met standaard afmetingen",
+    //             OmschrijvingVoorKoppeling = "NL vlag",
+    //             FormaatId = 5,
+    //             MastId = 2,
+    //             Prijs = 49.99m,
+    //             Actieprijs = 39.99m,
+    //             Inkoopprijs = 25.00m,
+    //             VoorraadArtikel = "Ja",
+    //             Afbeelding = "vlag_nl.jpg",
+    //             Aantal = 10,
+    //             ActieVan = DateTime.Today,
+    //             ActieTot = DateTime.Today.AddDays(10),
+    //             Verzendkosten = "5.95",
+    //             DatumWijziging = DateTime.Now,
+    //         },
+    //         new ArtikelDTO
+    //         {
+    //             ArtikelId = 2,
+    //             ArtikelGroep = 10,
+    //             ArtikelSubgroep = 102,
+    //             Artikelnummer = "MAST002",
+    //             Omschrijving = "Vlaggenmast aluminium",
+    //             OmschrijvingLang = "Vlaggenmast van 6 meter, aluminium",
+    //             OmschrijvingVoorKoppeling = "Mast 6m ALU",
+    //             FormaatId = null,
+    //             MastId = 2,
+    //             Prijs = 120.00m,
+    //             Actieprijs = 99.99m,
+    //             Inkoopprijs = 80.00m,
+    //             VoorraadArtikel = "Ja",
+    //             Afbeelding = "mast_alu.jpg",
+    //             Aantal = 5,
+    //             ActieVan = DateTime.Today.AddDays(-5),
+    //             ActieTot = DateTime.Today.AddDays(5),
+    //             Verzendkosten = "10.00",
+    //             DatumWijziging = DateTime.Now,
+    //         },
+    //     };
+    //     Console.WriteLine($"Klant: {client.KlantId}");
+    //     Console.WriteLine($"Offer: {offer.PrijsopgaveId}");
+    //     Console.WriteLine($"Artikel: {artikels[0].ArtikelId}");
+    //     Console.WriteLine($"PDFService: {_pdfService.GetType()}");
 
-        byte[] pdf = _pdfService.PrijsopgaveVlaggenEnMastenToPDF(client, offer, artikels);
-        return File(pdf, "application/pdf", "document.pdf");
-    }
+    //     byte[] pdf = _pdfService.PrijsopgaveVlaggenEnMastenToPDF(client, offer, artikels);
+    //     return File(pdf, "application/pdf", "document.pdf");
+    // }
 
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
@@ -176,8 +176,9 @@ public class KlantenController : Controller
             model.NewOffer.Levertijd = "Hans";
             model.NewOffer.Bijzonderheden = "";
             model.NewOffer.Referentie = "Test";
-            model.NewOffer.KlantId = 37361;
-            model.NewOffer.WerknemerId = 9;
+            model.NewOffer.KlantId = 37360;
+            var userid = HttpContext.Session.GetString("UserId");
+            model.NewOffer.WerknemerId = int.Parse(userid);
             PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
                 model.NewOffer
             );
@@ -189,6 +190,30 @@ public class KlantenController : Controller
             TempData["ServiceResponse"] = ex.Message;
             return RedirectToAction("CreateFlagMastOffer");
         }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> EditFlagMastOffer(int prijsopgaveId)
+    {
+        var offer = await _offerService.GetOfferById(prijsopgaveId);
+
+        if (offer == null)
+        {
+            TempData["Error"] = "Offer not found.";
+            return RedirectToAction("CreateFlagMastOffer");
+        }
+
+        var allOffers = await _offerService.GetAllOffers();
+
+        var model = new OfferteVlagMastViewModel
+        {
+            AllOffers = allOffers,
+            SelectedOffer = offer,
+        };
+
+        // Pass the model back to the view with the modal open
+        ViewData["OpenEditModal"] = true;
+        return View("CreateFlagMastOffer", model);
     }
 
     [HttpGet]
