@@ -48,10 +48,16 @@
             <div class="button-container">
                 <button onclick="openModal()">Nieuwe prijsopgave</button>
             </div>
+        
          </section>
 
  </div>
-
+<form asp-action="SendTestEmail" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">
+        📧 Send Test Email
+    </button>
+</form>
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
@@ -121,14 +127,21 @@
             <label>Totaal</label>
             <input type="number" class="form-control" />
             <button type="button">Prijsopgave afdrukken</button>
-            <button type="button">Prijsopgave e-mailen</button>
             <label>Geprint</label>
             <select class="form-select">
                 <option value="Nee">Nee</option>
                 <option value="Ja">Ja</option>
             </select>
         </form>
-
+        <form asp-controller="Klanten"
+              asp-action="SendOfferEmail"
+              method="post"
+              class="modal-footer">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-primary">
+                Prijsopgave e-mailen
+            </button>
+        </form>
     </div>
 </div>
 

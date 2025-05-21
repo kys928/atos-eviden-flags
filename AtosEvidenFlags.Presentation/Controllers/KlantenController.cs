@@ -12,11 +12,13 @@ public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
+    private readonly IEmailService _emailService;
 
-    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService)
+    public KlantenController(ILogger<KlantenController> logger, IKlantenService clientService, IEmailService emailService)
     {
         _logger = logger;
         _clientService = clientService;
+        _emailService = emailService;
     }
 
     [AllowAnonymous]
@@ -197,5 +199,67 @@ public class KlantenController : Controller
         return View(
             new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier }
         );
+    }
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> SendTestEmail()
+    {
+        try
+        {
+            await _emailService.SendEmailAsync(
+                "rushen34@icloud.com", 
+                " God did",
+                "<p>Test.</p>"
+            );
+
+            TempData["Message"] = "Test email sent successfully!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "? Email sending failed");
+            TempData["Message"] = "Failed to send email: " + ex.Message;
+        }
+
+        return RedirectToAction("CreatePrintedFlagOffer"); 
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SendOfferEmail()
+    {
+        /*var klant = await GetClientFromSessionAsync();
+        if (klant == null)
+        {
+            TempData["Message"] = "Geen klant geselecteerd.";
+            return RedirectToAction("CreatePrintedFlagOffer");
+        }*/
+        try
+        {
+            // byte[] pdfBytes =
+            var attachment = new EmailAttachmentDto
+            {
+                //FileName = $"Offerte_{klant.KlantId}.pdf",
+                FileName = "mock",
+                //Content = pdfBytes,
+                ContentType = "application/pdf"
+            };
+
+            await _emailService.SendEmailAsync(
+                //to: klant.EmailAdres,
+                to: "aleyna111hasanova@gmail.com",
+                subject: "Uw prijsopgave",
+                body: "<p>Beste klant, in de bijlage vindt u uw prijsopgave.</p>",
+                attachments: new[] { attachment }
+            );
+            TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
+
+
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fout bij e-mailen van offerte");
+            TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
+        }
+        return RedirectToAction("CreatePrintedFlagOffer");
     }
 }
