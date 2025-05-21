@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
@@ -15,20 +15,22 @@ public class KlantenController : Controller
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
     private readonly IEmailService _emailService;
+    private readonly IPDFService _pdfService;
 
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
-        IOfferteVlagMastService offerService
+        IOfferteVlagMastService offerService,
+        IPDFService pdfService
     )
     {
         _logger = logger;
         _clientService = clientService;
         _emailService = emailService;
         _offerService = offerService;
+        _pdfService = pdfService;
     }
 
-    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
@@ -36,7 +38,6 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    //[AllowAnonymous]
     [HttpPost]
     public IActionResult Klanten(KlantenViewModel model)
     {
@@ -48,7 +49,6 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    //[AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> SearchClient(string clientName, string currentAction)
     {
@@ -78,7 +78,6 @@ public class KlantenController : Controller
         return RedirectToAction(currentAction);
     }
 
-    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
@@ -93,7 +92,74 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    //[AllowAnonymous]
+    public async Task<IActionResult> GenerateFlagMastOfferPdf(string KlantId)
+    {
+        if (!int.TryParse(KlantId, out int clientId))
+        {
+            return BadRequest("KlantId must be a valid integer.");
+        }
+
+        KlantDTO client = await _clientService.GetClientAsync(clientId);
+
+        List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers();
+        PrijsopgaveVlaggenEnMastenDTO offer = offers[0];
+
+        List<ArtikelDTO> artikels = new List<ArtikelDTO>
+        {
+            new ArtikelDTO
+            {
+                ArtikelId = 1,
+                ArtikelGroep = 10,
+                ArtikelSubgroep = 101,
+                Artikelnummer = "VLAG001",
+                Omschrijving = "Nederlandse vlag",
+                OmschrijvingLang = "Vlag van Nederland met standaard afmetingen",
+                OmschrijvingVoorKoppeling = "NL vlag",
+                FormaatId = 5,
+                MastId = 2,
+                Prijs = 49.99m,
+                Actieprijs = 39.99m,
+                Inkoopprijs = 25.00m,
+                VoorraadArtikel = "Ja",
+                Afbeelding = "vlag_nl.jpg",
+                Aantal = 10,
+                ActieVan = DateTime.Today,
+                ActieTot = DateTime.Today.AddDays(10),
+                Verzendkosten = "5.95",
+                DatumWijziging = DateTime.Now,
+            },
+            new ArtikelDTO
+            {
+                ArtikelId = 2,
+                ArtikelGroep = 10,
+                ArtikelSubgroep = 102,
+                Artikelnummer = "MAST002",
+                Omschrijving = "Vlaggenmast aluminium",
+                OmschrijvingLang = "Vlaggenmast van 6 meter, aluminium",
+                OmschrijvingVoorKoppeling = "Mast 6m ALU",
+                FormaatId = null,
+                MastId = 2,
+                Prijs = 120.00m,
+                Actieprijs = 99.99m,
+                Inkoopprijs = 80.00m,
+                VoorraadArtikel = "Ja",
+                Afbeelding = "mast_alu.jpg",
+                Aantal = 5,
+                ActieVan = DateTime.Today.AddDays(-5),
+                ActieTot = DateTime.Today.AddDays(5),
+                Verzendkosten = "10.00",
+                DatumWijziging = DateTime.Now,
+            },
+        };
+        Console.WriteLine($"Klant: {client.KlantId}");
+        Console.WriteLine($"Offer: {offer.PrijsopgaveId}");
+        Console.WriteLine($"Artikel: {artikels[0].ArtikelId}");
+        Console.WriteLine($"PDFService: {_pdfService.GetType()}");
+
+        byte[] pdf = _pdfService.PrijsopgaveVlaggenEnMastenToPDF(client, offer, artikels);
+        return File(pdf, "application/pdf", "document.pdf");
+    }
+
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
     {
@@ -144,6 +210,29 @@ public class KlantenController : Controller
         );
 
         KlantenViewModel model = new KlantenViewModel { PrintedOffers = offers };
+
+        return View(model);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> CreateFlagMastOrder()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        int clientId;
+        if (client == null || client.KlantId == null)
+        {
+            clientId = 0;
+        }
+        else
+        {
+            clientId = client.KlantId.Value; // Safe because we checked for null
+        }
+        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagMastOrdersAsync(
+            clientId
+        );
+
+        KlantenViewModel model = new KlantenViewModel { FlagMastOrders = orders };
 
         return View(model);
     }
