@@ -90,7 +90,7 @@ namespace AtosEvidenFlags.BLL.Services
 
             //Actual table (aiaiai)
             int yposition = 290;
-            foreach (ArtikelDTO x in artikelen)
+            foreach (ArtikelModel x in artikelen)
             {
                 drawer.DrawString(
                     x.Aantal.ToString(),
@@ -124,7 +124,7 @@ namespace AtosEvidenFlags.BLL.Services
             yposition += 20;
             drawer.DrawString($"Netto:", mainfont, XBrushes.Black, new XPoint(450, yposition));
             decimal total = 0m;
-            foreach (ArtikelDTO x in artikelen)
+            foreach (ArtikelModel x in artikelen)
             {
                 total += (x.Prijs ?? 0m) * (x.Aantal ?? 0);
             }
