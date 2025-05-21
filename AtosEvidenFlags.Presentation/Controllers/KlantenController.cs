@@ -21,7 +21,8 @@ public class KlantenController : Controller
         ILogger<KlantenController> logger,
         IKlantenService clientService,
         IOfferteVlagMastService offerService,
-        IPDFService pdfService
+        IPDFService pdfService,
+        IEmailService emailService
     )
     {
         _logger = logger;
@@ -190,7 +191,6 @@ public class KlantenController : Controller
         }
     }
 
-    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
     {
@@ -237,7 +237,6 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    //[AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOrder()
     {
@@ -259,15 +258,12 @@ public class KlantenController : Controller
         return View(model);
     }
 
-    //[AllowAnonymous]
     [HttpGet]
     public IActionResult RentingContract() => View();
 
-    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateInvoice() => View();
 
-    //[AllowAnonymous]
     [HttpGet]
     public IActionResult CreateReminder() => View();
 
@@ -290,17 +286,13 @@ public class KlantenController : Controller
             new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier }
         );
     }
-    [AllowAnonymous]
+
     [HttpPost]
     public async Task<IActionResult> SendTestEmail()
     {
         try
         {
-            await _emailService.SendEmailAsync(
-                "rushen34@icloud.com", 
-                " God did",
-                "<p>Test.</p>"
-            );
+            await _emailService.SendEmailAsync("rushen34@icloud.com", " God did", "<p>Test.</p>");
 
             TempData["Message"] = "Test email sent successfully!";
         }
@@ -310,7 +302,7 @@ public class KlantenController : Controller
             TempData["Message"] = "Failed to send email: " + ex.Message;
         }
 
-        return RedirectToAction("CreatePrintedFlagOffer"); 
+        return RedirectToAction("CreatePrintedFlagOffer");
     }
 
     [HttpPost]
@@ -331,7 +323,7 @@ public class KlantenController : Controller
                 //FileName = $"Offerte_{klant.KlantId}.pdf",
                 FileName = "mock",
                 //Content = pdfBytes,
-                ContentType = "application/pdf"
+                ContentType = "application/pdf",
             };
 
             await _emailService.SendEmailAsync(
@@ -342,8 +334,6 @@ public class KlantenController : Controller
                 attachments: new[] { attachment }
             );
             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
-
-
         }
         catch (Exception ex)
         {

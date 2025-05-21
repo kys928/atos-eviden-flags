@@ -19,30 +19,30 @@ namespace AtosEvidenFlags.DAL.Models
         public int? KlantId { get; set; } = null;
 
         [Required]
-        public DateTime Factuurdatum { get; private set; }
+        public DateTime Factuurdatum { get; set; }
 
         [Required]
-        public DateTime Vervaldatum { get; private set; }
+        public DateTime Vervaldatum { get; set; }
 
         [MaxLength(255)]
-        public string Betaling { get; private set; }
+        public string Betaling { get; set; } = string.Empty;
 
         [Required]
-        public double BTW { get; private set; }
+        public double BTW { get; set; }
 
         [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool Geprint { get; private set; }
+        public bool Geprint { get; set; }
 
         [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool DigitaalGeprint { get; private set; }
+        public bool DigitaalGeprint { get; set; }
 
         [MaxLength(50)]
-        public string FactuurAdres { get; private set; }
+        public string FactuurAdres { get; set; } = string.Empty;
 
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; private set; }
+        public string FactuurWoonplaats { get; set; } = string.Empty;
 
         [MaxLength(50)]
         public string? FactuurPostcode { get; set; } = string.Empty;
