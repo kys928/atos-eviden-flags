@@ -1,24 +1,24 @@
-@model KlantenViewModel
+﻿@model KlantenViewModel
 
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Create Offer";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+   var currentAction = ViewContext.RouteData. Values["action"]?.ToString();
 }
 
-      <div id="page-container">
+ <div id="page-container">
          <section id="table-section">
             <div id="search-container">
-   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-      <input
-         type="text"
-         id="search-client"
-         name="clientName"
-         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
-      />
-      <button type="submit" style="display:none;">Submit</button>
-   </form>
+               <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                  <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+                  <input
+                     type="text"
+                     id="search-client"
+                     name="clientName"
+                     placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
+                  />
+                  <button type="submit" style="display:none;">Submit</button>
+               </form>
             </div>
 
             <table id="client-table">
@@ -44,9 +44,113 @@
                }
                </tbody>
             </table>
+
+            <div class="button-container">
+                <button onclick="openModal()">Nieuwe prijsopgave</button>
+            </div>
+        
          </section>
 
-         <div class="button-container">
-            <button>Nieuwe prijsopgave...</button>
-         </div>
-      </div>
+ </div>
+<form asp-action="SendTestEmail" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">
+        📧 Send Test Email
+    </button>
+</form>
+<div id="offerModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe prijsopgave</h2>
+        <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Contactpersoon:</label>
+            <input type="text" class="form-control" />
+            <label>Prijsopgave</label>
+            <input type="number" class="form-control" />
+            <label>Datum</label>
+            <input type="date" class="form-control" />
+            <button type="button">Wijzig klant</button>
+            <label>Afwerking</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Levertijd</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Afgehandeld door:</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Materiaal:</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Verpakking:</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Referentie:</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Notities inkoop</label>
+            <textarea rows="2" class="form-control"></textarea>
+            <button type="button">Inkoopprijs</button>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Formaat</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <label>D.T.W. %</label>
+            <input type="number" class="form-control" />
+            <label>Netto totaal</label>
+            <input type="number" class="form-control" />
+            <label>D.T.W. bedrag</label>
+            <input type="number" class="form-control" />
+            <label>Totaal</label>
+            <input type="number" class="form-control" />
+            <button type="button">Prijsopgave afdrukken</button>
+            <label>Geprint</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+        </form>
+        <form asp-controller="Klanten"
+              asp-action="SendOfferEmail"
+              method="post"
+              class="modal-footer">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-primary">
+                Prijsopgave e-mailen
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById('offerModal').style.display = 'flex';
+     }
+
+     function closeModal() {
+        document.getElementById('offerModal').style.display = 'none';
+     }
+</script>

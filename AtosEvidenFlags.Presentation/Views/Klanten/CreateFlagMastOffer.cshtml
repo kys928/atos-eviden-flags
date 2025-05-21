@@ -70,7 +70,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
+                    <input required asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
@@ -163,7 +163,6 @@
             </div>
 
             <div class="button-row">
-                <button type="button">Prijsopgave afdrukken</button>
                 <button type="button">Prijsopgave mailen</button>
                 <button type="button">Prijsopgave Gmail</button>
             </div>
@@ -178,6 +177,11 @@
                 </div>
                 <div></div>
             </div>
+        </form>
+        <form method="get" asp-action="GenerateFlagMastOfferPdf" asp-controller="Klanten" target="_blank">
+           <!-- BUG: KlantID is Hard Coded --> 
+           <input type="hidden" value="37360" name="KlantId">
+           <button type="submit">Prijsopgave afdrukken</button>
         </form>
     </div>
 </div>
