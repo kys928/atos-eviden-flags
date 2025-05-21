@@ -14,30 +14,32 @@ namespace AtosEvidenFlags.BLL.Services
         {
             _factuurManager = factuurManager;
         }
+
         public async Task CreateFactuurAsync(
-           int factuurnummer,
-           int order,
-           int huurcontract,
-           int klantId,
-           DateTime factuurdatum,
-           DateTime vervaldatum,
-           string betaling,
-           double btw,
-           bool geprint,
-           bool digitaalGeprint,
-           string factuurAdres,
-           string factuurWoonplaats,
-           string factuurPostcode,
-           string factuurContactpersoon,
-           string factuurNaam,
-           string factuurReferentie,
-           string factuurText,
-           bool betaald,
-           decimal openstaandBedrag,
-           string emailAdres,
-           string contactpersoon,
-           string btwnummer,
-           bool verstuurd)
+            int factuurnummer,
+            int order,
+            int huurcontract,
+            int klantId,
+            DateTime factuurdatum,
+            DateTime vervaldatum,
+            string betaling,
+            double btw,
+            bool geprint,
+            bool digitaalGeprint,
+            string factuurAdres,
+            string factuurWoonplaats,
+            string factuurPostcode,
+            string factuurContactpersoon,
+            string factuurNaam,
+            string factuurReferentie,
+            string factuurText,
+            bool betaald,
+            decimal openstaandBedrag,
+            string emailAdres,
+            string contactpersoon,
+            string btwnummer,
+            bool verstuurd
+        )
         {
             FactuurModel factuur = new FactuurModel
             {
@@ -63,12 +65,14 @@ namespace AtosEvidenFlags.BLL.Services
                 EmailAdres = emailAdres,
                 Contactpersoon = contactpersoon,
                 BTWnummer = btwnummer,
-                Verstuurd = verstuurd
+                Verstuurd = verstuurd,
             };
 
             if (!ValidateFields(factuur))
             {
-                throw new ArgumentException("One or more fields exceed their maximum allowed length.");
+                throw new ArgumentException(
+                    "One or more fields exceed their maximum allowed length."
+                );
             }
 
             _factuurManager.AddFactuur(factuur);
@@ -123,7 +127,8 @@ namespace AtosEvidenFlags.BLL.Services
             string emailAdres,
             string contactpersoon,
             string btwnummer,
-            bool verstuurd)
+            bool verstuurd
+        )
         {
             throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
         }
@@ -168,14 +173,17 @@ namespace AtosEvidenFlags.BLL.Services
             var properties = model.GetType().GetProperties();
             foreach (var prop in properties)
             {
-                var maxLengthAttr = prop.GetCustomAttributes(typeof(MaxLengthAttribute), false)
-                                          .FirstOrDefault() as MaxLengthAttribute;
+                var maxLengthAttr =
+                    prop.GetCustomAttributes(typeof(MaxLengthAttribute), false).FirstOrDefault()
+                    as MaxLengthAttribute;
                 if (maxLengthAttr != null)
                 {
                     var value = prop.GetValue(model) as string;
                     if (!string.IsNullOrEmpty(value) && value.Length > maxLengthAttr.Length)
                     {
-                        Console.WriteLine($"Property {prop.Name} exceeds max length of {maxLengthAttr.Length}.");
+                        Console.WriteLine(
+                            $"Property {prop.Name} exceeds max length of {maxLengthAttr.Length}."
+                        );
                         return false;
                     }
                 }
