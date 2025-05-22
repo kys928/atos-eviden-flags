@@ -1,4 +1,4 @@
-@model OfferteVlagMastViewModel
+@model FlagMastOffersViewModel
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -29,9 +29,9 @@
                 </tr>
             </thead>
             <tbody>
-                  @if (Model.AllOffers != null && Model.AllOffers.Any())
+                 @if (Model.FlagMastOffers != null && Model.FlagMastOffers.Any())
                 {
-                    foreach (var offer in Model.AllOffers)
+                    foreach (var offer in Model.FlagMastOffers)
                     {
                         <form method="post" asp-action="ShowOfferDetails" asp-controller="Klanten">
                             <input type="hidden" name="prijsopgaveId" value="@offer.PrijsopgaveId" />
@@ -91,7 +91,7 @@
                     <label>Afgehandeld door</label>
                     <select asp-for="NewOffer.WerknemerId" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var employee in Model.AllOffers)
+                    @foreach (var employee in Model.FlagMastOffers)
                     {
                         <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
                     }
@@ -101,7 +101,7 @@
                     <label>Levertijd</label>
                     <select asp-for="NewOffer.Levertijd" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var deliveryTime in Model.AllOffers)
+                    @foreach (var deliveryTime in Model.FlagMastOffers)
                     {
                         <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
                     }
