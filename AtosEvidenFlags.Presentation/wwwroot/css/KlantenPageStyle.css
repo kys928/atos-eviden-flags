@@ -44,4 +44,61 @@ label {
 #search-container {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+#search-form {
+  flex: 2;
+}
+
+#search-client {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#button-container {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.5rem;
+  height: fit-content;
+  padding-left: 0.5rem;
+}
+
+#button-container form button {
+  width: 100%;
+  min-width: 55%;
+  margin-bottom: 2.5rem;
+  margin-top: 1rem;
+  font-size: 16px;
+}
+
+#button-container form {
+  width: 30%;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+#filler-div {
+  flex: 1;
+}
+
+#notities-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#notities-container textarea.client-data-field {
+  resize: vertical;
+  min-height: 8rem;
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  line-height: 1.4;
+  box-sizing: border-box;
 }
