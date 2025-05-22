@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
+using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -15,17 +17,19 @@ public class KlantenController : Controller
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
     private readonly IEmailService _emailService;
+    private readonly PDFService _pdfService;
 
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
-        IOfferteVlagMastService offerService
+        IOfferteVlagMastService offerService, IEmailService emailService, PDFService pdfService
     )
     {
         _logger = logger;
         _clientService = clientService;
         _emailService = emailService;
         _offerService = offerService;
+        _pdfService = pdfService;
     }
 
     //[AllowAnonymous]
@@ -208,7 +212,7 @@ public class KlantenController : Controller
         try
         {
             await _emailService.SendEmailAsync(
-                "rushen34@icloud.com", 
+                "aleyna111hasanova@gmail.com", 
                 " God did",
                 "<p>Test.</p>"
             );
@@ -228,39 +232,76 @@ public class KlantenController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SendOfferEmail()
     {
-        /*var klant = await GetClientFromSessionAsync();
-        if (klant == null)
-        {
-            TempData["Message"] = "Geen klant geselecteerd.";
-            return RedirectToAction("CreatePrintedFlagOffer");
-        }*/
         try
         {
-            // byte[] pdfBytes =
+            var klantDto = await GetClientFromSessionAsync();
+            if (klantDto == null)
+            {
+                TempData["Message"] = "Geen klant geselecteerd.";
+                return RedirectToAction("CreatePrintedFlagOffer");
+            }
+
+            // 2) Get the specific offer DTO and its articles
+            //    (you’ll need an ID or the “latest” offer – adjust as needed)
+            var offerDto = await _offerService.GetOfferByClientAsync(klantDto.KlantId.Value);
+            var artikelenDto = await _offerService.GetOfferArticlesAsync(offerDto.OfferteId);
+
+            // 3) Map to your PDFService models
+            var klantModel = new KlantModel
+            {
+                Naam = klantDto.Naam,
+                Adres = klantDto.Adres,
+                Postcode = klantDto.Postcode,
+                Woonplaats = klantDto.Woonplaats,
+                Telefoon = klantDto.Telefoon,
+                Contactpersoon = klantDto.Contactpersoon
+            };
+
+            var prijsModel = new PrijsopgaveVlaggenEnMastenModel
+            {
+                BTW = offerDto.BTW,
+                DatumPrijsopgave = offerDto.DatumPrijsopgave,
+                Notities = offerDto.Notities,
+                Referentie = offerDto.Referentie,
+                Levertijd = offerDto.Levertijd
+            };
+
+            var artikelModels = artikelenDto.Select(a => new ArtikelModel
+            {
+                Aantal = a.Aantal,
+                Omschrijving = a.Omschrijving,
+                Prijs = a.Prijs
+            }).ToList();
+
+            // 4) Generate the PDF bytes
+            byte[] pdfBytes = _pdfService
+                .PrijsopgaveVlaggenEnMastenToPDF(klantModel, prijsModel, artikelModels);
+
+            // 5) Build attachment (with .pdf extension!)
             var attachment = new EmailAttachmentDto
             {
-                //FileName = $"Offerte_{klant.KlantId}.pdf",
-                FileName = "mock",
-                //Content = pdfBytes,
+                FileName = $"Offerte_{offerDto.OfferteId}.pdf",
+                Content = pdfBytes,
                 ContentType = "application/pdf"
             };
 
+            // 6) Send it
             await _emailService.SendEmailAsync(
-                //to: klant.EmailAdres,
-                to: "aleyna111hasanova@gmail.com",
+                to: klantDto.EmailAdres,
                 subject: "Uw prijsopgave",
                 body: "<p>Beste klant, in de bijlage vindt u uw prijsopgave.</p>",
                 attachments: new[] { attachment }
             );
+
             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
-
-
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Fout bij e-mailen van offerte");
             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
         }
-        return RedirectToAction("CreatePrintedFlagOffer");
+
+    return RedirectToAction("CreatePrintedFlagOffer");
+        
     }
 }

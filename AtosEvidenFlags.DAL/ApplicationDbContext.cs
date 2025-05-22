@@ -47,7 +47,7 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;
-
+    public DbSet<ArtikelModel> ArtikelModel { get; set; } = null!;
     public DbSet<ArtikelModel> Artikel { get; set; } = null!;
     public DbSet<ArtikelsubgroepModel> Artikelsubgroep { get; set; } = null!;
     public DbSet<BeeldmateriaalModel> Beeldmateriaal { get; set; } = null!;
