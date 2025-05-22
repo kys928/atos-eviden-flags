@@ -36,11 +36,7 @@
                 {
                     foreach (var offer in Model.FlagMastOffers)
                     {
-                        <form method="post" asp-action="ShowOfferDetails" asp-controller="Klanten">
-                            <input type="hidden" name="prijsopgaveId" value="@offer.PrijsopgaveId" />
-                            <button type="submit" style="display:none;" onclick="openOfferDetailsModal(@offer.PrijsopgaveId)"></button>
-                        </form>
-                        <tr style="cursor: pointer;" onclick="openOfferDetailsModal(@offer.PrijsopgaveId)">
+                        <tr style="cursor: pointer;" onclick="submitShowOfferDetailsForm(@offer.PrijsopgaveId)">
                             <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
                             <td>@offer.OfferteInfo</td>
                             <td>@offer.Contactpersoon</td>
@@ -209,7 +205,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input required asp-for="SelectedOffer.Contactpersoon" type="text" class="form-control" />
+                    <input required asp-for="SelectedOffer.Contactpersoon" value="SelectedOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
@@ -313,7 +309,7 @@
     </div>
 </div>
 
-<div id="offerDetailsModal" class="modal">
+@* <div id="offerDetailsModal" class="modal">
     <div class="modal-content">   
         <div id="offerDetailsContent">
             @if (Model.SelectedOffer != null)
@@ -338,7 +334,7 @@
             }
         </div>
     </div>
-</div>
+</div> *@
 
 <script>
     function openModal() {
@@ -354,6 +350,22 @@
 
     function closeOfferDetailsModal() {
         document.getElementById('OfferDetailsModal').style.display = 'none';
+    }
+</script>
+
+<form id="showOfferDetailsForm" method="post" asp-action="ShowOfferDetails" asp-controller="Klanten">
+    <input type="hidden" id="hiddenPrijsopgaveId" name="PrijsopgaveId" />
+</form>
+
+<script>
+    function submitShowOfferDetailsForm(prijsopgaveId) {
+        // Set the hidden input value
+        document.getElementById('hiddenPrijsopgaveId').value = prijsopgaveId;
+
+
+        // Submit the form
+        document.getElementById('showOfferDetailsForm').submit();
+                document.getElementById('OfferDetailsModal').style.display = 'flex';
     }
 </script>
 
