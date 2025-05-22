@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Services;
+using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -14,17 +16,23 @@ public class KlantenController : Controller
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
+    private readonly IHerrinneringService _herinneringService;
+	private readonly IEmployeeService _employeeService;
 
-    public KlantenController(
+	public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
-        IOfferteVlagMastService offerService
-    )
+        IOfferteVlagMastService offerService,
+		IHerrinneringService herinneringService,
+		IEmployeeService employeeService
+	)
     {
         _logger = logger;
         _clientService = clientService;
         _offerService = offerService;
-    }
+		_herinneringService = herinneringService;
+		_employeeService = employeeService;
+	}
 
     //[AllowAnonymous]
     [HttpGet]
@@ -176,11 +184,70 @@ public class KlantenController : Controller
     [HttpGet]
     public IActionResult CreateInvoice() => View();
 
-    //[AllowAnonymous]
-    [HttpGet]
-    public IActionResult CreateReminder() => View();
+	[HttpGet]
+	public async Task<IActionResult> CreateReminder()
+	{
+		KlantDTO? client = await GetClientFromSessionAsync();
 
-    private async Task<KlantDTO> GetClientFromSessionAsync()
+		if (client?.KlantId == null)
+		{
+			var emptyModel = new HerrineringViewModel
+			{
+				AllReminders = new List<HerinneringDTO>(),
+				NewReminder = new HerinneringDTO()
+			};
+
+			return View(emptyModel);
+		}
+
+		var reminders = await _herinneringService.GetRemindersForClient(client);
+		var model = new HerrineringViewModel
+		{
+			AllReminders = reminders,
+			NewReminder = new HerinneringDTO()
+		};
+
+		return View(model);
+	}
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> CreateReminder(HerrineringViewModel model)
+	{
+		KlantDTO? client = await GetClientFromSessionAsync();
+
+		if (client?.KlantId == null)
+		{
+			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+			return RedirectToAction(nameof(Klanten));
+		}
+
+		if (!ModelState.IsValid)
+		{
+			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
+			return View(model);
+		}
+
+		model.NewReminder.KlantId = client.KlantId;
+
+		try
+		{
+			await _herinneringService.CreateNewReminder(model.NewReminder);
+
+			TempData["ServiceResponse"] = "Reminder created successfully.";
+
+			return RedirectToAction(nameof(CreateReminder));
+		}
+		catch (Exception ex)
+		{
+			ModelState.AddModelError("", "Error creating reminder: " + ex.Message);
+			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
+			return View(model);
+		}
+	}
+
+
+	private async Task<KlantDTO> GetClientFromSessionAsync()
     {
         string clientIdStr = HttpContext.Session.GetString("ClientId");
 

@@ -1,6 +1,7 @@
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Repositories;
 
 
@@ -8,9 +9,9 @@ namespace AtosEvidenFlags.BLL.Services
 {
    public class OfferteVlagMastService: IOfferteVlagMastService
    {
-      private readonly PrijsopgaveVlaggenEnMastenRepo _prijsopgaveVlaggenEnMastenRepo;
+      private readonly IPrijsopgaveVlaggenEnMastenRepo _prijsopgaveVlaggenEnMastenRepo;
 
-      public OfferteVlagMastService(PrijsopgaveVlaggenEnMastenRepo prijsopgaveVlaggenEnMastenRepo)
+      public OfferteVlagMastService(IPrijsopgaveVlaggenEnMastenRepo prijsopgaveVlaggenEnMastenRepo)
       {
          _prijsopgaveVlaggenEnMastenRepo = prijsopgaveVlaggenEnMastenRepo;
       }
@@ -44,9 +45,9 @@ namespace AtosEvidenFlags.BLL.Services
          return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
 
       }
-      // public Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
-      // {
-      //    return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
-      // }
-   }
+        //public Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
+        //{
+        //    return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
+        //}
+    }
 }

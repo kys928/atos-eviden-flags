@@ -1,13 +1,15 @@
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
+using AtosEvidenFlags.DAL.Interfaces;
 
 namespace AtosEvidenFlags.BLL.Services
 {
-      public class PrijsopgaveBedrukteVlaggenService
+      public class PrijsopgaveBedrukteVlaggenService : IPrijsopgaveBedrukteVlaggenService
       {
-         private readonly PrijsopgaveBedrukteVlaggenRepo _prijsopgaveBedrukteVlaggenRepo;
+         private readonly IPrijsopgaveBedrukteVlaggenRepo _prijsopgaveBedrukteVlaggenRepo;
    
-         public PrijsopgaveBedrukteVlaggenService(PrijsopgaveBedrukteVlaggenRepo prijsopgaveBedrukteVlaggenRepo)
+         public PrijsopgaveBedrukteVlaggenService(IPrijsopgaveBedrukteVlaggenRepo prijsopgaveBedrukteVlaggenRepo)
          {
                _prijsopgaveBedrukteVlaggenRepo = prijsopgaveBedrukteVlaggenRepo;
          }

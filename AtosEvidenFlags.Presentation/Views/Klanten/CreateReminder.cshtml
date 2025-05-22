@@ -1,156 +1,136 @@
+@model AtosEvidenFlags.Presentation.Models.HerrineringViewModel
+
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Create Reminder";
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Create Reminder";
 }
 
-      <div id="page-container">
-         <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>Ter attentie van</th>
-                     <th>Datum</th>
-                     <th>Onderwerp</th>
-                  </tr>
-               </thead>
-               <tbody>
-               </tbody>
-            </table>
+<div id="page-container">
+    <section id="table-section">
+        <section id="search-container">
+            <form method="get" asp-action="Klanten">
+                <input type="text" id="search-client" name="clientName" placeholder="Search client..." />
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>Ter attentie van</th>
+                    <th>Datum</th>
+                    <th>Onderwerp</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reminder in Model.AllReminders)
+                {
+                    <tr>
+                        <td>@reminder.BriefTerAttentieVan</td>
+                        <td>@reminder.Herinneringdatum?.ToString("dd-MM-yyyy")</td>
+                        <td>@reminder.Onderwerp</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
         <div class="button-container">
-            <button onclick="openModal()">Nieuwe herrinering</button>
+            <button type="button" onclick="openModal()">Nieuwe herinnering</button>
         </div>
-         </section>
-      </div>
+    </section>
+</div>
 
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe herrinering</h2>
-        <form>
+        <h2>Nieuwe herinnering</h2>
+        <form method="post" asp-action="CreateReminder">
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Herinnering</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.HerinneringText">Herinnering</label>
+                    <input asp-for="NewReminder.HerinneringText" class="form-control" />
+                    <span asp-validation-for="NewReminder.HerinneringText" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
                     <label> </label>
                     <button type="button">Wijzig klant...</button>
-
                 </div>
                 <div class="form-pair">
-                    <label>Datum</label>
-                    <input type="date" class="form-control" />
-
+                    <label asp-for="NewReminder.Herinneringdatum">Datum</label>
+                    <input asp-for="NewReminder.Herinneringdatum" class="form-control" type="date" />
+                    <span asp-validation-for="NewReminder.Herinneringdatum" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Onderwerp</label>
-                    <select class="form-select"></select>
-
+                    <label asp-for="NewReminder.Onderwerp">Onderwerp</label>
+                    <select asp-for="NewReminder.Onderwerp" class="form-select">
+                        <option value="">Selecteer onderwerp</option>
+                        <option value="Betaling">Betaling</option>
+                        <option value="Levering">Levering</option>
+                        <option value="Overig">Overig</option>
+                    </select>
+                    <span asp-validation-for="NewReminder.Onderwerp" class="text-danger"></span>
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Naam</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.FactuurNaam">Naam</label>
+                    <input asp-for="NewReminder.FactuurNaam" class="form-control" />
+                    <span asp-validation-for="NewReminder.FactuurNaam" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Adres</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.FactuurAdres">Adres</label>
+                    <input asp-for="NewReminder.FactuurAdres" class="form-control" />
+                    <span asp-validation-for="NewReminder.FactuurAdres" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Postcode</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.FactuurPostcode">Postcode</label>
+                    <input asp-for="NewReminder.FactuurPostcode" class="form-control" />
+                    <span asp-validation-for="NewReminder.FactuurPostcode" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Woonplaats:</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.FactuurWoonplaats">Woonplaats</label>
+                    <input asp-for="NewReminder.FactuurWoonplaats" class="form-control" />
+                    <span asp-validation-for="NewReminder.FactuurWoonplaats" class="text-danger"></span>
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Email adres:</label>
-                    <input type="email" class="form-control" />
-
+                    <label asp-for="NewReminder.EmailAdres">Email</label>
+                    <input asp-for="NewReminder.EmailAdres" class="form-control" />
+                    <span asp-validation-for="NewReminder.EmailAdres" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Ter attentie van</label>
-                    <input type="text" class="form-control" />
-
+                    <label asp-for="NewReminder.BriefTerAttentieVan">Brief ter attentie van</label>
+                    <input asp-for="NewReminder.BriefTerAttentieVan" class="form-control" />
+                    <span asp-validation-for="NewReminder.BriefTerAttentieVan" class="text-danger"></span>
                 </div>
                 <div class="form-pair">
-                    <label>Afgehandeld</label>
-                    <select class="form-select"></select>
-                </div>
-                <div class="form-pair">
-
+                    <label asp-for="NewReminder.WerknemerId">Werknemer Id</label>
+                    <input asp-for="NewReminder.WerknemerId" class="form-control" type="number" />
+                    <span asp-validation-for="NewReminder.WerknemerId" class="text-danger"></span>
                 </div>
             </div>
 
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair notes-row">
-                    <label>Notities:</label>
-                    <textarea rows="2" class="form-control"></textarea>
-                </div>
-                <div class="form-pair">
-                    <button type="submit">Opslaan</button>
-                </div>
-            </div>
-
-            <table class="table mt-3 full-width">
-                <thead>
-                    <tr>
-                        <th>Factuur</th>
-                        <th>Datum</th>
-                        <th>Vervaldatum</th>
-                        <th>Referentie</th>
-                        <th>F.Bedrag</th>
-                        <th>Openstaar</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-
-
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Totaal van deze herinnering</label>
-                    <input type="text" class="form-control" />
-                </div>
-                <div class="form-pair">
-                </div>
-            </div>
-
-            <div class="button-row">
-                <button type="button">Herinnering afdrukken...</button>
-                <button type="button">Herinnering mailen</button>
+            <div class="button-container">
+                <button type="submit">Create Reminder</button>
             </div>
         </form>
     </div>
 </div>
 
-<script>
-    function openModal() {
-       document.getElementById('offerModal').style.display = 'flex';
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 
-    function closeModal() {
-       document.getElementById('offerModal').style.display = 'none';
-    }
-</script>
+    <script>
+        function openModal() {
+            document.getElementById('offerModal').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('offerModal').style.display = 'none';
+        }
+    </script>
+}
