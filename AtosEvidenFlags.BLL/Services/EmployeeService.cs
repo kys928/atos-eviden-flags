@@ -1,23 +1,20 @@
 using System.ComponentModel.DataAnnotations;
-using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
-using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.DAL.Repositories;
-using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace AtosEvidenFlags.BLL.Services
 {
     public class EmployeeService : IEmployeeService
     {
         private readonly IEmployeeRepository _employeeRepository;
-		private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
+        private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
 
-
-		public EmployeeService(IEmployeeRepository employeeRepository, IPasswordHasher<WerknemersModel> passwordHasher)
+        public EmployeeService(
+            IEmployeeRepository employeeRepository,
+            IPasswordHasher<WerknemersModel> passwordHasher
+        )
         {
             _employeeRepository = employeeRepository;
             _passwordHasher = passwordHasher;
@@ -31,11 +28,10 @@ namespace AtosEvidenFlags.BLL.Services
                 Password = _passwordHasher.HashPassword(null, employee.Password),
                 Werknemer = employee.Werknemer,
                 Ondergetekende = employee.Ondergetekende,
-                Admin = employee.Admin
+                Admin = employee.Admin,
             };
-            _employeeRepository.CreateEmployeeAsync(newEmployee);
+            await _employeeRepository.CreateEmployeeAsync(newEmployee);
         }
-       
 
         private bool ValidateFields(object employee)
         {
@@ -84,9 +80,9 @@ namespace AtosEvidenFlags.BLL.Services
         //            Ondergetekende = employee.Ondergetekende,
         //            Admin = employee.Admin
         //        };
-                
+
         //    });
-            
+
         //}
 
         public async Task<WerknemersModel> GetEmployeeAsync(int employeeId)

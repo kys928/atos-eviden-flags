@@ -44,9 +44,10 @@ namespace AtosEvidenFlags.BLL.Services
          return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
 
       }
-      // public Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
-      // {
-      //    return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
-      // }
+      public async Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
+      {
+         var offerModel = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
+         return new PrijsopgaveVlaggenEnMastenDTO(offerModel);
+      }
    }
 }

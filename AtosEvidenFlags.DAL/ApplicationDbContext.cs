@@ -42,8 +42,8 @@ public class ApplicationDbContext : DbContext
             .ToTable("PrijsopgaveVlaggenEnMasten");
         modelBuilder.Entity<OrderVlaggenEnMastenModel>().ToTable("OrderVlaggenEnMasten");
 
-		modelBuilder.Entity<WerknemersModel>().ToTable("Werknemer");
-	}
+        modelBuilder.Entity<WerknemersModel>().ToTable("Werknemer");
+    }
 
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;
@@ -80,9 +80,5 @@ public class ApplicationDbContext : DbContext
     public DbSet<PrijsopgaveVlaggenEnMastenRegelsModel> PrijsopgaveVlaggenEnMastenRegels { get; set; } =
         null!;
     public DbSet<VlagformaatModel> Vlagformaat { get; set; } = null!;
-    public DbSet<PrijsopgaveVlaggenEnMastenModel> PrijsopgaveVlaggenEnMastenModel { get; set; } =
-        null!;
-    public DbSet<PrijsopgaveBedrukteVlaggenModel> PrijsopgaveBedrukteVlaggenModel { get; set; } =
-        null!;
     public DbSet<KlantModel> Klant { get; set; } = null!;
 }
