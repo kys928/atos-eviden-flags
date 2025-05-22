@@ -1,182 +1,121 @@
 @model KlantenViewModel
 
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Klanten";
-   ViewData["Stylesheet"] = "KlantenPageStyle";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Klanten";
+    ViewData["Stylesheet"] = "KlantenPageStyle";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool isReadOnly = !(Model?.IsEditing ?? false);
 }
 
 <header>
-   <h1>Klanteninformatie</h1>
+    <h1>Klanteninformatie</h1>
 </header>
+
 <section id="search-container">
-   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-      <input
-         type="text"
-         id="search-client"
-         name="clientName"
-         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
-      />
-      <button type="submit" style="display:none;">Submit</button>
-   </form>
+    <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+        <input type="hidden" value="@currentAction" name="currentAction" />
+        @if (!Model.IsEditing)
+{
+    <input
+        type="text"
+        id="search-client"
+        name="clientName"
+        placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+}
+else
+{
+    <input
+        type="text"
+        id="search-client"
+        name="clientName"
+        disabled
+        placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+}
+
+        <button type="submit" style="display:none;">Submit</button>
+    </form>
+
+
+    <form asp-action="NewClient" asp-controller="Klanten">
+       @if(!Model.IsCreatingNewClient){
+       <button type="submit">Nieuwe Klant</button>
+       }
+       else{
+       <button disabled type="submit">Nieuwe Klant</button>
+       }
+    </form>
 </section>
-<form asp-action="Klanten" asp-controller="Klanten" method="POST">
-   <table style="width: 100%; border-collapse: collapse">
-      <tr>
-         <td style="vertical-align: top">
-            <label for="naam">Naam:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="naam"
-               name="naam"
-               value="@(Model?.Client?.Naam ?? string.Empty)"
-               readonly
-            />
+<form asp-action="UpdateClient" asp-controller="Klanten" method="post">
+   @if (!Model.IsEditing)
+   {
+   <button type="submit" name="toggleEdit" value="true">Wijzig</button>
+   }
+   else
+   {
+   <button type="submit" name="saveClient" value="true">Opslaan</button>
+   }
+   <input type="hidden" asp-for="IsEditing" />
+   <input type="hidden" asp-for="IsCreatingNewClient" />
+<table style="width: 100%; border-collapse: collapse">
+    <tr>
+        <td style="vertical-align: top">
+            <label for="naam">Naam*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Naam"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="adres">Adres:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="adres"
-               name="adres"
-               value="@(Model?.Client?.Adres ?? string.Empty)"
-               readonly
-            />
+            <label for="adres">Adres*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Adres"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="postcode">Postcode:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="postcode"
-               name="postcode"
-               value="@(Model?.Client?.Postcode ?? string.Empty)"
-               readonly
-            />
+            <label for="postcode">Postcode*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Postcode"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="woonadres">Woonadres:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="woonadres"
-               name="woonadres"
-               readonly
-            />
-         </td>
+            <label for="woonplaats">Woonplaats*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Woonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
+        </td>
 
-         <td style="vertical-align: top">
-            <label for="openstaand_bedrag">Openstaand bedrag:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="openstaand_bedrag"
-               name="openstaand_bedrag"
-            />
-
-            <label for="telefoonnummer">Telefoonnummer:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="telefoonnummer"
-               name="telefoonnummer"
-               value="@(Model?.Client?.Telefoon ?? string.Empty)"
-            />
+        <td style="vertical-align: top">
+            <label for="telefoonnummer">Telefoonnummer*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Telefoon"readonly="@(isReadOnly ? "readonly" : null)" />
 
             <label for="mobiel">Mobiel:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="mobiel"
-               name="mobiel"
-            />
+            <input class="client-data-field" type="text" asp-for="Client.Fax"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="email">E-mail adres:</label>
-            <input
-               class="client-data-field"
-               type="email"
-               id="email"
-               name="email"
-               value="@(Model?.Client?.EmailAdres ?? string.Empty)"
-            />
-         </td>
+            <label for="email">E-mail adres*:</label>
+            <input class="client-data-field" type="email" asp-for="Client.EmailAdres"readonly="@(isReadOnly ? "readonly" : null)" />
 
-         <td style="vertical-align: top">
-            <label for="naam">Naam:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="naam"
-               name="naam"
-               value="@(Model?.Client?.FactuurNaam ?? string.Empty)"
-            />
+            <label for="contactpersoon">Contactpersoon*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.Contactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
+        </td>
 
-            <label for="adres">Adres:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="adres"
-               name="adres"
-               value="@(Model?.Client?.FactuurAdres ?? string.Empty)"
-            />
+        <td style="vertical-align: top">
+            <label for="factuurNaam">Naam (factuur)*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurNaam"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="postcode">Postcode:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="postcode"
-               name="postcode"
-               value="@(Model?.Client?.FactuurPostcode ?? string.Empty)"
-            />
+            <label for="factuurAdres">Adres (factuur)*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurAdres"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="woonplaats">Woonplaats:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="woonplaats"
-               name="woonplaats"
-            />
+            <label for="factuurPostcode">Postcode (factuur)*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurPostcode"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="factuur_tav">Factuur tav:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="factuur_tav"
-               name="factuur_tav"
-               value="@(Model?.Client?.FactuurContactpersoon ?? string.Empty)"
-            />
+            <label for="factuurWoonplaats">Woonplaats (factuur)*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurWoonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="Digi_factuur">Digi factuur:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="Digi_factuur"
-               name="Digi_factuur"
-               readonly
-            />
+            <label for="factuurContactpersoon">Factuur t.a.v.*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="Btw-Vat_nr">Btw-Vat nr:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="Btw-Vat_nr"
-               name="Btw-Vat_nr"
-               value="@(Model?.Client?.BTWnummer ?? string.Empty)"
-               readonly
-            />
+            <label for="factuurEmail">Digi factuur*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.FactuurEmail"readonly="@(isReadOnly ? "readonly" : null)" />
 
-            <label for="Notities_contact">Notities Contact:</label>
-            <input
-               class="client-data-field"
-               type="text"
-               id="Notities_contact"
-               name="Notities_contact"
-               value="@(Model?.Client?.NotitiesContactpersoon ?? string.Empty)"
-            />
-         </td>
-      </tr>
-   </table>
-   <label for="notes">Notities:</label>
-   <textarea id="notes" name="notes" rows="5" cols="50" value="@(Model?.Client?.Notities ?? string.Empty)"></textarea>
+            <label for="BTWnummer">Btw-Vat nr*:</label>
+            <input class="client-data-field" type="text" asp-for="Client.BTWnummer"readonly="@(isReadOnly ? "readonly" : null)" />
+
+            <label for="NotitiesContactpersoon">Notities Contact:</label>
+            <input class="client-data-field" type="text" asp-for="Client.NotitiesContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
+        </td>
+    </tr>
+</table>
+
+<label for="notes">Notities:</label>
+<textarea id="notes" class="client-data-field" asp-for="Client.Notities" rows="10" cols="25"readonly="@(isReadOnly ? "readonly" : null)"></textarea>
 </form>

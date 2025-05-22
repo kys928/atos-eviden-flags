@@ -18,10 +18,9 @@ public class KlantenRepo : IKlantenRepo
     public async Task<KlantModel?> GetClientAsync(int clientID)
     {
         KlantModel? client = await _context
-            .Klant
-            /* .Klant.Include(k => k.Factuur) */
-            /* .Include(k => k.Herinnering) */
-            /* .Include(k => k.Huurcontract) */
+            .Klant.Include(k => k.Factuur)
+            .Include(k => k.Herinnering)
+            .Include(k => k.Huurcontract)
             .Include(k => k.OrderBedrukteVlaggen)
             .Include(k => k.PrijsopgaveBedrukteVlaggen)
             .Include(k => k.PrijsopgaveVlaggenEnMasten)
@@ -39,10 +38,9 @@ public class KlantenRepo : IKlantenRepo
     public async Task<KlantModel?> GetClientAsync(string clientName)
     {
         KlantModel? client = await _context
-            .Klant
-            /* .Klant.Include(k => k.Factuur) */
-            /* .Include(k => k.Herinnering) */
-            /* .Include(k => k.Huurcontract) */
+            .Klant.Include(k => k.Factuur)
+            .Include(k => k.Herinnering)
+            .Include(k => k.Huurcontract)
             .Include(k => k.OrderBedrukteVlaggen)
             .Include(k => k.PrijsopgaveBedrukteVlaggen)
             .Include(k => k.PrijsopgaveVlaggenEnMasten)
@@ -52,11 +50,19 @@ public class KlantenRepo : IKlantenRepo
         return client;
     }
 
-    public async Task AddClientAsync(KlantModel client)
+    public async Task<int?> AddClientAsync(KlantModel client)
     {
         _context.Klant.Add(client);
         await _context.SaveChangesAsync();
-        return;
+
+        KlantModel? newClient = await GetClientAsync(client.Naam!);
+
+        if (newClient == null)
+        {
+            throw new ArgumentNullException("Client not saved properly");
+        }
+
+        return newClient.KlantId!;
     }
 
     public async Task<List<KlantModel>> GetAllClientsAsync()

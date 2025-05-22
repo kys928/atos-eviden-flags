@@ -1,9 +1,9 @@
-@model KlantenViewModel
+@model PrintedOrdersViewModel
 
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Create Order";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+   var currentAction = ViewContext.RouteData. Values["action"]?.ToString();
 }
 
       <div id="page-container">
@@ -55,8 +55,207 @@
          </section>
 
          <div class="button-container">
-            <button>Nieuwe order</button>
-            <button>Herhaal order</button>
-            <button>prijsopgave...</button>
+            <button onclick="openFirstModal()">Nieuwe order</button>
+            <button onclick="openSecondModal()">Herhaal order</button>
+            <button onclick="openThirdModal()">Prijsopgave...</button>
          </div>
       </div>
+
+  <div id="createOfferModal" class="modal bottombutton" style="display:none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeFirstModal()">&times;</span>
+        <h2>Nieuwe order</h2>
+        <form>
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
+            <label>Contactpersoon:</label>
+            <input type="text" class="form-control" />
+            <label>Order</label>
+            <input type="number" class="form-control"/>
+            <lable>NaamVlag</lable>
+            <input type="text" class="form-control"/>
+            <button type="button">Sticker</button>
+            <label>Prijsopgave</label>
+            <input type="number" class="form-control" />
+            <label>Bevestiging</label>
+            <select class="form-select">
+                <option value="Gelieve alle gegevens te contoleren">Gelieve alle gegevens te contoleren, voor accoord te ondertekenen en re</option>
+                <option value="-">-</option>
+            </select>
+            <label>Herhaalorder</label>
+            <input type="number" class="form-control"/>
+            <label>Materiaal</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Ordernummer</label>
+            <input type="number" class="form-control" />
+            <label>Betaling</label>
+            <select class="form-select">
+                <option value="Bunnen 10 dagen netto">Bunnen 10 dagen netto</option>
+                <option value="-">-</option>
+            </select>
+            <label>Order datum</label>
+            <input type="date" class="form-control" />
+            <label>Leverancier</label>
+            <select class="form-select">
+                <option value="niet bekend">niet bekend</option>
+                <option value="-">-</option>
+            </select>
+            <label>Produktie klaar</label>
+            <input type="date" class="form-control" />
+            <label>Verpakking</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Aflever datum</label>
+            <input type="date" class="form-control" />
+            <label>Beeldmateriaal</label>
+            <select class="form-select">
+                <option value="-">-</option>
+                <option value="-">-</option>
+            </select>
+            <label>Afwerking</label>
+            <select class="form-select"></select>
+            <label>Referentie</label>
+            <select class="form-select"></select>
+            <label>Notities inkoop</label>
+            <textarea rows="2" class="form-control"></textarea>
+            <label>Extra info orderbon</label>
+            <textarea rows="2" class="form-control"></textarea>
+            <button type="submit">Wijzig klant...</button>
+            <select class="form-select">
+                <option value="John">John</option>
+                <option value="-">-</option>
+            </select>
+            <label>Labels</label>
+            <select class="form-select">
+                <option value="Ja">Ja</option>
+                <option value="Nee">Nee</option>
+            </select>
+            <label>Levering</label>
+            <select class="form-select"></select>
+            <label>Sticker</label>
+            <select class="form-select"></select>
+            <form class="form-inner">
+                <label>Regel</label>
+                <input type=""contextmenu=" class="form-control"/>
+                <label>Kleuren</label>
+                <textarea rows="4" class="form-control"></textarea>
+                <label>Formaat</label>
+                <select class="form-select"></select>
+                <label>Afbeelding</label>
+                <textarea rows="4" class="form-control"></textarea>
+                <label>Type</label>
+                <select class="form-select"></select>
+                <label>Hoeveelheid</label>
+                <input type="number" class="form-control" />
+                <label>Prijs</label>
+                <input type="number" class="form-control" />
+                <label>Totaal</label>
+                <input type="number" class="form-control" />
+                <label>B.T.W.%</label>
+                <input type="number" class="form-control" />
+                <label>Totaal inc BTW</label>
+                <input type="number" class="form-control" />
+                <level>Extra levering</level>
+                <input type="number" class="form-control" />
+                <textarea rows="2" class="form-control"></textarea>
+                <label>Inkoopprijs</label>
+                <input type="number" class="form-control" />
+                <label>Marge</label>
+                <input type="number" class="form-control" />
+                <label>Opmerking bevestiging</label>
+                <textarea rows="2" class="form-control"></textarea>
+            </form>
+            <button type="button">Orderbevestiging mailen</button>
+            <button type="button">Order en pakbon</button>
+            <button type="button">Leverancier mailen</button>
+            <label>Geprint</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+            <label>Factuur</label>
+            <select class="form-select">
+                <option value="Nee">Nee</option>
+                <option value="Ja">Ja</option>
+            </select>
+        </form>
+      </div>
+  </div> 
+
+  <div id="secondModal" class="modal bottombutton" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeSecondModal()">&times;</span>
+        <h2>Herhaal Order</h2>
+        <form>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Ordernummer</th>
+                        <th>Orderdatum</th>
+                        <th>Produktiedatum</th>
+                        <th>Naam van de vlag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </form>
+      </div>
+  </div>
+
+<div id="thirdModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeThirdModal()">&times;</span>
+        <h2>Prijsopgave order bedrukte vlaggen</h2>
+        <form>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>Prijsopgave</th>
+                        <th>Datum prijsopgave</th>
+                        <th>Formaat</th>
+                        <th>Type</th>
+                        <th>B</th>
+                        <th>Aa</th>
+                        <th>Prijs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </form>
+    </div>
+</div>
+  
+
+<script>
+    function openFirstModal() {
+       document.getElementById('createOfferModal').style.display = 'flex';
+    }
+
+    function closeFirstModal() {
+       document.getElementById('createOfferModal').style.display = 'none';
+    }
+
+    function openSecondModal() {
+       document.getElementById('secondModal').style.display = 'flex';
+    }
+
+    function closeSecondModal() {
+       document.getElementById('secondModal').style.display = 'none';
+    }
+
+     function openThirdModal() {
+       document.getElementById('thirdModal').style.display = 'flex';
+    }
+
+    function closeThirdModal() {
+       document.getElementById('thirdModal').style.display = 'none';
+    }
+</script>
