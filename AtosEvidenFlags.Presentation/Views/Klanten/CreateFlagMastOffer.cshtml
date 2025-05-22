@@ -10,13 +10,16 @@
     <section id="table-section">
         <section id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-                <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-                <input type="text"
-                       id="search-client"
-                       name="clientName"
-                       placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
-                <button type="submit" style="display:none;">Submit</button>
-            </form>
+               <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+               <input
+                  type="text"
+                  id="search-client"
+                  name="clientName"
+                  placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+               />
+
+               <button type="submit" style="display:none;">Submit</button>
+           </form>
         </section>
         <table id="client-table">
             <thead>
@@ -202,7 +205,7 @@
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input asp-for="SelectedOffer?.EmailAdres" type="email" class="form-control" />
+                    <input asp-for="SelectedOffer.EmailAdres" type="email" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
