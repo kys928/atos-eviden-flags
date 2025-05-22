@@ -40,3 +40,8 @@ td label {
 label {
   color: var(--text-color);
 }
+
+#search-container {
+  display: flex;
+  flex-direction: row;
+}

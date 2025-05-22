@@ -6,7 +6,7 @@ public interface IKlantenRepo
 {
     Task<KlantModel?> GetClientAsync(int clientId);
     Task<KlantModel?> GetClientAsync(string clientName);
-    Task AddClientAsync(KlantModel client);
+    Task<int?> AddClientAsync(KlantModel client);
     Task<List<KlantModel>> GetAllClientsAsync();
     Task DeleteClientAsync(int clientId);
     Task UpdateClientAsync(KlantModel client);

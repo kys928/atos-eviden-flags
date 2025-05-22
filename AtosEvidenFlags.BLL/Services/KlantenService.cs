@@ -12,26 +12,45 @@ public class KlantenService : IKlantenService
         this._clientRepository = clientRepository;
     }
 
-    public async Task CreateClientAsync(KlantModel client)
+    public async Task<int?> CreateClientAsync(KlantDTO client)
     {
         if (!ValidateFields(client))
         {
             throw new ArgumentException("One or more fields exceed their maximum allowed length.");
         }
-        try
+
+        KlantModel newClient = new KlantModel
         {
-            await _clientRepository.AddClientAsync(client);
-        }
-        catch { }
+            Naam = client.Naam,
+            Adres = client.Adres,
+            Woonplaats = client.Woonplaats,
+            Postcode = client.Postcode,
+            Telefoon = client.Telefoon,
+            Fax = client.Fax,
+            EmailAdres = client.EmailAdres,
+            Contactpersoon = client.Contactpersoon,
+            BTWnummer = client.BTWnummer,
+            Notities = client.Notities,
+            Debiteurnummer = client.Debiteurnummer,
+            FactuurNaam = client.FactuurNaam,
+            FactuurAdres = client.FactuurAdres,
+            FactuurWoonplaats = client.FactuurWoonplaats,
+            FactuurPostcode = client.FactuurPostcode,
+            FactuurContactpersoon = client.FactuurContactpersoon,
+            NotitiesContactpersoon = client.NotitiesContactpersoon,
+            GevondenIn = client.GevondenIn,
+            FactuurEmail = client.FactuurEmail,
+            Geblokkeerd = client.Geblokkeerd,
+        };
+
+        int? clientId = await _clientRepository.AddClientAsync(newClient) ?? null;
+
+        return clientId;
     }
 
     public async Task DeleteClientAsync(int clientId)
     {
-        try
-        {
-            await _clientRepository.DeleteClientAsync(clientId);
-        }
-        catch { }
+        await _clientRepository.DeleteClientAsync(clientId);
     }
 
     public async Task<KlantDTO> GetClientAsync(int clientId)
@@ -143,6 +162,45 @@ public class KlantenService : IKlantenService
         return client
             .OrderBedrukteVlaggen.Select(order => new OrderBedrukteVlaggenDTO(order))
             .ToList();
+    }
+
+    public async Task UpdateClientAsync(KlantDTO client)
+    {
+        if (!ValidateFields(client))
+        {
+            throw new ArgumentException("One or more fields exceed their maximum allowed length.");
+        }
+
+        var existingClient = await _clientRepository.GetClientAsync(client.KlantId.Value);
+
+        if (existingClient == null)
+        {
+            throw new ArgumentException($"Client with ID {client.KlantId} not found.");
+        }
+
+        // Update properties
+        existingClient.Naam = client.Naam;
+        existingClient.Adres = client.Adres;
+        existingClient.Woonplaats = client.Woonplaats;
+        existingClient.Postcode = client.Postcode;
+        existingClient.Telefoon = client.Telefoon;
+        existingClient.Fax = client.Fax;
+        existingClient.EmailAdres = client.EmailAdres;
+        existingClient.Contactpersoon = client.Contactpersoon;
+        existingClient.BTWnummer = client.BTWnummer;
+        existingClient.Notities = client.Notities;
+        existingClient.Debiteurnummer = client.Debiteurnummer;
+        existingClient.FactuurNaam = client.FactuurNaam;
+        existingClient.FactuurAdres = client.FactuurAdres;
+        existingClient.FactuurWoonplaats = client.FactuurWoonplaats;
+        existingClient.FactuurPostcode = client.FactuurPostcode;
+        existingClient.FactuurContactpersoon = client.FactuurContactpersoon;
+        existingClient.NotitiesContactpersoon = client.NotitiesContactpersoon;
+        existingClient.GevondenIn = client.GevondenIn;
+        existingClient.FactuurEmail = client.FactuurEmail;
+        existingClient.Geblokkeerd = client.Geblokkeerd;
+
+        await _clientRepository.UpdateClientAsync(existingClient);
     }
 
     private bool ValidateFields(object client)
