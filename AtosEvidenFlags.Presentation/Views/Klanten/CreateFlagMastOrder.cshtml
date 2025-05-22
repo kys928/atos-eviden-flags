@@ -1,4 +1,4 @@
-@model KlantenViewModel
+@model FlagMastOrdersViewModel
 
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -34,7 +34,7 @@
                   </tr>
                </thead>
                <tbody>
-               @foreach (var order in Model.FlagMastOrders)
+               @foreach (var order in Model.ClientOrders)
                {
                <tr>
                   <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>

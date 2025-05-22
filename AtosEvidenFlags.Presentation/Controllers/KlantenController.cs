@@ -2,12 +2,9 @@ using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
-using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-
-
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -58,7 +55,7 @@ public class KlantenController : Controller
         if (string.IsNullOrWhiteSpace(clientName))
         {
             HttpContext.Session.SetString("ClientId", "");
-            return RedirectToAction(currentAction);
+            return RedirectToAction(currentAction ?? "Klanten");
         }
 
         try
@@ -78,7 +75,76 @@ public class KlantenController : Controller
             HttpContext.Session.SetString("ClientId", "");
         }
 
-        return RedirectToAction(currentAction);
+        return RedirectToAction(currentAction ?? "Klanten");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateClient(
+        KlantenViewModel model,
+        string toggleEdit,
+        string saveClient
+    )
+    {
+        var sessionClient = await GetClientFromSessionAsync();
+
+        // Toggle edit mode
+        if (!string.IsNullOrEmpty(toggleEdit) && !model.IsEditing)
+        {
+            model.Client = sessionClient;
+            model.IsEditing = true;
+            model.IsCreatingNewClient = false;
+            return View("Klanten", model);
+        }
+
+        // Handle save logic
+        if (!string.IsNullOrEmpty(saveClient))
+        {
+            if (!ModelState.IsValid)
+            {
+                if (model.IsCreatingNewClient)
+                {
+                    model.IsEditing = true;
+                    model.IsCreatingNewClient = true;
+                    return View("Klanten", model);
+                }
+                else
+                {
+                    model.IsEditing = true;
+                    model.IsCreatingNewClient = false;
+                    return View("Klanten", model);
+                }
+            }
+
+            if (sessionClient == null || sessionClient.KlantId == null || model.IsCreatingNewClient)
+            {
+                model.Client.KlantId = await _clientService.CreateClientAsync(model.Client);
+            }
+            else
+            {
+                model.Client.KlantId = sessionClient.KlantId;
+                await _clientService.UpdateClientAsync(model.Client);
+            }
+
+            HttpContext.Session.SetString("ClientId", model.Client.KlantId.ToString());
+            return RedirectToAction("Klanten");
+        }
+
+        return View("Klanten", model);
+    }
+
+    [HttpPost]
+    public IActionResult NewClient()
+    {
+        var model = new KlantenViewModel
+        {
+            IsEditing = true,
+            IsCreatingNewClient = true,
+            Client = new KlantDTO(), // empty fields
+        };
+
+        HttpContext.Session.SetString("ClientId", "");
+
+        return View("Klanten", model);
     }
 
     [HttpGet]
@@ -86,9 +152,9 @@ public class KlantenController : Controller
     {
         List<PrijsopgaveVlaggenEnMastenDTO> offers =
             await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-        OfferteVlagMastViewModel model = new OfferteVlagMastViewModel
+        FlagMastOffersViewModel model = new FlagMastOffersViewModel
         {
-            AllOffers = offers,
+            FlagMastOffers = offers,
             NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
         };
 
@@ -164,7 +230,7 @@ public class KlantenController : Controller
     // }
 
     [HttpPost]
-    public async Task<IActionResult> NewFlagMastOffer(OfferteVlagMastViewModel model)
+    public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
         if (!ModelState.IsValid)
         {
@@ -210,14 +276,15 @@ public class KlantenController : Controller
             return RedirectToAction("CreateFlagMastOffer");
         }
 
-        var allOffers = await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var allOffers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
 
         // Pass the selected offer and all offers to the view model
-        var model = new OfferteVlagMastViewModel
+        var model = new FlagMastOffersViewModel
         {
-            AllOffers = allOffers,
+            FlagMastOffers = allOffers,
             SelectedOffer = offer,
-            NewOffer = new PrijsopgaveVlaggenEnMastenDTO()
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
         };
 
         return View("CreateFlagMastOffer", model);
@@ -236,9 +303,9 @@ public class KlantenController : Controller
 
         var allOffers = await _offerService.GetAllOffers();
 
-        var model = new OfferteVlagMastViewModel
+        var model = new FlagMastOffersViewModel
         {
-            AllOffers = allOffers,
+            FlagMastOffers = allOffers,
             SelectedOffer = offer,
         };
 
@@ -265,7 +332,7 @@ public class KlantenController : Controller
             clientId
         );
 
-        KlantenViewModel model = new KlantenViewModel { PrintedOffers = offers };
+        PrintedOffersViewModel model = new PrintedOffersViewModel { PrintedOffers = offers };
 
         return View(model);
     }
@@ -288,7 +355,7 @@ public class KlantenController : Controller
             clientId
         );
 
-        KlantenViewModel model = new KlantenViewModel { FlagMastOrders = orders };
+        FlagMastOrdersViewModel model = new FlagMastOrdersViewModel { ClientOrders = orders };
 
         return View(model);
     }
@@ -309,7 +376,7 @@ public class KlantenController : Controller
         }
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
-        KlantenViewModel model = new KlantenViewModel { PrintedOrders = orders };
+        PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
 
         return View(model);
     }
@@ -443,3 +510,4 @@ public class KlantenController : Controller
     //     }
     // }
 }
+

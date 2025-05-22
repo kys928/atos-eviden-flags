@@ -1,5 +1,4 @@
 using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.DAL.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

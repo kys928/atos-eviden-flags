@@ -1,4 +1,4 @@
-@model OfferteVlagMastViewModel
+@model FlagMastOffersViewModel
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -10,13 +10,16 @@
     <section id="table-section">
         <section id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-                <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-                <input type="text"
-                       id="search-client"
-                       name="clientName"
-                       placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
-                <button type="submit" style="display:none;">Submit</button>
-            </form>
+               <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+               <input
+                  type="text"
+                  id="search-client"
+                  name="clientName"
+                  placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+               />
+
+               <button type="submit" style="display:none;">Submit</button>
+           </form>
         </section>
         <table id="client-table">
             <thead>
@@ -29,9 +32,9 @@
                 </tr>
             </thead>
             <tbody>
-                  @if (Model.AllOffers != null && Model.AllOffers.Any())
+                 @if (Model.FlagMastOffers != null && Model.FlagMastOffers.Any())
                 {
-                    foreach (var offer in Model.AllOffers)
+                    foreach (var offer in Model.FlagMastOffers)
                     {
                         <form method="post" asp-action="ShowOfferDetails" asp-controller="Klanten">
                             <input type="hidden" name="prijsopgaveId" value="@offer.PrijsopgaveId" />
@@ -91,7 +94,7 @@
                     <label>Afgehandeld door</label>
                     <select asp-for="NewOffer.WerknemerId" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var employee in Model.AllOffers)
+                    @foreach (var employee in Model.FlagMastOffers)
                     {
                         <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
                     }
@@ -101,7 +104,7 @@
                     <label>Levertijd</label>
                     <select asp-for="NewOffer.Levertijd" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var deliveryTime in Model.AllOffers)
+                    @foreach (var deliveryTime in Model.FlagMastOffers)
                     {
                         <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
                     }
@@ -202,7 +205,7 @@
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input asp-for="SelectedOffer?.EmailAdres" type="email" class="form-control" />
+                    <input asp-for="SelectedOffer.EmailAdres" type="email" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
