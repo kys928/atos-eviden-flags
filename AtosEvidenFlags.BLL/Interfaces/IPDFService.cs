@@ -8,7 +8,7 @@ namespace AtosEvidenFlags.BLL.Services
         byte[] PrijsopgaveVlaggenEnMastenToPDF(
             KlantModel klant,
             PrijsopgaveVlaggenEnMastenModel prijsopgave,
-            List<ArtikelModel> artikelen
+            List<PrijsopgaveVlaggenEnMastenRegelsModel> artikelen
         );
 
         byte[] PrijsopgaveBedrukteVlaggenToPDF(

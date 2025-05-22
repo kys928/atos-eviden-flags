@@ -28,7 +28,7 @@ namespace AtosEvidenFlags.BLL.Services
         XPen thinpen = new XPen(XColors.Black, 2.5);
         #endregion
         //Makes the PDF for the flag & mast offers
-        public byte[] PrijsopgaveVlaggenEnMastenToPDF(KlantModel klant, PrijsopgaveVlaggenEnMastenModel prijsopgave, List<ArtikelModel> artikelen) {
+        public byte[] PrijsopgaveVlaggenEnMastenToPDF(KlantModel klant, PrijsopgaveVlaggenEnMastenModel prijsopgave, List<PrijsopgaveVlaggenEnMastenRegelsModel> artikelen) {
             decimal btw = (decimal)prijsopgave.BTW;
             PdfDocument document = new();
             document.Info.Title = "Offerte Vlaggen & Masten";
@@ -90,10 +90,10 @@ namespace AtosEvidenFlags.BLL.Services
 
             //Actual table (aiaiai)
             int yposition = 290;
-            foreach (ArtikelModel x in artikelen)
+            foreach (PrijsopgaveVlaggenEnMastenRegelsModel x in artikelen)
             {
                 drawer.DrawString(
-                    x.Aantal.ToString(),
+                    x.Hoeveelheid.ToString(),
                     mainfont,
                     XBrushes.Black,
                     new XPoint(60, yposition)
@@ -104,14 +104,14 @@ namespace AtosEvidenFlags.BLL.Services
                     XBrushes.Black,
                     new XPoint(150, yposition)
                 );
-                string formattedPrijs = x.Prijs?.ToString("0.00") ?? "0.00";
+                string formattedPrijs = x.Prijs.ToString("0.00") ?? "0.00";
                 drawer.DrawString(
                     formattedPrijs,
                     mainfont,
                     XBrushes.Black,
                     new XPoint(450, yposition)
                 );
-                string formattedTotaal = (x.Aantal * x.Prijs)?.ToString("0.00") ?? "0.00";
+                string formattedTotaal = (x.Hoeveelheid * x.Prijs).ToString("0.00") ?? "0.00";
                 drawer.DrawString(
                     formattedTotaal,
                     mainfont,
@@ -124,9 +124,9 @@ namespace AtosEvidenFlags.BLL.Services
             yposition += 20;
             drawer.DrawString($"Netto:", mainfont, XBrushes.Black, new XPoint(450, yposition));
             decimal total = 0m;
-            foreach (ArtikelModel x in artikelen)
+            foreach (PrijsopgaveVlaggenEnMastenRegelsModel x in artikelen)
             {
-                total += (x.Prijs ?? 0m) * (x.Aantal ?? 0);
+                total += x.Prijs * x.Hoeveelheid;
             }
             drawer.DrawString(
                 total.ToString("0.00"),
@@ -915,8 +915,8 @@ namespace AtosEvidenFlags.BLL.Services
             drawer.DrawString(totaalGeenBtw.ToString("0.00"), mainfont, XBrushes.Black, new XPoint(500, klantypos));
             klantypos += 15;
             drawer.DrawString($"Uw betaling graag onder vermelding van: {factuur.Factuurnummer}", mainfont, XBrushes.Black, new XPoint(40, klantypos));
-            drawer.DrawString($"BTW {(factuur.BTW?.ToString("0.00") ?? "")}%: €", mainfont, XBrushes.Black, new XPoint(410, klantypos));
-            double btwnetto = totaalGeenBtw * (factuur.BTW ?? 0) / 100;
+            drawer.DrawString($"BTW {(factuur.BTW.ToString("0.00") ?? "")}%: €", mainfont, XBrushes.Black, new XPoint(410, klantypos));
+            double btwnetto = totaalGeenBtw * factuur.BTW / 100;
             drawer.DrawString(btwnetto.ToString("0.00"), mainfont, XBrushes.Black, new XPoint(500, klantypos));
             klantypos += 15;
             drawer.DrawString("IBAN: NL12 INGB 1234567890 ", bold, XBrushes.Black, new XPoint(40, klantypos));
