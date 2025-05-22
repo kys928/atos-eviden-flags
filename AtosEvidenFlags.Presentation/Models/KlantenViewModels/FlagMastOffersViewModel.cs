@@ -9,4 +9,6 @@ public class FlagMastOffersViewModel
         new List<PrijsopgaveVlaggenEnMastenDTO>();
     public PrijsopgaveVlaggenEnMastenDTO NewOffer { get; set; } =
         new PrijsopgaveVlaggenEnMastenDTO();
+    public PrijsopgaveVlaggenEnMastenDTO SelectedOffer { get; set; } =
+        new PrijsopgaveVlaggenEnMastenDTO();
 }

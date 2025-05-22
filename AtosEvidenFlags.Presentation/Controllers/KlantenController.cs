@@ -2,12 +2,9 @@ using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
-using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-
-
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -279,14 +276,15 @@ public class KlantenController : Controller
             return RedirectToAction("CreateFlagMastOffer");
         }
 
-        var allOffers = await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var allOffers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
 
         // Pass the selected offer and all offers to the view model
-        var model = new OfferteVlagMastViewModel
+        var model = new FlagMastOffersViewModel
         {
-            AllOffers = allOffers,
+            FlagMastOffers = allOffers,
             SelectedOffer = offer,
-            NewOffer = new PrijsopgaveVlaggenEnMastenDTO()
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
         };
 
         return View("CreateFlagMastOffer", model);
@@ -305,9 +303,9 @@ public class KlantenController : Controller
 
         var allOffers = await _offerService.GetAllOffers();
 
-        var model = new OfferteVlagMastViewModel
+        var model = new FlagMastOffersViewModel
         {
-            AllOffers = allOffers,
+            FlagMastOffers = allOffers,
             SelectedOffer = offer,
         };
 
@@ -512,3 +510,4 @@ public class KlantenController : Controller
     //     }
     // }
 }
+
