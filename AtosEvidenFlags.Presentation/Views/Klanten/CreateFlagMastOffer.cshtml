@@ -29,10 +29,12 @@
                 </tr>
             </thead>
             <tbody>
-                 @if (Model.AllOffers != null && Model.AllOffers.Any())
+            @if (Model.AllOffers != null && Model.AllOffers.Any())
+            {
+                foreach (var offer in Model.AllOffers)
                 {
-                    foreach (var offer in Model.AllOffers)
-                    {
+                    <form method="post" asp-action="EditFlagMastOffer" asp-controller="Klanten" style="cursor: pointer;" onclick="openEditModal(); this.submit();">
+                        <input type="hidden" name="PrijsopgaveId" value="@offer.PrijsopgaveId" />
                         <tr>
                             <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
                             <td>@offer.OfferteInfo</td>
@@ -40,15 +42,16 @@
                             <td>@offer.EmailAdres</td>
                             <td>@offer.WerknemerId</td>
                         </tr>
-                    }
+                    </form>
                 }
-                else
-                {
-                    <tr>
-                        <td colspan="5">No offers available.</td>
-                    </tr>
-                }
-            </tbody>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">No offers available.</td>
+                </tr>
+            }
+        </tbody>
         </table>
     </section>
     <div class="button-container">
@@ -85,20 +88,23 @@
                 </div>
                 <div class="form-pair">
                     <label>Afgehandeld door</label>
-                    <select asp-for="NewOffer.WerknemerId" class="form-select"></select>
+                    <select asp-for="NewOffer.WerknemerId" class="form-select">
                     <option value="">Selecteer...</option>
                     @foreach (var employee in Model.AllOffers)
                     {
                         <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
                     }
+                    </select>
                 </div>
                 <div class="form-pair">
                     <label>Levertijd</label>
-                    <select asp-for="NewOffer.Levertijd" class="form-select"></select>
+                    <select asp-for="NewOffer.Levertijd" class="form-select">
+                    <option value="">Selecteer...</option>
                     @foreach (var deliveryTime in Model.AllOffers)
                     {
                         <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
                     }
+                    </select>
                 </div>
             </div>
 
@@ -186,6 +192,123 @@
     </div>
 </div>
 
+<div id="editOfferModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditModal()">&times;</span>
+        <h2>Bewerk Prijsopgave</h2>
+        <form asp-action="EditFlagMastOffer" asp-controller="Klanten" method="post">
+            <input type="hidden" asp-for="SelectedOffer.PrijsopgaveId" />
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Email adres:</label>
+                    <input asp-for="SelectedOffer.EmailAdres" type="email" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Contactpersoon:</label>
+                    <input required asp-for="SelectedOffer.Contactpersoon" type="text" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Prijsopgave</label>
+                    <input asp-for="SelectedOffer.PrijsopgaveId" type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Datum</label>
+                    <input asp-for="SelectedOffer.DatumPrijsopgave" type="date" class="form-control" />
+                </div>
+                @* <div class="form-pair">
+                    <label>Afgehandeld door</label>
+                    <select asp-for="SelectedOffer.WerknemerId" class="form-select">
+                    <option value="">Selecteer...</option>
+                    @foreach (var employee in Model.SelectedOffer)
+                    {
+                        <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
+                    }
+                    </select>
+                </div>
+                <div class="form-pair">
+                    <label>Levertijd</label>
+                    <select asp-for="NewOffer.Levertijd" class="form-select">
+                    <option value="">Selecteer...</option>
+                    @foreach (var deliveryTime in Model.SelectedOffer)
+                    {
+                        <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
+                    }
+                    </select>
+                </div> *@
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Referentie</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair notes-row">
+                    <label>Notities:</label>
+                    <textarea asp-for="SelectedOffer.Notities" rows="2" class="form-control"></textarea>
+                    <button type="submit">Opslaan</button>
+                </div>
+            </div>
+
+            <table class="table mt-3 full-width">
+                <thead>
+                    <tr>
+                        <th>Artikel</th>
+                        <th>Omschrijving</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                        <th>Sortee</th>
+                        <th>Marge</th>
+                        <th>Inkoop</th>
+                        <th>Totaal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Controlegetal</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Netto totaal</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W.%</label>
+                    <input asp-for="SelectedOffer.BTW" type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W. bedrag</label>
+                    <input type="number" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Voor</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair">
+                    <label>Totaal</label>
+                    <input type="number" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Opslaan</button> <!-- Save -->
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuleren</button> <!-- Cancel -->
+                <button type="button" class="btn btn-danger">Verwijderen</button> <!-- Delete -->
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     function openModal() {
         document.getElementById('offerModal').style.display = 'flex';
@@ -195,3 +318,17 @@
         document.getElementById('offerModal').style.display = 'none';
     }
 </script>
+<script>
+    function openEditModal() {
+        const modal = document.getElementById('editOfferModal');
+        modal.style.display = 'block';
+    }
+
+    function closeEditModal() {
+        const modal = document.getElementById('editOfferModal');
+        modal.style.display = 'none';
+    }
+</script>
+
+
+
