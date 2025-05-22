@@ -198,7 +198,7 @@ public class KlantenController : Controller
             return RedirectToAction("CreateFlagMastOffer");
         }
     }
-    [AllowAnonymous]
+
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
@@ -216,7 +216,7 @@ public class KlantenController : Controller
         var model = new OfferteVlagMastViewModel
         {
             AllOffers = allOffers,
-            SelectedOffer = offer, 
+            SelectedOffer = offer,
             NewOffer = new PrijsopgaveVlaggenEnMastenDTO()
         };
 
@@ -365,80 +365,81 @@ public class KlantenController : Controller
         return RedirectToAction("CreatePrintedFlagOffer");
     }
 
-//     [HttpPost]
-//     [ValidateAntiForgeryToken]
-//     public async Task<IActionResult> SendOfferEmail()
-//     {
-//         try
-//         {
-//             var klantDto = await GetClientFromSessionAsync();
-//             if (klantDto == null)
-//             {
-//                 TempData["Message"] = "Geen klant geselecteerd.";
-//                 return RedirectToAction("CreatePrintedFlagOffer");
-//             }
+    //     [HttpPost]
+    //     [ValidateAntiForgeryToken]
+    //     public async Task<IActionResult> SendOfferEmail()
+    //     {
+    //         try
+    //         {
+    //             var klantDto = await GetClientFromSessionAsync();
+    //             if (klantDto == null)
+    //             {
+    //                 TempData["Message"] = "Geen klant geselecteerd.";
+    //                 return RedirectToAction("CreatePrintedFlagOffer");
+    //             }
 
-//             // 2) Get the specific offer DTO and its articles
-//             //    (you�ll need an ID or the �latest� offer � adjust as needed)
-//             var offerDto = await _offerService.GetOfferByClientAsync(klantDto.KlantId.Value);
-//             var artikelenDto = await _offerService.GetOfferArticlesAsync(offerDto.OfferteId);
+    //             // 2) Get the specific offer DTO and its articles
+    //             //    (you�ll need an ID or the �latest� offer � adjust as needed)
+    //             var offerDto = await _offerService.GetOfferByClientAsync(klantDto.KlantId.Value);
+    //             var artikelenDto = await _offerService.GetOfferArticlesAsync(offerDto.OfferteId);
 
-//             // 3) Map to your PDFService models
-//             var klantModel = new KlantModel
-//             {
-//                 Naam = klantDto.Naam,
-//                 Adres = klantDto.Adres,
-//                 Postcode = klantDto.Postcode,
-//                 Woonplaats = klantDto.Woonplaats,
-//                 Telefoon = klantDto.Telefoon,
-//                 Contactpersoon = klantDto.Contactpersoon
-//             };
+    //             // 3) Map to your PDFService models
+    //             var klantModel = new KlantModel
+    //             {
+    //                 Naam = klantDto.Naam,
+    //                 Adres = klantDto.Adres,
+    //                 Postcode = klantDto.Postcode,
+    //                 Woonplaats = klantDto.Woonplaats,
+    //                 Telefoon = klantDto.Telefoon,
+    //                 Contactpersoon = klantDto.Contactpersoon
+    //             };
 
-//             var prijsModel = new PrijsopgaveVlaggenEnMastenModel
-//             {
-//                 BTW = offerDto.BTW,
-//                 DatumPrijsopgave = offerDto.DatumPrijsopgave,
-//                 Notities = offerDto.Notities,
-//                 Referentie = offerDto.Referentie,
-//                 Levertijd = offerDto.Levertijd
-//             };
+    //             var prijsModel = new PrijsopgaveVlaggenEnMastenModel
+    //             {
+    //                 BTW = offerDto.BTW,
+    //                 DatumPrijsopgave = offerDto.DatumPrijsopgave,
+    //                 Notities = offerDto.Notities,
+    //                 Referentie = offerDto.Referentie,
+    //                 Levertijd = offerDto.Levertijd
+    //             };
 
-//             var artikelModels = artikelenDto.Select(a => new ArtikelModel
-//             {
-//                 Aantal = a.Aantal,
-//                 Omschrijving = a.Omschrijving,
-//                 Prijs = a.Prijs
-//             }).ToList();
+    //             var artikelModels = artikelenDto.Select(a => new ArtikelModel
+    //             {
+    //                 Aantal = a.Aantal,
+    //                 Omschrijving = a.Omschrijving,
+    //                 Prijs = a.Prijs
+    //             }).ToList();
 
-//             // 4) Generate the PDF bytes
-//             byte[] pdfBytes = _pdfService
-//                 .PrijsopgaveVlaggenEnMastenToPDF(klantModel, prijsModel, artikelModels);
+    //             // 4) Generate the PDF bytes
+    //             byte[] pdfBytes = _pdfService
+    //                 .PrijsopgaveVlaggenEnMastenToPDF(klantModel, prijsModel, artikelModels);
 
-//             // 5) Build attachment (with .pdf extension!)
-//             var attachment = new EmailAttachmentDto
-//             {
-//                 FileName = $"Offerte_{offerDto.OfferteId}.pdf",
-//                 Content = pdfBytes,
-//                 ContentType = "application/pdf"
-//             };
+    //             // 5) Build attachment (with .pdf extension!)
+    //             var attachment = new EmailAttachmentDto
+    //             {
+    //                 FileName = $"Offerte_{offerDto.OfferteId}.pdf",
+    //                 Content = pdfBytes,
+    //                 ContentType = "application/pdf"
+    //             };
 
-//             // 6) Send it
-//             await _emailService.SendEmailAsync(
-//                 to: klantDto.EmailAdres,
-//                 subject: "Uw prijsopgave",
-//                 body: "<p>Beste klant, in de bijlage vindt u uw prijsopgave.</p>",
-//                 attachments: new[] { attachment }
-//             );
+    //             // 6) Send it
+    //             await _emailService.SendEmailAsync(
+    //                 to: klantDto.EmailAdres,
+    //                 subject: "Uw prijsopgave",
+    //                 body: "<p>Beste klant, in de bijlage vindt u uw prijsopgave.</p>",
+    //                 attachments: new[] { attachment }
+    //             );
 
-//             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
-//         }
-//         catch (Exception ex)
-//         {
-//             _logger.LogError(ex, "Fout bij e-mailen van offerte");
-//             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
-//         }
+    //             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
+    //         }
+    //         catch (Exception ex)
+    //         {
+    //             _logger.LogError(ex, "Fout bij e-mailen van offerte");
+    //             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
+    //         }
 
-//         return RedirectToAction("CreatePrintedFlagOffer");
+    //         return RedirectToAction("CreatePrintedFlagOffer");
 
-//     }
-// }
+    //     }
+    // }
+}
