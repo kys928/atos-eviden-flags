@@ -38,5 +38,33 @@ namespace AtosEvidenFlags.DAL.Repositories
 								 .FirstOrDefaultAsync(r => r.HerinneringId == reminderId)
 				   ?? new HerinneringModel();
 		}
+		public async Task<int> GetMaxReminderId()
+		{
+			return await _context.Herinnering
+								 .MaxAsync(r => (int?)r.HerinneringId) ?? 0;
+		}
+
+		public async Task UpdateReminder(HerinneringModel reminderModel)
+		{
+			var existing = await _context.Herinnering.FindAsync(reminderModel.HerinneringId);
+
+			if (existing == null)
+				throw new Exception("Reminder not found");
+
+			existing.KlantId = reminderModel.KlantId;
+			existing.BriefTerAttentieVan = reminderModel.BriefTerAttentieVan;
+			existing.Herinneringdatum = reminderModel.Herinneringdatum;
+			existing.Onderwerp = reminderModel.Onderwerp;
+			existing.HerinneringText = reminderModel.HerinneringText;
+			existing.WerknemerId = reminderModel.WerknemerId;
+			existing.FactuurAdres = reminderModel.FactuurAdres;
+			existing.FactuurWoonplaats = reminderModel.FactuurWoonplaats;
+			existing.FactuurPostcode = reminderModel.FactuurPostcode;
+			existing.FactuurNaam = reminderModel.FactuurNaam;
+			existing.EmailAdres = reminderModel.EmailAdres;
+
+			await _context.SaveChangesAsync();
+		}
+
 	}
 }

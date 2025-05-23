@@ -380,6 +380,7 @@ public class KlantenController : Controller
         }
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
+
         PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
 
         return View(model);
@@ -407,11 +408,13 @@ public class KlantenController : Controller
 			return View(emptyModel);
 		}
 
+        int MaxID = await _herinneringService.GetMaxReminderId() + 1;
 		var reminders = await _herinneringService.GetRemindersForClient(client);
 		var model = new HerrineringViewModel
 		{
 			AllReminders = reminders,
-			NewReminder = new HerinneringDTO()
+			NewReminder = new HerinneringDTO(),
+            MaxId = MaxID
 		};
 
 		return View(model);
@@ -440,19 +443,40 @@ public class KlantenController : Controller
 
 		try
 		{
-			await _herinneringService.CreateNewReminder(model.NewReminder);
+			if (model.NewReminder.HerinneringId != null)
+			{
+				var existing = await _herinneringService.GetReminderById(model.NewReminder.HerinneringId.Value);
+				if (existing.HerinneringId != null)
+				{
+                    if (IsUserAdmin())
+                    {
+						await _herinneringService.UpdateReminder(model.NewReminder);
+						TempData["ServiceResponse"] = "Reminder updated successfully.";
+					}
+				}
+				else
+				{
+					await _herinneringService.CreateNewReminder(model.NewReminder);
+					TempData["ServiceResponse"] = "Reminder created successfully.";
+				}
+			}
+			//else
+			//{
 
-			TempData["ServiceResponse"] = "Reminder created successfully.";
+			//	await _herinneringService.CreateNewReminder(model.NewReminder);
+			//	TempData["ServiceResponse"] = "Reminder created successfully.";
+			//}
 
 			return RedirectToAction(nameof(CreateReminder));
 		}
 		catch (Exception ex)
 		{
-			ModelState.AddModelError("", "Error creating reminder: " + ex.Message);
+			ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
 			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
 			return View(model);
 		}
 	}
+
 
 
 	private async Task<KlantDTO> GetClientFromSessionAsync()
@@ -467,7 +491,15 @@ public class KlantenController : Controller
         return null;
     }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+	private bool IsUserAdmin()
+	{
+		var isAdminString = HttpContext.Session.GetString("IsAdmin");
+		return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
+	}
+
+
+
+	[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
         return View(
