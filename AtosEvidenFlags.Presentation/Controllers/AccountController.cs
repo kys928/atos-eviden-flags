@@ -1,6 +1,7 @@
 using AtosEvidenFlags.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.Presentation.Controllers
 {
@@ -34,25 +35,25 @@ namespace AtosEvidenFlags.Presentation.Controllers
             }
 
             // Ensure test user exists
-            /* WerknemersModel testEmployee = new WerknemersModel */
-            /* { */
-            /*     Werknemer = "Ivan", */
-            /*     Password = "FlagsAreMyLife", */
-            /*     Admin = true, */
-            /*     Ondergetekende = "Test Admin", */
-            /* }; */
-            /* WerknemersModel testNonAdmin = new WerknemersModel */
-            /* { */
-            /*     Werknemer = "Giuseppe", */
-            /*     Password = "FlagsArePartlyMyLife", */
-            /*     Admin = false, */
-            /*     Ondergetekende = "Test User", */
-            /* }; */
+            // WerknemersModel testEmployee = new WerknemersModel
+            // { 
+            //     Werknemer = "Ivan", 
+            //     Password = "FlagsAreMyLife", 
+            //     Admin = true, 
+            //     Ondergetekende = "Test Admin", 
+            // }; 
+            // WerknemersModel testNonAdmin = new WerknemersModel 
+            // { 
+            //     Werknemer = "a", 
+            //     Password = "a", 
+            //    Admin = false, 
+            //     Ondergetekende = "Test User", 
+            //}; 
 
-            /* await _employeeService.CreateEmployeeAsync(testEmployee); */
-            /* await _employeeService.CreateEmployeeAsync(testNonAdmin); */
+            // await _employeeService.CreateEmployeeAsync(testEmployee); 
+            // await _employeeService.CreateEmployeeAsync(testNonAdmin); 
 
-            /* _logger.LogInformation("Test user created successfully."); */
+            _logger.LogInformation("Test user created successfully.");
 
             return View();
         }

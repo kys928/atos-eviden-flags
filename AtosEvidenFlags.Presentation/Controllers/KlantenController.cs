@@ -439,6 +439,7 @@ public class KlantenController : Controller
 		}
 
 		model.NewReminder.KlantId = client.KlantId;
+		model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
 		try
 		{

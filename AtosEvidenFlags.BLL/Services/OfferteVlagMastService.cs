@@ -45,9 +45,27 @@ namespace AtosEvidenFlags.BLL.Services
          return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
 
       }
-        //public Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
-        //{
-        //    return _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
-        //}
+        public async Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
+        {
+			var offerModel = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
+
+			return new PrijsopgaveVlaggenEnMastenDTO
+			{
+				PrijsopgaveId = offerModel.PrijsopgaveId,
+				Bijzonderheden = offerModel.Bijzonderheden,
+				DatumPrijsopgave = offerModel.DatumPrijsopgave,
+				KlantId = offerModel.KlantId,
+				Levertijd = offerModel.Levertijd,
+				BTW = offerModel.BTW,
+				WerknemerId = offerModel.WerknemerId,
+				Notities = offerModel.Notities,
+				Geprint = offerModel.Geprint,
+				OfferteInfo = offerModel.OfferteInfo,
+				EmailAdres = offerModel.EmailAdres,
+				Contactpersoon = offerModel.Contactpersoon,
+				Template = offerModel.Template,
+				Referentie = offerModel.Referentie
+			};
+		}
     }
 }
