@@ -238,11 +238,7 @@ public class KlantenController : Controller
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            return View(model);
-        }
-
+        
         try
         {
             model.NewOffer.Template = "";
@@ -271,6 +267,7 @@ public class KlantenController : Controller
         }
     }
 
+
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
@@ -285,7 +282,6 @@ public class KlantenController : Controller
         var allOffers =
             await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
 
-        // Pass the selected offer and all offers to the view model
         var model = new FlagMastOffersViewModel
         {
             FlagMastOffers = allOffers,
@@ -295,30 +291,81 @@ public class KlantenController : Controller
 
         return View("CreateFlagMastOffer", model);
     }
-
     [HttpPost]
-    public async Task<IActionResult> EditFlagMastOffer(int prijsopgaveId)
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditFlagMastOffer([FromBody] FlagMastOffersViewModel model)
     {
-        var offer = await _offerService.GetOfferById(prijsopgaveId);
-
-        if (offer == null)
+        if (!ModelState.IsValid)
         {
-            TempData["Error"] = "Offer not found.";
-            return RedirectToAction("CreateFlagMastOffer");
+            // Log the ModelState errors for debugging
+            var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+            _logger.LogError("ModelState errors: {Errors}", string.Join(", ", errors));
+            return Json(new { success = false, message = $"Invalid data. Errors: {string.Join(", ", errors)}" });
         }
 
-        var allOffers = await _offerService.GetAllOffers();
-
-        var model = new FlagMastOffersViewModel
+        try
         {
-            FlagMastOffers = allOffers,
-            SelectedOffer = offer,
-        };
+            // Update the offer in the database
+            await _offerService.UpdateOffer(model.SelectedOffer);
 
-        // Pass the model back to the view with the modal open
-        ViewData["OpenEditModal"] = true;
-        return View("CreateFlagMastOffer", model);
+            return Json(new { success = true, message = "Offer updated successfully." });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
+        }
     }
+   [HttpPost]
+    public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
+    {
+        try
+        {
+            bool result = await _offerService.DeleteOffer(prijsopgaveId);
+            if (result)
+            {
+                return Json(new { success = true, message = "Offer deleted successfully." });
+            }
+            else
+            {
+                return Json(new { success = false, message = "Failed to delete offer." });
+            }
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = $"Error deleting offer: {ex.Message}" });
+        }
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetOfferDetails(int prijsopgaveId)
+    {
+        var offer = await _offerService.GetOfferById(prijsopgaveId);
+        if (offer == null)
+        {
+            return NotFound();
+        }
+
+        return Json(new
+        {
+            prijsopgaveId = offer.PrijsopgaveId,
+            emailAdres = offer.EmailAdres,
+            contactpersoon = offer.Contactpersoon,
+            bijzonderheden = offer.Bijzonderheden,
+            levertijd = offer.Levertijd,
+            referentie = offer.Referentie,
+            werkenmerId = offer.WerknemerId,
+            geprint = offer.Geprint,
+            offerteInfo = offer.OfferteInfo,
+            klantId = offer.KlantId,
+            datumPrijsopgave = offer.DatumPrijsopgave.ToString("yyyy-MM-dd"),
+            btw = offer.BTW,
+            notities = offer.Notities
+
+
+        });
+    }
+
+    
 
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
