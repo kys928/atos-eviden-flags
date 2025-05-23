@@ -19,6 +19,9 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+//builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedrukteVlaggenService>();
+builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
 builder.Services.AddScoped<IPDFService, PDFService>();
 
 // Inject Repos
@@ -27,7 +30,9 @@ builder.Services.AddScoped<IOrderBedrukteVlaggenRepo, OrderBedrukteVlaggenRepo>(
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
+builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
+builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));

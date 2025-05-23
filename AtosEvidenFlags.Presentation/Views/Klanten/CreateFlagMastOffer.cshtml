@@ -56,7 +56,7 @@
     </section>
     <div class="button-container">
         <button onclick="openModal()">Nieuwe prijsopgave...</button>
-        <button type="submit">Voorbeeld Offerte</button>
+        <button onclick="openSecondModal()">Voorbeeld Offerte</button>
 
     </div>
 </div>
@@ -336,13 +336,39 @@
     </div>
 </div> *@
 
+<div id="secondModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeSecondModal()">&times;</span>
+        <h2>Prijsopgave order accessoires</h2>
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Prijsopgave</th>
+                    <th>Referentie</th>
+                    <th>Naam</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <script>
     function openModal() {
-        document.getElementById('offerModal').style.display = 'flex';
+       document.getElementById('offerModal').style.display = 'flex';
     }
 
     function closeModal() {
-        document.getElementById('offerModal').style.display = 'none';
+       document.getElementById('offerModal').style.display = 'none';
+    }
+
+    function openSecondModal() {
+        document.getElementById('secondModal').style.display = 'flex';
+    }
+
+    function closeSecondModal() {
+        document.getElementById('secondModal').style.display = 'none';
     }
     function openOfferDetailsModal(offerId) {
         document.getElementById('OfferDetailsModal').style.display = 'flex';
