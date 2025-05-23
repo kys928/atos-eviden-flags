@@ -54,5 +54,31 @@ namespace AtosEvidenFlags.BLL.Services
 			HerinneringModel reminder = await _herinneringRepo.GetReminderById(reminderId);
 			return new HerinneringDTO(reminder);
 		}
+		public async Task<int> GetMaxReminderId()
+		{
+			return await _herinneringRepo.GetMaxReminderId();
+		}
+		public async Task UpdateReminder(HerinneringDTO reminderDto)
+		{
+			var updatedReminder = new HerinneringModel
+			{
+				HerinneringId = reminderDto.HerinneringId,
+				KlantId = reminderDto.KlantId,
+				BriefTerAttentieVan = reminderDto.BriefTerAttentieVan,
+				Herinneringdatum = reminderDto.Herinneringdatum,
+				Onderwerp = reminderDto.Onderwerp,
+				HerinneringText = reminderDto.HerinneringText,
+				WerknemerId = reminderDto.WerknemerId,
+				FactuurAdres = reminderDto.FactuurAdres,
+				FactuurWoonplaats = reminderDto.FactuurWoonplaats,
+				FactuurPostcode = reminderDto.FactuurPostcode,
+				FactuurNaam = reminderDto.FactuurNaam,
+				EmailAdres = reminderDto.EmailAdres
+			};
+
+			await _herinneringRepo.UpdateReminder(updatedReminder);
+		}
+
+
 	}
 }

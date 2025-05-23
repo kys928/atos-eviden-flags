@@ -73,5 +73,16 @@ namespace AtosEvidenFlags.Presentation.Controllers
                 return View();
             }
         }
-    }
+
+		[AllowAnonymous]
+		[HttpPost]
+		public IActionResult Logout()
+		{
+			_logger.LogInformation("User logged out. Clearing session.");
+
+			HttpContext.Session.Clear();
+
+			return RedirectToAction("Login", "Account");
+		}
+	}
 }

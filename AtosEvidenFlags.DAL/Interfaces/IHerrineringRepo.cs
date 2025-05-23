@@ -9,5 +9,8 @@ namespace AtosEvidenFlags.DAL.Interfaces
 		Task<HerinneringModel> CreateNewReminder(HerinneringModel reminderModel);
 		Task<List<HerinneringModel>> GetAllReminders();
 		Task<HerinneringModel> GetReminderById(int reminderId);
+		Task<int> GetMaxReminderId();
+		Task UpdateReminder(HerinneringModel reminderModel);
+
 	}
 }

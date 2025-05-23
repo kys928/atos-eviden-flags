@@ -9,5 +9,8 @@ namespace AtosEvidenFlags.BLL.Interfaces
 		Task<HerinneringDTO> CreateNewReminder(HerinneringDTO reminderModel);
 		Task<List<HerinneringDTO>> GetRemindersForClient(KlantDTO client);
 		Task<HerinneringDTO> GetReminderById(int reminderId);
+		Task<int> GetMaxReminderId();
+		Task UpdateReminder(HerinneringDTO reminderDto);
+
 	}
 }

@@ -48,11 +48,11 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Herinnering</label>
-                    <input type="text" class="form-control" name="NewReminder.HerinneringId" id="HerinneringId"/>
+                    <input type="text" class="form-control" name="NewReminder.HerinneringId" id="HerinneringId" readonly value="@Model.MaxId" />
                 </div>
+
                 <div class="form-pair">
-                    <label> </label>
-                    <button type="button">Wijzig klant...</button>
+                    <a href="/Klanten/Klanten" class="btn btn-primary">Wijzig klant...</a>
                 </div>
                 <div class="form-pair">
                     <label>Datum</label>
@@ -157,7 +157,7 @@
         const reminders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllReminders));
 
         function openModal() {
-            document.getElementById('HerinneringId').value = '';
+            document.getElementById('HerinneringId').value = '@Model.MaxId';
             document.getElementById('Herinneringdatum').value = '';
             document.getElementById('Onderwerp').value = '';
             document.getElementById('FactuurNaam').value = '';
