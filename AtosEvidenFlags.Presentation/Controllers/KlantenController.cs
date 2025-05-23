@@ -357,9 +357,7 @@ public class KlantenController : Controller
         {
             clientId = client.KlantId.Value; // Safe because we checked for null
         }
-        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagMastOrdersAsync(
-            clientId
-        );
+        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagOrdersAsync(clientId);
 
         FlagMastOrdersViewModel model = new FlagMastOrdersViewModel { ClientOrders = orders };
 
@@ -577,4 +575,3 @@ public class KlantenController : Controller
     //     }
     // }
 }
-
