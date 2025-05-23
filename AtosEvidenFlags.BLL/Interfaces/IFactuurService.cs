@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using AtosEvidenFlags.BLL.DTO;
+﻿using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.BLL.Interfaces
 {
@@ -34,7 +28,7 @@ namespace AtosEvidenFlags.BLL.Interfaces
             string contactpersoon,
             string btwnummer,
             bool verstuurd
-            );
+        );
         Task DeleteFactuurAsync(int factuurId);
         Task<FactuurDTO> GetFactuurInfoAsync(int factuurId);
         Task UpdateFactuurAsync(
@@ -61,7 +55,8 @@ namespace AtosEvidenFlags.BLL.Interfaces
             string emailAdres,
             string contactpersoon,
             string btwnummer,
-            bool verstuurd);
+            bool verstuurd
+        );
         Task<decimal> CalculateTotalAmountAsync(int factuurId);
         Task<IEnumerable<FactuurDTO>> GetAllFacturenAsync();
         Task<IEnumerable<FactuurDTO>> GetFacturenByKlantIdAsync(int klantId);

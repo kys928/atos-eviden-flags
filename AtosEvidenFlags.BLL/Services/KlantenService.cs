@@ -62,7 +62,6 @@ public class KlantenService : IKlantenService
         var client = await _clientRepository.GetClientAsync(clientId);
         if (client == null)
         {
-            Console.WriteLine("IMSUHBDCIBHVU");
             throw new ArgumentException($"Client with ID {clientId} not found.");
         }
 
@@ -108,9 +107,45 @@ public class KlantenService : IKlantenService
         return new KlantDTO(client);
     }
 
-    public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagMastOffersAsync(int clientId)
+    public async Task<List<FactuurDTO>> GetInvoicesAsync(int clientId)
     {
-        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+        KlantModel client = await _clientRepository.GetClientWithInvoicesAsync(clientId);
+
+        if (client == null || client.Factuur == null)
+        {
+            return new List<FactuurDTO>();
+        }
+
+        return client.Factuur.Select(invoice => new FactuurDTO(invoice)).ToList();
+    }
+
+    public async Task<List<HerinneringDTO>> GetRemindersAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientWithRemindersAsync(clientId);
+
+        if (client == null || client.Herinnering == null)
+        {
+            return new List<HerinneringDTO>();
+        }
+
+        return client.Herinnering.Select(reminder => new HerinneringDTO(reminder)).ToList();
+    }
+
+    public async Task<List<HuurcontractDTO>> GetContractsAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientWithContractsAsync(clientId);
+
+        if (client == null || client.Huurcontract == null)
+        {
+            return new List<HuurcontractDTO>();
+        }
+
+        return client.Huurcontract.Select(contract => new HuurcontractDTO(contract)).ToList();
+    }
+
+    public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagOffersAsync(int clientId)
+    {
+        KlantModel client = await _clientRepository.GetClientWithFlagOffersAsync(clientId);
 
         if (client == null || client.PrijsopgaveVlaggenEnMasten == null)
         {
@@ -124,7 +159,7 @@ public class KlantenService : IKlantenService
 
     public async Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetPrintedOffersAsync(int clientId)
     {
-        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+        KlantModel client = await _clientRepository.GetClientWithPrintedOffersAsync(clientId);
 
         if (client == null || client.PrijsopgaveBedrukteVlaggen == null)
         {
@@ -136,9 +171,9 @@ public class KlantenService : IKlantenService
             .ToList();
     }
 
-    public async Task<List<OrderVlaggenEnMastenDTO>> GetFlagMastOrdersAsync(int clientId)
+    public async Task<List<OrderVlaggenEnMastenDTO>> GetFlagOrdersAsync(int clientId)
     {
-        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+        KlantModel client = await _clientRepository.GetClientWithFlagOrdersAsync(clientId);
 
         if (client == null || client.OrderVlaggenEnMasten == null)
         {
@@ -152,7 +187,7 @@ public class KlantenService : IKlantenService
 
     public async Task<List<OrderBedrukteVlaggenDTO>> GetPrintedOrdersAsync(int clientId)
     {
-        KlantModel client = await _clientRepository.GetClientAsync(clientId);
+        KlantModel client = await _clientRepository.GetClientWithPrintedOrdersAsync(clientId);
 
         if (client == null || client.OrderBedrukteVlaggen == null)
         {

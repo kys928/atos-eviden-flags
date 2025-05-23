@@ -24,7 +24,7 @@ namespace AtosEvidenFlags.Presentation.Controllers
 
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> Login()
+        public IActionResult Login()
         {
             _logger.LogInformation("Login page accessed.");
 
@@ -33,27 +33,6 @@ namespace AtosEvidenFlags.Presentation.Controllers
                 _logger.LogInformation("User already logged in. Redirecting to Klanten page.");
                 return RedirectToAction("Klanten", "Klanten");
             }
-
-            // Ensure test user exists
-            // WerknemersModel testEmployee = new WerknemersModel
-            // { 
-            //     Werknemer = "Ivan", 
-            //     Password = "FlagsAreMyLife", 
-            //     Admin = true, 
-            //     Ondergetekende = "Test Admin", 
-            // }; 
-            // WerknemersModel testNonAdmin = new WerknemersModel 
-            // { 
-            //     Werknemer = "a", 
-            //     Password = "a", 
-            //    Admin = false, 
-            //     Ondergetekende = "Test User", 
-            //}; 
-
-            // await _employeeService.CreateEmployeeAsync(testEmployee); 
-            // await _employeeService.CreateEmployeeAsync(testNonAdmin); 
-
-            _logger.LogInformation("Test user created successfully.");
 
             return View();
         }
