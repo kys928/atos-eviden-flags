@@ -1,11 +1,6 @@
-﻿using AtosEvidenFlags.DAL.Models;
-using Microsoft.EntityFrameworkCore;
 using AtosEvidenFlags.DAL.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace AtosEvidenFlags.DAL.Repositories
 {
@@ -18,19 +13,60 @@ namespace AtosEvidenFlags.DAL.Repositories
             _context = context;
         }
 
-        public async Task<List<FactuurModel>> GetAllInvoices() {
-            return await _context.Factuur.ToListAsync();
+        public async Task<FactuurModel?> GetFactuurByIdAsync(int factuurId)
+        {
+            return await _context
+                .Factuur.Include(f => f.Factuurregels)
+                .Include(f => f.Klant)
+                .FirstOrDefaultAsync(f => f.FactuurId == factuurId);
         }
 
-        public async Task<List<FactuurModel>> GetAllClientInvoices(int clientId)
+        public async Task<List<FactuurModel>> GetAllFacturenAsync()
         {
-            return await _context.Factuur
-                .Where(x => x.KlantId == clientId)
+            return await _context.Factuur.Include(f => f.Klant).ToListAsync();
+        }
+
+        public async Task<List<FactuurModel>> GetFacturenByKlantIdAsync(int klantId)
+        {
+            return await _context
+                .Factuur.Where(f => f.KlantId == klantId)
+                .Include(f => f.Factuurregels)
                 .ToListAsync();
         }
 
-        public async Task<FactuurModel> GetFactuurFromId(int factuurId) {
-            return await _context.Factuur.FirstOrDefaultAsync(x => x.FactuurId == factuurId);
+        public async Task AddFactuurAsync(FactuurModel factuur)
+        {
+            await _context.Factuur.AddAsync(factuur);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateFactuurAsync(FactuurModel factuur)
+        {
+            _context.Factuur.Update(factuur);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteFactuurAsync(int factuurId)
+        {
+            var factuur = await _context.Factuur.FindAsync(factuurId);
+            if (factuur != null)
+            {
+                _context.Factuur.Remove(factuur);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<List<FactuurModel>> SearchFacturenAsync(string searchTerm)
+        {
+            return await _context
+                .Factuur.Where(f =>
+                    f.Factuurnummer.ToString()!.Contains(searchTerm)
+                    || f.FactuurNaam!.Contains(searchTerm)
+                    || f.FactuurReferentie!.Contains(searchTerm)
+                    || f.EmailAdres!.Contains(searchTerm)
+                )
+                .Include(f => f.Klant)
+                .ToListAsync();
         }
     }
 }

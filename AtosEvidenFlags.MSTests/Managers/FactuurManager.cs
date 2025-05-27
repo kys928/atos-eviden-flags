@@ -1,8 +1,5 @@
-﻿using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.MSTests
 {
@@ -39,7 +36,7 @@ namespace AtosEvidenFlags.MSTests
                     EmailAdres = "johndoe@example.com",
                     Contactpersoon = "Jane Doe",
                     BTWnummer = "NL123456789B01",
-                    Verstuurd = false
+                    Verstuurd = false,
                 },
                 new FactuurModel
                 {
@@ -66,7 +63,7 @@ namespace AtosEvidenFlags.MSTests
                     EmailAdres = "alice@example.com",
                     Contactpersoon = "Bob Smith",
                     BTWnummer = "NL123456789B02",
-                    Verstuurd = false
+                    Verstuurd = false,
                 },
                 new FactuurModel
                 {
@@ -93,8 +90,8 @@ namespace AtosEvidenFlags.MSTests
                     EmailAdres = "bobjohnson@example.com",
                     Contactpersoon = "Carol Johnson",
                     BTWnummer = "NL123456789B03",
-                    Verstuurd = true
-                }
+                    Verstuurd = true,
+                },
             };
         }
 
@@ -109,3 +106,4 @@ namespace AtosEvidenFlags.MSTests
         }
     }
 }
+

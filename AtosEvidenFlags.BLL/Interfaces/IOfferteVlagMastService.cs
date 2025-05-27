@@ -8,7 +8,6 @@ namespace AtosEvidenFlags.BLL.Interfaces
             PrijsopgaveVlaggenEnMastenDTO offerModel
         );
         Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetAllOffers();
-        Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId);
+         Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId);
     }
 }
-

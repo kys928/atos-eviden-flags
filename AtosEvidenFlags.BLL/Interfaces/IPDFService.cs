@@ -1,4 +1,3 @@
-using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.BLL.Services
@@ -29,7 +28,8 @@ namespace AtosEvidenFlags.BLL.Services
             List<OrderBedrukteVlaggenRegelsModel> regels
         );
 
-        byte[] HuurContractToPDF(KlantModel klant,
+        byte[] HuurContractToPDF(
+            KlantModel klant,
             HuurcontractModel contract,
             List<HuurcontractRegelsModel> regels
         );
@@ -40,10 +40,6 @@ namespace AtosEvidenFlags.BLL.Services
             List<FactuurRegelsModel> regels
         );
 
-        byte[] HerinneringToPDF(
-            KlantModel klant,
-            HerinneringModel herinnering
-        );
-
+        byte[] HerinneringToPDF(KlantModel klant, HerinneringModel herinnering);
     }
 }

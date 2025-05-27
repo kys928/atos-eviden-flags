@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using AtosEvidenFlags.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 public class OrderVlaggenMastRepo : IOrderVlaggenMastRepo
 {
@@ -48,13 +47,8 @@ public class OrderVlaggenMastRepo : IOrderVlaggenMastRepo
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<IEnumerable<OrderVlaggenEnMastenModel>> GetAllClientOrders(int clientId) {
-        List<OrderVlaggenEnMastenModel> result = new();
-        foreach (OrderVlaggenEnMastenModel x in  _context.OrderVlaggenEnMasten) {
-            if (x.KlantId == clientId) {
-                result.Add(x);
-            }
-        }
-        return result;
+    public async Task<IEnumerable<OrderVlaggenEnMastenModel>> GetAllClientOrders(int clientId)
+    {
+        return await _context.OrderVlaggenEnMasten.Where(o => o.KlantId == clientId).ToListAsync();
     }
 }

@@ -1,4 +1,4 @@
-@model OfferteVlagMastViewModel
+@model FlagMastOffersViewModel
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -10,13 +10,16 @@
     <section id="table-section">
         <section id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
-                <input type="text"
-                       id="search-client"
-                       name="clientName"
-                       placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
-                <button type="submit" style="display:none;">Submit</button>
-            </form>
+               <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+               <input
+                  type="text"
+                  id="search-client"
+                  name="clientName"
+                  placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+               />
+
+               <button type="submit" style="display:none;">Submit</button>
+           </form>
         </section>
         <table id="client-table">
             <thead>
@@ -29,20 +32,17 @@
                 </tr>
             </thead>
             <tbody>
-            @if (Model.AllOffers != null && Model.AllOffers.Any())
-            {
-                foreach (var offer in Model.AllOffers)
+                 @if (Model.FlagMastOffers != null && Model.FlagMastOffers.Any())
                 {
-                    <form method="post" asp-action="EditFlagMastOffer" asp-controller="Klanten" style="cursor: pointer;" onclick="openEditModal(); this.submit();">
-                        <input type="hidden" name="PrijsopgaveId" value="@offer.PrijsopgaveId" />
-                        <tr>
+                    foreach (var offer in Model.FlagMastOffers)
+                    {
+                        <tr style="cursor: pointer;" onclick="submitShowOfferDetailsForm(@offer.PrijsopgaveId)">
                             <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
                             <td>@offer.OfferteInfo</td>
                             <td>@offer.Contactpersoon</td>
                             <td>@offer.EmailAdres</td>
                             <td>@offer.WerknemerId</td>
                         </tr>
-                    </form>
                 }
             }
             else
@@ -56,7 +56,7 @@
     </section>
     <div class="button-container">
         <button onclick="openModal()">Nieuwe prijsopgave...</button>
-        <button type="submit">Voorbeeld Offerte</button>
+        <button onclick="openSecondModal()">Voorbeeld Offerte</button>
 
     </div>
 </div>
@@ -90,7 +90,7 @@
                     <label>Afgehandeld door</label>
                     <select asp-for="NewOffer.WerknemerId" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var employee in Model.AllOffers)
+                    @foreach (var employee in Model.FlagMastOffers)
                     {
                         <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
                     }
@@ -100,7 +100,7 @@
                     <label>Levertijd</label>
                     <select asp-for="NewOffer.Levertijd" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var deliveryTime in Model.AllOffers)
+                    @foreach (var deliveryTime in Model.FlagMastOffers)
                     {
                         <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
                     }
@@ -192,11 +192,11 @@
     </div>
 </div>
 
-<div id="editOfferModal" class="modal bottombutton" style="display: none;">
+<div id="OfferDetailsModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
-        <span class="close" onclick="closeEditModal()">&times;</span>
+        <span class="close" onclick="closeOfferDetailsModal()">&times;</span>
         <h2>Bewerk Prijsopgave</h2>
-        <form asp-action="EditFlagMastOffer" asp-controller="Klanten" method="post">
+        <form asp-action="ShowOfferDetails" asp-controller="Klanten" method="post">
             <input type="hidden" asp-for="SelectedOffer.PrijsopgaveId" />
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
@@ -205,7 +205,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input required asp-for="SelectedOffer.Contactpersoon" type="text" class="form-control" />
+                    <input required asp-for="SelectedOffer.Contactpersoon" value="SelectedOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
@@ -302,33 +302,101 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Opslaan</button> <!-- Save -->
-                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuleren</button> <!-- Cancel -->
+                <button type="button" class="btn btn-secondary" onclick="closeOfferDetailsModal()">Annuleren</button> <!-- Cancel -->
                 <button type="button" class="btn btn-danger">Verwijderen</button> <!-- Delete -->
             </div>
         </form>
     </div>
 </div>
 
+@* <div id="offerDetailsModal" class="modal">
+    <div class="modal-content">   
+        <div id="offerDetailsContent">
+            @if (Model.SelectedOffer != null)
+            {
+                <span class="close" onclick="closeOfferDetailsModal()" style="cursor: pointer;">&times;</span>
+                <h2>Offer Details</h2>
+                <p><strong>Prijsopgave ID:</strong> @Model.SelectedOffer.PrijsopgaveId</p>
+                <p><strong>Bijzonderheden:</strong> @Model.SelectedOffer.Bijzonderheden</p>
+                <p><strong>Datum Prijsopgave:</strong> @Model.SelectedOffer.DatumPrijsopgave.ToString("yyyy-MM-dd")</p>
+                <p><strong>Klant ID:</strong> @Model.SelectedOffer.KlantId</p>
+                <p><strong>Levertijd:</strong> @Model.SelectedOffer.Levertijd</p>
+                <p><strong>BTW:</strong> @Model.SelectedOffer.BTW</p>
+                <p><strong>Werknemer ID:</strong> @Model.SelectedOffer.WerknemerId</p>
+                <p><strong>Notities:</strong> @Model.SelectedOffer.Notities</p>
+                <p><strong>Geprint:</strong> @Model.SelectedOffer.Geprint</p>
+                <p><strong>Offerte Info:</strong> @Model.SelectedOffer.OfferteInfo</p>
+                <p><strong>Email Adres:</strong> @Model.SelectedOffer.EmailAdres</p>
+                <p><strong>Contactpersoon:</strong> @Model.SelectedOffer.Contactpersoon</p>
+                <p><strong>Template:</strong> @Model.SelectedOffer.Template</p>
+                <p><strong>Referentie:</strong> @Model.SelectedOffer.Referentie</p>
+                
+            }
+        </div>
+    </div>
+</div> *@
+
+<div id="secondModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeSecondModal()">&times;</span>
+        <h2>Prijsopgave order accessoires</h2>
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Prijsopgave</th>
+                    <th>Referentie</th>
+                    <th>Naam</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <script>
     function openModal() {
-        document.getElementById('offerModal').style.display = 'flex';
+       document.getElementById('offerModal').style.display = 'flex';
     }
 
     function closeModal() {
-        document.getElementById('offerModal').style.display = 'none';
-    }
-</script>
-<script>
-    function openEditModal() {
-        const modal = document.getElementById('editOfferModal');
-        modal.style.display = 'block';
+       document.getElementById('offerModal').style.display = 'none';
     }
 
-    function closeEditModal() {
-        const modal = document.getElementById('editOfferModal');
-        modal.style.display = 'none';
+    function openSecondModal() {
+        document.getElementById('secondModal').style.display = 'flex';
+    }
+
+    function closeSecondModal() {
+        document.getElementById('secondModal').style.display = 'none';
+    }
+    function openOfferDetailsModal(offerId) {
+        document.getElementById('OfferDetailsModal').style.display = 'flex';
+    }
+
+    function closeOfferDetailsModal() {
+        document.getElementById('OfferDetailsModal').style.display = 'none';
     }
 </script>
+
+<form id="showOfferDetailsForm" method="post" asp-action="ShowOfferDetails" asp-controller="Klanten">
+    <input type="hidden" id="hiddenPrijsopgaveId" name="PrijsopgaveId" />
+</form>
+
+<script>
+    function submitShowOfferDetailsForm(prijsopgaveId) {
+        // Set the hidden input value
+        document.getElementById('hiddenPrijsopgaveId').value = prijsopgaveId;
+
+
+        // Submit the form
+        document.getElementById('showOfferDetailsForm').submit();
+                document.getElementById('OfferDetailsModal').style.display = 'flex';
+    }
+</script>
+
+
+
 
 
 
