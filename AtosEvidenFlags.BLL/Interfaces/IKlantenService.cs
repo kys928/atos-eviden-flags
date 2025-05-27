@@ -14,5 +14,7 @@ public interface IKlantenService
     Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetPrintedOffersAsync(int clientId);
     Task<List<OrderVlaggenEnMastenDTO>> GetFlagOrdersAsync(int clientId);
     Task<List<OrderBedrukteVlaggenDTO>> GetPrintedOrdersAsync(int clientId);
+
+    public Task<List<KlantDTO>> GetAllClients();
     Task UpdateClientAsync(KlantDTO client);
 }
