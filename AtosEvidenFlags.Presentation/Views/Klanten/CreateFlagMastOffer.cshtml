@@ -384,33 +384,51 @@
 </script>
 
 <script>
-    function editOffer() {
+   function editOffer() {
+    const prijsopgaveIdField = document.querySelector('input[name="SelectedOffer.PrijsopgaveId"]');
+    const emailAdresField = document.querySelector('input[name="SelectedOffer.EmailAdres"]');
+    const contactpersoonField = document.querySelector('input[name="SelectedOffer.Contactpersoon"]');
+    const datumPrijsopgaveField = document.querySelector('input[name="SelectedOffer.DatumPrijsopgave"]');
+
+    // Check if required fields exist
+    if (!prijsopgaveIdField || !emailAdresField || !contactpersoonField || !datumPrijsopgaveField) {
+        alert('Een of meer verplichte velden ontbreken in het formulier.');
+        return;
+    }
+
     const offerData = {
-        PrijsopgaveId: document.querySelector('input[name="SelectedOffer.PrijsopgaveId"]').value,
-        EmailAdres: document.querySelector('input[name="SelectedOffer.EmailAdres"]').value,
-        Contactpersoon: document.querySelector('input[name="SelectedOffer.Contactpersoon"]').value,
-        Levertijd: document.querySelector('input[name="SelectedOffer.Levertijd"]').value,
-        Referentie: document.querySelector('input[name="SelectedOffer.Referentie"]').value,
-        WerknemerId: document.querySelector('input[name="SelectedOffer.WerknemerId"]').value,
-        Geprint: document.querySelector('select[name="SelectedOffer.Geprint"]').value,
-        OfferteInfo: document.querySelector('textarea[name="SelectedOffer.OfferteInfo"]').value,
-        KlantId: document.querySelector('input[name="SelectedOffer.KlantId"]').value,
-        DatumPrijsopgave: document.querySelector('input[name="SelectedOffer.DatumPrijsopgave"]').value,
-        BTW: document.querySelector('input[name="SelectedOffer.BTW"]').value,
-        Notities: document.querySelector('textarea[name="SelectedOffer.Notities"]').value
+        PrijsopgaveId: parseInt(prijsopgaveIdField.value) || 0,
+        EmailAdres: emailAdresField.value.trim(),
+        Contactpersoon: contactpersoonField.value.trim(),
+        DatumPrijsopgave: datumPrijsopgaveField.value,
+        Levertijd: document.querySelector('input[name="SelectedOffer.Levertijd"]')?.value.trim() || '',
+        BTW: parseFloat(document.querySelector('input[name="SelectedOffer.BTW"]')?.value) || 0,
+        Notities: document.querySelector('textarea[name="SelectedOffer.Notities"]')?.value.trim() || '',
+        Geprint: document.querySelector('select[name="SelectedOffer.Geprint"]')?.value.trim() || '',
+        OfferteInfo: document.querySelector('textarea[name="SelectedOffer.OfferteInfo"]')?.value.trim() || '',
+        KlantId: parseInt(document.querySelector('input[name="SelectedOffer.KlantId"]')?.value) || 0,
+        WerknemerId: parseInt(document.querySelector('input[name="SelectedOffer.WerknemerId"]')?.value) || 0,
+        Referentie: document.querySelector('input[name="SelectedOffer.Referentie"]')?.value.trim() || '',
+        Template: document.querySelector('input[name="SelectedOffer.Template"]')?.value.trim() || ''
     };
 
+    // Validate the data before sending it to the server
+    if (!offerData.PrijsopgaveId || !offerData.EmailAdres || !offerData.Contactpersoon || !offerData.DatumPrijsopgave) {
+        alert('Vul alle verplichte velden in.');
+        return;
+    }
+
+    // Send the data to the server
     fetch('/Klanten/EditFlagMastOffer', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
         },
-        body: JSON.stringify({ SelectedOffer: offerData })
+        body: JSON.stringify(offerData)
     })
     .then(response => response.json())
     .then(data => {
-        console.log('Offer updated:', data);
         if (data.success) {
             alert('Prijsopgave succesvol bijgewerkt.');
             location.reload();

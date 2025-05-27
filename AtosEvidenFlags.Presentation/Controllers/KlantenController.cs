@@ -291,30 +291,48 @@ public class KlantenController : Controller
 
         return View("CreateFlagMastOffer", model);
     }
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> EditFlagMastOffer([FromBody] FlagMastOffersViewModel model)
+   [HttpPost]
+public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
+{
+    Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
+
+    if (!ModelState.IsValid)
     {
-        if (!ModelState.IsValid)
+        var errors = ModelState
+            .Where(ms => ms.Value.Errors.Any())
+            .Select(ms => new
+            {
+                Field = ms.Key,
+                Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
+            });
+
+        foreach (var error in errors)
         {
-            // Log the ModelState errors for debugging
-            var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
-            _logger.LogError("ModelState errors: {Errors}", string.Join(", ", errors));
-            return Json(new { success = false, message = $"Invalid data. Errors: {string.Join(", ", errors)}" });
+            Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
         }
 
-        try
-        {
-            // Update the offer in the database
-            await _offerService.UpdateOffer(model.SelectedOffer);
-
-            return Json(new { success = true, message = "Offer updated successfully." });
-        }
-        catch (Exception ex)
-        {
-            return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
-        }
+        return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
     }
+
+    try
+    {
+        offer.Bijzonderheden ??= string.Empty;
+        var result = await _offerService.UpdateOffer(offer);
+
+        if (result == null)
+        {
+            return Json(new { success = false, message = "Offer not found in the database." });
+        }
+
+        return Json(new { success = true, message = "Offer updated successfully." });
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error updating offer: {ex.Message}");
+        return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
+    }
+}
+    
    [HttpPost]
     public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
     {
