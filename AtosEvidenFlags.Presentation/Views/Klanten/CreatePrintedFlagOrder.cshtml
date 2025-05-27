@@ -170,7 +170,8 @@
                 <label>Opmerking bevestiging</label>
                 <textarea rows="2" class="form-control"></textarea>
             </form>
-            <button type="button">Orderbevestiging mailen</button>
+            <input type="hidden" value="@(Model.SelectedPrintedOrder?.PrijsopgaveId ?? -1)" name="selectedFlagAndMastOrderId" />
+            <button type="submit" name="pdfKind" value="PrintedFlagOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging mailen</button>
             <button type="button">Order en pakbon</button>
             <button type="button">Leverancier mailen</button>
             <label>Geprint</label>

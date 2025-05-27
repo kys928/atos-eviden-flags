@@ -1,7 +1,8 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
+using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -14,17 +15,27 @@ public class KlantenController : Controller
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _bedrukteVlaggen;
     private readonly IEmailService _emailService;
     private readonly IPDFService _pdfService;
     private readonly IOrderVlaggenMastService _orderService;
+    private readonly IOrderBedrukteVlaggenService _orderBedrukteVlaggen;
+    private readonly IHerrinneringService _herinneringService;
+    private readonly IHuurcontractService _huurcontractService;
+    private readonly IFactuurService _factuurService;
 
 	public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
         IOfferteVlagMastService offerService,
+        IPrijsopgaveBedrukteVlaggenService bedrukteVlaggen,
         IPDFService pdfService,
         IEmailService emailService,
-        IOrderVlaggenMastService orderService
+        IOrderVlaggenMastService orderService,
+        IOrderBedrukteVlaggenService orderBedrukteVlaggen,
+        IHerrinneringService herinneringServic,
+        IHuurcontractService huurcontractService,
+         IFactuurService factuurService
     )
     {
         _logger = logger;
@@ -32,9 +43,13 @@ public class KlantenController : Controller
         _emailService = emailService;
         _pdfService = pdfService;
         _offerService = offerService;
+        _bedrukteVlaggen = bedrukteVlaggen;
         _orderService = orderService;
+        _orderBedrukteVlaggen = orderBedrukteVlaggen;
+        _herinneringService = herinneringServic;
+        _huurcontractService = huurcontractService;
+        _factuurService = factuurService;
     }
-
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
@@ -529,41 +544,361 @@ public class KlantenController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SendOfferEmail()
+    public async Task<IActionResult> SendOfferEmail(int selectedOfferId, string pdfKind, int bedrukteOfferId, int selectedPrintedOrderId, int selectedPrintedFlagOrderId, int selectedPrintedFlagOrder, int selectedContractId, int selectedFactuurId, int selectedReminderId)
     {
-        /*var klant = await GetClientFromSessionAsync();
-        if (klant == null)
-        {
-            TempData["Message"] = "Geen klant geselecteerd.";
-            return RedirectToAction("CreatePrintedFlagOffer");
-        }*/
         try
         {
-            // byte[] pdfBytes =
-            var attachment = new EmailAttachmentDto
+            var klantDto = await GetClientFromSessionAsync();
+            if (klantDto == null)
             {
-                //FileName = $"Offerte_{klant.KlantId}.pdf",
-                FileName = "mock",
-                //Content = pdfBytes,
-                ContentType = "application/pdf"
+                TempData["Message"] = "Geen klant geselecteerd.";
+                return RedirectToAction("CreatePrintedFlagOffer");
+            }
+            var klantModel = new KlantModel
+            {
+                KlantId = klantDto.KlantId,
+                Naam = klantDto.Naam,
+                Adres = klantDto.Adres,
+                Woonplaats = klantDto.Woonplaats,
+                Postcode = klantDto.Postcode,
+                Telefoon = klantDto.Telefoon,
+                Fax = klantDto.Fax,
+                EmailAdres = klantDto.EmailAdres,
+                Contactpersoon = klantDto.Contactpersoon,
+                BTWnummer = klantDto.BTWnummer,
+                Notities = klantDto.Notities,
+                Debiteurnummer = klantDto.Debiteurnummer,
+                FactuurNaam = klantDto.FactuurNaam,
+                FactuurAdres = klantDto.FactuurAdres,
+                FactuurWoonplaats = klantDto.FactuurWoonplaats,
+                FactuurPostcode = klantDto.FactuurPostcode,
+                FactuurContactpersoon = klantDto.FactuurContactpersoon,
+                NotitiesContactpersoon = klantDto.NotitiesContactpersoon,
+                GevondenIn = klantDto.GevondenIn,
+                FactuurEmail = klantDto.FactuurEmail,
+                Geblokkeerd = klantDto.Geblokkeerd
             };
 
-    //             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
-    //         }
-    //         catch (Exception ex)
-    //         {
-    //             _logger.LogError(ex, "Fout bij e-mailen van offerte");
-    //             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
-    //         }
+            List<byte[]> rawPdfs;
+            switch(pdfKind)
+            {
+                case "FlagAndMastOffer":
+                        {
+                        var offer = await _offerService.GetOfferById(selectedOfferId, true);
+                        var regelsDtos = await _offerService.GetAllOfferRulesAsync(selectedOfferId);
+                        var regelsModels = regelsDtos
+                           .Select(dto => new PrijsopgaveVlaggenEnMastenRegelsModel
+                           {
+                               PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
+                               PrijsopgaveId = dto.PrijsopgaveId,
+                               Hoeveelheid = dto.Hoeveelheid,
+                               Prijs = dto.Prijs,
+                               Artikelnummer = dto.Artikelnummer,
+                               Omschrijving = dto.Omschrijving,
+                               Inkoopprijs = dto.Inkoopprijs,
+                               Sorteervolgorde = dto.Sorteervolgorde
+                           })
+                           .ToList();
+                        rawPdfs = new[] {
+                        _pdfService.PrijsopgaveVlaggenEnMastenToPDF(klantModel, offer, regelsModels)
+                        }.ToList();
+                    }
+                    break;
 
-    //         return RedirectToAction("CreatePrintedFlagOffer");
+                case "PrintedFlagOffers":
+                    {
+                        var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
+                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(selectedOfferId);
+                        var regelsModels = regelsDto
+                                .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
+                                {
+                                    PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
+                                    PrijsopgaveId = dto.PrijsopgaveId,
+                                    Formaat = dto.Formaat,
+                                    Type = dto.Type,
+                                    Kleuren = dto.Kleuren,
+                                    Hoeveelheid = dto.Hoeveelheid,
+                                    Prijs = dto.Prijs,         // make sure your property names line up
+                                    Inkoopprijs = dto.Inkoopprijs
+                                })
+                                .ToList();
+                        rawPdfs = new[] {
+                        _pdfService.PrijsopgaveBedrukteVlaggenToPDF(klantModel, offer, regelsModels)
+                        }.ToList();
+                    }
+                    break;
 
+                case "FlagAndMastOrders":
+                    {
+                        var orderDto = await _orderService.GetOrderById(selectedOfferId);
+                        var regelsDto = await _orderService.GetOrderBedrukteVlaggenRows(selectedOfferId);
+                        var orderModel = new OrderVlaggenEnMastenModel
+                        {
+                            OrderId = orderDto.OrderId,
+                            Ordernummer = orderDto.Ordernummer,
+                            Orderdatum = orderDto.Orderdatum,
+                            Afleverdatum = orderDto.Afleverdatum,
+                            KlantId = orderDto.KlantId,
+                            Betaling = orderDto.Betaling,
+                            Bevestiging = orderDto.Bevestiging,
+                            PrijsopgaveId = orderDto.PrijsopgaveId,
+                            BTW = orderDto.BTW,
+                            Bijzonderheden = orderDto.Bijzonderheden,
+                            Notities = orderDto.Notities,
+                            Geprint = orderDto.Geprint,
+                            Afgeleverd = orderDto.Afgeleverd,
+                            Gefactureerd = orderDto.Gefactureerd,
+                            AfleverAdres = orderDto.AfleverAdres,
+                            AfleverWoonplaats = orderDto.AfleverWoonplaats,
+                            AfleverPostcode = orderDto.AfleverPostcode,
+                            AfleverContactpersoon = orderDto.AfleverContactpersoon,
+                            AfleverTelefoon = orderDto.AfleverTelefoon,
+                            AfleverNaam = orderDto.AfleverNaam,
+                            WerknemerId = orderDto.WerknemerId,
+                            EmailAdres = orderDto.EmailAdres,
+                            Contactpersoon = orderDto.Contactpersoon,
+                        };
+
+                        var regelsModels = regelsDto
+                            .Select(dto => new OrderVlaggenEnMastenRegelsModel
+                            {
+                                OrderRegelId = dto.OrderRegelId,
+                                OrderId = dto.OrderId,
+                                Artikelnummer = dto.Artikelnummer,
+                                Omschrijving = dto.Omschrijving,
+                                Hoeveelheid = dto.Hoeveelheid,
+                                Prijs = dto.Prijs,
+                                Inkoopprijs = dto.Inkoopprijs,
+                                Notities = dto.Notities,
+                                Sorteervolgorde = dto.Sorteervolgorde
+                            })
+                            .ToList();
+
+                        rawPdfs = _pdfService.OrderVlaggenEnMastenToPDF(klantModel, orderModel, regelsModels);
+                    }
+                    break;
+
+                case "PrintedFlagOrders":
+                    {
+                        var orderDto = await _orderBedrukteVlaggen.GetPrintedFlagOrderById(selectedPrintedFlagOrderId);
+                        var regelsDto = await _orderBedrukteVlaggen.GetOrderBedrukteVlaggenRows(selectedPrintedFlagOrder);
+                        var orderModel = new OrderBedrukteVlaggenModel
+                        {
+                            OrderId = orderDto.OrderId ?? 0,
+                            Ordernummer = orderDto.Ordernummer,
+                            Orderdatum = orderDto.Orderdatum ?? default,
+                            Afleverdatum = orderDto.Afleverdatum ?? default,
+                            Produktiedatum = orderDto.Produktiedatum ?? default,
+                            KlantId = orderDto.KlantId ?? 0,
+                            LeverancierId = orderDto.LeverancierId ?? 0,
+                            NaamVlag = orderDto.NaamVlag,
+                            Materiaal = orderDto.Materiaal,
+                            Afwerking = orderDto.Afwerking,
+                            Betaling = orderDto.Betaling,
+                            Bevestiging = orderDto.Bevestiging,
+                            Verpakking = orderDto.Verpakking,
+                            Beeldmateriaal = orderDto.Beeldmateriaal,
+                            PrijsopgaveId = orderDto.PrijsopgaveId ?? 0,
+                            HerhaalOrderId = orderDto.HerhaalOrderId,
+                            Notities = orderDto.Notities,
+                            NotitiesInkoop = orderDto.NotitiesInkoop,
+                            Bijzonderheden = orderDto.Bijzonderheden,
+                            Geprint = orderDto.Geprint,
+                            ProduktieKlaar = orderDto.ProduktieKlaar,
+                            Afgeleverd = orderDto.Afgeleverd,
+                            Gefactureerd = orderDto.Gefactureerd,
+                            WerknemerId = orderDto.WerknemerId ?? 0,
+                            LokatieVlag = orderDto.LokatieVlag,
+                            Label = orderDto.Label,
+                            Levering = orderDto.Levering,
+                            Sticker = orderDto.Sticker,
+                            EmailAdres = orderDto.EmailAdres,
+                            Contactpersoon = orderDto.Contactpersoon
+                        };
+
+                        var regelsModels = regelsDto
+                            .Select(dto => new OrderBedrukteVlaggenRegelsModel
+                            {
+                                OrderRegelId = dto.OrderRegelId,
+                                OrderId = dto.OrderId,
+                                Formaat = dto.Formaat,
+                                Type = dto.Type,
+                                Kleuren = dto.Kleuren,
+                                Afbeelding = dto.Afbeelding,
+                                Hoeveelheid = dto.Hoeveelheid,
+                                Prijs = dto.Prijs,
+                                Inkoopprijs = dto.Inkoopprijs,
+                                BTW = dto.BTW,
+                                Notities = dto.Notities,
+                                ExtraLevering = dto.ExtraLevering,
+                                ExtraLeveringPrijs = dto.ExtraLeveringPrijs
+                            })
+                            .ToList();
+                        rawPdfs = _pdfService.OrderBedrukteVlaggenToPDF(klantModel, orderModel, regelsModels);
+                    }
+                    break;
+
+                case "RentingContract":
+                    {
+                        var contractDto = await _huurcontractService.GetContractById(selectedContractId);
+                        var regelsDto = await _huurcontractService.GetContractRegelsAsync(selectedContractId);
+
+                        var contractModel = new HuurcontractModel
+                        {
+                            HuurcontractId = contractDto.HuurcontractId ?? 0,
+                            KlantId = contractDto.KlantId ?? 0,
+                            HurenVanaf = contractDto.HurenVanaf,
+                            HurenTot = contractDto.HurenTot,
+                            Orderdatum = contractDto.Orderdatum,
+                            Acceptatie = contractDto.Acceptatie,
+                            BTW = contractDto.BTW ?? 0,
+                            Betaling = contractDto.Betaling,
+                            Bijzonderheden = contractDto.Bijzonderheden,
+                            Notities = contractDto.Notities,
+                            Geprint = contractDto.Geprint ?? false,
+                            Afgeleverd = contractDto.Afgeleverd,
+                            Gefactureerd = contractDto.Gefactureerd,
+                            AfleverAdres = contractDto.AfleverAdres,
+                            AfleverWoonplaats = contractDto.AfleverWoonplaats,
+                            AfleverPostcode = contractDto.AfleverPostcode,
+                            AfleverContactpersoon = contractDto.AfleverContactpersoon,
+                            AfleverTelefoon = contractDto.AfleverTelefoon,
+                            AfleverNaam = contractDto.AfleverNaam,
+                            OfferteInfo = contractDto.OfferteInfo,
+                            WerknemerId = contractDto.WerknemerId ?? 0,
+                            EmailAdres = contractDto.EmailAdres,
+                            ContactPersoon = contractDto.ContactPersoon
+                        };
+
+                        var regelsModels = regelsDto
+                            .Select(dto => new HuurcontractRegelsModel
+                            {
+                                HuurcontractRegelId = dto.HuurcontractRegelId ?? 0,
+                                HuurcontractId = dto.HuurcontractId ?? 0,
+                                Artikelnummer = dto.Artikelnummer,
+                                Omschrijving = dto.Omschrijving,
+                                Hoeveelheid = dto.Hoeveelheid ?? 0,
+                                Prijs = dto.Prijs ?? 0,
+                                Notities = dto.Notities,
+                                Sorteervolgorde = dto.Sorteervolgorde ?? 0
+                            })
+                            .ToList();
+                        rawPdfs = new[]
+                                {
+                                    _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels)
+                                }.ToList();
+                    }
+                    break;
+
+                case "Invoice":
+                {
+                        var factuurDto = await _factuurService.GetFactuurByIdAsync(selectedFactuurId);
+                        var regelsDto = await _factuurService.GetFactuurRegelsAsync(selectedFactuurId);
+                        var factuurModel = new FactuurModel
+                        {
+                            FactuurId = factuurDto.FactuurId ?? 0,
+                            Factuurnummer = factuurDto.Factuurnummer ?? 0,
+                            Order = factuurDto.Order ?? 0,
+                            Huurcontract = factuurDto.Huurcontract ?? 0,
+                            KlantId = factuurDto.KlantId ?? 0,
+                            Factuurdatum = factuurDto.Factuurdatum ?? default,
+                            Vervaldatum = factuurDto.Vervaldatum ?? default,
+                            Betaling = factuurDto.Betaling ?? string.Empty,
+                            BTW = factuurDto.BTW ?? 0,
+                            Geprint = factuurDto.Geprint ?? false,
+                            DigitaalGeprint = factuurDto.DigitaalGeprint ?? false,
+                            FactuurAdres = factuurDto.FactuurAdres ?? string.Empty,
+                            FactuurWoonplaats = factuurDto.FactuurWoonplaats ?? string.Empty,
+                            FactuurPostcode = factuurDto.FactuurPostcode ?? string.Empty,
+                            FactuurContactpersoon = factuurDto.FactuurContactpersoon ?? string.Empty,
+                            FactuurNaam = factuurDto.FactuurNaam ?? string.Empty,
+                            FactuurReferentie = factuurDto.FactuurReferentie ?? string.Empty,
+                            FactuurText = factuurDto.FactuurText ?? string.Empty,
+                            Betaald = factuurDto.Betaald ?? false,
+                            OpenstaandBedrag = factuurDto.OpenstaandBedrag,
+                            EmailAdres = factuurDto.EmailAdres ?? string.Empty,
+                            Contactpersoon = factuurDto.Contactpersoon ?? string.Empty,
+                            BTWnummer = factuurDto.BTWnummer ?? string.Empty,
+                            Verstuurd = factuurDto.Verstuurd ?? false
+                        };
+
+                        // 3) map each FactuurRegelsDTO → FactuurRegelsModel
+                        var regelsModels = regelsDto
+                            .Select(dto => new FactuurRegelsModel
+                            {
+                                FactuurregelId = dto.FactuurregelId ?? 0,
+                                FactuurId = dto.FactuurId ?? 0,
+                                Artikelnummer = dto.Artikelnummer ?? string.Empty,
+                                Hoeveelheid = dto.Hoeveelheid ?? 0,
+                                Omschrijving = dto.Omschrijving ?? string.Empty,
+                                Prijs = dto.Prijs ?? 0,
+                                Sorteervolgorde = dto.Sorteervolgorde ?? 0
+                            })
+                            .ToList();
+
+                        // 4) generate the PDF
+                        var pdfBytes = _pdfService.FactuurToPDF(klantModel, factuurModel, regelsModels);
+
+                        // 5) collect into your rawPdfs list
+                        rawPdfs = new List<byte[]> { pdfBytes };
+                    }
+                    break;
+
+                case "Reminder":
+                    {
+                        var dto = await _herinneringService.GetReminderById(selectedReminderId);
+                        var model = new HerinneringModel
+                        {
+                            HerinneringId = dto.HerinneringId ?? 0,
+                            KlantId = dto.KlantId ?? 0,
+                            BriefTerAttentieVan = dto.BriefTerAttentieVan,
+                            Herinneringdatum = dto.Herinneringdatum,
+                            Onderwerp = dto.Onderwerp,
+                            HerinneringText = dto.HerinneringText,
+                            WerknemerId = dto.WerknemerId ?? 0,
+                            FactuurAdres = dto.FactuurAdres,
+                            FactuurWoonplaats = dto.FactuurWoonplaats,
+                            FactuurPostcode = dto.FactuurPostcode,
+                            FactuurNaam = dto.FactuurNaam,
+                            EmailAdres = dto.EmailAdres
+                        };
+
+                        // 3) call your PDF‐service
+                        rawPdfs = new[]
+                        {
+                        _pdfService.HerinneringToPDF(klantModel, model)
+                        }.ToList();
+                    }
+                    break;
+
+                default:
+                    TempData["Message"] = "Onbekend document‐type.";
+                    return RedirectToAction("CreatePrintedFlagOffer");
+            }
+            
+            var attachments = rawPdfs.Select((bytes, idx) => new EmailAttachmentDto
+            {
+                FileName = $"{pdfKind}_{selectedOfferId}_{idx+1}.pdf",
+                Content = bytes,
+                ContentType = "application/pdf"
+            })
+                .ToArray();
+
+            await _emailService.SendEmailAsync(
+                to: klantDto.EmailAdres,
+                subject: "Uw prijsopgave",
+                body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>",
+                attachments: attachments
+            );
+
+            TempData["Message"] = "Document per e-mail succesvol verzonden!";
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Fout bij e-mailen van offerte");
+            _logger.LogError(ex, "Fout bij e-mailen van document");
             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
         }
+
         return RedirectToAction("CreatePrintedFlagOffer");
     }
 }

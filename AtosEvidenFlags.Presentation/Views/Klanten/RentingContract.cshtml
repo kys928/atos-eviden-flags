@@ -205,7 +205,8 @@
                 <button type="button">Offerte afdrukken</button>
                 <button type="button">Offerte e-ailen</button>
                 <button type="button">Huurcontract afdrukten</button>
-                <button type="button">Huurcontract e-mailen</button>
+                <input type="hidden" value="@(Model.SelectedRentingContract?.ContractId ?? -1)" name="selectedFlagAndMastOrderId" />
+                <button type="submit" name="pdfKind" value="RentingContract" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Huurcontract e-mailen</button>
             </div>
 
             <div class="button-row">

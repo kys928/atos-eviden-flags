@@ -37,12 +37,14 @@ builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRegelsRepo, PrijsopgaveVlaggenEnMastenRegelsRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
-builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenEnMastenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRegelsRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
 builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
+builder.Services.AddScoped<IHuurcontractRepo, HuurcontractRepo>();
+builder.Services.AddScoped<IHuurcontractService, HuurcontractService>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));

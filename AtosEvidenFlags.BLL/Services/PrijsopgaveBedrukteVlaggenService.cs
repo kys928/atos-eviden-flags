@@ -1,17 +1,21 @@
+using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
-using AtosEvidenFlags.DAL.Interfaces;
 
 namespace AtosEvidenFlags.BLL.Services
 {
       public class PrijsopgaveBedrukteVlaggenService : IPrijsopgaveBedrukteVlaggenService
       {
          private readonly IPrijsopgaveBedrukteVlaggenRepo _prijsopgaveBedrukteVlaggenRepo;
-   
-         public PrijsopgaveBedrukteVlaggenService(IPrijsopgaveBedrukteVlaggenRepo prijsopgaveBedrukteVlaggenRepo)
+
+        private readonly IPrijsopgaveBedrukteVlaggenRepo _regelsRepo;
+
+        public PrijsopgaveBedrukteVlaggenService(IPrijsopgaveBedrukteVlaggenRepo prijsopgaveBedrukteVlaggenRepo, IPrijsopgaveBedrukteVlaggenRepo regelsRepo)
          {
                _prijsopgaveBedrukteVlaggenRepo = prijsopgaveBedrukteVlaggenRepo;
+              _regelsRepo= regelsRepo;
          }
    
          public Task<PrijsopgaveBedrukteVlaggenModel> CreateNewOffer(PrijsopgaveBedrukteVlaggenModel offerModel)
@@ -28,5 +32,14 @@ namespace AtosEvidenFlags.BLL.Services
          {
                return _prijsopgaveBedrukteVlaggenRepo.GetOfferById(offerId);
          }
-      }
+
+        public async Task<List<PrijsopgaveBedrukteVlaggenRegelsDTO>> GetPrintedOfferRules(int offerId)
+        {
+            var models = await _regelsRepo.GetAllOfferRows(offerId);
+
+            return models
+                .Select(x => new PrijsopgaveBedrukteVlaggenRegelsDTO(x))
+                .ToList();
+        }
+    }
 }

@@ -53,5 +53,13 @@ namespace AtosEvidenFlags.DAL.Repositories
             }
             return offer;
         }
+
+        public async Task<List<PrijsopgaveBedrukteVlaggenRegelsModel>> GetAllOfferRows(int offerId)
+        {
+            return await _context.PrijsopgaveBedrukteVlaggenRegels
+                        .Where(r => r.PrijsopgaveId == offerId)
+                        .ToListAsync();
+        }
+                     
     }
 }

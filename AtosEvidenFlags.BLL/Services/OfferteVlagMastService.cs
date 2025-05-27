@@ -65,10 +65,12 @@ namespace AtosEvidenFlags.BLL.Services
             return offerModel;
         }
 
-        public async Task<List<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRows(int offerId)
+        public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(int offerId)
         {
-            var offerRows = await _prijsopgaveVlaggenEnMastenRegelsRepo.GetAllOfferRows(offerId);
-            return offerRows;
+            var models = await _prijsopgaveVlaggenEnMastenRegelsRepo.GetAllOfferRules(offerId);
+            return models
+                .Select(m => new PrijsopgaveVlaggenEnMastenRegelsDTO(m))
+                .ToList();
         }
 
         public async Task<PrijsopgaveBedrukteVlaggenModel> GetPrintedFlagById(int flagId, bool yes)

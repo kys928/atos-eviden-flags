@@ -58,6 +58,22 @@ namespace AtosEvidenFlags.BLL.Services
             await _ordervlaggenenmastenrepo.AddOrderAsync(model);
             return new OrderVlaggenEnMastenDTO(model);
         }
+
+        public async Task<OrderVlaggenEnMastenDTO> GetOrderById(int orderId)
+        {
+            var model = await _ordervlaggenenmastenrepo.GetOrderAsync(orderId);
+            if (model == null) throw new KeyNotFoundException($"Order {orderId} not found.");
+
+            return new OrderVlaggenEnMastenDTO(model);
+        }
+
+        public async Task<List<OrderVlaggenEnMastenRegelsDTO>> GetOrderBedrukteVlaggenRows(int orderId)
+        {
+            var rows = await _ordervlaggenenmastenrepo.GetOrderBedrukteVlaggenRowsAsync(orderId);
+            return rows
+                .Select(r => new OrderVlaggenEnMastenRegelsDTO(r))
+                .ToList();
+        }
     }
 }
 

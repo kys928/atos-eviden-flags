@@ -6,5 +6,7 @@ namespace AtosEvidenFlags.DAL.Interfaces
          Task<PrijsopgaveBedrukteVlaggenModel> CreateNewOffer(PrijsopgaveBedrukteVlaggenModel offerModel);
          Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers();
          Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId);
-      }
+        Task<List<PrijsopgaveBedrukteVlaggenRegelsModel>> GetAllOfferRows(int offerId);
+
+    }
 }

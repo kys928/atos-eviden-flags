@@ -133,8 +133,8 @@
                 <option value="Ja">Ja</option>
             </select>
         </form>
-        <input type="hidden" value="@(Model.SelectedPrintedFlag?.PrijsopgaveId ?? -1)" name="selectedPrintedFlagId" />
-        <button type="submit" name="pdfKind" value="CreatePrintedFlagOffer" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave e-mailen</button>
+        <input type="hidden" value="@(Model.SelectedPrintedFlagOffer?.PrijsopgaveId ?? -1)" name="selectedPrintedFlagId" />
+        <button type="submit" name="pdfKind" value="PrintedFlagOffers" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave e-mailen</button>
     </div>
 </div>
 
