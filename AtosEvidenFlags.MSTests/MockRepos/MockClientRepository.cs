@@ -1,7 +1,7 @@
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
-public class MockClientRepository : IKlantenRepo
+public class MockClientRepository 
 {
     private readonly List<KlantModel> _clients = new List<KlantModel>
     {

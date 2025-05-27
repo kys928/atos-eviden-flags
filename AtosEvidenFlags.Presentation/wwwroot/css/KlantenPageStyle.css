@@ -102,3 +102,27 @@ label {
   line-height: 1.4;
   box-sizing: border-box;
 }
+
+#search-client {
+    margin-bottom: 0rem !important;
+}
+
+#autocomplete  {
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.autocomplete-option {
+    width: 98.5%;
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: var(--search-bar-bg);
+    color: var(--text-color);
+    outline: none;
+}
+
+.autocomplete-option:hover {
+    filter: brightness(1.25);
+}

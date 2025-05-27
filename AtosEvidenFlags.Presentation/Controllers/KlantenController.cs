@@ -40,7 +40,7 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
-        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync() };
+        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync(), AllClients = await _clientService.GetAllClients() };
         return View(model);
     }
 
