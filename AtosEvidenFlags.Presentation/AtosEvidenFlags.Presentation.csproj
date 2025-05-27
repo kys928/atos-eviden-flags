@@ -2,10 +2,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AtosEvidenFlags.BLL\AtosEvidenFlags.BLL.csproj" />
+    <ProjectReference Include="..\AtosEvidenFlags.DAL\AtosEvidenFlags.DAL.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.2" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,26 +7,23 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int FactuurregelId { get; private set; }
+        public int? FactuurregelId { get; set; } = null;
 
-        [Required]
         [ForeignKey("FactuurModel")]
-        public int FactuurId { get; private set; }
+        public int? FactuurId { get; set; } = null;
 
-        [Required]
         [MaxLength(20)]
-        public string Artikelnummer { get; private set; }
+        public string? Artikelnummer { get; set; } = string.Empty;
 
-        [Required]
-        public int Hoeveelheid { get; private set; }
+        public int? Hoeveelheid { get; set; } = null;
 
         [MaxLength(70)]
-        public string Omschrijving { get; private set; }
+        public string? Omschrijving { get; set; } = string.Empty;
 
-        [Required]
-        public double Prijs { get; private set; }
+        public double? Prijs { get; set; } = null;
 
-        [Required]
-        public int Sorteervolgorde { get; private set; }
+        public int? Sorteervolgorde { get; set; } = null;
+
+        public FactuurModel? Factuur { get; set; } = null;
     }
 }

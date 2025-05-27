@@ -1,0 +1,11 @@
+using AtosEvidenFlags.DAL.Models;
+
+namespace AtosEvidenFlags.DAL.Interfaces
+{
+    public interface IPrijsopgaveVlaggenEnMastenRepo
+    {
+        Task<PrijsopgaveVlaggenEnMastenModel> CreateNewOffer(PrijsopgaveVlaggenEnMastenModel offerModel);
+        Task<List<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers();
+        Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId);
+    }
+};

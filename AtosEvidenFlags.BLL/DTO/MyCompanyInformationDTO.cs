@@ -1,16 +1,11 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
     public class MyCompanyInformationDTO
     {
-        public int SetupId { get; private set; }
-        public double SalesTaxRate { get; private set; }
+        public int? SetupId { get; private set; }
+        public double? SalesTaxRate { get; private set; }
         public string CompanyName { get; private set; }
         public string Address { get; private set; }
         public string City { get; private set; }
@@ -21,11 +16,13 @@ namespace AtosEvidenFlags.BLL.DTO
         public string FaxNumber { get; private set; }
         public string EmailAdres { get; private set; }
         public string DefaultInvoiceDescription { get; private set; }
-        public int Factuurnummer { get; private set; }
-        public int KassaBonnummer { get; private set; }
+        public int? Factuurnummer { get; private set; }
+        public int? KassaBonnummer { get; private set; }
 
         public MyCompanyInformationDTO() { }
-        public MyCompanyInformationDTO(MyCompanyInformationModel x) {
+
+        public MyCompanyInformationDTO(MyCompanyInformationModel x)
+        {
             SetupId = x.SetupId;
             SalesTaxRate = x.SalesTaxRate;
             CompanyName = x.CompanyName;

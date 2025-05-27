@@ -1,27 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
 {
     public class HerinneringFactuurModel
     {
-        [Required]
         [ForeignKey("HerinneringModel")]
-        public int HerinneringId { get; private set; }
+        public int? HerinneringId { get; set; } = null;
 
-        [Required]
         [ForeignKey("FactuurModel")]
-        public int FactuurId { get; private set; }
+        public int? FactuurId { get; set; } = null;
 
-        [Required]
-        public decimal OpenstaandBedrag { get; private set; }
+        public decimal? OpenstaandBedrag { get; set; } = null;
 
-        [Required]
-        public decimal FactuurBedrag { get; private set; }
+        public decimal? FactuurBedrag { get; set; } = null;
     }
 }

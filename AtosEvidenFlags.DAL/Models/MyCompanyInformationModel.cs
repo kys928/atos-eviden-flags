@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,54 +7,41 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int SetupId { get; private set; }
+        public int? SetupId { get; set; } = null;
 
-        [Required]
-        public double SalesTaxRate { get; private set; }
+        public double? SalesTaxRate { get; set; } = 0.0;
 
-        [Required]
         [MaxLength(50)]
-        public string CompanyName { get; private set; }
+        public string? CompanyName { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(255)]
-        public string Address { get; private set; }
+        public string? Address { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string City { get; private set; }
+        public string? City { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string StateOrProvince { get; private set; }
+        public string? StateOrProvince { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string PostalCode { get; private set; }
+        public string? PostalCode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Country { get; private set; }
+        public string? Country { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string PhoneNumber { get; private set; }
+        public string? PhoneNumber { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FaxNumber { get; private set; }
+        public string? FaxNumber { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
-        public string DefaultInvoiceDescription { get; private set; }
+        public string? DefaultInvoiceDescription { get; set; } = string.Empty;
 
-        [Required]
-        public int Factuurnummer { get; private set; }
+        public int? Factuurnummer { get; set; } = 0;
 
-        [Required]
-        public int KassaBonnummer { get; private set; }
+        public int? KassaBonnummer { get; set; } = 0;
     }
 }

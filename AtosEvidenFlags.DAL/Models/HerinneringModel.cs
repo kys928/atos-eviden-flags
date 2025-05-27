@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,49 +7,44 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int HerinneringId { get; private set; }
+        public int? HerinneringId { get; set; } = null;
 
-        [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; private set; }
+        public int? KlantId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string BriefTerAttentieVan { get; private set; }
+        public string? BriefTerAttentieVan { get; set; } = string.Empty;
 
-        [Required]
-        public DateTime Herinneringdatum { get; private set; }
+        public DateTime? Herinneringdatum { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string Onderwerp { get; private set; }
+        public string? Onderwerp { get; set; } = string.Empty;
 
-        [Required]
-        public string HerinneringText { get; private set; }
+        public string? HerinneringText { get; set; } = string.Empty;
 
-        [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; private set; }
+        public int? WerknemerId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurAdres { get; private set; }
+        public string? FactuurAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; private set; }
+        public string? FactuurWoonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurPostcode { get; private set; }
+        public string? FactuurPostcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurNaam { get; private set; }
+        public string? FactuurNaam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
-        public ICollection<HerinneringFactuurModel> HerinneringFactuur { get; set; }
+        public string? EmailAdres { get; set; } = string.Empty;
+
+        public ICollection<HerinneringFactuurModel>? HerinneringFactuur { get; set; } =
+            new List<HerinneringFactuurModel>();
+
+        public KlantModel? Klant { get; set; } = null;
+
+        public WerknemersModel? Werknemer { get; set; } = null;
     }
 }

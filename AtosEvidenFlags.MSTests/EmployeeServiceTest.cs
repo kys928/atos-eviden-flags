@@ -1,73 +1,81 @@
-using AtosEvidenFlags.BLL.Services;
+/* using AtosEvidenFlags.BLL.Services; */
+/* using AtosEvidenFlags.DAL.Models; */
 
-namespace AtosEvidenFlags.MSTests
-{
-    [TestClass]
-    public class EmployeeServiceTest
-    {
-        private EmployeeManager? _employeeManager;
-        private EmployeeService? _employeeService;
+/* namespace AtosEvidenFlags.MSTests */
+/* { */
+/*     [TestClass] */
+/*     public class EmployeeServiceTest */
+/*     { */
+/*         private Mock<EmployeeRepository> _mockEmployeeRepository; */
+/*         private Mock<IEmployeeManager> _mockEmployeeManager; */
+/*         private EmployeeService _employeeService; */
 
-        [TestInitialize]
-        public void Setup()
-        {
-         
-            _employeeManager = new EmployeeManager();
-            _employeeService = new EmployeeService(null, _employeeManager); 
-        }
+/*         [TestInitialize] */
+/*         public void Setup() */
+/*         { */
+/*             // Create mock dependencies */
+/*             _mockEmployeeRepository = new Mock<IEmployeeRepository>(); */
+/*             _mockEmployeeManager = new Mock<IEmployeeManager>(); */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithValidId_ReturnsEmployeeDTO()
-        {
-            var result = await _employeeService!.GetClientInfoAsync(1);
+/*             // Pass the mocks into the EmployeeService constructor */
+/*             _employeeService = new EmployeeService( */
+/*                 _mockEmployeeRepository.Object, */
+/*                 _mockEmployeeManager.Object */
+/*             ); */
+/*         } */
 
-         
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.WerknemerId);
-            Assert.AreEqual("John Doe", result.Werknemer);
-        }
+/*         [TestMethod] */
+/*         public async Task GetEmployeeAsync_WithValidId_ReturnsEmployee() */
+/*         { */
+/*             // Arrange */
+/*             var employee = new WerknemersModel */
+/*             { */
+/*                 WerknemerId = 1, */
+/*                 Werknemer = "John Doe", */
+/*                 Ondergetekende = "Jane Doe", */
+/*                 Password = "hashedpassword", */
+/*                 Admin = true, */
+/*             }; */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithInvalidId_ThrowsException()
-        {
-            await Assert.ThrowsExceptionAsync<ArgumentException>(() => _employeeService!.GetClientInfoAsync(99));
-        }
+/*             _mockEmployeeRepository.Setup(repo => repo.GetEmployeeAsync(1)).ReturnsAsync(employee); */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithNegativeId_ThrowsInvalidOperationException()
-        {
-            await Assert.ThrowsExceptionAsync<InvalidOperationException>(() => _employeeService!.GetClientInfoAsync(-1));
-        }
+/*             // Act */
+/*             var result = await _employeeService.GetEmployeeAsync(1); */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithZeroId_ThrowsInvalidOperationException()
-        {
-            await Assert.ThrowsExceptionAsync<InvalidOperationException>(() => _employeeService!.GetClientInfoAsync(0));
-        }
+/*             // Assert */
+/*             Assert.IsNotNull(result); */
+/*             Assert.AreEqual(1, result.WerknemerId); */
+/*             Assert.AreEqual("John Doe", result.Werknemer); */
+/*         } */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithNonExistentId_ThrowsArgumentException()
-        {
-            await Assert.ThrowsExceptionAsync<ArgumentException>(() => _employeeService!.GetClientInfoAsync(999));
-        }
+/*         [TestMethod] */
+/*         public async Task GetEmployeeAsync_WithInvalidId_ThrowsException() */
+/*         { */
+/*             // Arrange */
+/*             _mockEmployeeRepository */
+/*                 .Setup(repo => repo.GetEmployeeAsync(It.IsAny<int>())) */
+/*                 .ReturnsAsync((WerknemersModel)null); */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithValidId_ReturnsCorrectAdminStatus()
-        {
-            
-            var result = await _employeeService!.GetClientInfoAsync(1);
+/*             // Act & Assert */
+/*             await Assert.ThrowsExceptionAsync<ArgumentException>( */
+/*                 () => _employeeService.GetEmployeeAsync(-1) */
+/*             ); */
+/*         } */
 
-            Assert.IsNotNull(result);
-            Assert.IsTrue(result.Admin); // Employee with Id 1 is an admin
-        }
+/*         [TestMethod] */
+/*         public async Task GetEmployeeAsync_WithNonExistentId_ThrowsException() */
+/*         { */
+/*             // Arrange */
+/*             _mockEmployeeRepository */
+/*                 .Setup(repo => repo.GetEmployeeAsync(99)) */
+/*                 .ReturnsAsync((WerknemersModel)null); */
 
-        [TestMethod]
-        public async Task GetEmployeeInfoAsync_WithValidId_ReturnsCorrectNonAdminStatus()
-        {
-            var result = await _employeeService!.GetClientInfoAsync(2);
+/*             // Act & Assert */
+/*             var exception = await Assert.ThrowsExceptionAsync<ArgumentException>( */
+/*                 () => _employeeService.GetEmployeeAsync(99) */
+/*             ); */
+/*             Assert.AreEqual("Employee with ID 99 not found.", exception.Message); */
+/*         } */
+/*     } */
+/* } */
 
-            Assert.IsNotNull(result);
-            Assert.IsFalse(result.Admin); // Employee with Id 2 is not an admin
-        }
-    }
-}

@@ -5,11 +5,9 @@ namespace AtosEvidenFlags.DAL.Models
     public class BetalingsvormModel
     {
         [Key]
-        public required int BetalingsvormId { get; set; }
+        public int? BetalingsvormId { get; set; } = null;
 
-        [Required]
-        [MaxLength(50)]
-        public required string Betalingsvorm { get; set; }
-
+        [MaxLength(255)]
+        public string? Betalingsvorm { get; set; } = string.Empty;
     }
 }

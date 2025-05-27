@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,81 +7,73 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int HuurcontractId { get; private set; }
+        public int? HuurcontractId { get; set; } = null;
 
-        [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; private set; }
+        public int? KlantId { get; set; } = null;
 
-        [Required]
-        public DateTime HurenVanaf { get; private set; }
+        public DateTime? HurenVanaf { get; set; } = null;
 
-        [Required]
-        public DateTime HurenTot { get; private set; }
+        public DateTime? HurenTot { get; set; } = null;
 
-        [Required]
-        public DateTime Orderdatum { get; private set; }
+        public DateTime? Orderdatum { get; set; } = null;
 
-        [Required]
         [MaxLength(255)]
-        public string Acceptatie { get; private set; }
+        public string? Acceptatie { get; set; } = string.Empty;
 
-        [Required]
-        public double BTW { get; private set; }
+        public double? BTW { get; set; } = null;
 
-        [Required]
         [MaxLength(255)]
-        public string Betaling { get; private set; }
+        public string? Betaling { get; set; } = string.Empty;
 
         [MaxLength(50)]
-        public string Bijzonderheden { get; private set; }
+        public string? Bijzonderheden { get; set; } = string.Empty;
 
-        public string Notities { get; private set; }
+        public string? Notities { get; set; } = string.Empty;
 
-        [Required]
-        public bool Geprint { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool? Geprint { get; set; } = null;
 
-        [Required]
         [MaxLength(255)]
-        public string Afgeleverd { get; private set; }
+        public string? Afgeleverd { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(15)]
-        public string Gefactureerd { get; private set; }
+        public string? Gefactureerd { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string AfleverAdres { get; private set; }
+        public string? AfleverAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string AfleverWoonplaats { get; private set; }
+        public string? AfleverWoonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string AfleverContactpersoon { get; private set; }
+        public string? AfleverPostcode { get; set; } = string.Empty;
 
-        [Required]
+        [MaxLength(50)]
+        public string? AfleverContactpersoon { get; set; } = string.Empty;
+
         [MaxLength(15)]
-        public string AfleverTelefoon { get; private set; }
+        public string? AfleverTelefoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string AfleverNaam { get; private set; }
+        public string? AfleverNaam { get; set; } = string.Empty;
 
-        [Required]
-        public string OfferteInfo { get; private set; }
+        public string? OfferteInfo { get; set; } = string.Empty;
 
-        [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; private set; }
+        public int? WerknemerId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string ContactPersoon { get; private set; }
+        public string? ContactPersoon { get; set; } = string.Empty;
+
+        public KlantModel? Klant { get; set; } = null;
+
+        public WerknemersModel? Werknemer { get; set; } = null;
+
+        public ICollection<HuurcontractRegelsModel>? Huurcontractregels { get; set; } =
+            new List<HuurcontractRegelsModel>();
     }
 }

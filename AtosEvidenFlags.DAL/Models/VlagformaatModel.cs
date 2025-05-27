@@ -5,10 +5,9 @@ namespace AtosEvidenFlags.DAL.Models
     public class VlagformaatModel
     {
         [Key]
-        public required int FormaatId { get; set; }
+        public int FormaatId { get; set; }
 
-        [Required]
         [MaxLength(50)]
-        public required string Formaat { get; set; }
+        public string Formaat { get; set; } = string.Empty;
     }
 }

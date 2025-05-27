@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,86 +7,77 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int FactuurId { get; private set; }
+        public int? FactuurId { get; set; } = null;
 
-        [Required]
-        public int Factuurnummer { get; private set; }
+        public int? Factuurnummer { get; set; } = null;
 
-        [Required]
-        public int Order { get; private set; }
+        public int? Order { get; set; } = null;
 
-        [Required]
-        public int Huurcontract { get; private set; }
+        public int? Huurcontract { get; set; } = null;
 
-        [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; private set; }
+        public int? KlantId { get; set; } = null;
 
         [Required]
-        public DateTime Factuurdatum { get; private set; }
+        public DateTime Factuurdatum { get; set; }
 
         [Required]
-        public DateTime Vervaldatum { get; private set; }
+        public DateTime Vervaldatum { get; set; }
 
-        [Required]
         [MaxLength(255)]
-        public string Betaling { get; private set; }
+        public string Betaling { get; set; } = string.Empty;
 
         [Required]
-        public double BTW { get; private set; }
+        public double BTW { get; set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool Geprint { get; private set; }
+        public bool Geprint { get; set; }
 
+        [Column(TypeName = "TINYINT(1)")]
         [Required]
-        public bool DigitaalGeprint { get; private set; }
+        public bool DigitaalGeprint { get; set; }
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurAdres { get; private set; }
+        public string FactuurAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurWoonplaats { get; private set; }
+        public string FactuurWoonplaats { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurPostcode { get; private set; }
+        public string? FactuurPostcode { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurContactpersoon { get; private set; }
+        public string? FactuurContactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurNaam { get; private set; }
+        public string? FactuurNaam { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string FactuurReferentie { get; private set; }
+        public string? FactuurReferentie { get; set; } = string.Empty;
 
-        [Required]
-        public string FactuurText { get; private set; }
+        public string? FactuurText { get; set; } = string.Empty;
 
-        [Required]
-        public bool Betaald { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool? Betaald { get; set; } = null;
 
-        [Required]
-        public decimal OpenstaandBedrag { get; private set; }
+        public decimal? OpenstaandBedrag { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; private set; }
+        public string? Contactpersoon { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string BTWnummer { get; private set; }
+        public string? BTWnummer { get; set; } = string.Empty;
 
-        [Required]
-        public bool Verstuurd { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool? Verstuurd { get; set; } = null;
+
+        public KlantModel? Klant { get; set; } = null;
+
+        public ICollection<FactuurRegelsModel>? Factuurregels { get; set; } =
+            new List<FactuurRegelsModel>();
     }
 }

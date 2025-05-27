@@ -1,49 +1,38 @@
-using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
-using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.DAL.Repositories;
 using System.ComponentModel.DataAnnotations;
-
+using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace AtosEvidenFlags.BLL.Services
 {
     public class EmployeeService : IEmployeeService
     {
-        private readonly EmployeeRepository _employeeRepository;
-        private readonly IEmployeeManager _employeeManager;
+        private readonly IEmployeeRepository _employeeRepository;
+        private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
 
-
-      public EmployeeService(EmployeeRepository employeeRepository, IEmployeeManager employeeManager)
-        {
-            _employeeManager = employeeManager;
-            _employeeRepository = employeeRepository;
-        }
-
-      
-
-      public async Task CreateEmployeeAsync(
-            int employeeId,
-            string employeeName,
-            string employeeSigner,
-            string password,
-            bool isAdmin
+        public EmployeeService(
+            IEmployeeRepository employeeRepository,
+            IPasswordHasher<WerknemersModel> passwordHasher
         )
         {
-            WerknemersModel employee = new WerknemersModel
-            {
-                WerknemerId = employeeId,
-                Werknemer = employeeName,
-                Ondergetekende = employeeSigner,
-                Password = password,
-                Admin = isAdmin
-            };
-            if (!ValidateFields(employee))
-        {
-            throw new ArgumentException("One or more fields exceed their maximum allowed length.");
+            _employeeRepository = employeeRepository;
+            _passwordHasher = passwordHasher;
         }
 
+        public async Task CreateEmployeeAsync(WerknemersModel employee)
+        {
+            var newEmployee = new WerknemersModel
+            {
+                WerknemerId = employee.WerknemerId,
+                Password = _passwordHasher.HashPassword(null, employee.Password),
+                Werknemer = employee.Werknemer,
+                Ondergetekende = employee.Ondergetekende,
+                Admin = employee.Admin,
+            };
+            await _employeeRepository.CreateEmployeeAsync(newEmployee);
         }
+
         private bool ValidateFields(object employee)
         {
             var properties = employee.GetType().GetProperties();
@@ -69,34 +58,33 @@ namespace AtosEvidenFlags.BLL.Services
             return true;
         }
 
-        public async Task<WerknemersDTO> GetClientInfoAsync(int employeeId)
-        {
-            return await Task.Run(() =>
-            {
-                if (employeeId < 1)
-                {
-                    throw new InvalidOperationException("ID cannot be negative");
-                }
+        //public async Task<WerknemersDTO> GetClientInfoAsync(int employeeId)
+        //{
+        //    return await Task.Run(() =>
+        //    {
+        //        if (employeeId < 1)
+        //        {
+        //            throw new InvalidOperationException("ID cannot be negative");
+        //        }
 
-                var employee = _employeeManager.GetEmployeeById(employeeId);
-                if (employee == null)
-                {
-                    throw new ArgumentException($"Client with ID {employeeId} not found.");
-                }
+        //        var employee = _employeeManager.GetEmployeeById(employeeId);
+        //        if (employee == null)
+        //        {
+        //            throw new ArgumentException($"Client with ID {employeeId} not found.");
+        //        }
 
-                return new WerknemersDTO
-                {
-                    WerknemerId = employee.WerknemerId,
-                    Werknemer = employee.Werknemer,
-                    Ondergetekende = employee.Ondergetekende,
-                    Admin = employee.Admin
-                };
-                
-            });
-            
-        }
+        //        return new WerknemersDTO
+        //        {
+        //            WerknemerId = employee.WerknemerId,
+        //            Werknemer = employee.Werknemer,
+        //            Ondergetekende = employee.Ondergetekende,
+        //            Admin = employee.Admin
+        //        };
 
-        
+        //    });
+
+        //}
+
         public async Task<WerknemersModel> GetEmployeeAsync(int employeeId)
         {
             return await _employeeRepository.GetEmployeeAsync(employeeId);
@@ -112,11 +100,6 @@ namespace AtosEvidenFlags.BLL.Services
             return await _employeeRepository.GetAllEmployeesAsync();
         }
 
-        public async Task<bool> CreateEmployeeAsync(WerknemersModel employee)
-        {
-            return await _employeeRepository.CreateEmployeeAsync(employee);
-        }
-
         public async Task<bool> UpdateEmployeeAsync(WerknemersModel employee)
         {
             return await _employeeRepository.UpdateEmployeeAsync(employee);
@@ -125,11 +108,6 @@ namespace AtosEvidenFlags.BLL.Services
         public async Task<bool> DeleteEmployeeAsync(int employeeId)
         {
             return await _employeeRepository.DeleteEmployeeAsync(employeeId);
-        }
-
-        public async Task<WerknemersModel> GetEmployeeInfo(WerknemersModel employee)
-        {
-            return await _employeeRepository.GetEmployeeInfo(employee);
         }
     }
 }

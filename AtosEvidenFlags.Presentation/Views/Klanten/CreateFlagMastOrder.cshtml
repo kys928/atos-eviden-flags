@@ -1,18 +1,24 @@
+@model FlagMastOrdersViewModel
+
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Create Order";
+   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
 }
 
       <div id="page-container">
          <section id="table-section">
             <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
+   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+      <input
+         type="text"
+         id="search-client"
+         name="clientName"
+         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
+      />
+      <button type="submit" style="display:none;">Submit</button>
+   </form>
             </section>
             <table id="client-table">
                <thead>
@@ -28,17 +34,219 @@
                   </tr>
                </thead>
                <tbody>
-                  <tr>
-                     <td>2/13/2025</td>
-                     <td>3/15/2025</td>
-                     <td>Ja</td>
-                     <td>Nee</td>
-                     <td>€ 61.71</td>
-                     <td>Duikvlag 2025</td>
-                     <td>Hans</td>
-                     <td>Hans.vanDrunen@outlook.com</td>
-                  </tr>
+               @foreach (var order in Model.ClientOrders)
+               {
+               <tr>
+                  <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>
+                  <td>@order.Afleverdatum</td>
+                  <td>@order.Geprint</td>
+                  <td>@order.Gefactureerd</td>
+                  <td></td>
+                  <td></td>
+                  <!-- <td>€@order.</td> -->
+                  <!-- <td>@order.</td> -->
+                  <td>@order.Contactpersoon</td>
+                  <td>@order.EmailAdres</td>
+               </tr>
+               }
                </tbody>
             </table>
+        <div class="button-container">
+            <button onclick="openModal()">Nieuwe order</button>
+            <button onclick="openSecondModal()">Prijsopgave...</button>
+        </div>
          </section>
       </div>
+
+
+<div id="offerModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Nieuwe order</h2>
+        <form>
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Email adres:</label>
+                    <input type="email" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Contactpersoon:</label>
+                    <input type="text" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>OrderId</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Betaling</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair">
+                    <label>Ordernummer</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Red-Ordernr</label>
+                    <select class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Order Datum</label>
+                    <input type="date" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Werkenemer</label>
+                    <select class="form-select"></select>
+                </div>
+                <div class="form-pair">
+                    <label>Aflever Datum</label>
+                    <input type="date" class="form-control" />
+                </div>
+                <div class="form-pair">
+
+                </div>
+            </div>
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair notes-row">
+                    <label>Notities:</label>
+                    <textarea rows="2" class="form-control"></textarea>
+                    <button type="submit">Opslaan</button>
+                </div>
+                <div class="form-pair">
+                    
+                </div>
+            </div>
+
+            <table class="table mt-3 full-width">
+                <thead>
+                    <tr>
+                        <th>Artikel</th>
+                        <th>Omschrijving</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                        <th>Totaal</th>
+                        <th>Volgorde</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Naam:</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Netto totaal</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Aflever adres:</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W.%</label>
+                    <input type="number" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>B.T.W. bedrag</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>T.a.v.</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Totaal</label>
+                    <input type="number" class="form-control" />
+                </div>
+                <div class="form-pair">
+                    <label>Postcode/woonplaats:</label>
+                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Telefoonnummer:</label>
+                    <input type="text" class="form-control" />
+                </div>
+                <div class="form-pair">
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button">Order afdrukken</button>
+                <button type="button">Orderbevestiging e-mailen</button>
+                <button type="button">Naar kalender</button>
+            </div>
+
+
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+                    <label>Geprint</label>
+                    <select class="form-select">
+                        <option value="Nee">Nee</option>
+                        <option value="Ja">Ja</option>
+                    </select>
+                </div>
+                <div class="form-pair">
+                    <label>Factuur</label>
+                    <select class="form-select">
+                        <option value="Nee">Nee</option>
+                        <option value="Ja">Ja</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="secondModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeSecondModal()">&times;</span>
+        <h2>Prijsopgave order accessoires</h2>
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Prijsopgave</th>
+                    <th>Datum prijsopgave</th>
+                    <th>Netto</th>
+                    <th>Btw</th>
+                    <th>Bruto</th>
+                    <th>Levertijd</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function openModal() {
+       document.getElementById('offerModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+       document.getElementById('offerModal').style.display = 'none';
+    }
+
+    function openSecondModal() {
+        document.getElementById('secondModal').style.display = 'flex';
+    }
+
+    function closeSecondModal() {
+        document.getElementById('secondModal').style.display = 'none';
+    }
+</script>

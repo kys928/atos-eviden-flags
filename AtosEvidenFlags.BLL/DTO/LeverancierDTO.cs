@@ -1,15 +1,10 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
     public class LeverancierDTO
     {
-        public required int LeverancierId { get; set; }
+        public required int? LeverancierId { get; set; }
         public required string Naam { get; set; }
         public required string Adres { get; set; }
         public required string Woonplaats { get; set; }
@@ -21,7 +16,9 @@ namespace AtosEvidenFlags.BLL.DTO
         public required string Notities { get; set; }
 
         public LeverancierDTO() { }
-        public LeverancierDTO(LeverancierModel x) {
+
+        public LeverancierDTO(LeverancierModel x)
+        {
             LeverancierId = x.LeverancierId;
             Naam = x.Naam;
             Adres = x.Adres;
@@ -33,6 +30,5 @@ namespace AtosEvidenFlags.BLL.DTO
             Contactpersoon = x.Contactpersoon;
             Notities = x.Notities;
         }
-
     }
 }

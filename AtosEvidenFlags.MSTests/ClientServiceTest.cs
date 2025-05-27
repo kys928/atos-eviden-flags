@@ -1,4 +1,4 @@
-﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+﻿using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.MSTests
@@ -6,14 +6,14 @@ namespace AtosEvidenFlags.MSTests
     [TestClass]
     public class ClientTests
     {
-        private IClientManager? _clientManager;
-        private ClientService? _clientService;
+        private IKlantenRepo? _clientRepository;
+        private KlantenService? _clientService;
 
         [TestInitialize]
         public void Setup()
         {
-            _clientManager = new ClientManager();
-            _clientService = new ClientService(_clientManager);
+            _clientRepository = new IKlantenRepo();
+            _clientService = new KlantenService();
         }
 
         // Test for creating a client with valid properties

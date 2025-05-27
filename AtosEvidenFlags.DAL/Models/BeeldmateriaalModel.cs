@@ -5,10 +5,9 @@ namespace AtosEvidenFlags.DAL.Models
     public class BeeldmateriaalModel
     {
         [Key]
-        public required int BeeldmateriaalId { get; set; }
+        public int? BeeldmateriaalId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public required string Beeldmateriaal { get; set; }
+        public string? Beeldmateriaal { get; set; } = string.Empty;
     }
 }

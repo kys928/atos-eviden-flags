@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.DAL.Models
@@ -12,111 +7,92 @@ namespace AtosEvidenFlags.DAL.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int OrderId { get; private set; }
+        public int? OrderId { get; set; } = null;
 
-        [Required]
         [MaxLength(10)]
-        public string Ordernummer { get; private set; }
+        public string? Ordernummer { get; set; } = string.Empty;
 
-        [Required]
-        public DateTime Orderdatum { get; private set; }
+        public DateTime? Orderdatum { get; set; } = null;
 
-        [Required]
-        public DateTime Afleverdatum { get; private set; }
+        public DateTime? Afleverdatum { get; set; } = null;
 
-        [Required]
-        public DateTime Produktiedatum { get; private set; }
+        public DateTime? Produktiedatum { get; set; } = null;
 
-        [Required]
         [ForeignKey("KlantModel")]
-        public int KlantId { get; private set; }
+        public int? KlantId { get; set; } = null;
 
-        [Required]
-        public int LeverancierId { get; private set; }
+        public int? LeverancierId { get; set; } = null;
 
-        [Required]
         [MaxLength(50)]
-        public string NaamVlag { get; private set; }
+        public string? NaamVlag { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Materiaal { get; private set; }
+        public string? Materiaal { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(255)]
-        public string Afwerking { get; private set; }
+        public string? Afwerking { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(255)]
-        public string Betaling { get; private set; }
+        public string? Betaling { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(255)]
-        public string Bevestiging { get; private set; }
+        public string? Bevestiging { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Verpakking { get; private set; }
+        public string? Verpakking { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Beeldmateriaal { get; private set; }
+        public string? Beeldmateriaal { get; set; } = string.Empty;
 
-        [Required]
-        public int PrijsopgaveId { get; private set; }
+        public int? PrijsopgaveId { get; set; } = null;
 
-        [Required]
-        public int HerhaalOrderId { get; private set; }
+        public int? HerhaalOrderId { get; set; } = null;
 
-        public string Notities { get; private set; }
+        public string? Notities { get; set; } = string.Empty;
 
-        public string NotitiesInkoop { get; private set; }
+        public string? NotitiesInkoop { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Bijzonderheden { get; private set; }
+        public string? Bijzonderheden { get; set; } = string.Empty;
 
-        [Required]
-        public bool Geprint { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool Geprint { get; set; } = false;
 
-        [Required]
-        public bool ProduktieKlaar { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool ProduktieKlaar { get; set; } = false;
 
-        [Required]
-        public bool Afgeleverd { get; private set; }
+        [Column(TypeName = "TINYINT(1)")]
+        public bool Afgeleverd { get; set; } = false;
 
-        [Required]
         [MaxLength(15)]
-        public string Gefactureerd { get; private set; }
+        public string? Gefactureerd { get; set; } = string.Empty;
 
-        [Required]
         [ForeignKey("WerknemersModel")]
-        public int WerknemerId { get; private set; }
+        public int? WerknemerId { get; set; } = null;
 
-        [Required]
         [MaxLength(255)]
-        public string LokatieVlag { get; private set; }
+        public string? LokatieVlag { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(5)]
-        public string Label { get; private set; }
+        public string? Label { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Levering { get; private set; }
+        public string? Levering { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Sticker { get; private set; }
+        public string? Sticker { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string EmailAdres { get; private set; }
+        public string? EmailAdres { get; set; } = string.Empty;
 
-        [Required]
         [MaxLength(50)]
-        public string Contactpersoon { get; private set; }
+        public string? Contactpersoon { get; set; } = string.Empty;
 
-        public ICollection<OrderBedrukteVlaggenRegelsModel> OrderBedrukteVlaggenRegelsModel { get; set;}
+        public ICollection<OrderBedrukteVlaggenRegelsModel>? OrderBedrukteVlaggenRegelsModel { get; set; } =
+            new List<OrderBedrukteVlaggenRegelsModel>();
+
+        public KlantModel? Klant { get; set; }
+
+        public WerknemersModel? Werknemer { get; set; }
     }
 }

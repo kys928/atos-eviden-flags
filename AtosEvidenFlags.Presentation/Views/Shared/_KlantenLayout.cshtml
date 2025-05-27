@@ -14,6 +14,7 @@
    <link rel="stylesheet" href="~/css/GlobalStyle.css">
    <link rel="stylesheet" href="~/css/Colors.css">
    <link rel="stylesheet" href="~/css/MenuStyle.css">
+   <link rel="stylesheet" href="~/css/ModalStyle.css">
    <link rel="stylesheet" href="~/AtosEvidenFlags.Presentation.styles.css" asp-append-version="true" />
    <link rel="stylesheet" href="~/css/@(stylesheet).css" asp-append-version="true">
 </head>
@@ -35,7 +36,10 @@
       <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
       <a asp-action="SearchInvoice" asp-controller="Search">Zoek factuur</a>
       <a asp-action="SearchOrder" asp-controller="Search">Zoek order</a>
-      <a class="logout" asp-action="Login" asp-controller="Account">Afmelden</a>
+        <form asp-action="Logout" asp-controller="Account" method="post" style="display:inline;">
+            <button type="submit" class="logout">Afmelden</button>
+        </form>
+        @* need to update styling *@
    </section>
    <main role="main">
       @RenderBody()
