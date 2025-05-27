@@ -19,4 +19,3 @@ namespace AtosEvidenFlags.BLL.Interfaces
 
     }
 }
-

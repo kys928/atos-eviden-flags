@@ -1,45 +1,47 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.BLL.Services
 {
     public class FactuurService : IFactuurService
     {
-        private readonly IFactuurManager _factuurManager;
+        private readonly IFactuurRepo _factuurRepo;
 
-        public FactuurService(IFactuurManager factuurManager)
+        public FactuurService(IFactuurRepo factuurRepo)
         {
-            _factuurManager = factuurManager;
+            _factuurRepo = factuurRepo;
         }
+
         public async Task CreateFactuurAsync(
-           int factuurnummer,
-           int order,
-           int huurcontract,
-           int klantId,
-           DateTime factuurdatum,
-           DateTime vervaldatum,
-           string betaling,
-           double btw,
-           bool geprint,
-           bool digitaalGeprint,
-           string factuurAdres,
-           string factuurWoonplaats,
-           string factuurPostcode,
-           string factuurContactpersoon,
-           string factuurNaam,
-           string factuurReferentie,
-           string factuurText,
-           bool betaald,
-           decimal openstaandBedrag,
-           string emailAdres,
-           string contactpersoon,
-           string btwnummer,
-           bool verstuurd)
+            int factuurnummer,
+            int order,
+            int huurcontract,
+            int klantId,
+            DateTime factuurdatum,
+            DateTime vervaldatum,
+            string betaling,
+            double btw,
+            bool geprint,
+            bool digitaalGeprint,
+            string factuurAdres,
+            string factuurWoonplaats,
+            string factuurPostcode,
+            string factuurContactpersoon,
+            string factuurNaam,
+            string factuurReferentie,
+            string factuurText,
+            bool betaald,
+            decimal openstaandBedrag,
+            string emailAdres,
+            string contactpersoon,
+            string btwnummer,
+            bool verstuurd
+        )
         {
-            FactuurModel factuur = new FactuurModel
+            var factuur = new FactuurModel
             {
                 Factuurnummer = factuurnummer,
                 Order = order,
@@ -63,40 +65,32 @@ namespace AtosEvidenFlags.BLL.Services
                 EmailAdres = emailAdres,
                 Contactpersoon = contactpersoon,
                 BTWnummer = btwnummer,
-                Verstuurd = verstuurd
+                Verstuurd = verstuurd,
             };
 
             if (!ValidateFields(factuur))
-            {
-                throw new ArgumentException("One or more fields exceed their maximum allowed length.");
-            }
+                throw new ArgumentException(
+                    "One or more fields exceed their maximum allowed length."
+                );
 
-            _factuurManager.AddFactuur(factuur);
-            await Task.CompletedTask;
+            await _factuurRepo.AddFactuurAsync(factuur);
         }
 
         public async Task DeleteFactuurAsync(int factuurId)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            await _factuurRepo.DeleteFactuurAsync(factuurId);
         }
 
         public async Task<FactuurDTO> GetFactuurInfoAsync(int factuurId)
         {
-            return await Task.Run(() =>
-            {
-                if (factuurId < 1)
-                {
-                    throw new InvalidOperationException("ID cannot be negative");
-                }
+            if (factuurId < 1)
+                throw new InvalidOperationException("ID cannot be less than 1");
 
-                var factuur = _factuurManager.GetFactuurById(factuurId);
-                if (factuur == null)
-                {
-                    throw new ArgumentException($"Factuur with ID {factuurId} not found.");
-                }
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
 
-                return new FactuurDTO(factuur);
-            });
+            return new FactuurDTO(factuur);
         }
 
         public async Task UpdateFactuurAsync(
@@ -123,44 +117,106 @@ namespace AtosEvidenFlags.BLL.Services
             string emailAdres,
             string contactpersoon,
             string btwnummer,
-            bool verstuurd)
+            bool verstuurd
+        )
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
+
+            factuur.Factuurnummer = factuurnummer;
+            factuur.Order = order;
+            factuur.Huurcontract = huurcontract;
+            factuur.KlantId = klantId;
+            factuur.Factuurdatum = factuurdatum;
+            factuur.Vervaldatum = vervaldatum;
+            factuur.Betaling = betaling;
+            factuur.BTW = btw;
+            factuur.Geprint = geprint;
+            factuur.DigitaalGeprint = digitaalGeprint;
+            factuur.FactuurAdres = factuurAdres;
+            factuur.FactuurWoonplaats = factuurWoonplaats;
+            factuur.FactuurPostcode = factuurPostcode;
+            factuur.FactuurContactpersoon = factuurContactpersoon;
+            factuur.FactuurNaam = factuurNaam;
+            factuur.FactuurReferentie = factuurReferentie;
+            factuur.FactuurText = factuurText;
+            factuur.Betaald = betaald;
+            factuur.OpenstaandBedrag = openstaandBedrag;
+            factuur.EmailAdres = emailAdres;
+            factuur.Contactpersoon = contactpersoon;
+            factuur.BTWnummer = btwnummer;
+            factuur.Verstuurd = verstuurd;
+
+            if (!ValidateFields(factuur))
+                throw new ArgumentException(
+                    "One or more fields exceed their maximum allowed length."
+                );
+
+            await _factuurRepo.UpdateFactuurAsync(factuur);
         }
 
         public async Task<decimal> CalculateTotalAmountAsync(int factuurId)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
+
+            if (factuur.OpenstaandBedrag == null)
+                throw new InvalidOperationException("OpenstaandBedrag is not set.");
+            decimal totaalExclBtw = factuur.OpenstaandBedrag ?? 0m;
+            return totaalExclBtw + (totaalExclBtw * (decimal)(factuur.BTW / 100));
         }
 
         public async Task<IEnumerable<FactuurDTO>> GetAllFacturenAsync()
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var facturen = await _factuurRepo.GetAllFacturenAsync();
+            return facturen.Select(f => new FactuurDTO(f));
         }
 
         public async Task<IEnumerable<FactuurDTO>> GetFacturenByKlantIdAsync(int klantId)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var facturen = await _factuurRepo.GetFacturenByKlantIdAsync(klantId);
+            return facturen.Select(f => new FactuurDTO(f));
         }
 
         public async Task MarkFactuurAsPaidAsync(int factuurId)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
+
+            factuur.Betaald = true;
+            factuur.OpenstaandBedrag = 0;
+
+            await _factuurRepo.UpdateFactuurAsync(factuur);
         }
 
         public async Task SendInvoiceEmailAsync(int factuurId, string recipientEmail)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
+
+            // Placeholder for actual email logic
+            factuur.Verstuurd = true;
+            await _factuurRepo.UpdateFactuurAsync(factuur);
         }
 
         public async Task<byte[]> GenerateInvoicePdfAsync(int factuurId)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var factuur = await _factuurRepo.GetFactuurByIdAsync(factuurId);
+            if (factuur == null)
+                throw new ArgumentException($"Factuur with ID {factuurId} not found.");
+
+            // Placeholder for actual PDF generation
+            return Array.Empty<byte>();
         }
 
         public async Task<IEnumerable<FactuurDTO>> SearchFacturenAsync(string searchTerm)
         {
-            throw new NotImplementedException("Placeholder: Remove placeholders for unit testing");
+            var facturen = await _factuurRepo.SearchFacturenAsync(searchTerm);
+            return facturen.Select(f => new FactuurDTO(f));
         }
 
         private bool ValidateFields(object model)
@@ -168,16 +224,14 @@ namespace AtosEvidenFlags.BLL.Services
             var properties = model.GetType().GetProperties();
             foreach (var prop in properties)
             {
-                var maxLengthAttr = prop.GetCustomAttributes(typeof(MaxLengthAttribute), false)
-                                          .FirstOrDefault() as MaxLengthAttribute;
+                var maxLengthAttr =
+                    prop.GetCustomAttributes(typeof(MaxLengthAttribute), false).FirstOrDefault()
+                    as MaxLengthAttribute;
                 if (maxLengthAttr != null)
                 {
                     var value = prop.GetValue(model) as string;
                     if (!string.IsNullOrEmpty(value) && value.Length > maxLengthAttr.Length)
-                    {
-                        Console.WriteLine($"Property {prop.Name} exceeds max length of {maxLengthAttr.Length}.");
                         return false;
-                    }
                 }
             }
             return true;

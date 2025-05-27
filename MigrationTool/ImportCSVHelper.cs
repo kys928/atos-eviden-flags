@@ -13,7 +13,7 @@ public class ImportCSVHelper
     {
         string csvFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "csvData");
 
-        /* await ImportCSVAsync<AfmetingModel>(Path.Combine(csvFolderPath, "Afmeting.csv"), db); */
+        await ImportCSVAsync<AfmetingModel>(Path.Combine(csvFolderPath, "Afmeting.csv"), db);
         await ImportCSVAsync<ArtikelModel>(Path.Combine(csvFolderPath, "Artikel.csv"), db);
         await ImportCSVAsync<ArtikelgroepModel>(
             Path.Combine(csvFolderPath, "Artikelgroep.csv"),
@@ -31,8 +31,8 @@ public class ImportCSVHelper
             Path.Combine(csvFolderPath, "Betalingsvorm.csv"),
             db
         );
-        /* await ImportCSVAsync<BriefModel>(Path.Combine(csvFolderPath, "Brief.csv"), db); */
-        /* await ImportCSVAsync<DoeskoortModel>(Path.Combine(csvFolderPath, "Doesksoort.csv"), db); */
+        await ImportCSVAsync<BriefModel>(Path.Combine(csvFolderPath, "Brief.csv"), db);
+        await ImportCSVAsync<DoeksoortModel>(Path.Combine(csvFolderPath, "Doeksoort.csv"), db);
         await ImportCSVAsync<LeverancierModel>(Path.Combine(csvFolderPath, "Leverancier.csv"), db);
         await ImportCSVAsync<DruktypeModel>(Path.Combine(csvFolderPath, "Druk type.csv"), db);
         await ImportCSVAsync<KlantModel>(Path.Combine(csvFolderPath, "Klant.csv"), db);
@@ -60,22 +60,22 @@ public class ImportCSVHelper
             Path.Combine(csvFolderPath, "Huurcontract regels.csv"),
             db
         );
-        /* await ImportCSVAsync<InternetOfferteModel>( */
-        /*     Path.Combine(csvFolderPath, "InternetOfferte.csv"), */
-        /*     db */
-        /* ); */
-        /* await ImportCSVAsync<InternetOfferteRegelsModel>( */
-        /*     Path.Combine(csvFolderPath, "InternetOfferteRegels.csv"), */
-        /*     db */
-        /* ); */
+        await ImportCSVAsync<InternetOfferteModel>(
+            Path.Combine(csvFolderPath, "InternetOfferte.csv"),
+            db
+        );
+        await ImportCSVAsync<InternetOfferteRegelsModel>(
+            Path.Combine(csvFolderPath, "InternetOfferteRegels.csv"),
+            db
+        );
         await ImportCSVAsync<KiezenModel>(Path.Combine(csvFolderPath, "Kiezen.csv"), db);
         await ImportCSVAsync<KiezenIIModel>(Path.Combine(csvFolderPath, "KiezenII.csv"), db);
         await ImportCSVAsync<LeveringModel>(Path.Combine(csvFolderPath, "Levering.csv"), db);
         await ImportCSVAsync<LevertijdModel>(Path.Combine(csvFolderPath, "Levertijd.csv"), db);
-        /* await ImportCSVAsync<MastStokLengteModel>( */
-        /*     Path.Combine(csvFolderPath, "Mast stok lengte.csv"), */
-        /*     db */
-        /* ); */
+        await ImportCSVAsync<MastStokLengteModel>(
+            Path.Combine(csvFolderPath, "MastStokLengte.csv"),
+            db
+        );
         await ImportCSVAsync<MyCompanyInformationModel>(
             Path.Combine(csvFolderPath, "My Company Information.csv"),
             db
@@ -92,10 +92,10 @@ public class ImportCSVHelper
             Path.Combine(csvFolderPath, "Order betaling.csv"),
             db
         );
-        /* await ImportCSVAsync<OrderBevastigingModel>( */
-        /*     Path.Combine(csvFolderPath, "Order bevestiging.csv"), */
-        /*     db */
-        /* ); */
+        await ImportCSVAsync<OrderBevestigingModel>(
+            Path.Combine(csvFolderPath, "OrderBevestiging.csv"),
+            db
+        );
         await ImportCSVAsync<OrderVlaggenEnMastenModel>(
             Path.Combine(csvFolderPath, "Order vlaggen en masten.csv"),
             db
@@ -104,54 +104,55 @@ public class ImportCSVHelper
             Path.Combine(csvFolderPath, "Order vlaggen en masten regels.csv"),
             db
         );
+        await ImportCSVAsync<PrijslijstModel>(Path.Combine(csvFolderPath, "Prijslijst.csv"), db);
         await ImportCSVAsync<PrijsopgaveBedrukteVlaggenModel>(
-            Path.Combine(csvFolderPath, "Prijslijst.csv"),
+            Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen.csv"),
             db
         );
         await ImportCSVAsync<PrijsopgaveBedrukteVlaggenRegelsModel>(
             Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen regels.csv"),
             db
         );
-        await ImportCSVAsync<PrijsopgaveBedrukteVlaggenModel>(
-            Path.Combine(csvFolderPath, "Prijsopgave bedrukte vlaggen.csv"),
+        await ImportCSVAsync<PrijsopgaveVlaggenEnMastenModel>(
+            Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten.csv"),
             db
         );
         await ImportCSVAsync<PrijsopgaveVlaggenEnMastenRegelsModel>(
             Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten regels.csv"),
             db
         );
-        await ImportCSVAsync<PrijsopgaveVlaggenEnMastenModel>(
-            Path.Combine(csvFolderPath, "Prijsopgave vlaggen en masten.csv"),
+        await ImportCSVAsync<ReferentieTextModel>(
+            Path.Combine(csvFolderPath, "ReferentieText.csv"),
             db
         );
-        /* await ImportCSVAsync<ReferentieTextModel>( */
-        /*     Path.Combine(csvFolderPath, "Referentie text.csv"), */
-        /*     db */
-        /* ); */
-        /* await ImportCSVAsync<StickerModel>(Path.Combine(csvFolderPath, "Sticker.csv"), db); */
-        /* await ImportCSVAsync<TransactieModel>(Path.Combine(csvFolderPath, "Transactie.csv"), db); */
+        await ImportCSVAsync<StickerModel>(Path.Combine(csvFolderPath, "Sticker.csv"), db);
+        await ImportCSVAsync<TransactieModel>(Path.Combine(csvFolderPath, "Transactie.csv"), db);
 
-        /* await ImportCSVAsync<VlagAfwerkingModel>( */
-        /*     Path.Combine(csvFolderPath, "Vlag afwerking.csv"), */
-        /*     db */
-        /* ); */
+        await ImportCSVAsync<VlagAfwerkingModel>(
+            Path.Combine(csvFolderPath, "VlagAfwerking.csv"),
+            db
+        );
         await ImportCSVAsync<VlagformaatModel>(Path.Combine(csvFolderPath, "Vlag formaat.csv"), db);
-        /* await ImportCSVAsync<VlagMaterial>( */
-        /*     Path.Combine(csvFolderPath, "Vlag material.csv"), */
-        /*     db */
-        /* ); */
-        /* await ImportCSVAsync<VlagVerpakking>( */
-        /*     Path.Combine(csvFolderPath, "Vlag verpakking.csv"), */
-        /*     db */
-        /* ); */
-        /* await ImportCSVAsync<VoorraadTextModel>(Path.Combine(csvFolderPath, "Voorraad text.csv"), db); */
-        /* await ImportCSVAsync<Winkelverkoop>(Path.Combine(csvFolderPath, "Winkelverkoop.csv"), db); */
-        /* await ImportCSVAsync<WinkelverkoopRegels>( */
-        /*     Path.Combine(csvFolderPath, "WinkelverkoopRegels.csv"), */
-        /*     db */
-        /* ); */
-
-
+        await ImportCSVAsync<VlagMaterialModel>(
+            Path.Combine(csvFolderPath, "VlagMaterial.csv"),
+            db
+        );
+        await ImportCSVAsync<VlagVerpakkingModel>(
+            Path.Combine(csvFolderPath, "VlagVerpakking.csv"),
+            db
+        );
+        await ImportCSVAsync<VoorraadTextModel>(
+            Path.Combine(csvFolderPath, "VoorraadText.csv"),
+            db
+        );
+        await ImportCSVAsync<WinkelverkoopModel>(
+            Path.Combine(csvFolderPath, "Winkelverkoop.csv"),
+            db
+        );
+        await ImportCSVAsync<WinkelverkoopRegelsModel>(
+            Path.Combine(csvFolderPath, "WinkelverkoopRegels.csv"),
+            db
+        );
 
         Console.WriteLine("All CSV imports completed.");
     }

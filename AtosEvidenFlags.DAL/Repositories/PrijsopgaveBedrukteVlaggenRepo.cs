@@ -6,8 +6,7 @@ namespace AtosEvidenFlags.DAL.Repositories
     using AtosEvidenFlags.DAL.Models;
     using Microsoft.EntityFrameworkCore;
 
-    public class PrijsopgaveBedrukteVlaggenRepo
-        : IPrijsopgaveVlaggenEnMastenRepo<PrijsopgaveBedrukteVlaggenModel>
+    public class PrijsopgaveBedrukteVlaggenRepo : IPrijsopgaveBedrukteVlaggenRepo
     {
         private readonly ApplicationDbContext _context;
 
@@ -20,20 +19,20 @@ namespace AtosEvidenFlags.DAL.Repositories
             PrijsopgaveBedrukteVlaggenModel offerModel
         )
         {
-            _context.PrijsopgaveBedrukteVlaggenModel.Add(offerModel);
+            _context.PrijsopgaveBedrukteVlaggen.Add(offerModel);
             await _context.SaveChangesAsync();
             return offerModel;
         }
 
         public async Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers()
         {
-            var offers = await _context.PrijsopgaveBedrukteVlaggenModel.ToListAsync();
+            var offers = await _context.PrijsopgaveBedrukteVlaggen.ToListAsync();
             return offers;
         }
 
         public async Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId)
         {
-            var offer = await _context.PrijsopgaveBedrukteVlaggenModel.FirstOrDefaultAsync(o =>
+            var offer = await _context.PrijsopgaveBedrukteVlaggen.FirstOrDefaultAsync(o =>
                 o.PrijsopgaveId == offerId
             );
             if (offer == null)
@@ -56,4 +55,3 @@ namespace AtosEvidenFlags.DAL.Repositories
         }
     }
 }
-

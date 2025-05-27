@@ -1,9 +1,5 @@
-﻿using AtosEvidenFlags.BLL.DTO;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.MSTests
 {

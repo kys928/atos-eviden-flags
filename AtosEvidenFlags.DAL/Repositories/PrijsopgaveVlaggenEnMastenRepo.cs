@@ -19,19 +19,19 @@ namespace AtosEvidenFlags.DAL.Repositories
             PrijsopgaveVlaggenEnMastenModel offerModel
         )
         {
-            _context.PrijsopgaveVlaggenEnMastenModel.Add(offerModel);
+            _context.PrijsopgaveVlaggenEnMasten.Add(offerModel);
             await _context.SaveChangesAsync();
             return offerModel;
         }
 
         public async Task<List<PrijsopgaveVlaggenEnMastenModel>> GetAllOffers()
         {
-            return await _context.PrijsopgaveVlaggenEnMastenModel.ToListAsync();
+            return await _context.PrijsopgaveVlaggenEnMasten.ToListAsync();
         }
 
         public async Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId)
         {
-            var offer = await _context.PrijsopgaveVlaggenEnMastenModel.FirstOrDefaultAsync(o =>
+            var offer = await _context.PrijsopgaveVlaggenEnMasten.FirstOrDefaultAsync(o =>
                 o.PrijsopgaveId == offerId
             );
             if (offer == null)
@@ -42,4 +42,3 @@ namespace AtosEvidenFlags.DAL.Repositories
         }
     }
 }
-

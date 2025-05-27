@@ -1,156 +1,224 @@
+@model AtosEvidenFlags.Presentation.Models.HerrineringViewModel
+
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Create Reminder";
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Create Reminder";
 }
 
-      <div id="page-container">
-         <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>Ter attentie van</th>
-                     <th>Datum</th>
-                     <th>Onderwerp</th>
-                  </tr>
-               </thead>
-               <tbody>
-               </tbody>
-            </table>
+<div id="page-container">
+    <section id="table-section">
+        <section id="search-container">
+            <form method="get" asp-action="Klanten">
+                <input type="text" id="search-client" name="clientName" placeholder="Search client..." />
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>Ter attentie van</th>
+                    <th>Datum</th>
+                    <th>Onderwerp</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reminder in Model.AllReminders)
+                {
+                    <tr class="reminder-row" data-id="@reminder.HerinneringId">
+                        <td>@reminder.BriefTerAttentieVan</td>
+                        <td>@reminder.Herinneringdatum?.ToString("yyyy-MM-dd")</td>
+                        <td>@reminder.Onderwerp</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
         <div class="button-container">
-            <button onclick="openModal()">Nieuwe herrinering</button>
+            <button type="button" onclick="openModal()">Nieuwe herinnering</button>
         </div>
-         </section>
-      </div>
+    </section>
+</div>
 
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe herrinering</h2>
-        <form>
+        <h2>Nieuwe herinnering</h2>
+        <form method="post" asp-action="CreateReminder">
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Herinnering</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.HerinneringId" id="HerinneringId" readonly value="@Model.MaxId" />
                 </div>
-                <div class="form-pair">
-                    <label> </label>
-                    <button type="button">Wijzig klant...</button>
 
+                <div class="form-pair">
+                    <a href="/Klanten/Klanten" class="btn btn-primary">Wijzig klant...</a>
                 </div>
                 <div class="form-pair">
                     <label>Datum</label>
-                    <input type="date" class="form-control" />
-
+                    <input type="date" class="form-control" name="NewReminder.Herinneringdatum" id="Herinneringdatum" />
                 </div>
                 <div class="form-pair">
                     <label>Onderwerp</label>
-                    <select class="form-select"></select>
-
+                    <input list="onderwerpOptions" name="NewReminder.Onderwerp" id="Onderwerp" class="form-control" />
+                    <datalist id="onderwerpOptions">
+                        <option value="betalingsverzoek"></option>
+                        <option value="2e betalingsverzoek"></option>
+                        <option value="controle administratie"></option>
+                        <option value="3e betalingsverzoek"></option>
+                    </datalist>
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Naam</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.FactuurNaam" id="FactuurNaam" />
                 </div>
                 <div class="form-pair">
                     <label>Adres</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.FactuurAdres" id="FactuurAdres" />
                 </div>
                 <div class="form-pair">
                     <label>Postcode</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.FactuurPostcode" id="FactuurPostcode" />
                 </div>
                 <div class="form-pair">
                     <label>Woonplaats:</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.FactuurWoonplaats" id="FactuurWoonplaats" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input type="email" class="form-control" />
-
+                    <input type="email" class="form-control" name="NewReminder.EmailAdres" id="EmailAdres" />
                 </div>
                 <div class="form-pair">
                     <label>Ter attentie van</label>
-                    <input type="text" class="form-control" />
-
+                    <input type="text" class="form-control" name="NewReminder.BriefTerAttentieVan" id="BriefTerAttentieVan" />
                 </div>
                 <div class="form-pair">
                     <label>Afgehandeld</label>
-                    <select class="form-select"></select>
+                    <select class="form-select" name="NewReminder.Afgehandeld" id="Afgehandeld">
+                        <option value="true">Ja</option>
+                        <option value="false">Nee</option>
+                    </select>
                 </div>
-                <div class="form-pair">
-
-                </div>
+                <div class="form-pair"></div>
             </div>
 
             <div class="grid-row grid-cols-2">
                 <div class="form-pair notes-row">
                     <label>Notities:</label>
-                    <textarea rows="2" class="form-control"></textarea>
+                    <textarea rows="2" class="form-control" name="NewReminder.HerinneringText" id="HerinneringText"></textarea>
                 </div>
                 <div class="form-pair">
                     <button type="submit">Opslaan</button>
                 </div>
             </div>
-
-            <table class="table mt-3 full-width">
-                <thead>
-                    <tr>
-                        <th>Factuur</th>
-                        <th>Datum</th>
-                        <th>Vervaldatum</th>
-                        <th>Referentie</th>
-                        <th>F.Bedrag</th>
-                        <th>Openstaar</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-
-
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Totaal van deze herinnering</label>
-                    <input type="text" class="form-control" />
-                </div>
-                <div class="form-pair">
-                </div>
-            </div>
-
-            <div class="button-row">
-                <button type="button">Herinnering afdrukken...</button>
-                <button type="button">Herinnering mailen</button>
-            </div>
         </form>
+
+        <table class="table mt-3 full-width">
+            <thead>
+                <tr>
+                    <th>Factuur</th>
+                    <th>Datum</th>
+                    <th>Vervaldatum</th>
+                    <th>Referentie</th>
+                    <th>F.Bedrag</th>
+                    <th>Openstaar</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="grid-row grid-cols-2">
+            <div class="form-pair">
+                <label>Totaal van deze herinnering</label>
+                <input type="text" class="form-control" />
+            </div>
+            <div class="form-pair"></div>
+        </div>
+
+        <div class="button-row">
+            <button type="button">Herinnering afdrukken...</button>
+            <button type="button">Herinnering mailen</button>
+        </div>
     </div>
 </div>
 
-<script>
-    function openModal() {
-       document.getElementById('offerModal').style.display = 'flex';
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 
-    function closeModal() {
-       document.getElementById('offerModal').style.display = 'none';
-    }
-</script>
+    <script>
+        const reminders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllReminders));
+
+        function openModal() {
+            document.getElementById('HerinneringId').value = '@Model.MaxId';
+            document.getElementById('Herinneringdatum').value = '';
+            document.getElementById('Onderwerp').value = '';
+            document.getElementById('FactuurNaam').value = '';
+            document.getElementById('FactuurAdres').value = '';
+            document.getElementById('FactuurPostcode').value = '';
+            document.getElementById('FactuurWoonplaats').value = '';
+            document.getElementById('EmailAdres').value = '';
+            document.getElementById('BriefTerAttentieVan').value = '';
+            document.getElementById('Afgehandeld').value = 'false';
+            document.getElementById('HerinneringText').value = '';
+            const invoiceTableBody = document.querySelector("#offerModal .table tbody");
+            if (invoiceTableBody) {
+                invoiceTableBody.innerHTML = '';
+            }
+            const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
+             if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
+                totalInput.value = '';
+            }
+
+
+            document.getElementById('offerModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('offerModal').style.display = 'none';
+        }
+
+        document.querySelectorAll('.reminder-row').forEach(row => {
+            row.addEventListener('click', () => {
+                const id = row.dataset.id;
+                const reminder = reminders.find(r => r.HerinneringId == id);
+
+                if (!reminder) {
+                    console.error('Reminder not found for ID:', id);
+                    return;
+                }
+
+                document.getElementById('HerinneringId').value = reminder.HerinneringId || '';
+                document.getElementById('Herinneringdatum').value = reminder.Herinneringdatum ? reminder.Herinneringdatum.split('T')[0] : '';
+                document.getElementById('Onderwerp').value = reminder.Onderwerp || '';
+                document.getElementById('FactuurNaam').value = reminder.FactuurNaam || '';
+                document.getElementById('FactuurAdres').value = reminder.FactuurAdres || '';
+                document.getElementById('FactuurPostcode').value = reminder.FactuurPostcode || '';
+                document.getElementById('FactuurWoonplaats').value = reminder.FactuurWoonplaats || '';
+                document.getElementById('EmailAdres').value = reminder.EmailAdres || '';
+                document.getElementById('BriefTerAttentieVan').value = reminder.BriefTerAttentieVan || '';
+                document.getElementById('Afgehandeld').value = reminder.Afgehandeld ? 'true' : 'false';
+                document.getElementById('HerinneringText').value = reminder.HerinneringText || '';
+
+                const invoiceTableBody = document.querySelector("#offerModal .table tbody");
+                if (invoiceTableBody) {
+                    invoiceTableBody.innerHTML = '';
+                }
+                const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
+                if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
+                     totalInput.value = '';
+                }
+
+
+                document.getElementById('offerModal').style.display = 'flex';
+            });
+        });
+    </script>
+}

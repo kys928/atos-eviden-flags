@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 
 public class KlantenRepo : IKlantenRepo
@@ -18,16 +17,7 @@ public class KlantenRepo : IKlantenRepo
 
     public async Task<KlantModel?> GetClientAsync(int clientID)
     {
-        KlantModel? client = await _context
-            .Klant
-            /* .Klant.Include(k => k.Factuur) */
-            /* .Include(k => k.Herinnering) */
-            /* .Include(k => k.Huurcontract) */
-            .Include(k => k.OrderBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveBedrukteVlaggen)
-            .Include(k => k.PrijsopgaveVlaggenEnMasten)
-            .Include(k => k.OrderVlaggenEnMasten)
-            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+        KlantModel? client = await _context.Klant.FirstOrDefaultAsync(k => k.KlantId == clientID);
 
         if (client == null)
         {
@@ -40,10 +30,9 @@ public class KlantenRepo : IKlantenRepo
     public async Task<KlantModel?> GetClientAsync(string clientName)
     {
         KlantModel? client = await _context
-            .Klant
-            /* .Klant.Include(k => k.Factuur) */
-            /* .Include(k => k.Herinnering) */
-            /* .Include(k => k.Huurcontract) */
+            .Klant.Include(k => k.Factuur)
+            .Include(k => k.Herinnering)
+            .Include(k => k.Huurcontract)
             .Include(k => k.OrderBedrukteVlaggen)
             .Include(k => k.PrijsopgaveBedrukteVlaggen)
             .Include(k => k.PrijsopgaveVlaggenEnMasten)
@@ -53,11 +42,19 @@ public class KlantenRepo : IKlantenRepo
         return client;
     }
 
-    public async Task AddClientAsync(KlantModel client)
+    public async Task<int?> AddClientAsync(KlantModel client)
     {
         _context.Klant.Add(client);
         await _context.SaveChangesAsync();
-        return;
+
+        KlantModel? newClient = await GetClientAsync(client.Naam!);
+
+        if (newClient == null)
+        {
+            throw new ArgumentNullException("Client not saved properly");
+        }
+
+        return newClient.KlantId!;
     }
 
     public async Task<List<KlantModel>> GetAllClientsAsync()
@@ -80,5 +77,103 @@ public class KlantenRepo : IKlantenRepo
         _context.Klant.Update(client);
         await _context.SaveChangesAsync();
         return;
+    }
+
+    public async Task<KlantModel?> GetClientWithInvoicesAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.Factuur)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithRemindersAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.Herinnering)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithContractsAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.Huurcontract)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithPrintedOrdersAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.OrderBedrukteVlaggen)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithPrintedOffersAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.PrijsopgaveBedrukteVlaggen)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithFlagOffersAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.PrijsopgaveVlaggenEnMasten)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
+    }
+
+    public async Task<KlantModel?> GetClientWithFlagOrdersAsync(int clientID)
+    {
+        KlantModel? client = await _context
+            .Klant.Include(k => k.OrderVlaggenEnMasten)
+            .FirstOrDefaultAsync(k => k.KlantId == clientID);
+
+        if (client == null)
+        {
+            client = new KlantModel();
+        }
+
+        return client;
     }
 }

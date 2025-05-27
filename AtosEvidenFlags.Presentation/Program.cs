@@ -7,7 +7,6 @@ using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.ClearProviders();
@@ -20,6 +19,10 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+//builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedrukteVlaggenService>();
+builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
+builder.Services.AddScoped<IPDFService, PDFService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -33,6 +36,9 @@ builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenEnMastenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRegelsRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
+builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
+builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));
@@ -46,29 +52,28 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
-builder.Services.AddAuthentication("Cookies")
-	.AddCookie(
-		"Cookies",
-		options =>
-		{
-			options.LoginPath = "/Account/Login";
-			options.AccessDeniedPath = "/Account/AccessDenied";
-			options.Cookie.HttpOnly = true;
-			options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
-			options.Cookie.SameSite = SameSiteMode.Lax;
-		}
-	);
-
+builder
+    .Services.AddAuthentication("Cookies")
+    .AddCookie(
+        "Cookies",
+        options =>
+        {
+            options.LoginPath = "/Account/Login";
+            options.AccessDeniedPath = "/Account/AccessDenied";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+            options.Cookie.SameSite = SameSiteMode.Lax;
+        }
+    );
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-	options.IdleTimeout = TimeSpan.FromMinutes(60);
-	options.Cookie.HttpOnly = true;
-	options.Cookie.IsEssential = true;
-	options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    options.IdleTimeout = TimeSpan.FromMinutes(60);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
-
 
 /* builder.Services.AddScoped<CsvImport>(provider => */
 /* 	new CsvImport( */
@@ -115,6 +120,7 @@ app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 //app.MapStaticAssets();
 

@@ -1,35 +1,56 @@
-﻿using MigrationTool.Tools;
+﻿using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Repositories;
+using MigrationTool.Tools;
 
-namespace MigrationTool
+SchemaCreationHelper schemaCreationHelper = new SchemaCreationHelper();
+
+// Create Schema
+bool success = await schemaCreationHelper.CreateSchemaAsync();
+
+if (!success)
+    return;
+
+using var db = schemaCreationHelper.CreateDbContext();
+
+// Migrate the Data
+await ImportCSVHelper.ImportAllAsync(db);
+
+// Add Test Users
+IEmployeeRepository _employeeRepo = new EmployeeRepository(db);
+
+List<WerknemersModel> testUsers = new List<WerknemersModel>
 {
-	class Program
-	{
-		static async Task Main(string[] args)
-		{
-			var modelDir = args.Length > 0 ? args[0] : ""; // directory of the models
-			var outputDir = args.Length > 1 ? args[1] : ""; // directory where the config files will be outputed
+    new WerknemersModel
+    {
+        WerknemerId = 11,
+        Werknemer = "Ivan",
+        Ondergetekende = "Test Admin",
+        Password =
+            "AQAAAAIAAYagAAAAEPJpWk0CAQrmuIhhBQQUIiHkx3SGF9Jhlz7oxkRgIyC712f8TJqtFXCzP9s6z7ywQg==",
+        Admin = true,
+    },
+    new WerknemersModel
+    {
+        WerknemerId = 12,
+        Werknemer = "Giuseppe",
+        Ondergetekende = "Test User",
+        Password =
+            "AQAAAAIAAYagAAAAEDTMqFmG9XHigpE3iNGQM0V9yIvmn+iyz9NmxdVhTxCYVU0ygnIHM2T+6QPeit1/mw==",
+        Admin = false,
+    },
+    new WerknemersModel
+    {
+        WerknemerId = 13,
+        Werknemer = "a",
+        Ondergetekende = "Test Admin",
+        Password =
+            "AQAAAAIAAYagAAAAEPLuo4hvZ7r4Kr78y6Fl8s1zT6e386n1aAV6Kgh7ASiTIgIUTXrC4Lo7jQktGM1lCw==",
+        Admin = true,
+    },
+};
 
-
-			var generator = new FluentApiGenerator();
-			generator.GenerateFromModels(modelDir, outputDir);
-			Console.WriteLine("Fluent API configurations have been generated.");
-
-
-			var schemaCreationHelper = new SchemaCreationHelper();
-
-			bool success = await schemaCreationHelper.CreateSchemaAsync();
-			if (!success)
-			{
-				Console.WriteLine("Schema creation cancelled.");
-				return;
-			}
-
-			using var db = schemaCreationHelper.CreateDbContext();
-
-
-			await ImportCSVHelper.ImportAllAsync(db);
-
-			Console.WriteLine("CSV data imported successfully.");
-		}
-	}
+foreach (WerknemersModel employee in testUsers)
+{
+    await _employeeRepo.CreateEmployeeAsync(employee);
 }

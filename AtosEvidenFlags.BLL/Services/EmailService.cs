@@ -1,21 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
-using AtosEvidenFlags.BLL.Interfaces;
+﻿using System.Text.RegularExpressions;
 using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Settings;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
 using MimeKit;
-using System.Text.RegularExpressions;
 
 namespace AtosEvidenFlags.BLL.Services
 {
-    public class EmailService: IEmailService
+    public class EmailService : IEmailService
     {
         private readonly EmailSettings _settings;
 
@@ -27,8 +21,12 @@ namespace AtosEvidenFlags.BLL.Services
         public Task SendEmailAsync(string to, string subject, string body) =>
             SendEmailAsync(to, subject, body, new EmailAttachmentDto[0]);
 
-
-        public async Task SendEmailAsync(string toEmail, string subject, string body, IEnumerable<EmailAttachmentDto> attachments)
+        public async Task SendEmailAsync(
+            string toEmail,
+            string subject,
+            string body,
+            IEnumerable<EmailAttachmentDto> attachments
+        )
         {
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress(_settings.SenderName, _settings.SenderEmail));
@@ -37,7 +35,7 @@ namespace AtosEvidenFlags.BLL.Services
             var builder = new BodyBuilder
             {
                 HtmlBody = body,
-                TextBody = Regex.Replace(body, "<.*?>", string.Empty)
+                TextBody = Regex.Replace(body, "<.*?>", string.Empty),
             };
             foreach (var file in attachments)
             {
