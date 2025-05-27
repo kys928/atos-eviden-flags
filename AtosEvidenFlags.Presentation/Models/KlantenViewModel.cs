@@ -11,4 +11,12 @@ public class KlantenViewModel
         new List<OrderVlaggenEnMastenDTO>();
     public List<OrderBedrukteVlaggenDTO> PrintedOrders { get; set; } =
         new List<OrderBedrukteVlaggenDTO>();
+
+    public OrderVlaggenEnMastenDTO NewOrder { get; set; } = new OrderVlaggenEnMastenDTO
+    {
+        Orderdatum = DateTime.Today,
+        Afleverdatum = DateTime.Today
+    };
+
+    public PrijsopgaveBedrukteVlaggenDTO SelectedPrintedFlag { get; set; }
 }

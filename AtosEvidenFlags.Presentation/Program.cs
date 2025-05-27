@@ -28,6 +28,11 @@ builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
+builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRegelsRepo, PrijsopgaveVlaggenEnMastenRegelsRepo>();
+builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
+builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenEnMastenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRegelsRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));

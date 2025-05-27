@@ -34,6 +34,23 @@ namespace AtosEvidenFlags.Presentation.Controllers
 				return RedirectToAction("Klanten", "Klanten");
 			}
 
+            // Ensure test user exists
+            //WerknemersModel testEmployee = new WerknemersModel
+            //{
+            //    WerknemerId = 5,
+            //    Werknemer = "Ivan",
+            //    Password = "FlagsAreMyLife",
+            //    Admin = true,
+            //    Ondergetekende = "Test Admin",
+            //};
+            //WerknemersModel testNonAdmin = new WerknemersModel
+            //{
+            //    WerknemerId = 6,
+            //    Werknemer = "a",
+            //    Password = "a",
+            //    Admin = false,
+            //    Ondergetekende = "Test User",
+            //};
 			// Ensure test user exists
 			var existingEmployee = await _employeeService.GetEmployeeAsync("a");
 			if (existingEmployee == null)
@@ -49,13 +66,7 @@ namespace AtosEvidenFlags.Presentation.Controllers
 					Ondergetekende = "Test User"
 				};
 
-				await _employeeService.CreateEmployeeAsync(testEmployee);
-				_logger.LogInformation("Test user 'a' created successfully.");
-			}
-			else
-			{
-				_logger.LogInformation("Test user with username 'a' already exists.");
-			}
+            /* _logger.LogInformation("Test user created successfully."); */
 
 			return View();
 		}

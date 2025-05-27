@@ -15,17 +15,24 @@ public class KlantenController : Controller
     private readonly IKlantenService _clientService;
     private readonly IOfferteVlagMastService _offerService;
     private readonly IEmailService _emailService;
+    private readonly IPDFService _pdfService;
+    private readonly IOrderVlaggenMastService _orderService;
 
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
-        IOfferteVlagMastService offerService
+        IOfferteVlagMastService offerService,
+        IPDFService pdfService,
+        IEmailService emailService,
+        IOrderVlaggenMastService orderService
     )
     {
         _logger = logger;
         _clientService = clientService;
         _emailService = emailService;
+        _pdfService = pdfService;
         _offerService = offerService;
+        _orderService = orderService;
     }
 
     //[AllowAnonymous]
@@ -226,8 +233,69 @@ public class KlantenController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SendOfferEmail()
+    public async Task<IActionResult> SendOfferEmail(int selectedOfferId, int selectedPrintedFlagId, string pdfKind)
     {
+        Console.WriteLine(selectedOfferId.ToString());
+        try
+        {
+            var klantDto = await GetClientFromSessionAsync();
+            if (klantDto == null)
+            {
+                TempData["Message"] = "Geen klant geselecteerd.";
+                return RedirectToAction("CreatePrintedFlagOffer");
+            }
+            //pdf1
+            PrijsopgaveVlaggenEnMastenModel offerModel = await _offerService.GetOfferById(selectedOfferId, true);
+            
+            var klantModel = new KlantModel
+            {
+                KlantId = klantDto.KlantId,
+                Naam = klantDto.Naam,
+                Adres = klantDto.Adres,
+                Woonplaats = klantDto.Woonplaats,
+                Postcode = klantDto.Postcode,
+                Telefoon = klantDto.Telefoon,
+                Fax = klantDto.Fax,
+                EmailAdres = klantDto.EmailAdres,
+                Contactpersoon = klantDto.Contactpersoon,
+                BTWnummer = klantDto.BTWnummer,
+                Notities = klantDto.Notities,
+                Debiteurnummer = klantDto.Debiteurnummer,
+                FactuurNaam = klantDto.FactuurNaam,
+                FactuurAdres = klantDto.FactuurAdres,
+                FactuurWoonplaats = klantDto.FactuurWoonplaats,
+                FactuurPostcode = klantDto.FactuurPostcode,
+                FactuurContactpersoon = klantDto.FactuurContactpersoon,
+                NotitiesContactpersoon = klantDto.NotitiesContactpersoon,
+                GevondenIn = klantDto.GevondenIn,
+                FactuurEmail = klantDto.FactuurEmail,
+                Geblokkeerd = klantDto.Geblokkeerd
+            };
+            var regels = await _offerService.GetAllOfferRows(selectedOfferId);
+
+            //pdf2
+            PrijsopgaveBedrukteVlaggenModel prijsopgave = await _offerService.GetPrintedFlagById(selectedPrintedFlagId, true);
+            var bedruktevlagenRegels = await _offerService.GetPrintedFlagRows(selectedPrintedFlagId);
+            // expects List<PrijsopgaveBedrukteVlaggenRegelsModel> regels
+            byte[] pdfBytes;
+            if(pdfKind == "CreateFlagMastOffer")
+            {
+                pdfBytes = _pdfService
+                .PrijsopgaveVlaggenEnMastenToPDF(klantModel, offerModel, regels);
+            }
+            else if(pdfKind == "CreatePrintedFlagOffer")
+            {
+                pdfBytes = _pdfService
+                    .PrijsopgaveBedrukteVlaggenToPDF(klantModel,prijsopgave, bedruktevlagenRegels);
+            }
+           
+
+                var attachment = new EmailAttachmentDto
+                {
+                    FileName = $"Offerte_{selectedOfferId}.pdf",
+                    //Content = pdfBytes,
+                    ContentType = "application/pdf"
+                };
         /*var klant = await GetClientFromSessionAsync();
         if (klant == null)
         {
@@ -261,6 +329,10 @@ public class KlantenController : Controller
             _logger.LogError(ex, "Fout bij e-mailen van offerte");
             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
         }
+
         return RedirectToAction("CreatePrintedFlagOffer");
+        
     }
+
+
 }
