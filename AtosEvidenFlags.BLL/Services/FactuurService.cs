@@ -12,7 +12,6 @@ namespace AtosEvidenFlags.BLL.Services
     {
         //private readonly IFactuurManager _factuurManager;
         private readonly IFactuurRepo _factuurRepo;
-        private readonly IFactuurRepo _factuurRepo;
 
         public FactuurService(IFactuurRepo factuurRepo)
         {
@@ -175,7 +174,7 @@ namespace AtosEvidenFlags.BLL.Services
         public async Task<List<FactuurDTO>> GetAllFacturenAsync()
         {
             var facturen = await _factuurRepo.GetAllFacturenAsync();
-            return facturen.Select(f => new FactuurDTO(f));
+            return facturen.Select(f => new FactuurDTO(f)).ToList();
         }
 
         public async Task<IEnumerable<FactuurDTO>> GetFacturenByKlantIdAsync(int klantId)

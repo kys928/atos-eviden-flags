@@ -25,6 +25,7 @@ builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedruk
 builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
 builder.Services.AddScoped<IPDFService, PDFService>();
 builder.Services.AddScoped<IFactuurService, FactuurService>();
+builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -35,6 +36,7 @@ builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
+builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));
@@ -84,14 +86,6 @@ builder.Logging.AddConsole();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
-
-/* if (args.Contains("--import")) */
-/* { */
-/*     using var scope = app.Services.CreateScope(); */
-/*     var csvImporter = scope.ServiceProvider.GetRequiredService<CsvImport>(); */
-/*     await csvImporter.ImportAllCsvFilesAsync(); //This calls your working logic */
-/*     return; // Exit the program after import */
-/* } */
 
 /* if (args.Contains("--import")) */
 /* { */
