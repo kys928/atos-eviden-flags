@@ -7,7 +7,7 @@ using AtosEvidenFlags.DAL.Repositories;
 
 namespace AtosEvidenFlags.BLL.Services
 {
-   public class OfferteVlagMastService: IOfferteVlagMastService
+   public class OfferteVlagMastService : IOfferteVlagMastService
    {
       private readonly IPrijsopgaveVlaggenEnMastenRepo _prijsopgaveVlaggenEnMastenRepo;
 
@@ -20,20 +20,20 @@ namespace AtosEvidenFlags.BLL.Services
       {
          var newOffer = new PrijsopgaveVlaggenEnMastenModel
          {
-         PrijsopgaveId = offerModel.PrijsopgaveId,
-         Bijzonderheden = offerModel.Bijzonderheden,
-         DatumPrijsopgave = offerModel.DatumPrijsopgave,
-         KlantId = offerModel.KlantId,
-         Levertijd = offerModel.Levertijd,
-         BTW = offerModel.BTW,
-         WerknemerId = offerModel.WerknemerId,
-         Notities = offerModel.Notities,
-         Geprint = offerModel.Geprint,
-         OfferteInfo = offerModel.OfferteInfo,
-         EmailAdres = offerModel.EmailAdres,
-         Contactpersoon = offerModel.Contactpersoon,
-         Template = offerModel.Template,
-         Referentie = offerModel.Referentie
+            PrijsopgaveId = offerModel.PrijsopgaveId,
+            Bijzonderheden = offerModel.Bijzonderheden,
+            DatumPrijsopgave = offerModel.DatumPrijsopgave,
+            KlantId = offerModel.KlantId,
+            Levertijd = offerModel.Levertijd,
+            BTW = offerModel.BTW,
+            WerknemerId = offerModel.WerknemerId,
+            Notities = offerModel.Notities,
+            Geprint = offerModel.Geprint,
+            OfferteInfo = offerModel.OfferteInfo,
+            EmailAdres = offerModel.EmailAdres,
+            Contactpersoon = offerModel.Contactpersoon,
+            Template = offerModel.Template,
+            Referentie = offerModel.Referentie
          };
 
          var createdOffer = await _prijsopgaveVlaggenEnMastenRepo.CreateNewOffer(newOffer);
@@ -45,27 +45,59 @@ namespace AtosEvidenFlags.BLL.Services
          return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
 
       }
-        public async Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
-        {
-			var offerModel = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
+      public async Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId)
+      {
+         var offerModel = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
 
-			return new PrijsopgaveVlaggenEnMastenDTO
-			{
-				PrijsopgaveId = offerModel.PrijsopgaveId,
-				Bijzonderheden = offerModel.Bijzonderheden,
-				DatumPrijsopgave = offerModel.DatumPrijsopgave,
-				KlantId = offerModel.KlantId,
-				Levertijd = offerModel.Levertijd,
-				BTW = offerModel.BTW,
-				WerknemerId = offerModel.WerknemerId,
-				Notities = offerModel.Notities,
-				Geprint = offerModel.Geprint,
-				OfferteInfo = offerModel.OfferteInfo,
-				EmailAdres = offerModel.EmailAdres,
-				Contactpersoon = offerModel.Contactpersoon,
-				Template = offerModel.Template,
-				Referentie = offerModel.Referentie
-			};
-		}
+         return new PrijsopgaveVlaggenEnMastenDTO
+         {
+            PrijsopgaveId = offerModel.PrijsopgaveId,
+            Bijzonderheden = offerModel.Bijzonderheden,
+            DatumPrijsopgave = offerModel.DatumPrijsopgave,
+            KlantId = offerModel.KlantId,
+            Levertijd = offerModel.Levertijd,
+            BTW = offerModel.BTW,
+            WerknemerId = offerModel.WerknemerId,
+            Notities = offerModel.Notities,
+            Geprint = offerModel.Geprint,
+            OfferteInfo = offerModel.OfferteInfo,
+            EmailAdres = offerModel.EmailAdres,
+            Contactpersoon = offerModel.Contactpersoon,
+            Template = offerModel.Template,
+            Referentie = offerModel.Referentie
+         };
+      }
+      public async Task<PrijsopgaveVlaggenEnMastenDTO> UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offer)
+      {
+         var existingOffer = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offer.PrijsopgaveId);
+         if (existingOffer == null)
+         {
+            throw new Exception("Offer not found.");
+         }
+
+         // Update the properties
+         existingOffer.EmailAdres = offer.EmailAdres;
+         existingOffer.Contactpersoon = offer.Contactpersoon;
+         existingOffer.Bijzonderheden = offer.Bijzonderheden;
+         existingOffer.Levertijd = offer.Levertijd;
+         existingOffer.Referentie = offer.Referentie;
+         existingOffer.WerknemerId = offer.WerknemerId;
+         existingOffer.Geprint = offer.Geprint;
+         existingOffer.OfferteInfo = offer.OfferteInfo;
+         existingOffer.KlantId = offer.KlantId;
+         existingOffer.DatumPrijsopgave = offer.DatumPrijsopgave;
+         existingOffer.BTW = offer.BTW;
+         existingOffer.Notities = offer.Notities;
+
+         // Save changes
+         await _prijsopgaveVlaggenEnMastenRepo.UpdateOffer(existingOffer);
+
+         // Return the updated offer as DTO
+         return new PrijsopgaveVlaggenEnMastenDTO(existingOffer);
+      }
+      public async Task<bool> DeleteOffer(int offerId)
+      {
+         return await _prijsopgaveVlaggenEnMastenRepo.DeleteOffer(offerId);
+      }
     }
 }
