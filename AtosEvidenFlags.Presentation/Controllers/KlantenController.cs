@@ -245,6 +245,8 @@ public class KlantenController : Controller
             model.NewOffer.OfferteInfo = "";
             model.NewOffer.Bijzonderheden = "";
             model.NewOffer.Referentie = "";
+            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
+
             var client = await GetClientFromSessionAsync();
             if (client == null || client.KlantId == null)
             {

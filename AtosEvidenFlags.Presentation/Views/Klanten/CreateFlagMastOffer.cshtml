@@ -68,27 +68,27 @@
         <form asp-action="NewFlagMastOffer" asp-controller="Klanten" method="post">
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
-                    <label>Email adres:</label>
-                    <input  asp-for="NewOffer.EmailAdres" type="email" class="form-control" />
+                    <label>Email adres: *</label>
+                    <input required asp-for="NewOffer.EmailAdres" type="email" class="form-control" />
                 </div>
                 <div class="form-pair">
-                    <label>Contactpersoon:</label>
+                    <label>Contactpersoon: *</label>
                     <input required asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Prijsopgave</label>
-                    <input asp-for="NewOffer.PrijsopgaveId" type="text" class="form-control" />
+                    <label>Prijsopgave *</label>
+                    <input required asp-for="NewOffer.PrijsopgaveId" type="text" value="" class="form-control" />
                 </div>
                 <div class="form-pair">
-                    <label>Datum</label>
-                    <input asp-for="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
+                    <label>Datum *</label>
+                    <input required asp-for="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
                 </div>
                 <div class="form-pair">
-                    <label>Afgehandeld door</label>
-                    <select asp-for="NewOffer.WerknemerId" class="form-select">
+                    <label>Afgehandeld door *</label>
+                    <select required asp-for="NewOffer.WerknemerId" class="form-select">
                     <option value="">Selecteer...</option>
                     @foreach (var employee in Model.FlagMastOffers)
                     {
@@ -97,13 +97,12 @@
                     </select>
                 </div>
                 <div class="form-pair">
-                    <label>Levertijd</label>
-                    <select asp-for="NewOffer.Levertijd" class="form-select">
+                    <label>Levertijd *</label>
+                    <select required asp-for="NewOffer.Levertijd" class="form-select">
                     <option value="">Selecteer...</option>
-                    @foreach (var deliveryTime in Model.FlagMastOffers)
-                    {
-                        <option value="@deliveryTime.Levertijd">@deliveryTime.Contactpersoon</option>
-                    }
+                        <option value="1 week">1 week</option>
+                        <option value="1 month">1 month</option>
+                        <option value="2 months">2 months</option>    
                     </select>
                 </div>
             </div>
@@ -148,8 +147,8 @@
                     <input type="number" class="form-control" />
                 </div>
                 <div class="form-pair">
-                    <label>B.T.W.%</label>
-                    <input asp-for="NewOffer.BTW" type="number" class="form-control" />
+                    <label>B.T.W.% *</label>
+                    <input asp-for="NewOffer.BTW" required type="number" value="" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>B.T.W. bedrag</label>

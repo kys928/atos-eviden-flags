@@ -43,13 +43,16 @@ namespace AtosEvidenFlags.DAL.Repositories
 
         public async Task<PrijsopgaveVlaggenEnMastenModel> UpdateOffer(PrijsopgaveVlaggenEnMastenModel offerModel)
         {
-            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten.FindAsync(offerModel.PrijsopgaveId);
+            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten
+                .FirstOrDefaultAsync(o => o.PrijsopgaveId == offerModel.PrijsopgaveId);
+
             if (existingOffer == null)
             {
-            throw new Exception("Offer not found.");
+                Console.WriteLine("Offer not found in the database.");
+                return null;
             }
 
-            // Map DTO properties to the entity
+            // Update fields
             existingOffer.EmailAdres = offerModel.EmailAdres;
             existingOffer.Contactpersoon = offerModel.Contactpersoon;
             existingOffer.Bijzonderheden = offerModel.Bijzonderheden;
@@ -62,11 +65,10 @@ namespace AtosEvidenFlags.DAL.Repositories
             existingOffer.DatumPrijsopgave = offerModel.DatumPrijsopgave;
             existingOffer.BTW = offerModel.BTW;
             existingOffer.Notities = offerModel.Notities;
+            // Add other fields as necessary
 
-            // Save changes
-            _context.PrijsopgaveVlaggenEnMasten.Update(existingOffer);
             await _context.SaveChangesAsync();
-
+            Console.WriteLine("Offer updated successfully.");
             return existingOffer;
         }
         public async Task<bool> DeleteOffer(int offerId)
