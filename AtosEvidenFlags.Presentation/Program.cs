@@ -6,6 +6,7 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,7 @@ builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<Werk
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<IPDFService, PDFService>();
+builder.Services.AddScoped<IFactuurService, FactuurService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -28,6 +30,8 @@ builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
+builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
+builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenService>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));
