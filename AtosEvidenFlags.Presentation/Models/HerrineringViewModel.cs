@@ -1,6 +1,5 @@
 ﻿using AtosEvidenFlags.BLL.DTO;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Collections.Generic;
 
 namespace AtosEvidenFlags.Presentation.Models
 {

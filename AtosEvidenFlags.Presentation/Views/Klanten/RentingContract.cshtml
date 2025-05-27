@@ -28,6 +28,19 @@
                   </tr>
                </thead>
                <tbody>
+                @foreach (var contract in Model.AllContracts)
+                {
+                    <tr class="reminder-row" data-id="@contract.HuurcontractId">
+                        <td>@contract.Orderdatum?.ToString("yyyy-MM-dd")</td>
+                        <td>@contract.HurenVanaf</td>
+                        <td>@contract.HurenTot</td>
+                        <td>@contract.Referentie</td>
+                        <td>@contract.Geprint</td>
+                        <td>@contract.Afgeleverd</td>
+                        <td>@contract.Gefactureerd</td>
+                        <td>@contract.ContactPersoon</td>
+                    </tr>
+                }
                </tbody>
             </table>
          </section>
@@ -45,18 +58,18 @@
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input type="email" class="form-control" />
+                    <input type="text" class="form-control" name="NewContract.EmailAdres" id="EmailAdres"/>
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" name="NewContract.ContactPersoon" id="ContactPersoon"/>
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Huurcontract</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" name="NewContract.HuurcontractId" id="HuurcontractId" readonly />
                 </div>
                 <div class="form-pair">
                     <label>Bevestiging</label>
@@ -64,7 +77,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Order Datum</label>
-                    <input type="date" class="form-control" />
+                    <input type="date" class="form-control" name="NewContract.Orderdatum" id="Orderdatum"/>
                 </div>
                 <div class="form-pair">
                     <label>Betaling</label>
@@ -75,7 +88,7 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Huren Vanaf</label>
-                    <input type="date" class="form-control" />
+                    <input type="date" class="form-control" name="NewContract.HurenVanaf" id="HurenVanaf"/>
                 </div>
                 <div class="form-pair">
                     <label>Referentie</label>
@@ -83,7 +96,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Huren tot</label>
-                    <input type="date" class="form-control" />
+                    <input type="date" class="form-control" name="NewContract.HurenTot" id="HurenTot"/>
                 </div>
                 <div class="form-pair">
                 </div>
@@ -129,7 +142,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Netto totaal</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" readonly value="{Calculated}" />
                 </div>
                 <div class="form-pair">
                     <label>Adres</label>
@@ -144,7 +157,7 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>BTW bedrag:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" readonly value="{Calculated}" />
                 </div>
                 <div class="form-pair">
                     <label>T.a.v.</label>
@@ -152,7 +165,7 @@
                 </div>
                 <div class="form-pair">
                     <label>Totaal</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" readonly value="{Calculated}" />
                 </div>
                 <div class="form-pair">
                     <label>Postcode</label>
@@ -195,6 +208,8 @@
                     <select class="form-select">
                         <option value="Nee">Nee</option>
                         <option value="Ja">Ja</option>
+                        <option value="Kas">Kas</option>
+                        <option value="Nvt">Nvt</option>
                     </select>
                 </div>
                 <div class="form-pair">
@@ -211,7 +226,6 @@
             <div class="button-row">
                 <button type="button">pakbon afdrukken</button>
                 <button type="button">Contract en pakbon afdrukken</button>
-                <
             </div>
         </form>
     </div>

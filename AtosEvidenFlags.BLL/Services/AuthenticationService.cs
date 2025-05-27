@@ -7,11 +7,11 @@ namespace AtosEvidenFlags.BLL.Interfaces
 {
     public class AuthenticationService : IAuthenticationService
     {
-        private readonly IEmployeeRepository _employeeRepository;
+        private readonly IEmployeeRepo _employeeRepository;
         private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
 
         public AuthenticationService(
-            IEmployeeRepository employeeRepository,
+            IEmployeeRepo employeeRepository,
             IPasswordHasher<WerknemersModel> passwordHasher
         )
         {
@@ -49,4 +49,3 @@ namespace AtosEvidenFlags.BLL.Interfaces
         }
     }
 }
-

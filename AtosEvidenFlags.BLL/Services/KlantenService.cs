@@ -141,18 +141,6 @@ public class KlantenService : IKlantenService
         return client.Herinnering.Select(reminder => new HerinneringDTO(reminder)).ToList();
     }
 
-    public async Task<List<HuurcontractDTO>> GetContractsAsync(int clientId)
-    {
-        KlantModel client = await _clientRepository.GetClientWithContractsAsync(clientId);
-
-        if (client == null || client.Huurcontract == null)
-        {
-            return new List<HuurcontractDTO>();
-        }
-
-        return client.Huurcontract.Select(contract => new HuurcontractDTO(contract)).ToList();
-    }
-
     public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagOffersAsync(int clientId)
     {
         KlantModel client = await _clientRepository.GetClientWithFlagOffersAsync(clientId);

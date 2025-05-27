@@ -17,7 +17,7 @@ using var db = schemaCreationHelper.CreateDbContext();
 await ImportCSVHelper.ImportAllAsync(db);
 
 // Add Test Users
-IEmployeeRepository _employeeRepo = new EmployeeRepository(db);
+IEmployeeRepo _employeeRepo = new EmployeeRepo(db);
 
 List<WerknemersModel> testUsers = new List<WerknemersModel>
 {
