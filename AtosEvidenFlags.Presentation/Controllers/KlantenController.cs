@@ -544,7 +544,7 @@ public class KlantenController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SendOfferEmail(int selectedOfferId, string pdfKind, int bedrukteOfferId, int selectedPrintedOrderId, int selectedPrintedFlagOrderId, int selectedPrintedFlagOrder, int selectedContractId, int selectedFactuurId, int selectedReminderId)
+    public async Task<IActionResult> SendOfferEmail(int selectedOfferId, string pdfKind, int bedrukteOfferId, int selectedFlagAndMastOrderId, int selectedPrintedFlagOrderId, int selectedPrintedFlagOrder, int selectedContractId, int selectedFactuurId, int selectedReminderId)
     {
         try
         {
@@ -608,7 +608,7 @@ public class KlantenController : Controller
                 case "PrintedFlagOffers":
                     {
                         var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
-                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(selectedOfferId);
+                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(bedrukteOfferId);
                         var regelsModels = regelsDto
                                 .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
                                 {
@@ -630,8 +630,8 @@ public class KlantenController : Controller
 
                 case "FlagAndMastOrders":
                     {
-                        var orderDto = await _orderService.GetOrderById(selectedOfferId);
-                        var regelsDto = await _orderService.GetOrderBedrukteVlaggenRows(selectedOfferId);
+                        var orderDto = await _orderService.GetOrderById(selectedFlagAndMastOrderId);
+                        var regelsDto = await _orderService.GetOrderBedrukteVlaggenRows(selectedFlagAndMastOrderId);
                         var orderModel = new OrderVlaggenEnMastenModel
                         {
                             OrderId = orderDto.OrderId,
@@ -681,7 +681,7 @@ public class KlantenController : Controller
                 case "PrintedFlagOrders":
                     {
                         var orderDto = await _orderBedrukteVlaggen.GetPrintedFlagOrderById(selectedPrintedFlagOrderId);
-                        var regelsDto = await _orderBedrukteVlaggen.GetOrderBedrukteVlaggenRows(selectedPrintedFlagOrder);
+                        var regelsDto = await _orderBedrukteVlaggen.GetOrderBedrukteVlaggenRows(selectedPrintedFlagOrderId);
                         var orderModel = new OrderBedrukteVlaggenModel
                         {
                             OrderId = orderDto.OrderId ?? 0,
@@ -760,7 +760,6 @@ public class KlantenController : Controller
                             Gefactureerd = contractDto.Gefactureerd,
                             AfleverAdres = contractDto.AfleverAdres,
                             AfleverWoonplaats = contractDto.AfleverWoonplaats,
-                            AfleverPostcode = contractDto.AfleverPostcode,
                             AfleverContactpersoon = contractDto.AfleverContactpersoon,
                             AfleverTelefoon = contractDto.AfleverTelefoon,
                             AfleverNaam = contractDto.AfleverNaam,
