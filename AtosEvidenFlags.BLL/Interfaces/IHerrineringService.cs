@@ -1,6 +1,4 @@
 ﻿using AtosEvidenFlags.BLL.DTO;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.BLL.Interfaces
 {

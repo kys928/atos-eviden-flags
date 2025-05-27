@@ -1,7 +1,6 @@
 using AtosEvidenFlags.BLL.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.Presentation.Controllers
 {
