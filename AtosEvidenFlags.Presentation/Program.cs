@@ -1,4 +1,5 @@
 using AtosEvidenFlags.BLL.Interfaces;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.BLL.Settings;
 using AtosEvidenFlags.DAL.Interfaces;
@@ -6,7 +7,6 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -65,6 +65,8 @@ builder
             options.Cookie.SameSite = SameSiteMode.Lax;
         }
     );
+
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>

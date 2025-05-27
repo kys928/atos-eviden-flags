@@ -9,5 +9,6 @@ namespace AtosEvidenFlags.DAL.Interfaces
         Task<int?> AddContractAsync(HuurcontractModel huurcontract);
         Task UpdateContractAsync(HuurcontractModel huurcontract);
         Task DeleteContractAsync(int huurcontractId);
+        Task<int> GetMaxContractIdAsync();
     }
 }

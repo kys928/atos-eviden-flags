@@ -430,7 +430,6 @@ public class KlantenController : Controller
         }
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
-
         PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
 
         return View(model);
@@ -443,23 +442,22 @@ public class KlantenController : Controller
 
         if (client?.KlantId == null)
         {
-            var emptyModel = new HuurcontractViewModel
-            {
-                AllContracts = new List<HuurcontractDTO>(),
-                NewContract = new HuurcontractDTO(),
-            };
-
-            return View(emptyModel);
+            return View(
+                new HuurcontractViewModel
+                {
+                    AllContracts = new List<HuurcontractDTO>(),
+                    NewContract = new HuurcontractDTO(),
+                }
+            );
         }
 
-        // TODO: Make HuurcontractService and HuurcontractRepo
-        // Move all the methods like GetContractsAsync from KlantenRepo to HuurcontractRepo
-
+        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
         var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
         var model = new HuurcontractViewModel
         {
             AllContracts = contracts,
             NewContract = new HuurcontractDTO(),
+            MaxId = maxID,
         };
 
         return View(model);
@@ -482,28 +480,27 @@ public class KlantenController : Controller
             model.AllContracts = await _contractService.GetContractsByClientIdAsync(
                 client.KlantId.Value
             );
-            return View(model);
+            return View("RentingContract", model);
         }
-
-        model.NewContract.KlantId = client.KlantId;
-        model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
         try
         {
+            model.NewContract.KlantId = client.KlantId;
+            model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+
             await _contractService.CreateContractAsync(model.NewContract);
-
-            TempData["ServiceResponse"] = "Reminder created successfully.";
-
-            return RedirectToAction(nameof(CreateReminder));
+            TempData["ServiceResponse"] = "Contract successfully created.";
         }
         catch (Exception ex)
         {
-            ModelState.AddModelError("", "Error creating reminder: " + ex.Message);
+            ModelState.AddModelError("", "Error creating contract: " + ex.Message);
             model.AllContracts = await _contractService.GetContractsByClientIdAsync(
                 client.KlantId.Value
             );
-            return View(model);
+            return View("RentingContract", model);
         }
+
+        return RedirectToAction(nameof(RentingContract));
     }
 
     [HttpGet]
@@ -526,13 +523,13 @@ public class KlantenController : Controller
         }
 
         int MaxID = await _herinneringService.GetMaxReminderId() + 1;
-		var reminders = await _herinneringService.GetRemindersForClient(client);
-		var model = new HerrineringViewModel
-		{
-			AllReminders = reminders,
-			NewReminder = new HerinneringDTO(),
-            MaxId = MaxID
-		};
+        var reminders = await _herinneringService.GetRemindersForClient(client);
+        var model = new HerrineringViewModel
+        {
+            AllReminders = reminders,
+            NewReminder = new HerinneringDTO(),
+            MaxId = MaxID,
+        };
 
         return View(model);
     }
@@ -558,43 +555,43 @@ public class KlantenController : Controller
         model.NewReminder.KlantId = client.KlantId;
         model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
-		try
-		{
-			if (model.NewReminder.HerinneringId != null)
-			{
-				var existing = await _herinneringService.GetReminderById(model.NewReminder.HerinneringId.Value);
-				if (existing.HerinneringId != null)
-				{
+        try
+        {
+            if (model.NewReminder.HerinneringId != null)
+            {
+                var existing = await _herinneringService.GetReminderById(
+                    model.NewReminder.HerinneringId.Value
+                );
+                if (existing.HerinneringId != null)
+                {
                     if (IsUserAdmin())
                     {
-						await _herinneringService.UpdateReminder(model.NewReminder);
-						TempData["ServiceResponse"] = "Reminder updated successfully.";
-					}
-				}
-				else
-				{
-					await _herinneringService.CreateNewReminder(model.NewReminder);
-					TempData["ServiceResponse"] = "Reminder created successfully.";
-				}
-			}
-			//else
-			//{
+                        await _herinneringService.UpdateReminder(model.NewReminder);
+                        TempData["ServiceResponse"] = "Reminder updated successfully.";
+                    }
+                }
+                else
+                {
+                    await _herinneringService.CreateNewReminder(model.NewReminder);
+                    TempData["ServiceResponse"] = "Reminder created successfully.";
+                }
+            }
+            //else
+            //{
 
-			//	await _herinneringService.CreateNewReminder(model.NewReminder);
-			//	TempData["ServiceResponse"] = "Reminder created successfully.";
-			//}
+            //	await _herinneringService.CreateNewReminder(model.NewReminder);
+            //	TempData["ServiceResponse"] = "Reminder created successfully.";
+            //}
 
-			return RedirectToAction(nameof(CreateReminder));
-		}
-		catch (Exception ex)
-		{
-			ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
-			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
-			return View(model);
-		}
-	}
-
-
+            return RedirectToAction(nameof(CreateReminder));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
+            model.AllReminders = await _herinneringService.GetRemindersForClient(client);
+            return View(model);
+        }
+    }
 
     private async Task<KlantDTO> GetClientFromSessionAsync()
     {
@@ -608,15 +605,13 @@ public class KlantenController : Controller
         return null;
     }
 
-	private bool IsUserAdmin()
-	{
-		var isAdminString = HttpContext.Session.GetString("IsAdmin");
-		return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
-	}
+    private bool IsUserAdmin()
+    {
+        var isAdminString = HttpContext.Session.GetString("IsAdmin");
+        return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
+    }
 
-
-
-	[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
         return View(

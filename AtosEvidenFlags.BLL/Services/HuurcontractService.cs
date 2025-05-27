@@ -112,6 +112,11 @@ public class HuurcontractService : IHuurcontractService
         await _huurcontractRepo.DeleteContractAsync(contractId);
     }
 
+    public async Task<int> GetMaxContractIdAsync()
+    {
+        return await _huurcontractRepo.GetMaxContractIdAsync();
+    }
+
     private bool ValidateFields(object contract)
     {
         var properties = contract.GetType().GetProperties();
