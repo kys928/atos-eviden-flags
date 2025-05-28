@@ -19,6 +19,7 @@ builder.Services.AddScoped<IHuurcontractService, HuurcontractService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
+builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 /* builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>(); */
