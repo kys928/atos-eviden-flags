@@ -2,6 +2,7 @@ using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.BLL.Services
 {
@@ -19,9 +20,13 @@ namespace AtosEvidenFlags.BLL.Services
                return _prijsopgaveBedrukteVlaggenRepo.CreateNewOffer(offerModel);
          }
    
-         public Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers()
+         public async Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers()
          {
-               return _prijsopgaveBedrukteVlaggenRepo.GetAllOffers();
+            List<PrijsopgaveBedrukteVlaggenDTO> rs = new();
+            foreach (PrijsopgaveBedrukteVlaggenModel x in await _prijsopgaveBedrukteVlaggenRepo.GetAllOffers()) {
+                rs.Add(new PrijsopgaveBedrukteVlaggenDTO(x));
+            }
+            return rs;
          }
    
          public Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId)

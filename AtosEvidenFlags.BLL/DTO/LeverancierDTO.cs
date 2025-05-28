@@ -4,16 +4,16 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class LeverancierDTO
     {
-        public required int? LeverancierId { get; set; }
-        public required string Naam { get; set; }
-        public required string Adres { get; set; }
-        public required string Woonplaats { get; set; }
-        public required string Postcode { get; set; }
-        public required string Telefoon { get; set; }
-        public required string Fax { get; set; }
-        public required string EmailAdres { get; set; }
-        public required string Contactpersoon { get; set; }
-        public required string Notities { get; set; }
+        public int? LeverancierId { get; set; }
+        public string Naam { get; set; }
+        public string Adres { get; set; }
+        public string Woonplaats { get; set; }
+        public string Postcode { get; set; }
+        public string Telefoon { get; set; }
+        public string Fax { get; set; }
+        public string EmailAdres { get; set; }
+        public string Contactpersoon { get; set; }
+        public string Notities { get; set; }
 
         public LeverancierDTO() { }
 

@@ -26,6 +26,8 @@ builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
 builder.Services.AddScoped<IPDFService, PDFService>();
 builder.Services.AddScoped<IFactuurService, FactuurService>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenService>();
+builder.Services.AddScoped<ILeverancierService, LeverancierService>();
+builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsService, OrderBedrukteVlaggenRegelsService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -37,6 +39,10 @@ builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEn
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
 builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
+builder.Services.AddScoped<ILeverancierRepo, LeverancierRepo>();
+builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsRepo, OrderBedrukteVlaggenRegelsRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsService, PrijsopgaveBedrukteVlaggenRegelsService>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));

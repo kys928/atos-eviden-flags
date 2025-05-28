@@ -107,7 +107,7 @@ label {
     margin-bottom: 0rem !important;
 }
 
-#autocomplete  {
+#autocomplete {
     display: flex;
     flex-flow: column nowrap;
 }
@@ -123,6 +123,7 @@ label {
     outline: none;
 }
 
-.autocomplete-option:hover {
-    filter: brightness(1.25);
-}
+    .autocomplete-option:hover {
+        filter: brightness(1.25);
+    }
+

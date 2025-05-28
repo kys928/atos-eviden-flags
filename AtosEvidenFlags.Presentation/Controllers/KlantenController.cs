@@ -2,6 +2,7 @@ using System.Diagnostics;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -18,16 +19,24 @@ public class KlantenController : Controller
     private readonly PDFService _pdfService;
     private readonly IHerrinneringService _herinneringService;
 	private readonly IEmployeeService _employeeService;
+    private readonly ILeverancierService _leverancierService;
+    private readonly IOrderBedrukteVlaggenRegelsService _orderBedrukteVlaggenRegelsService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _offerBedrukteVlaggenRegelsService;
+    private readonly IPrijsopgaveBedrukteVlaggenRegelsService _offerRows;
 
-	public KlantenController(
+    public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
         IOfferteVlagMastService offerService,
         IPDFService pdfService,
         IEmailService emailService,
-		IHerrinneringService herinneringService,
-		IEmployeeService employeeService
-	)
+        IHerrinneringService herinneringService,
+        IEmployeeService employeeService,
+        ILeverancierService leverancier,
+        IOrderBedrukteVlaggenRegelsService orderregels,
+        IPrijsopgaveBedrukteVlaggenService offerBedrukteVlaggenRegelsService,
+        PrijsopgaveBedrukteVlaggenRegelsService offerrows
+    )
     {
         _logger = logger;
         _clientService = clientService;
@@ -35,6 +44,10 @@ public class KlantenController : Controller
         _offerService = offerService;
 		_herinneringService = herinneringService;
 		_employeeService = employeeService;
+        _leverancierService = leverancier;
+        _orderBedrukteVlaggenRegelsService = orderregels;
+        _offerBedrukteVlaggenRegelsService = offerBedrukteVlaggenRegelsService;
+        _offerRows = offerrows;
 	}
 
     [HttpGet]
@@ -378,10 +391,23 @@ public class KlantenController : Controller
         {
             clientId = client.KlantId.Value;
         }
+
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
+        List<KlantDTO> klanten = await _clientService.GetAllClients();
+        List<LeverancierDTO> levers = await _leverancierService.GetAllLeveranciers();
+        List<OrderBedrukteVlaggenRegelsDTO> rows = await _orderBedrukteVlaggenRegelsService.GetAllRows();
+        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenRegelsService.GetAllOffers();
+        List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven.Where(x => x.KlantId == clientId).ToList();
+        List<PrijsopgaveBedrukteVlaggenRegelsDTO> prijsrows = await _offerRows.GetAllRows();
 
-
-        PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
+        PrintedOrdersViewModel model = new();
+        if (client != null)
+        {
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, client);
+        }
+        else {
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows);
+        }
 
         return View(model);
     }
