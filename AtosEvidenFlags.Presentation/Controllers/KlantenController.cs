@@ -1421,30 +1421,28 @@ public class KlantenController : Controller
                 case "PrintedFlagOffers":
                     {
                         var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
-                        /* var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules( */
-                        /*     bedrukteOfferId */
-                        /* ); */
-                        /* var regelsModels = regelsDto */
-                        /*     .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel */
-                        /*     { */
-                        /*         PrijsopgaveRegelId = dto.PrijsopgaveRegelId, */
-                        /*         PrijsopgaveId = dto.PrijsopgaveId, */
-                        /*         Formaat = dto.Formaat, */
-                        /*         Type = dto.Type, */
-                        /*         Kleuren = dto.Kleuren, */
-                        /*         Hoeveelheid = dto.Hoeveelheid, */
-                        /*         Prijs = dto.Prijs, // make sure your property names line up */
-                        /*         Inkoopprijs = dto.Inkoopprijs, */
-                        /*     }) */
-                        /*     .ToList(); */
-                        /* rawPdfs = new[] */
-                        /* { */
-                        /*     _pdfService.PrijsopgaveBedrukteVlaggenToPDF( */
-                        /*         klantModel, */
-                        /*         offer, */
-                        /*         regelsModels */
-                        /*     ), */
-                        /* }.ToList(); */
+                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(bedrukteOfferId);
+                        var regelsModels = regelsDto
+                            .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
+                             { 
+                                 PrijsopgaveRegelId = dto.PrijsopgaveRegelId, 
+                                 PrijsopgaveId = dto.PrijsopgaveId, 
+                                 Formaat = dto.Formaat, 
+                                 Type = dto.Type, 
+                                 Kleuren = dto.Kleuren, 
+                                 Hoeveelheid = dto.Hoeveelheid, 
+                                 Prijs = dto.Prijs,
+                                 Inkoopprijs = dto.Inkoopprijs, 
+                             }) 
+                             .ToList(); 
+                         rawPdfs = new[] 
+                         { 
+                             _pdfService.PrijsopgaveBedrukteVlaggenToPDF( 
+                                 klantModel, 
+                                 offer, 
+                                 regelsModels 
+                             ), 
+                         }.ToList(); 
                     }
                     break;
 
@@ -1577,9 +1575,7 @@ public class KlantenController : Controller
                         var contractDto = await _huurcontractService.GetContractAsync(
                             selectedContractId
                         );
-                        /* var regelsDto = await _huurcontractService.GetContractRegelsAsync( */
-                        /*     selectedContractId */
-                        /* ); */
+                        var regelsDto = await _huurcontractService.GetContractRegelsAsync(selectedContractId);
 
                         var contractModel = new HuurcontractModel
                         {
@@ -1607,23 +1603,24 @@ public class KlantenController : Controller
                             ContactPersoon = contractDto.ContactPersoon,
                         };
 
-                        /* var regelsModels = regelsDto */
-                        /*     .Select(dto => new HuurcontractRegelsModel */
-                        /*     { */
-                        /*         HuurcontractRegelId = dto.HuurcontractRegelId ?? 0, */
-                        /*         HuurcontractId = dto.HuurcontractId ?? 0, */
-                        /*         Artikelnummer = dto.Artikelnummer, */
-                        /*         Omschrijving = dto.Omschrijving, */
-                        /*         Hoeveelheid = dto.Hoeveelheid ?? 0, */
-                        /*         Prijs = dto.Prijs ?? 0, */
-                        /*         Notities = dto.Notities, */
-                        /*         Sorteervolgorde = dto.Sorteervolgorde ?? 0, */
-                        /*     }) */
-                        /*     .ToList(); */
-                        /* rawPdfs = new[] */
-                        /* { */
-                        /*     _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels), */
-                        /* }.ToList(); */
+                         var regelsModels = regelsDto
+                        .Select(dto => new HuurcontractRegelsModel
+                        {
+                            HuurcontractRegelId = dto.HuurcontractRegelId ?? 0,
+                            HuurcontractId = dto.HuurcontractId ?? 0,
+                            Artikelnummer = dto.Artikelnummer,
+                            Omschrijving = dto.Omschrijving,
+                            Hoeveelheid = dto.Hoeveelheid ?? 0,
+                            Prijs = dto.Prijs ?? 0,
+                            Notities = dto.Notities,
+                            Sorteervolgorde = dto.Sorteervolgorde ?? 0,
+                        })
+                        .ToList();
+
+                         rawPdfs = new[]
+                         {
+                        _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),
+                    }.ToList();
                     }
                     break;
 
@@ -1678,14 +1675,12 @@ public class KlantenController : Controller
                             })
                             .ToList();
 
-                        // 4) generate the PDF
                         var pdfBytes = _pdfService.FactuurToPDF(
                             klantModel,
                             factuurModel,
                             regelsModels
                         );
 
-                        // 5) collect into your rawPdfs list
                         rawPdfs = new List<byte[]> { pdfBytes };
                     }
                     break;
@@ -1709,7 +1704,6 @@ public class KlantenController : Controller
                             EmailAdres = dto.EmailAdres,
                         };
 
-                        // 3) call your PDF‐service
                         rawPdfs = new[]
                         {
                             _pdfService.HerinneringToPDF(klantModel, model),
