@@ -6,6 +6,7 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -25,6 +26,7 @@ public class KlantenController : Controller
     private readonly IHuurcontractService _huurcontractService;
     private readonly IFactuurService _factuurService;
     private readonly IEmployeeService _employeeService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
 
     public KlantenController(
         ILogger<KlantenController> logger,
@@ -41,7 +43,8 @@ public class KlantenController : Controller
          IFactuurService factuurService
     )
         IHerrinneringService herinneringService,
-        IEmployeeService employeeService
+        IEmployeeService employeeService,
+        IPrijsopgaveBedrukteVlaggenService prijsopgaveService
     )
     {
         _logger = logger;
@@ -59,6 +62,7 @@ public class KlantenController : Controller
     }
         _herinneringService = herinneringService;
         _employeeService = employeeService;
+        _prijsopgaveService = prijsopgaveService;
     }
 
     [HttpGet]
@@ -415,24 +419,94 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
     public async Task<IActionResult> CreatePrintedFlagOffer()
     {
         KlantDTO client = await GetClientFromSessionAsync();
-
         int clientId;
-        if (client == null || client.KlantId == null)
+
+        if (client?.KlantId == null)
         {
-            clientId = 0;
+            var emptyModel = new PrintedOffersViewModel
+            {
+                PrintedOffers = new List<PrijsopgaveBedrukteVlaggenDTO>(),
+                NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO()
+            };
+            return View(emptyModel);
         }
         else
         {
             clientId = client.KlantId.Value; // Safe because we checked for null
         }
-        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
-            clientId
-        );
 
-        PrintedOffersViewModel model = new PrintedOffersViewModel { PrintedOffers = offers };
+
+        int MaxID = await _prijsopgaveService.GetMaxPrijsopgaveId() + 1;
+        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(clientId);
+        PrintedOffersViewModel model = new PrintedOffersViewModel
+        {
+            PrintedOffers = offers,
+            NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
+            MaxId = MaxID
+        };
 
         return View(model);
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreatePrintedFlagOffer(PrintedOffersViewModel model)
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+
+        if (client?.KlantId == null)
+        {
+
+            TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+            return RedirectToAction(nameof(Klanten));
+        }
+
+        if (!ModelState.IsValid)
+        {
+            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
+            return View(model);
+        }
+
+        model.NewPrijsopgave.KlantId = (int)client.KlantId;
+        model.NewPrijsopgave.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+
+
+
+        try
+        {
+
+            if (model?.NewPrijsopgave.PrijsopgaveId != null)
+            {
+                Console.WriteLine($"PrijsopgaveId is not null");
+                var existing = await _prijsopgaveService.GetOfferById(model.NewPrijsopgave.PrijsopgaveId.Value);
+                if (existing?.PrijsopgaveId != null)
+                {
+                    if (IsUserAdmin())
+                    {
+                        await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave);
+                        TempData["ServiceResponse"] = "Reminder updated successfully.";
+                    }
+                }
+                else
+                {
+                    await _prijsopgaveService.CreateNewOffer(model.NewPrijsopgave);
+                    TempData["ServiceResponse"] = "Reminder created successfully.";
+                }
+            }
+
+            return RedirectToAction(nameof(CreatePrintedFlagOffer));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
+            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
+            return View(model);
+        }
+
+    }
+
+
 
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOrder()
@@ -557,7 +631,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             var emptyModel = new HerrineringViewModel
             {
                 AllReminders = new List<HerinneringDTO>(),
-                NewReminder = new HerinneringDTO(),
+                NewReminder = new HerinneringDTO()
             };
 
             return View(emptyModel);
@@ -569,7 +643,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         {
             AllReminders = reminders,
             NewReminder = new HerinneringDTO(),
-            MaxId = MaxID,
+            MaxId = MaxID
         };
 
         return View(model);
@@ -634,6 +708,8 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         }
     }
 
+
+
     private async Task<KlantDTO> GetClientFromSessionAsync()
     {
         string clientIdStr = HttpContext.Session.GetString("ClientId");
@@ -651,6 +727,8 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         var isAdminString = HttpContext.Session.GetString("IsAdmin");
         return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
     }
+
+
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

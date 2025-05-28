@@ -71,22 +71,34 @@ namespace AtosEvidenFlags.BLL.Services
                 .ToList();
         }
 
-        public async Task<PrijsopgaveBedrukteVlaggenModel> GetPrintedFlagById(int flagId, bool yes)
+        public async Task<bool> DeleteOffer(int offerId)
         {
-            var printedFlagModel = await _bedrukteVlaggenRepo.GetOfferById(flagId);
-            return printedFlagModel;
+            return await _prijsopgaveVlaggenEnMastenRepo.DeleteOffer(offerId);
         }
 
-        public async Task<PrijsopgaveBedrukteVlaggenModel> GetPrintedFlagById(int flagId)
+        public async Task<PrijsopgaveVlaggenEnMastenDTO> UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerDto)
         {
-            var printedFlagModel = await _bedrukteVlaggenRepo.GetOfferById(flagId);
-            return printedFlagModel;
-        }
+            var updatedOffer = new PrijsopgaveVlaggenEnMastenModel
+            {
+                PrijsopgaveId = offerDto.PrijsopgaveId,
+                Bijzonderheden = offerDto.Bijzonderheden,
+                DatumPrijsopgave = offerDto.DatumPrijsopgave,
+                KlantId = offerDto.KlantId,
+                Levertijd = offerDto.Levertijd,
+                BTW = offerDto.BTW,
+                WerknemerId = offerDto.WerknemerId,
+                Notities = offerDto.Notities,
+                Geprint = offerDto.Geprint,
+                OfferteInfo = offerDto.OfferteInfo,
+                EmailAdres = offerDto.EmailAdres,
+                Contactpersoon = offerDto.Contactpersoon,
+                Template = offerDto.Template,
+                Referentie = offerDto.Referentie
+            };
 
-        public async Task<List<PrijsopgaveBedrukteVlaggenRegelsModel>> GetPrintedFlagRows(int offerId)
-        {
-            var rows = await _bedrukteVlaggenRepo.GetAllOfferRows(offerId);
-            return rows;
+            var result = await _prijsopgaveVlaggenEnMastenRepo.UpdateOffer(updatedOffer);
+
+            return new PrijsopgaveVlaggenEnMastenDTO(result);
         }
 
     }
