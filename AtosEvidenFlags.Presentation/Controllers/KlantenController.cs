@@ -623,25 +623,23 @@ public class KlantenController : Controller
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
-        if (client?.KlantId == null)
+        var model = new HerrineringViewModel();
+
+        if (client?.KlantId != null)
         {
-            var emptyModel = new HerrineringViewModel
+            var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
+            var factuurherinering = await _herinneringService.GetAllHerinneringFactuurAsync();
+            int MaxID = await _herinneringService.GetMaxReminderId() + 1;
+            var reminders = await _herinneringService.GetRemindersForClient(client);
+            model = new HerrineringViewModel
             {
-                AllReminders = new List<HerinneringDTO>(),
+                AllReminders = reminders,
                 NewReminder = new HerinneringDTO(),
+                MaxId = MaxID,
+                AllFactuurs = factuur,
+                AllHerinneringFactuur = factuurherinering
             };
-
-            return View(emptyModel);
         }
-
-        int MaxID = await _herinneringService.GetMaxReminderId() + 1;
-        var reminders = await _herinneringService.GetRemindersForClient(client);
-        var model = new HerrineringViewModel
-        {
-            AllReminders = reminders,
-            NewReminder = new HerinneringDTO(),
-            MaxId = MaxID,
-        };
 
         return View(model);
     }
@@ -658,11 +656,11 @@ public class KlantenController : Controller
             return RedirectToAction(nameof(Klanten));
         }
 
-        if (!ModelState.IsValid)
-        {
-            model.AllReminders = await _herinneringService.GetRemindersForClient(client);
-            return View(model);
-        }
+		//if (!ModelState.IsValid)
+		//{
+		//	model.AllReminders = await _herinneringService.GetRemindersForClient(client);
+		//	return View(model);
+		//}
 
         model.NewReminder.KlantId = client.KlantId;
         model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
@@ -678,22 +676,23 @@ public class KlantenController : Controller
                 {
                     if (IsUserAdmin())
                     {
-                        await _herinneringService.UpdateReminder(model.NewReminder);
-                        TempData["ServiceResponse"] = "Reminder updated successfully.";
-                    }
-                }
-                else
-                {
-                    await _herinneringService.CreateNewReminder(model.NewReminder);
-                    TempData["ServiceResponse"] = "Reminder created successfully.";
-                }
-            }
-            //else
-            //{
-
-            //	await _herinneringService.CreateNewReminder(model.NewReminder);
-            //	TempData["ServiceResponse"] = "Reminder created successfully.";
-            //}
+						await _herinneringService.UpdateReminder(model.NewReminder);
+						TempData["ServiceResponse"] = "Reminder updated successfully.";
+					}
+				}
+				else
+				{
+					await _herinneringService.CreateNewReminder(model.NewReminder);
+					TempData["ServiceResponse"] = "Reminder created successfully.";
+					if (model.SelectedFactuurIds != null && model.SelectedFactuurIds.Any())
+					{
+						await _herinneringService.AddHerinneringFacturenAsync(
+							model.NewReminder.HerinneringId.Value,
+							model.SelectedFactuurIds
+						);
+					}
+				}
+			}
 
             return RedirectToAction(nameof(CreateReminder));
         }

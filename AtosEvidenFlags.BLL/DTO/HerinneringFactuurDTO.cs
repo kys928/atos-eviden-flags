@@ -4,10 +4,10 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HerinneringFactuurDTO
     {
-        public int? HerinneringId { get; private set; }
-        public int? FactuurId { get; private set; }
-        public decimal? OpenstaandBedrag { get; private set; }
-        public decimal? FactuurBedrag { get; private set; }
+        public int? HerinneringId { get; set; }
+        public int? FactuurId { get; set; }
+        public decimal? OpenstaandBedrag { get; set; }
+        public decimal? FactuurBedrag { get; set; }
 
         public HerinneringFactuurDTO() { }
 
