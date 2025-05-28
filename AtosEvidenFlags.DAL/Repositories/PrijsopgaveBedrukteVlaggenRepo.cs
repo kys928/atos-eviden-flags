@@ -1,11 +1,10 @@
 namespace AtosEvidenFlags.DAL.Repositories
 {
+    using System.Collections.Generic;
+    using System.Threading.Tasks;
     using AtosEvidenFlags.DAL.Interfaces;
     using AtosEvidenFlags.DAL.Models;
     using Microsoft.EntityFrameworkCore;
-    using System.Collections.Generic;
-    using System.Threading.Tasks;
-
 
     public class PrijsopgaveBedrukteVlaggenRepo : IPrijsopgaveBedrukteVlaggenRepo
     {
@@ -16,7 +15,9 @@ namespace AtosEvidenFlags.DAL.Repositories
             _context = context;
         }
 
-        public async Task<PrijsopgaveBedrukteVlaggenModel> CreateNewOffer(PrijsopgaveBedrukteVlaggenModel offerModel)
+        public async Task<PrijsopgaveBedrukteVlaggenModel> CreateNewOffer(
+            PrijsopgaveBedrukteVlaggenModel offerModel
+        )
         {
             _context.PrijsopgaveBedrukteVlaggen.Add(offerModel);
             await _context.SaveChangesAsync();
@@ -25,11 +26,10 @@ namespace AtosEvidenFlags.DAL.Repositories
 
         public async Task<List<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers()
         {
-            var offers = await _context.PrijsopgaveBedrukteVlaggen
-                 .Include(r => r.Werknemer)
-                 .Include(r => r.Klant)
-                 .ToListAsync();
-
+            var offers = await _context
+                .PrijsopgaveBedrukteVlaggen.Include(r => r.Werknemer)
+                .Include(r => r.Klant)
+                .ToListAsync();
 
             return offers;
         }
@@ -48,13 +48,15 @@ namespace AtosEvidenFlags.DAL.Repositories
 
         public async Task<int> GetMaxPrijsopgaveId()
         {
-            return await _context.PrijsopgaveBedrukteVlaggen
-                                 .MaxAsync(r => (int?)r.PrijsopgaveId) ?? 0;
+            return await _context.PrijsopgaveBedrukteVlaggen.MaxAsync(r => (int?)r.PrijsopgaveId)
+                ?? 0;
         }
 
         public async Task UpdateOffer(PrijsopgaveBedrukteVlaggenModel offerModel)
         {
-            var existing = await _context.PrijsopgaveBedrukteVlaggen.FindAsync(offerModel.PrijsopgaveId);
+            var existing = await _context.PrijsopgaveBedrukteVlaggen.FindAsync(
+                offerModel.PrijsopgaveId
+            );
 
             if (existing == null)
                 throw new Exception("Offer not found");
@@ -77,5 +79,11 @@ namespace AtosEvidenFlags.DAL.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task<List<PrijsopgaveBedrukteVlaggenRegelsModel>> GetAllOfferRules(int offerId)
+        {
+            return await _context
+                .PrijsopgaveBedrukteVlaggenRegels.Where(r => r.PrijsopgaveId == offerId)
+                .ToListAsync();
+        }
     }
 }

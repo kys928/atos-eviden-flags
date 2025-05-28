@@ -1,11 +1,9 @@
+using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace AtosEvidenFlags.DAL.Repositories
 {
-    using System.Collections.Generic;
-    using System.Threading.Tasks;
-    using AtosEvidenFlags.DAL.Interfaces;
-    using AtosEvidenFlags.DAL.Models;
-    using Microsoft.EntityFrameworkCore;
-
     public class PrijsopgaveVlaggenEnMastenRepo : IPrijsopgaveVlaggenEnMastenRepo
     {
         private readonly ApplicationDbContext _context;
@@ -41,20 +39,19 @@ namespace AtosEvidenFlags.DAL.Repositories
             return offer;
         }
 
-        public async Task<PrijsopgaveVlaggenEnMastenModel> UpdateOffer(
-            PrijsopgaveVlaggenEnMastenModel offerModel
-        )
+        public async Task UpdateOffer(PrijsopgaveVlaggenEnMastenModel offerModel)
         {
-            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten.FindAsync(
-                offerModel.PrijsopgaveId
+            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten.FirstOrDefaultAsync(o =>
+                o.PrijsopgaveId == offerModel.PrijsopgaveId
             );
+
             if (existingOffer == null)
             {
-                throw new Exception("Offer not found.");
+                Console.WriteLine("Offer not found in the database.");
             }
 
-            // Map DTO properties to the entity
-            existingOffer.EmailAdres = offerModel.EmailAdres;
+            // Update fields
+            existingOffer!.EmailAdres = offerModel.EmailAdres;
             existingOffer.Contactpersoon = offerModel.Contactpersoon;
             existingOffer.Bijzonderheden = offerModel.Bijzonderheden;
             existingOffer.Levertijd = offerModel.Levertijd;
@@ -66,12 +63,10 @@ namespace AtosEvidenFlags.DAL.Repositories
             existingOffer.DatumPrijsopgave = offerModel.DatumPrijsopgave;
             existingOffer.BTW = offerModel.BTW;
             existingOffer.Notities = offerModel.Notities;
+            // Add other fields as necessary
 
-            // Save changes
-            _context.PrijsopgaveVlaggenEnMasten.Update(existingOffer);
             await _context.SaveChangesAsync();
-
-            return existingOffer;
+            Console.WriteLine("Offer updated successfully.");
         }
 
         public async Task<bool> DeleteOffer(int offerId)

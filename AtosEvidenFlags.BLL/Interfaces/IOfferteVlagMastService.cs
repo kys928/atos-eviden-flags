@@ -14,12 +14,8 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId, bool model);
 
         Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(int offerId);
-        Task<PrijsopgaveBedrukteVlaggenModel> GetPrintedFlagById(int flagId);
-        Task<PrijsopgaveBedrukteVlaggenModel> GetPrintedFlagById(int flagId, bool yes);
-        Task<List<PrijsopgaveBedrukteVlaggenRegelsModel>> GetPrintedFlagRows(int offerId);
 
-        Task<PrijsopgaveVlaggenEnMastenDTO> UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerModel);
+        Task UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerModel);
         Task<bool> DeleteOffer(int offerId);
     }
 }
-

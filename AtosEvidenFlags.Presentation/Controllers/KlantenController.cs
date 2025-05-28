@@ -6,7 +6,6 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -357,12 +356,7 @@ public class KlantenController : Controller
         try
         {
             offer.Bijzonderheden ??= string.Empty;
-            var result = await _offerService.UpdateOffer(offer);
-
-            if (result == null)
-            {
-                return Json(new { success = false, message = "Offer not found in the database." });
-            }
+            await _offerService.UpdateOffer(offer);
 
             return Json(new { success = true, message = "Offer updated successfully." });
         }
@@ -434,7 +428,7 @@ public class KlantenController : Controller
             var emptyModel = new PrintedOffersViewModel
             {
                 PrintedOffers = new List<PrijsopgaveBedrukteVlaggenDTO>(),
-                NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO()
+                NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
             };
             return View(emptyModel);
         }
@@ -443,14 +437,15 @@ public class KlantenController : Controller
             clientId = client.KlantId.Value; // Safe because we checked for null
         }
 
-
         int MaxID = await _prijsopgaveService.GetMaxPrijsopgaveId() + 1;
-        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(clientId);
+        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
+            clientId
+        );
         PrintedOffersViewModel model = new PrintedOffersViewModel
         {
             PrintedOffers = offers,
             NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
-            MaxId = MaxID
+            MaxId = MaxID,
         };
 
         return View(model);
@@ -462,10 +457,8 @@ public class KlantenController : Controller
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
-
         if (client?.KlantId == null)
         {
-
             TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
             return RedirectToAction(nameof(Klanten));
         }
@@ -479,20 +472,19 @@ public class KlantenController : Controller
         model.NewPrijsopgave.KlantId = (int)client.KlantId;
         model.NewPrijsopgave.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
-
-
         try
         {
-
             if (model?.NewPrijsopgave.PrijsopgaveId != null)
             {
                 Console.WriteLine($"PrijsopgaveId is not null");
-                var existing = await _prijsopgaveService.GetOfferById(model.NewPrijsopgave.PrijsopgaveId.Value);
+                var existing = await _prijsopgaveService.GetOfferById(
+                    model.NewPrijsopgave.PrijsopgaveId
+                );
                 if (existing?.PrijsopgaveId != null)
                 {
                     if (IsUserAdmin())
                     {
-                        await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave);
+                        /* await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave); */
                         TempData["ServiceResponse"] = "Reminder updated successfully.";
                     }
                 }
@@ -511,10 +503,7 @@ public class KlantenController : Controller
             model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
             return View(model);
         }
-
     }
-
-
 
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOrder()
@@ -639,7 +628,7 @@ public class KlantenController : Controller
             var emptyModel = new HerrineringViewModel
             {
                 AllReminders = new List<HerinneringDTO>(),
-                NewReminder = new HerinneringDTO()
+                NewReminder = new HerinneringDTO(),
             };
 
             return View(emptyModel);
@@ -651,7 +640,7 @@ public class KlantenController : Controller
         {
             AllReminders = reminders,
             NewReminder = new HerinneringDTO(),
-            MaxId = MaxID
+            MaxId = MaxID,
         };
 
         return View(model);
@@ -716,8 +705,6 @@ public class KlantenController : Controller
         }
     }
 
-
-
     private async Task<KlantDTO> GetClientFromSessionAsync()
     {
         string clientIdStr = HttpContext.Session.GetString("ClientId");
@@ -735,8 +722,6 @@ public class KlantenController : Controller
         var isAdminString = HttpContext.Session.GetString("IsAdmin");
         return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
     }
-
-
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
@@ -849,30 +834,30 @@ public class KlantenController : Controller
                 case "PrintedFlagOffers":
                     {
                         var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
-                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(
-                            bedrukteOfferId
-                        );
-                        var regelsModels = regelsDto
-                            .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
-                            {
-                                PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
-                                PrijsopgaveId = dto.PrijsopgaveId,
-                                Formaat = dto.Formaat,
-                                Type = dto.Type,
-                                Kleuren = dto.Kleuren,
-                                Hoeveelheid = dto.Hoeveelheid,
-                                Prijs = dto.Prijs, // make sure your property names line up
-                                Inkoopprijs = dto.Inkoopprijs,
-                            })
-                            .ToList();
-                        rawPdfs = new[]
-                        {
-                            _pdfService.PrijsopgaveBedrukteVlaggenToPDF(
-                                klantModel,
-                                offer,
-                                regelsModels
-                            ),
-                        }.ToList();
+                        /* var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules( */
+                        /*     bedrukteOfferId */
+                        /* ); */
+                        /* var regelsModels = regelsDto */
+                        /*     .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel */
+                        /*     { */
+                        /*         PrijsopgaveRegelId = dto.PrijsopgaveRegelId, */
+                        /*         PrijsopgaveId = dto.PrijsopgaveId, */
+                        /*         Formaat = dto.Formaat, */
+                        /*         Type = dto.Type, */
+                        /*         Kleuren = dto.Kleuren, */
+                        /*         Hoeveelheid = dto.Hoeveelheid, */
+                        /*         Prijs = dto.Prijs, // make sure your property names line up */
+                        /*         Inkoopprijs = dto.Inkoopprijs, */
+                        /*     }) */
+                        /*     .ToList(); */
+                        /* rawPdfs = new[] */
+                        /* { */
+                        /*     _pdfService.PrijsopgaveBedrukteVlaggenToPDF( */
+                        /*         klantModel, */
+                        /*         offer, */
+                        /*         regelsModels */
+                        /*     ), */
+                        /* }.ToList(); */
                     }
                     break;
 
