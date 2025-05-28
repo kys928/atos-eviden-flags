@@ -133,15 +133,8 @@
                 <option value="Ja">Ja</option>
             </select>
         </form>
-        <form asp-controller="Klanten"
-              asp-action="SendOfferEmail"
-              method="post"
-              class="modal-footer">
-            @Html.AntiForgeryToken()
-            <button type="submit" class="btn btn-primary">
-                Prijsopgave e-mailen
-            </button>
-        </form>
+        <input type="hidden" value="@(Model.SelectedPrintedFlagOffer?.PrijsopgaveId ?? -1)" name="selectedPrintedFlagId" />
+        <button type="submit" name="pdfKind" value="PrintedFlagOffers" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave e-mailen</button>
     </div>
 </div>
 

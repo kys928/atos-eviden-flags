@@ -10,4 +10,5 @@ public interface IOrderVlaggenMastRepo
     Task DeleteOrderAsync(int orderId);
     Task<bool> UpdateOrderAsync(OrderVlaggenEnMastenModel order);
     public Task<IEnumerable<OrderVlaggenEnMastenModel>> GetAllClientOrders(int clientId);
+    Task<IEnumerable<OrderVlaggenEnMastenRegelsModel>> GetOrderBedrukteVlaggenRowsAsync(int orderId);
 }
