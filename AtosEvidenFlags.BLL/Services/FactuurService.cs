@@ -239,5 +239,19 @@ namespace AtosEvidenFlags.BLL.Services
             }
             return true;
         }
+
+        public async Task<FactuurDTO> GetFactuurByIdAsync(int factuurId)
+        {
+            var m = await _factuurRepo.GetFactuurByIdAsync(factuurId)
+                    ?? throw new KeyNotFoundException($"Factuur {factuurId} not found");
+            return new FactuurDTO(m);
+        }
+
+        public async Task<List<FactuurRegelsDTO>> GetFactuurRegelsAsync(int factuurId)
+        {
+            var rows = await _factuurRepo.GetFactuurRegelsAsync(factuurId);
+            return rows.Select(r => new FactuurRegelsDTO(r)).ToList();
+        }
+
     }
 }

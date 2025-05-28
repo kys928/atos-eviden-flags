@@ -2,11 +2,11 @@ namespace AtosEvidenFlags.DAL.Repositories
 {
     using System.Collections.Generic;
     using System.Threading.Tasks;
-	using AtosEvidenFlags.DAL.Interfaces;
-	using AtosEvidenFlags.DAL.Models;
+    using AtosEvidenFlags.DAL.Interfaces;
+    using AtosEvidenFlags.DAL.Models;
     using Microsoft.EntityFrameworkCore;
 
-    public class PrijsopgaveVlaggenEnMastenRepo : IPrijsopgaveVlaggenEnMastenRepo
+    public class PrijsopgaveVlaggenEnMastenRepo: IPrijsopgaveVlaggenEnMastenRepo
     {
         private readonly ApplicationDbContext _context;
 
@@ -82,6 +82,13 @@ namespace AtosEvidenFlags.DAL.Repositories
             _context.PrijsopgaveVlaggenEnMasten.Remove(offer);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRules(int offerId)
+        {
+            return await _context.PrijsopgaveVlaggenEnMastenRegels
+                                 .Where(r => r.PrijsopgaveId == offerId)
+                                 .ToListAsync();
         }
     }
 }

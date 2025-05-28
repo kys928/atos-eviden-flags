@@ -9,4 +9,6 @@ public interface IOrderBedrukteVlaggenRepo
     Task<List<OrderBedrukteVlaggenModel>> GetAllOrdersAsync();
     Task DeleteOrderAsync(int orderId);
     Task<bool> UpdateOrderAsync(OrderBedrukteVlaggenModel order);
+    Task<OrderBedrukteVlaggenModel?> GetOrderBedrukteVlaggenByIdAsync(int orderId);
+    Task<IEnumerable<OrderBedrukteVlaggenRegelsModel>> GetOrderBedrukteVlaggenRowsAsync(int orderId);
 }

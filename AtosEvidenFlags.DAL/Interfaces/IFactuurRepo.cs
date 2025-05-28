@@ -11,5 +11,6 @@ namespace AtosEvidenFlags.DAL.Interfaces
         Task UpdateFactuurAsync(FactuurModel factuur);
         Task DeleteFactuurAsync(int factuurId);
         Task<List<FactuurModel>> SearchFacturenAsync(string searchTerm);
+        Task<List<FactuurRegelsModel>> GetFactuurRegelsAsync(int factuurId);
     }
 }

@@ -2,13 +2,14 @@ using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Repositories;
 
 
 namespace AtosEvidenFlags.BLL.Services
 {
-    public class PrijsopgaveBedrukteVlaggenService : IPrijsopgaveBedrukteVlaggenService
-    {
-        private readonly IPrijsopgaveBedrukteVlaggenRepo _prijsopgaveBedrukteVlaggenRepo;
+      public class PrijsopgaveBedrukteVlaggenService : IPrijsopgaveBedrukteVlaggenService
+      {
+         private readonly IPrijsopgaveBedrukteVlaggenRepo _prijsopgaveBedrukteVlaggenRepo;
 
         public PrijsopgaveBedrukteVlaggenService(IPrijsopgaveBedrukteVlaggenRepo prijsopgaveBedrukteVlaggenRepo)
         {
@@ -49,9 +50,9 @@ namespace AtosEvidenFlags.BLL.Services
             return clientOffers.Select(r => new PrijsopgaveBedrukteVlaggenDTO(r)).ToList();
         }
 
-        public Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId)
-        {
-            return _prijsopgaveBedrukteVlaggenRepo.GetOfferById(offerId);
+            return models
+                .Select(x => new PrijsopgaveBedrukteVlaggenRegelsDTO(x))
+                .ToList();
         }
 
         public async Task<int> GetMaxPrijsopgaveId()

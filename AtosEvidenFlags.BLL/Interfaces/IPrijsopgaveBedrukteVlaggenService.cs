@@ -1,3 +1,4 @@
+using AtosEvidenFlags.BLL.DTO;
 namespace AtosEvidenFlags.BLL.Interfaces
 {
     using AtosEvidenFlags.BLL.DTO;

@@ -1,3 +1,8 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.DAL.Interfaces
@@ -10,5 +15,8 @@ namespace AtosEvidenFlags.DAL.Interfaces
         Task UpdateContractAsync(HuurcontractModel huurcontract);
         Task DeleteContractAsync(int huurcontractId);
         Task<int> GetMaxContractIdAsync();
+        Task<HuurcontractModel?> GetContractAsync(int contractId);
+        Task<List<HuurcontractRegelsModel>> GetContractRegelsAsync(int contractId);
+
     }
 }

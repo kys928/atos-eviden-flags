@@ -51,4 +51,11 @@ public class OrderVlaggenMastRepo : IOrderVlaggenMastRepo
     {
         return await _context.OrderVlaggenEnMasten.Where(o => o.KlantId == clientId).ToListAsync();
     }
+
+    public async Task<IEnumerable<OrderVlaggenEnMastenRegelsModel>> GetOrderBedrukteVlaggenRowsAsync(int orderId)
+    {
+        return await _context.OrderVlaggenEnMastenRegels
+            .Where(r => r.OrderId == orderId)
+            .ToListAsync();
+    }
 }

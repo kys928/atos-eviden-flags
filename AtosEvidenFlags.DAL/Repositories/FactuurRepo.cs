@@ -68,5 +68,14 @@ namespace AtosEvidenFlags.DAL.Repositories
                 .Include(f => f.Klant)
                 .ToListAsync();
         }
+
+        public async Task<List<FactuurRegelsModel>> GetFactuurRegelsAsync(int factuurId)
+        {
+            return await _context.FactuurRegels         
+                         .Where(r => r.FactuurId == factuurId)
+                         .ToListAsync();
+        }
+
+       
     }
 }
