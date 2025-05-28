@@ -6,7 +6,7 @@ namespace AtosEvidenFlags.DAL.Repositories
     using AtosEvidenFlags.DAL.Models;
     using Microsoft.EntityFrameworkCore;
 
-    public class PrijsopgaveVlaggenEnMastenRepo: IPrijsopgaveVlaggenEnMastenRepo
+    public class PrijsopgaveVlaggenEnMastenRepo : IPrijsopgaveVlaggenEnMastenRepo
     {
         private readonly ApplicationDbContext _context;
 
@@ -41,18 +41,19 @@ namespace AtosEvidenFlags.DAL.Repositories
             return offer;
         }
 
-        public async Task<PrijsopgaveVlaggenEnMastenModel> UpdateOffer(PrijsopgaveVlaggenEnMastenModel offerModel)
+        public async Task<PrijsopgaveVlaggenEnMastenModel> UpdateOffer(
+            PrijsopgaveVlaggenEnMastenModel offerModel
+        )
         {
-            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten
-                .FirstOrDefaultAsync(o => o.PrijsopgaveId == offerModel.PrijsopgaveId);
-
+            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten.FindAsync(
+                offerModel.PrijsopgaveId
+            );
             if (existingOffer == null)
             {
-                Console.WriteLine("Offer not found in the database.");
-                return null;
+                throw new Exception("Offer not found.");
             }
 
-            // Update fields
+            // Map DTO properties to the entity
             existingOffer.EmailAdres = offerModel.EmailAdres;
             existingOffer.Contactpersoon = offerModel.Contactpersoon;
             existingOffer.Bijzonderheden = offerModel.Bijzonderheden;
@@ -65,12 +66,14 @@ namespace AtosEvidenFlags.DAL.Repositories
             existingOffer.DatumPrijsopgave = offerModel.DatumPrijsopgave;
             existingOffer.BTW = offerModel.BTW;
             existingOffer.Notities = offerModel.Notities;
-            // Add other fields as necessary
 
+            // Save changes
+            _context.PrijsopgaveVlaggenEnMasten.Update(existingOffer);
             await _context.SaveChangesAsync();
-            Console.WriteLine("Offer updated successfully.");
+
             return existingOffer;
         }
+
         public async Task<bool> DeleteOffer(int offerId)
         {
             var offer = await _context.PrijsopgaveVlaggenEnMasten.FindAsync(offerId);
@@ -84,11 +87,13 @@ namespace AtosEvidenFlags.DAL.Repositories
             return true;
         }
 
-        public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRules(int offerId)
+        public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRules(
+            int offerId
+        )
         {
-            return await _context.PrijsopgaveVlaggenEnMastenRegels
-                                 .Where(r => r.PrijsopgaveId == offerId)
-                                 .ToListAsync();
+            return await _context
+                .PrijsopgaveVlaggenEnMastenRegels.Where(r => r.PrijsopgaveId == offerId)
+                .ToListAsync();
         }
     }
 }

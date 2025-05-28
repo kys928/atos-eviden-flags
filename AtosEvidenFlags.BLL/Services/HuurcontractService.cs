@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
@@ -26,7 +21,6 @@ public class HuurcontractService : IHuurcontractService
         }
 
         var model = new HuurcontractModel
-        public async Task<HuurcontractDTO> GetContractById(int contractId)
         {
             KlantId = contract.KlantId,
             HurenVanaf = contract.HurenVanaf,
@@ -64,12 +58,9 @@ public class HuurcontractService : IHuurcontractService
             throw new ArgumentException($"Contract with ID {contractId} not found.");
         }
 
-            var model = await _repo.GetContractAsync(contractId)
-                        ?? throw new KeyNotFoundException($"Huurcontract {contractId} not found.");
         return new HuurcontractDTO(model);
     }
 
-        public async Task<List<HuurcontractRegelsDTO>> GetContractRegelsAsync(int contractId)
     public async Task<List<HuurcontractDTO>> GetContractsByClientIdAsync(int clientId)
     {
         var models = await _huurcontractRepo.GetContractsByClientIdAsync(clientId);
@@ -146,10 +137,6 @@ public class HuurcontractService : IHuurcontractService
                     return false;
                 }
             }
-            var rows = await _repo.GetContractRegelsAsync(contractId);
-            return rows
-                .Select(r => new HuurcontractRegelsDTO(r))
-                .ToList();
         }
         return true;
     }
