@@ -1,68 +1,89 @@
 @model PrintedOrdersViewModel
-
+@using System.Text.Json
+@using AtosEvidenFlags.BLL.DTO;
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Create Order";
-   var currentAction = ViewContext.RouteData. Values["action"]?.ToString();
+    var allclients = JsonSerializer.Serialize(Model.AllClients.Select(name => name.Naam));
 }
 
-      <div id="page-container">
-         <section id="table-section">
-            <div id="search-container">
-   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-      <input
-         type="text"
-         id="search-client"
-         name="clientName"
-         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
-      />
-      <button type="submit" style="display:none;">Submit</button>
-   </form>
-            </div>
+@{
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Create Order";
+    var currentAction = ViewContext.RouteData. Values["action"]?.ToString();
+}
 
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>OrderDatum</th>
-                     <th>Afleverdatum</th>
-                     <th>Naam Vlag</th>
-                     <th>Aantal</th>
-                     <th>Leverancier</th>
-                     <th>Geprint</th>
-                     <th>Factuur</th>
-                     <th>E-mail adres</th>
-                  </tr>
-               </thead>
-               <tbody>
-               @foreach (var order in Model.PrintedOrders)
-               {
-               <tr>
-                  <td>@(((TempData["ServiceResponse"] as DateTime?)?.ToString("yyyy-MM-dd")) ?? "Zoek klant...")</td>
-                  <td>@order.Afleverdatum</td>
-                  <td>@order.NaamVlag</td>
-                  <td></td>
-                  <!-- <td>@order.</td> -->
-                  <td></td>
-                  <!-- <td>@order.</td> -->
-                  <td>@order.Geprint</td>
-                  <td>@order.Gefactureerd</td>
-                  <td>@order.EmailAdres</td>
-               </tr>
-               }
-               </tbody>
-            </table>
-         </section>
+<div id="page-container">
+    <section id="table-section">
+        <div id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+                <input
+                type="text"
+                id="search-client"
+                name="clientName"
+                autocomplete="off"
+                placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
+                />
+                <div id="autocomplete"></div>
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </div>
 
-         <div class="button-container">
-            <button onclick="openFirstModal()">Nieuwe order</button>
-            <button onclick="openSecondModal()">Herhaal order</button>
-            <button onclick="openThirdModal()">Prijsopgave...</button>
-         </div>
-      </div>
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>OrderDatum</th>
+                    <th>Afleverdatum</th>
+                    <th>Naam Vlag</th>
+                    <th>Aantal</th>
+                    <th>Leverancier</th>
+                    <th>Geprint</th>
+                    <th>Gefactureerd</th>
+                    <th>E-mail adres</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.PrintedOrders)
+                {
+                    <tr>
+                        <td>@order.Orderdatum?.ToString("dd/MM/yyyy")</td>
+                        <td>@order.Afleverdatum?.ToString("dd/MM/yyyy")</td>
+                        <td>@order.NaamVlag</td>
+                        @{
+                            int aantal = 0;
+                            foreach(OrderBedrukteVlaggenRegelsDTO x in Model.AllRows){
+                                if (order.OrderId == x.OrderId){
+                                    aantal = +x.Hoeveelheid;
+                                }
+                            }
+                        }
+                        <td>@aantal</td>
+                        @{
+                            string levername = "N/A";
+                            foreach (LeverancierDTO x in Model.AllLeveranciers) { 
+                                if (order.LeverancierId == x.LeverancierId){
+                                    levername = x.Naam;
+                                }
+                            }
+                        }
+                        <td>@levername</td>
+                        <td>@(order.Geprint ? "Ja" : "Nee")</td>
+                        <td>@(order.Gefactureerd == "0" ? "Nee" : "Ja")</td>
+                        <td>@order.EmailAdres</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
 
-  <div id="createOfferModal" class="modal bottombutton" style="display:none;">
-      <div class="modal-content">
+    <div class="button-container">
+        <button onclick="openFirstModal()">Nieuwe order</button>
+        <button onclick="openSecondModal()">Herhaal order</button>
+        <button onclick="openThirdModal()">Prijsopgave...</button>
+    </div>
+</div>
+
+<div id="createOfferModal" class="modal bottombutton" style="display:none;">
+    <div class="modal-content">
         <span class="close" onclick="closeFirstModal()">&times;</span>
         <h2>Nieuwe order</h2>
         <form>
@@ -184,11 +205,11 @@
                 <option value="Ja">Ja</option>
             </select>
         </form>
-      </div>
-  </div> 
+    </div>
+</div> 
 
-  <div id="secondModal" class="modal bottombutton" style="display: none;">
-      <div class="modal-content">
+<div id="secondModal" class="modal bottombutton" style="display: none;">
+    <div class="modal-content">
         <span class="close" onclick="closeSecondModal()">&times;</span>
         <h2>Herhaal Order</h2>
         <form>
@@ -203,11 +224,21 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @foreach (var order in Model.PrintedOrders)
+                    {
+                        <tr>
+                            <td>@order.OrderId</td>
+                            <td>@order.Ordernummer</td>
+                            <td>@order.Orderdatum?.ToString("dd/MM/yyyy")</td>
+                            <td>@order.Produktiedatum?.ToString("dd/MM/yyyy")</td>
+                            <td>@order.NaamVlag</td>
+                        </tr>    
+                    }
                 </tbody>
             </table>
         </form>
-      </div>
-  </div>
+    </div>
+</div>
 
 <div id="thirdModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
@@ -221,12 +252,23 @@
                         <th>Datum prijsopgave</th>
                         <th>Formaat</th>
                         <th>Type</th>
-                        <th>B</th>
-                        <th>Aa</th>
+                        <th>Kleuren</th>
+                        <th>Aantal</th>
                         <th>Prijs</th>
                     </tr>
                 </thead>
                 <tbody>
+                    @foreach (PrijsopgaveBedrukteVlaggenDTO x in Model.AllPrijsopgaves) { 
+                        <tr>
+                            <td>@x.PrijsopgaveId</td>
+                            <td>@x.DatumPrijsopgave.ToString("dd/MM/yyyy")</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </form>
@@ -258,4 +300,73 @@
     function closeThirdModal() {
        document.getElementById('thirdModal').style.display = 'none';
     }
+
+    const klanten = @Html.Raw(allclients);
+    const input = document.getElementById('search-client');
+    const autocomplete = document.getElementById('autocomplete');
+
+    input.addEventListener("input", function(){
+        const typedText = this.value.toLowerCase();
+        autocomplete.innerHTML = "";
+
+        if (!typedText) return;
+
+        const candidates = klanten.filter(x => x.toLowerCase().includes(typedText));
+
+        candidates.forEach(x => {
+            const option = document.createElement("div");
+            option.textContent = x;
+            option.style.padding = "5px";
+            option.style.cursor = "pointer";
+            option.className = "autocomplete-option";
+
+            option.addEventListener("click", function(){
+                input.value = x;
+                autocomplete.innerHTML = "";
+            });
+
+            autocomplete.appendChild(option);
+        });
+    });
 </script>
+
+<style>
+    #search-client {
+        margin-bottom: 0rem !important;
+    }
+
+    #autocomplete {
+        display: flex;
+        flex-flow: column nowrap;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
+    }
+
+    .autocomplete-option {
+        width: 58rem;
+        padding: 10px;
+        border: 1px solid var(--primary-color);
+        border-radius: 5px;
+        font-size: 16px;
+        background-color: var(--search-bar-bg);
+        color: var(--text-color);
+        outline: none;
+    }
+
+    .autocomplete-option:hover {
+        filter: brightness(1.25);
+    }
+
+    #search-container {
+        position: relative;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        margin-bottom: 4rem;
+    }
+
+
+</style>

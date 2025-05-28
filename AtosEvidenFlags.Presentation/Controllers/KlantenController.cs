@@ -657,6 +657,7 @@ public class KlantenController : Controller
         {
             clientId = client.KlantId.Value;
         }
+
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
         PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
