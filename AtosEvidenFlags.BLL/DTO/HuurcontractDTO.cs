@@ -4,28 +4,30 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HuurcontractDTO
     {
-        public int? HuurcontractId { get; private set; }
-        public int? KlantId { get; private set; }
-        public DateTime? HurenVanaf { get; private set; }
-        public DateTime? HurenTot { get; private set; }
-        public DateTime? Orderdatum { get; private set; }
-        public string Acceptatie { get; private set; }
-        public double? BTW { get; private set; }
-        public string Betaling { get; private set; }
-        public string Bijzonderheden { get; private set; }
-        public string Notities { get; private set; }
-        public bool? Geprint { get; private set; }
-        public string Afgeleverd { get; private set; }
-        public string Gefactureerd { get; private set; }
-        public string AfleverAdres { get; private set; }
-        public string AfleverWoonplaats { get; private set; }
-        public string AfleverContactpersoon { get; private set; }
-        public string AfleverTelefoon { get; private set; }
-        public string AfleverNaam { get; private set; }
-        public string OfferteInfo { get; private set; }
-        public int? WerknemerId { get; private set; }
-        public string EmailAdres { get; private set; }
-        public string ContactPersoon { get; private set; }
+        public int? HuurcontractId { get; set; }
+        public int? KlantId { get; set; }
+        public DateTime? HurenVanaf { get; set; }
+        public DateTime? HurenTot { get; set; }
+        public DateTime? Orderdatum { get; set; }
+        public string Referentie { get; set; } = string.Empty;
+        public string Acceptatie { get; set; }
+        public double? BTW { get; set; }
+        public string Betaling { get; set; }
+        public string Bijzonderheden { get; set; }
+        public string Notities { get; set; }
+        public bool? Geprint { get; set; }
+        public string Afgeleverd { get; set; }
+        public string Gefactureerd { get; set; }
+        public string AfleverAdres { get; set; }
+        public string AfleverWoonplaats { get; set; }
+        public string AfleverPostcode { get; set; }
+        public string AfleverContactpersoon { get; set; }
+        public string AfleverTelefoon { get; set; }
+        public string AfleverNaam { get; set; }
+        public string OfferteInfo { get; set; }
+        public int? WerknemerId { get; set; }
+        public string EmailAdres { get; set; }
+        public string ContactPersoon { get; set; }
 
         public HuurcontractDTO() { }
 
@@ -36,6 +38,7 @@ namespace AtosEvidenFlags.BLL.DTO
             HurenVanaf = x.HurenVanaf;
             HurenTot = x.HurenTot;
             Orderdatum = x.Orderdatum;
+            Referentie = x.Referentie;
             Acceptatie = x.Acceptatie;
             BTW = x.BTW;
             Betaling = x.Betaling;

@@ -18,6 +18,8 @@ namespace AtosEvidenFlags.DAL.Models
 
         public DateTime? Orderdatum { get; set; } = null;
 
+        public string? Referentie { get; set; } = string.Empty;
+
         [MaxLength(255)]
         public string? Acceptatie { get; set; } = string.Empty;
 

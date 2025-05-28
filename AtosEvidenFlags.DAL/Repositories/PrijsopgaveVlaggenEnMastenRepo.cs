@@ -41,6 +41,49 @@ namespace AtosEvidenFlags.DAL.Repositories
             return offer;
         }
 
+        public async Task<PrijsopgaveVlaggenEnMastenModel> UpdateOffer(PrijsopgaveVlaggenEnMastenModel offerModel)
+        {
+            var existingOffer = await _context.PrijsopgaveVlaggenEnMasten
+                .FirstOrDefaultAsync(o => o.PrijsopgaveId == offerModel.PrijsopgaveId);
+
+            if (existingOffer == null)
+            {
+                Console.WriteLine("Offer not found in the database.");
+                return null;
+            }
+
+            // Update fields
+            existingOffer.EmailAdres = offerModel.EmailAdres;
+            existingOffer.Contactpersoon = offerModel.Contactpersoon;
+            existingOffer.Bijzonderheden = offerModel.Bijzonderheden;
+            existingOffer.Levertijd = offerModel.Levertijd;
+            existingOffer.Referentie = offerModel.Referentie;
+            existingOffer.WerknemerId = offerModel.WerknemerId;
+            existingOffer.Geprint = offerModel.Geprint;
+            existingOffer.OfferteInfo = offerModel.OfferteInfo;
+            existingOffer.KlantId = offerModel.KlantId;
+            existingOffer.DatumPrijsopgave = offerModel.DatumPrijsopgave;
+            existingOffer.BTW = offerModel.BTW;
+            existingOffer.Notities = offerModel.Notities;
+            // Add other fields as necessary
+
+            await _context.SaveChangesAsync();
+            Console.WriteLine("Offer updated successfully.");
+            return existingOffer;
+        }
+        public async Task<bool> DeleteOffer(int offerId)
+        {
+            var offer = await _context.PrijsopgaveVlaggenEnMasten.FindAsync(offerId);
+            if (offer == null)
+            {
+                return false;
+            }
+
+            _context.PrijsopgaveVlaggenEnMasten.Remove(offer);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
         public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRules(int offerId)
         {
             return await _context.PrijsopgaveVlaggenEnMastenRegels

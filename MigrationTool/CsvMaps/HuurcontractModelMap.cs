@@ -10,6 +10,7 @@ public class HuurcontractModelMap : ClassMap<HuurcontractModel>
         Map(m => m.HurenVanaf).Name("Huren vanaf");
         Map(m => m.HurenTot).Name("Huren tot");
         Map(m => m.Orderdatum).Name("Orderdatum");
+        Map(m => m.Referentie).Name("Referentie");
         Map(m => m.Acceptatie).Name("Acceptatie");
         Map(m => m.BTW).Name("BTW");
         Map(m => m.Betaling).Name("Betaling");

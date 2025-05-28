@@ -1,12 +1,12 @@
 using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.BLL.Settings;
+using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Services;
+using AtosEvidenFlags.BLL.Settings;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,10 +16,12 @@ builder.Logging.AddDebug();
 
 // Inject Services
 builder.Services.AddScoped<IKlantenService, KlantenService>();
+builder.Services.AddScoped<IHuurcontractService, HuurcontractService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<WerknemersModel>>();
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+
 //builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedrukteVlaggenService>();
 builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
@@ -29,6 +31,7 @@ builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenSer
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
+builder.Services.AddScoped<IHuurcontractRepo, HuurcontractRepo>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRepo, OrderBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
@@ -39,6 +42,7 @@ builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
+builder.Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
 builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
@@ -46,15 +50,14 @@ builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
 builder.Services.AddScoped<IHuurcontractRepo, HuurcontractRepo>();
 builder.Services.AddScoped<IHuurcontractService, HuurcontractService>();
 
-builder.Services.Configure<EmailSettings>(
-    builder.Configuration.GetSection("EmailSettings"));
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<IEmailService, EmailService>();
 
 // Register ApplicationDbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(
         builder.Configuration.GetConnectionString("DefaultConnection"),
-        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))
+        new MySqlServerVersion(new Version(8, 0, 0))
     )
 );
 
@@ -71,6 +74,8 @@ builder
             options.Cookie.SameSite = SameSiteMode.Lax;
         }
     );
+
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -118,7 +123,6 @@ app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
-
 
 //app.MapStaticAssets();
 

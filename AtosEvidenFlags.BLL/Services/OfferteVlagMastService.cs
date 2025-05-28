@@ -3,8 +3,7 @@ using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Interfaces;
-using AtosEvidenFlags.DAL.Repositories;
-
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.BLL.Services
 {
@@ -21,25 +20,27 @@ namespace AtosEvidenFlags.BLL.Services
             
       }
 
-      public async Task<PrijsopgaveVlaggenEnMastenDTO> CreateNewOffer(PrijsopgaveVlaggenEnMastenDTO offerModel)
-      {
-         var newOffer = new PrijsopgaveVlaggenEnMastenModel
-         {
-         PrijsopgaveId = offerModel.PrijsopgaveId,
-         Bijzonderheden = offerModel.Bijzonderheden,
-         DatumPrijsopgave = offerModel.DatumPrijsopgave,
-         KlantId = offerModel.KlantId,
-         Levertijd = offerModel.Levertijd,
-         BTW = offerModel.BTW,
-         WerknemerId = offerModel.WerknemerId,
-         Notities = offerModel.Notities,
-         Geprint = offerModel.Geprint,
-         OfferteInfo = offerModel.OfferteInfo,
-         EmailAdres = offerModel.EmailAdres,
-         Contactpersoon = offerModel.Contactpersoon,
-         Template = offerModel.Template,
-         Referentie = offerModel.Referentie
-         };
+        public async Task<PrijsopgaveVlaggenEnMastenDTO> CreateNewOffer(
+            PrijsopgaveVlaggenEnMastenDTO offerModel
+        )
+        {
+            var newOffer = new PrijsopgaveVlaggenEnMastenModel
+            {
+                PrijsopgaveId = offerModel.PrijsopgaveId,
+                Bijzonderheden = offerModel.Bijzonderheden,
+                DatumPrijsopgave = offerModel.DatumPrijsopgave,
+                KlantId = offerModel.KlantId,
+                Levertijd = offerModel.Levertijd,
+                BTW = offerModel.BTW,
+                WerknemerId = offerModel.WerknemerId,
+                Notities = offerModel.Notities,
+                Geprint = offerModel.Geprint,
+                OfferteInfo = offerModel.OfferteInfo,
+                EmailAdres = offerModel.EmailAdres,
+                Contactpersoon = offerModel.Contactpersoon,
+                Template = offerModel.Template,
+                Referentie = offerModel.Referentie,
+            };
 
          var createdOffer = await _vlagenEnMasten.CreateNewOffer(newOffer);
          return new PrijsopgaveVlaggenEnMastenDTO(createdOffer);
@@ -90,3 +91,4 @@ namespace AtosEvidenFlags.BLL.Services
 
     }
 }
+
