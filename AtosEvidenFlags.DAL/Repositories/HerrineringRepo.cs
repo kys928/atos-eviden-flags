@@ -66,5 +66,23 @@ namespace AtosEvidenFlags.DAL.Repositories
 			await _context.SaveChangesAsync();
 		}
 
+		public async Task<List<HerinneringFactuurModel>> GetAllHerinneringFactuurAsync()
+		{
+			return await _context.HerinneringFactuur.ToListAsync();
+		}
+		public async Task AddHerinneringFacturenAsync(int herinneringId, IEnumerable<int> factuurIds)
+		{
+			foreach (var factuurId in factuurIds)
+			{
+				var entity = new HerinneringFactuurModel
+				{
+					HerinneringId = herinneringId,
+					FactuurId = factuurId
+				};
+				_context.HerinneringFactuur.Add(entity);
+			}
+			await _context.SaveChangesAsync();
+		}
+
 	}
 }

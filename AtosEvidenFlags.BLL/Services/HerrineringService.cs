@@ -13,11 +13,13 @@ namespace AtosEvidenFlags.BLL.Services
 	{
 		private readonly IHerrinneringRepo _herinneringRepo;
 		private readonly IEmployeeService _employeeService;
+		private readonly IFactuurRepo _factuurRepo;
 
-		public HerrinneringService(IHerrinneringRepo herinneringRepo, IEmployeeService employeeService)
+		public HerrinneringService(IHerrinneringRepo herinneringRepo, IEmployeeService employeeService, IFactuurRepo factuurRepo)
 		{
 			_herinneringRepo = herinneringRepo;
 			_employeeService = employeeService;
+			_factuurRepo = factuurRepo;
 		}
 
 		public async Task<HerinneringDTO> CreateNewReminder(HerinneringDTO reminderModel)
@@ -78,7 +80,27 @@ namespace AtosEvidenFlags.BLL.Services
 
 			await _herinneringRepo.UpdateReminder(updatedReminder);
 		}
+		public async Task<List<FactuurDTO>> GetFactuurByKlantIdAsync(int klantId)
+		{
+			var factuurModels = await _factuurRepo.GetFacturenByKlantIdAsync(klantId);
+			return factuurModels.Select(fm => new FactuurDTO(fm)).ToList();
+		}
 
+
+		public async Task<List<HerinneringFactuurDTO>> GetAllHerinneringFactuurAsync()
+		{
+			var herinneringFactuurModels = await _herinneringRepo.GetAllHerinneringFactuurAsync();
+			var herinneringFactuurDtos = herinneringFactuurModels.Select(hf => new HerinneringFactuurDTO
+			{
+				HerinneringId = hf.HerinneringId,
+				FactuurId = hf.FactuurId
+			}).ToList();
+			return herinneringFactuurDtos;
+		}
+		public async Task AddHerinneringFacturenAsync(int herinneringId, IEnumerable<int> factuurIds)
+		{
+			await _herinneringRepo.AddHerinneringFacturenAsync(herinneringId, factuurIds);
+		}
 
 	}
 }
