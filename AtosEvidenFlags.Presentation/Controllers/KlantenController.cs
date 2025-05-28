@@ -1499,12 +1499,11 @@ public class KlantenController : Controller
                             Sorteervolgorde = dto.Sorteervolgorde ?? 0,
                         })
                         .ToList();
-                        
+
                          rawPdfs = new[]
                          {
                         _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),
                     }.ToList();
-                        FileNameString = "Huurcontract.pdf";
                     }
                     break;
 
