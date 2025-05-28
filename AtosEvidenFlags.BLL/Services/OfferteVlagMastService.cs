@@ -101,6 +101,16 @@ namespace AtosEvidenFlags.BLL.Services
             return new PrijsopgaveVlaggenEnMastenDTO(result);
         }
 
+        public async Task<bool> DeleteOffer(int offerId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<PrijsopgaveVlaggenEnMastenDTO> UpdateOffer(
+            PrijsopgaveVlaggenEnMastenDTO offerModel
+        )
+        {
+            throw new NotImplementedException();
+        }
     }
 }
-
