@@ -2,7 +2,7 @@
 
 namespace AtosEvidenFlags.DAL.Interfaces;
 
-public interface IEmployeeRepository
+public interface IEmployeeRepo
 {
     Task<WerknemersModel> GetEmployeeAsync(int employeeId);
     Task<WerknemersModel> GetEmployeeAsync(string employeeEmail);

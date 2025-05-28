@@ -1,6 +1,7 @@
 namespace AtosEvidenFlags.BLL.Interfaces
 {
     using AtosEvidenFlags.BLL.DTO;
+    using AtosEvidenFlags.DAL.Models;
 
     public interface IOfferteVlagMastService
     {
@@ -8,6 +9,13 @@ namespace AtosEvidenFlags.BLL.Interfaces
             PrijsopgaveVlaggenEnMastenDTO offerModel
         );
         Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetAllOffers();
-         Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId);
+        Task<PrijsopgaveVlaggenEnMastenDTO> GetOfferById(int offerId);
+
+        Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId, bool model);
+
+        Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(int offerId);
+
+        Task UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerModel);
+        Task<bool> DeleteOffer(int offerId);
     }
 }

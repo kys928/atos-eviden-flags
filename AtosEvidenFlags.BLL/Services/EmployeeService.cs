@@ -8,11 +8,11 @@ namespace AtosEvidenFlags.BLL.Services
 {
     public class EmployeeService : IEmployeeService
     {
-        private readonly IEmployeeRepository _employeeRepository;
+        private readonly IEmployeeRepo _employeeRepository;
         private readonly IPasswordHasher<WerknemersModel> _passwordHasher;
 
         public EmployeeService(
-            IEmployeeRepository employeeRepository,
+            IEmployeeRepo employeeRepository,
             IPasswordHasher<WerknemersModel> passwordHasher
         )
         {

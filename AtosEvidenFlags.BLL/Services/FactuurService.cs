@@ -8,6 +8,7 @@ namespace AtosEvidenFlags.BLL.Services
 {
     public class FactuurService : IFactuurService
     {
+        //private readonly IFactuurManager _factuurManager;
         private readonly IFactuurRepo _factuurRepo;
 
         public FactuurService(IFactuurRepo factuurRepo)
@@ -168,10 +169,10 @@ namespace AtosEvidenFlags.BLL.Services
             return totaalExclBtw + (totaalExclBtw * (decimal)(factuur.BTW / 100));
         }
 
-        public async Task<IEnumerable<FactuurDTO>> GetAllFacturenAsync()
+        public async Task<List<FactuurDTO>> GetAllFacturenAsync()
         {
             var facturen = await _factuurRepo.GetAllFacturenAsync();
-            return facturen.Select(f => new FactuurDTO(f));
+            return facturen.Select(f => new FactuurDTO(f)).ToList();
         }
 
         public async Task<IEnumerable<FactuurDTO>> GetFacturenByKlantIdAsync(int klantId)
@@ -235,6 +236,20 @@ namespace AtosEvidenFlags.BLL.Services
                 }
             }
             return true;
+        }
+
+        public async Task<FactuurDTO> GetFactuurByIdAsync(int factuurId)
+        {
+            var m =
+                await _factuurRepo.GetFactuurByIdAsync(factuurId)
+                ?? throw new KeyNotFoundException($"Factuur {factuurId} not found");
+            return new FactuurDTO(m);
+        }
+
+        public async Task<List<FactuurRegelsDTO>> GetFactuurRegelsAsync(int factuurId)
+        {
+            var rows = await _factuurRepo.GetFactuurRegelsAsync(factuurId);
+            return rows.Select(r => new FactuurRegelsDTO(r)).ToList();
         }
     }
 }

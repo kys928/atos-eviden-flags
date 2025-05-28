@@ -1,4 +1,4 @@
-using AtosEvidenFlags.DAL.Models;
+﻿using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.DAL.Interfaces
 {
@@ -11,5 +11,6 @@ namespace AtosEvidenFlags.DAL.Interfaces
         Task UpdateFactuurAsync(FactuurModel factuur);
         Task DeleteFactuurAsync(int factuurId);
         Task<List<FactuurModel>> SearchFacturenAsync(string searchTerm);
+        Task<List<FactuurRegelsModel>> GetFactuurRegelsAsync(int factuurId);
     }
 }

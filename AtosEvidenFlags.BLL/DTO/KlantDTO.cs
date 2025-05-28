@@ -1,5 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
-using AtosEvidenFlags.DAL.Models;
+﻿using AtosEvidenFlags.DAL.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace AtosEvidenFlags.BLL.DTO;
 

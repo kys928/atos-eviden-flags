@@ -6,18 +6,18 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
 
-    public ApplicationDbContext() { }
+    /* public ApplicationDbContext() { } */
 
-    protected override void OnConfiguring(DbContextOptionsBuilder options)
-    {
-        if (!options.IsConfigured)
-        {
-            options.UseMySql(
-                "Server=localhost;Database=atosevidendb;User=root;Password=Dalemski_0547264949;",
-                new MySqlServerVersion(new Version(8, 0, 0)) // adjust version as needed
-            );
-        }
-    }
+    /* protected override void OnConfiguring(DbContextOptionsBuilder options) */
+    /* { */
+    /*     if (!options.IsConfigured) */
+    /*     { */
+    /*         options.UseMySql( */
+    /*             "Server=localhost;Database=atosevidendb;User=root;Password=Dalemski_0547264949;", */
+    /*             new MySqlServerVersion(new Version(8, 0, 0)) // adjust version as needed */
+    /*         ); */
+    /*     } */
+    /* } */
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -47,7 +47,6 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<WerknemersModel> WerknemersModel { get; set; } = null!;
     public DbSet<ArtikelgroepModel> Artikelgroep { get; set; } = null!;
-    public DbSet<ArtikelModel> ArtikelModel { get; set; } = null!;
     public DbSet<ArtikelModel> Artikel { get; set; } = null!;
     public DbSet<ArtikelsubgroepModel> Artikelsubgroep { get; set; } = null!;
     public DbSet<BeeldmateriaalModel> Beeldmateriaal { get; set; } = null!;
@@ -81,4 +80,21 @@ public class ApplicationDbContext : DbContext
         null!;
     public DbSet<VlagformaatModel> Vlagformaat { get; set; } = null!;
     public DbSet<KlantModel> Klant { get; set; } = null!;
+    public DbSet<AfmetingModel> Afmeting { get; set; } = null!;
+    public DbSet<BriefModel> Brief { get; set; } = null!;
+    public DbSet<DoeksoortModel> Doeksoort { get; set; } = null!;
+    public DbSet<InternetOfferteModel> InternetOfferte { get; set; } = null!;
+    public DbSet<InternetOfferteRegelsModel> InternetOfferteRegels { get; set; } = null!;
+    public DbSet<MastStokLengteModel> MastStokLengte { get; set; } = null!;
+    public DbSet<OrderBevestigingModel> OrderBevestiging { get; set; } = null!;
+    public DbSet<PrijslijstModel> Prijslijst { get; set; } = null!;
+    public DbSet<ReferentieTextModel> ReferentieText { get; set; } = null!;
+    public DbSet<StickerModel> Sticker { get; set; } = null!;
+    public DbSet<TransactieModel> Transactie { get; set; } = null!;
+    public DbSet<VlagAfwerkingModel> VlagAfwerking { get; set; } = null!;
+    public DbSet<VlagMaterialModel> VlagMaterial { get; set; } = null!;
+    public DbSet<VlagVerpakkingModel> VlagVerpakking { get; set; } = null!;
+    public DbSet<VoorraadTextModel> VoorraadText { get; set; } = null!;
+    public DbSet<WinkelverkoopModel> Winkelverkoop { get; set; } = null!;
+    public DbSet<WinkelverkoopRegelsModel> WinkelverkoopRegels { get; set; } = null!;
 }

@@ -103,7 +103,9 @@
             <input type="number" class="form-control" />
             <button type="button">Factuur afdrukken</button>
             <button type="button">Order Vlag en Mast</button>
-            <button type="button">Digitaal versturen</button>
+            <button type="button">Huurcontract afdrukten</button>
+            <input type="hidden" value="@(Model.SelectedInvoice?.InvoiceId ?? -1)" name="selectedFlagAndMastOrderId" />
+            <button type="submit" name="pdfKind" value="Invoice" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Digitaal versturen (email)</button>
             <button type="button">Order bedrukte vlag</button>
             <label>Betaald</label>
             <select class="form-select">

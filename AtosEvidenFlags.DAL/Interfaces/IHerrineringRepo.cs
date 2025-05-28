@@ -1,6 +1,4 @@
 ﻿using AtosEvidenFlags.DAL.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace AtosEvidenFlags.DAL.Interfaces
 {
