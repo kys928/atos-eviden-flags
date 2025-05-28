@@ -27,45 +27,11 @@ namespace AtosEvidenFlags.Presentation.Controllers
         {
             _logger.LogInformation("Login page accessed.");
 
-			if (HttpContext.Session.GetString("UserId") != null)
-			{
-				_logger.LogInformation("User already logged in. Redirecting to Klanten page.");
-				return RedirectToAction("Klanten", "Klanten");
-			}
-
-            // Ensure test user exists
-            //WerknemersModel testEmployee = new WerknemersModel
-            //{
-            //    WerknemerId = 5,
-            //    Werknemer = "Ivan",
-            //    Password = "FlagsAreMyLife",
-            //    Admin = true,
-            //    Ondergetekende = "Test Admin",
-            //};
-            //WerknemersModel testNonAdmin = new WerknemersModel
-            //{
-            //    WerknemerId = 6,
-            //    Werknemer = "a",
-            //    Password = "a",
-            //    Admin = false,
-            //    Ondergetekende = "Test User",
-            //};
-			// Ensure test user exists
-			var existingEmployee = await _employeeService.GetEmployeeAsync("a");
-			if (existingEmployee == null)
-			{
-				_logger.LogInformation("Test user with username 'a' not found. Creating...");
-
-				WerknemersModel testEmployee = new WerknemersModel
-				{
-					WerknemerId = 111,
-					Werknemer = "a",
-					Password = "a",
-					Admin = true,
-					Ondergetekende = "Test User"
-				};
-
-            /* _logger.LogInformation("Test user created successfully."); */
+            if (HttpContext.Session.GetString("UserId") != null)
+            {
+                _logger.LogInformation("User already logged in. Redirecting to Klanten page.");
+                return RedirectToAction("Klanten", "Klanten");
+            }
 
             return View();
         }
@@ -107,15 +73,15 @@ namespace AtosEvidenFlags.Presentation.Controllers
             }
         }
 
-		[AllowAnonymous]
-		[HttpPost]
-		public IActionResult Logout()
-		{
-			_logger.LogInformation("User logged out. Clearing session.");
+        [AllowAnonymous]
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            _logger.LogInformation("User logged out. Clearing session.");
 
-			HttpContext.Session.Clear();
+            HttpContext.Session.Clear();
 
-			return RedirectToAction("Login", "Account");
-		}
-	}
+            return RedirectToAction("Login", "Account");
+        }
+    }
 }

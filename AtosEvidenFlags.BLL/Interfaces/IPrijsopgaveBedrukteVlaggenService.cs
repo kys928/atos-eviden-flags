@@ -1,4 +1,3 @@
-using AtosEvidenFlags.BLL.DTO;
 namespace AtosEvidenFlags.BLL.Interfaces
 {
     using AtosEvidenFlags.BLL.DTO;
@@ -6,10 +5,12 @@ namespace AtosEvidenFlags.BLL.Interfaces
 
     public interface IPrijsopgaveBedrukteVlaggenService
     {
-        Task<PrijsopgaveBedrukteVlaggenDTO> CreateNewOffer(PrijsopgaveBedrukteVlaggenDTO offerModel);
+        Task<PrijsopgaveBedrukteVlaggenDTO> CreateNewOffer(
+            PrijsopgaveBedrukteVlaggenDTO offerModel
+        );
         Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers(KlantDTO klant);
         Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId);
         Task<int> GetMaxPrijsopgaveId();
-        Task UpdateOffer(PrijsopgaveBedrukteVlaggenDTO offer);
+        /* Task UpdateOffer(PrijsopgaveBedrukteVlaggenDTO offer); */
     }
 }

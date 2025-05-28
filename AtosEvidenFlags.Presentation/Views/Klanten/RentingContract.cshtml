@@ -78,10 +78,10 @@
                     <label>Bevestiging</label>
                     <input list="bevestigingOptions" name="NewContract.Bevestiging" id="Bevestiging" class="form-control">
                     <datalist id="bevestigingOptions">
-                        <option value="betalingsverzoek"></option>
-                        <option value="2e betalingsverzoek"></option>
-                        <option value="controle administratie"></option>
-                        <option value="3e betalingsverzoek"></option>
+                        <option value="Gelieve alle gegevens te controleren, voor akkoord te ondertekenen en retour te zenden.">Gelieve alle gegevens te controleren, voor akkoord te ondertekenen en retour te zenden.</option>
+                        <option value="Gelieve een ondertekend duplicaat voor akkoord retour te zenden.">Gelieve een ondertekend duplicaat voor akkoord retour te zenden.</option>
+                        <option value="Gelieve deze bevestiging voor akkoord te ondertekenen en per fax retour te zenden.">Gelieve deze bevestiging voor akkoord te ondertekenen en per fax retour te zenden.</option>
+                        <option value="Voor akkoord: onderteken deze bevestiging en stuur deze retour.">Voor akkoord: onderteken deze bevestiging en stuur deze retour.</option>
                     </datalist>
                 </div>
                 <div class="form-pair">
@@ -92,10 +92,45 @@
                     <label>Betaling</label>
                     <input list="betalingOptions" name="NewContract.Betaling" id="Betaling" class="form-control">
                     <datalist id="betalingOptions">
-                        <option value="betalingsverzoek"></option>
-                        <option value="2e betalingsverzoek"></option>
-                        <option value="controle administratie"></option>
-                        <option value="3e betalingsverzoek"></option>
+                        <option value="50% voor de levering en 50% binnen 10 dagen na aflevering.">
+                            50% voor de levering en 50% binnen 10 dagen na aflevering.
+                        </option>
+                        <option value="Betaald per pin of contant.">
+                            Betaald per pin of contant.
+                        </option>
+                        <option value="Binnen 10 dagen netto.">
+                            Binnen 10 dagen netto.
+                        </option>
+                        <option value="Binnen 14 dagen netto.">
+                            Binnen 14 dagen netto.
+                        </option>
+                        <option value="Binnen 30 dagen netto.">
+                            Binnen 30 dagen netto.
+                        </option>
+                        <option value="Contant bij afhalen (Pinnen is mogelijk).">
+                            Contant bij afhalen (Pinnen is mogelijk).
+                        </option>
+                        <option value="Contant bij aflevering (Rembours).">
+                            Contant bij aflevering (Rembours).
+                        </option>
+                        <option value="Contant bij aflevering.">
+                            Contant bij aflevering.
+                        </option>
+                        <option value="Contant bij levering of vooruitbetaling per bank.">
+                            Contant bij levering of vooruitbetaling per bank.
+                        </option>
+                        <option value="Contant.">
+                            Contant.
+                        </option>
+                        <option value="Levering onder rembours of na vooruitbetaling. Levering op rekening is mogelijk na overleg.">
+                            Levering onder rembours of na vooruitbetaling. Levering op rekening is mogelijk na overleg.
+                        </option>
+                        <option value="REEDS BETAALD PER BANK.">
+                            REEDS BETAALD PER BANK.
+                        </option>
+                        <option value="REEDS BETAALD PER IDEAL.">
+                            REEDS BETAALD PER IDEAL.
+                        </option>
                     </datalist>
                 </div>
             </div>
@@ -109,10 +144,12 @@
                     <label>Referentie</label>
                     <input list="referentieOptions" name="NewContract.Referentie" id="Referentie" class="form-control">
                     <datalist id="referentieOptions">
-                        <option value="betalingsverzoek"></option>
-                        <option value="2e betalingsverzoek"></option>
-                        <option value="controle administratie"></option>
-                        <option value="3e betalingsverzoek"></option>
+                        <option value="Geleverd volgens afspraak">Geleverd volgens afspraak</option>
+                        <option value="mail:">mail:</option>
+                        <option value="Uw aanvraag per mail">Uw aanvraag per mail</option>
+                        <option value="Uw aanvraag per telefoon">Uw aanvraag per telefoon</option>
+                        <option value="Uw opdracht per telefoon">Uw opdracht per telefoon</option>
+                        <option value="Uw opdracht via vlaggenhuis.nl">Uw opdracht via vlaggenhuis.nl</option>
                     </datalist>
                 </div>
                 <div class="form-pair">
@@ -134,7 +171,7 @@
                     <select class="form-select"></select>
                 </div>
                 <div class="form-pair">
-                    <button type="button">Inkoopifo</button>
+                    <button type="button">Inkoopinfo</button>
                 </div>
                 <div class="form-pair">
                     <button type="button">Wijzig klant...</button>

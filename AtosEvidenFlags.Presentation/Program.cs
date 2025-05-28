@@ -21,7 +21,7 @@ builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<Werk
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
-//builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>();
+/* builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>(); */
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedrukteVlaggenService>();
 builder.Services.AddScoped<IHerrinneringService, HerrinneringService>();
 builder.Services.AddScoped<IPDFService, PDFService>();
@@ -34,20 +34,11 @@ builder.Services.AddScoped<IHuurcontractRepo, HuurcontractRepo>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRepo, OrderBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
 builder.Services.AddScoped<IOrderBetalingRepo, OrderBetalingRepo>();
-builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-builder.Services.AddScoped<PrijsopgaveVlaggenEnMastenRepo>();
-builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRegelsRepo, PrijsopgaveVlaggenEnMastenRegelsRepo>();
-builder.Services.AddScoped<IOrderVlaggenMastRepo, OrderVlaggenMastRepo>();
-builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
-builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsRepo, PrijsopgaveBedrukteVlaggenEnMastenRepo>();
-builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
 builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenRepo, PrijsopgaveVlaggenEnMastenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IHerrinneringRepo, HerrinneringRepo>();
 builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
-builder.Services.AddScoped<IHuurcontractRepo, HuurcontractRepo>();
-builder.Services.AddScoped<IHuurcontractService, HuurcontractService>();
 
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<IEmailService, EmailService>();
@@ -85,27 +76,12 @@ builder.Services.AddSession(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
-/* builder.Services.AddScoped<CsvImport>(provider => */
-/* 	new CsvImport( */
-/* 		provider.GetRequiredService<ApplicationDbContext>(), */
-/* 		@"C:\Users\adm\Desktop\FilesForChange" */
-/* 	) */
-/* ); */
-
 // Add services to the container.
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
-
-/* if (args.Contains("--import")) */
-/* { */
-/*     using var scope = app.Services.CreateScope(); */
-/*     var csvImporter = scope.ServiceProvider.GetRequiredService<CsvImport>(); */
-/*     await csvImporter.ImportAllCsvFilesAsync(); //This calls your working logic */
-/*     return; // Exit the program after import */
-/* } */
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

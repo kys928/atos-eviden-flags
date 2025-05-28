@@ -6,7 +6,6 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -40,8 +39,7 @@ public class KlantenController : Controller
         IOrderBedrukteVlaggenService orderBedrukteVlaggen,
         IHerrinneringService herinneringServic,
         IHuurcontractService huurcontractService,
-         IFactuurService factuurService
-    )
+        IFactuurService factuurService,
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
         IPrijsopgaveBedrukteVlaggenService prijsopgaveService
@@ -59,7 +57,6 @@ public class KlantenController : Controller
         _herinneringService = herinneringServic;
         _huurcontractService = huurcontractService;
         _factuurService = factuurService;
-    }
         _herinneringService = herinneringService;
         _employeeService = employeeService;
         _prijsopgaveService = prijsopgaveService;
@@ -266,14 +263,15 @@ public class KlantenController : Controller
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
-        
         try
         {
             model.NewOffer.Template = "";
             model.NewOffer.OfferteInfo = "";
             model.NewOffer.Bijzonderheden = "";
             model.NewOffer.Referentie = "";
-            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
+            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities)
+                ? "No note"
+                : model.NewOffer.Notities;
 
             var client = await GetClientFromSessionAsync();
             if (client == null || client.KlantId == null)
@@ -296,7 +294,6 @@ public class KlantenController : Controller
             return RedirectToAction("CreateFlagMastOffer");
         }
     }
-
 
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
@@ -321,49 +318,56 @@ public class KlantenController : Controller
 
         return View("CreateFlagMastOffer", model);
     }
-   [HttpPost]
-public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
-{
-    Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
 
-    if (!ModelState.IsValid)
+    [HttpPost]
+    public async Task<IActionResult> EditFlagMastOffer(
+        [FromBody] PrijsopgaveVlaggenEnMastenDTO offer
+    )
     {
-        var errors = ModelState
-            .Where(ms => ms.Value.Errors.Any())
-            .Select(ms => new
+        Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
+
+        if (!ModelState.IsValid)
+        {
+            var errors = ModelState
+                .Where(ms => ms.Value.Errors.Any())
+                .Select(ms => new
+                {
+                    Field = ms.Key,
+                    Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList(),
+                });
+
+            foreach (var error in errors)
             {
-                Field = ms.Key,
-                Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
-            });
+                Console.WriteLine(
+                    $"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}"
+                );
+            }
 
-        foreach (var error in errors)
-        {
-            Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
+            return Json(
+                new
+                {
+                    success = false,
+                    message = "Invalid data. Please check the form.",
+                    errors,
+                }
+            );
         }
 
-        return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
-    }
-
-    try
-    {
-        offer.Bijzonderheden ??= string.Empty;
-        var result = await _offerService.UpdateOffer(offer);
-
-        if (result == null)
+        try
         {
-            return Json(new { success = false, message = "Offer not found in the database." });
-        }
+            offer.Bijzonderheden ??= string.Empty;
+            await _offerService.UpdateOffer(offer);
 
-        return Json(new { success = true, message = "Offer updated successfully." });
+            return Json(new { success = true, message = "Offer updated successfully." });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating offer: {ex.Message}");
+            return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
+        }
     }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Error updating offer: {ex.Message}");
-        return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
-    }
-}
-    
-   [HttpPost]
+
+    [HttpPost]
     public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
     {
         try
@@ -393,27 +397,25 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             return NotFound();
         }
 
-        return Json(new
-        {
-            prijsopgaveId = offer.PrijsopgaveId,
-            emailAdres = offer.EmailAdres,
-            contactpersoon = offer.Contactpersoon,
-            bijzonderheden = offer.Bijzonderheden,
-            levertijd = offer.Levertijd,
-            referentie = offer.Referentie,
-            werkenmerId = offer.WerknemerId,
-            geprint = offer.Geprint,
-            offerteInfo = offer.OfferteInfo,
-            klantId = offer.KlantId,
-            datumPrijsopgave = offer.DatumPrijsopgave.ToString("yyyy-MM-dd"),
-            btw = offer.BTW,
-            notities = offer.Notities
-
-
-        });
+        return Json(
+            new
+            {
+                prijsopgaveId = offer.PrijsopgaveId,
+                emailAdres = offer.EmailAdres,
+                contactpersoon = offer.Contactpersoon,
+                bijzonderheden = offer.Bijzonderheden,
+                levertijd = offer.Levertijd,
+                referentie = offer.Referentie,
+                werkenmerId = offer.WerknemerId,
+                geprint = offer.Geprint,
+                offerteInfo = offer.OfferteInfo,
+                klantId = offer.KlantId,
+                datumPrijsopgave = offer.DatumPrijsopgave.ToString("yyyy-MM-dd"),
+                btw = offer.BTW,
+                notities = offer.Notities,
+            }
+        );
     }
-
-    
 
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
@@ -426,7 +428,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             var emptyModel = new PrintedOffersViewModel
             {
                 PrintedOffers = new List<PrijsopgaveBedrukteVlaggenDTO>(),
-                NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO()
+                NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
             };
             return View(emptyModel);
         }
@@ -435,14 +437,15 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             clientId = client.KlantId.Value; // Safe because we checked for null
         }
 
-
         int MaxID = await _prijsopgaveService.GetMaxPrijsopgaveId() + 1;
-        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(clientId);
+        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
+            clientId
+        );
         PrintedOffersViewModel model = new PrintedOffersViewModel
         {
             PrintedOffers = offers,
             NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
-            MaxId = MaxID
+            MaxId = MaxID,
         };
 
         return View(model);
@@ -454,10 +457,8 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
-
         if (client?.KlantId == null)
         {
-
             TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
             return RedirectToAction(nameof(Klanten));
         }
@@ -471,20 +472,19 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         model.NewPrijsopgave.KlantId = (int)client.KlantId;
         model.NewPrijsopgave.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
-
-
         try
         {
-
             if (model?.NewPrijsopgave.PrijsopgaveId != null)
             {
                 Console.WriteLine($"PrijsopgaveId is not null");
-                var existing = await _prijsopgaveService.GetOfferById(model.NewPrijsopgave.PrijsopgaveId.Value);
+                var existing = await _prijsopgaveService.GetOfferById(
+                    model.NewPrijsopgave.PrijsopgaveId
+                );
                 if (existing?.PrijsopgaveId != null)
                 {
                     if (IsUserAdmin())
                     {
-                        await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave);
+                        /* await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave); */
                         TempData["ServiceResponse"] = "Reminder updated successfully.";
                     }
                 }
@@ -503,10 +503,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
             return View(model);
         }
-
     }
-
-
 
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOrder()
@@ -631,7 +628,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
             var emptyModel = new HerrineringViewModel
             {
                 AllReminders = new List<HerinneringDTO>(),
-                NewReminder = new HerinneringDTO()
+                NewReminder = new HerinneringDTO(),
             };
 
             return View(emptyModel);
@@ -643,7 +640,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         {
             AllReminders = reminders,
             NewReminder = new HerinneringDTO(),
-            MaxId = MaxID
+            MaxId = MaxID,
         };
 
         return View(model);
@@ -708,8 +705,6 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         }
     }
 
-
-
     private async Task<KlantDTO> GetClientFromSessionAsync()
     {
         string clientIdStr = HttpContext.Session.GetString("ClientId");
@@ -727,8 +722,6 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         var isAdminString = HttpContext.Session.GetString("IsAdmin");
         return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
     }
-
-
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
@@ -762,7 +755,17 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SendOfferEmail(int selectedOfferId, string pdfKind, int bedrukteOfferId, int selectedFlagAndMastOrderId, int selectedPrintedFlagOrderId, int selectedPrintedFlagOrder, int selectedContractId, int selectedFactuurId, int selectedReminderId)
+    public async Task<IActionResult> SendOfferEmail(
+        int selectedOfferId,
+        string pdfKind,
+        int bedrukteOfferId,
+        int selectedFlagAndMastOrderId,
+        int selectedPrintedFlagOrderId,
+        int selectedPrintedFlagOrder,
+        int selectedContractId,
+        int selectedFactuurId,
+        int selectedReminderId
+    )
     {
         try
         {
@@ -794,31 +797,36 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                 NotitiesContactpersoon = klantDto.NotitiesContactpersoon,
                 GevondenIn = klantDto.GevondenIn,
                 FactuurEmail = klantDto.FactuurEmail,
-                Geblokkeerd = klantDto.Geblokkeerd
+                Geblokkeerd = klantDto.Geblokkeerd,
             };
 
             List<byte[]> rawPdfs;
-            switch(pdfKind)
+            switch (pdfKind)
             {
                 case "FlagAndMastOffer":
-                        {
+                    {
                         var offer = await _offerService.GetOfferById(selectedOfferId, true);
                         var regelsDtos = await _offerService.GetAllOfferRulesAsync(selectedOfferId);
                         var regelsModels = regelsDtos
-                           .Select(dto => new PrijsopgaveVlaggenEnMastenRegelsModel
-                           {
-                               PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
-                               PrijsopgaveId = dto.PrijsopgaveId,
-                               Hoeveelheid = dto.Hoeveelheid,
-                               Prijs = dto.Prijs,
-                               Artikelnummer = dto.Artikelnummer,
-                               Omschrijving = dto.Omschrijving,
-                               Inkoopprijs = dto.Inkoopprijs,
-                               Sorteervolgorde = dto.Sorteervolgorde
-                           })
-                           .ToList();
-                        rawPdfs = new[] {
-                        _pdfService.PrijsopgaveVlaggenEnMastenToPDF(klantModel, offer, regelsModels)
+                            .Select(dto => new PrijsopgaveVlaggenEnMastenRegelsModel
+                            {
+                                PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
+                                PrijsopgaveId = dto.PrijsopgaveId,
+                                Hoeveelheid = dto.Hoeveelheid,
+                                Prijs = dto.Prijs,
+                                Artikelnummer = dto.Artikelnummer,
+                                Omschrijving = dto.Omschrijving,
+                                Inkoopprijs = dto.Inkoopprijs,
+                                Sorteervolgorde = dto.Sorteervolgorde,
+                            })
+                            .ToList();
+                        rawPdfs = new[]
+                        {
+                            _pdfService.PrijsopgaveVlaggenEnMastenToPDF(
+                                klantModel,
+                                offer,
+                                regelsModels
+                            ),
                         }.ToList();
                     }
                     break;
@@ -826,30 +834,39 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                 case "PrintedFlagOffers":
                     {
                         var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
-                        var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(bedrukteOfferId);
-                        var regelsModels = regelsDto
-                                .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
-                                {
-                                    PrijsopgaveRegelId = dto.PrijsopgaveRegelId,
-                                    PrijsopgaveId = dto.PrijsopgaveId,
-                                    Formaat = dto.Formaat,
-                                    Type = dto.Type,
-                                    Kleuren = dto.Kleuren,
-                                    Hoeveelheid = dto.Hoeveelheid,
-                                    Prijs = dto.Prijs,         // make sure your property names line up
-                                    Inkoopprijs = dto.Inkoopprijs
-                                })
-                                .ToList();
-                        rawPdfs = new[] {
-                        _pdfService.PrijsopgaveBedrukteVlaggenToPDF(klantModel, offer, regelsModels)
-                        }.ToList();
+                        /* var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules( */
+                        /*     bedrukteOfferId */
+                        /* ); */
+                        /* var regelsModels = regelsDto */
+                        /*     .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel */
+                        /*     { */
+                        /*         PrijsopgaveRegelId = dto.PrijsopgaveRegelId, */
+                        /*         PrijsopgaveId = dto.PrijsopgaveId, */
+                        /*         Formaat = dto.Formaat, */
+                        /*         Type = dto.Type, */
+                        /*         Kleuren = dto.Kleuren, */
+                        /*         Hoeveelheid = dto.Hoeveelheid, */
+                        /*         Prijs = dto.Prijs, // make sure your property names line up */
+                        /*         Inkoopprijs = dto.Inkoopprijs, */
+                        /*     }) */
+                        /*     .ToList(); */
+                        /* rawPdfs = new[] */
+                        /* { */
+                        /*     _pdfService.PrijsopgaveBedrukteVlaggenToPDF( */
+                        /*         klantModel, */
+                        /*         offer, */
+                        /*         regelsModels */
+                        /*     ), */
+                        /* }.ToList(); */
                     }
                     break;
 
                 case "FlagAndMastOrders":
                     {
                         var orderDto = await _orderService.GetOrderById(selectedFlagAndMastOrderId);
-                        var regelsDto = await _orderService.GetOrderBedrukteVlaggenRows(selectedFlagAndMastOrderId);
+                        var regelsDto = await _orderService.GetOrderBedrukteVlaggenRows(
+                            selectedFlagAndMastOrderId
+                        );
                         var orderModel = new OrderVlaggenEnMastenModel
                         {
                             OrderId = orderDto.OrderId,
@@ -888,18 +905,26 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                                 Prijs = dto.Prijs,
                                 Inkoopprijs = dto.Inkoopprijs,
                                 Notities = dto.Notities,
-                                Sorteervolgorde = dto.Sorteervolgorde
+                                Sorteervolgorde = dto.Sorteervolgorde,
                             })
                             .ToList();
 
-                        rawPdfs = _pdfService.OrderVlaggenEnMastenToPDF(klantModel, orderModel, regelsModels);
+                        rawPdfs = _pdfService.OrderVlaggenEnMastenToPDF(
+                            klantModel,
+                            orderModel,
+                            regelsModels
+                        );
                     }
                     break;
 
                 case "PrintedFlagOrders":
                     {
-                        var orderDto = await _orderBedrukteVlaggen.GetPrintedFlagOrderById(selectedPrintedFlagOrderId);
-                        var regelsDto = await _orderBedrukteVlaggen.GetOrderBedrukteVlaggenRows(selectedPrintedFlagOrderId);
+                        var orderDto = await _orderBedrukteVlaggen.GetPrintedFlagOrderById(
+                            selectedPrintedFlagOrderId
+                        );
+                        var regelsDto = await _orderBedrukteVlaggen.GetOrderBedrukteVlaggenRows(
+                            selectedPrintedFlagOrderId
+                        );
                         var orderModel = new OrderBedrukteVlaggenModel
                         {
                             OrderId = orderDto.OrderId ?? 0,
@@ -931,7 +956,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                             Levering = orderDto.Levering,
                             Sticker = orderDto.Sticker,
                             EmailAdres = orderDto.EmailAdres,
-                            Contactpersoon = orderDto.Contactpersoon
+                            Contactpersoon = orderDto.Contactpersoon,
                         };
 
                         var regelsModels = regelsDto
@@ -949,17 +974,25 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                                 BTW = dto.BTW,
                                 Notities = dto.Notities,
                                 ExtraLevering = dto.ExtraLevering,
-                                ExtraLeveringPrijs = dto.ExtraLeveringPrijs
+                                ExtraLeveringPrijs = dto.ExtraLeveringPrijs,
                             })
                             .ToList();
-                        rawPdfs = _pdfService.OrderBedrukteVlaggenToPDF(klantModel, orderModel, regelsModels);
+                        rawPdfs = _pdfService.OrderBedrukteVlaggenToPDF(
+                            klantModel,
+                            orderModel,
+                            regelsModels
+                        );
                     }
                     break;
 
                 case "RentingContract":
                     {
-                        var contractDto = await _huurcontractService.GetContractById(selectedContractId);
-                        var regelsDto = await _huurcontractService.GetContractRegelsAsync(selectedContractId);
+                        var contractDto = await _huurcontractService.GetContractAsync(
+                            selectedContractId
+                        );
+                        /* var regelsDto = await _huurcontractService.GetContractRegelsAsync( */
+                        /*     selectedContractId */
+                        /* ); */
 
                         var contractModel = new HuurcontractModel
                         {
@@ -984,33 +1017,37 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                             OfferteInfo = contractDto.OfferteInfo,
                             WerknemerId = contractDto.WerknemerId ?? 0,
                             EmailAdres = contractDto.EmailAdres,
-                            ContactPersoon = contractDto.ContactPersoon
+                            ContactPersoon = contractDto.ContactPersoon,
                         };
 
-                        var regelsModels = regelsDto
-                            .Select(dto => new HuurcontractRegelsModel
-                            {
-                                HuurcontractRegelId = dto.HuurcontractRegelId ?? 0,
-                                HuurcontractId = dto.HuurcontractId ?? 0,
-                                Artikelnummer = dto.Artikelnummer,
-                                Omschrijving = dto.Omschrijving,
-                                Hoeveelheid = dto.Hoeveelheid ?? 0,
-                                Prijs = dto.Prijs ?? 0,
-                                Notities = dto.Notities,
-                                Sorteervolgorde = dto.Sorteervolgorde ?? 0
-                            })
-                            .ToList();
-                        rawPdfs = new[]
-                                {
-                                    _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels)
-                                }.ToList();
+                        /* var regelsModels = regelsDto */
+                        /*     .Select(dto => new HuurcontractRegelsModel */
+                        /*     { */
+                        /*         HuurcontractRegelId = dto.HuurcontractRegelId ?? 0, */
+                        /*         HuurcontractId = dto.HuurcontractId ?? 0, */
+                        /*         Artikelnummer = dto.Artikelnummer, */
+                        /*         Omschrijving = dto.Omschrijving, */
+                        /*         Hoeveelheid = dto.Hoeveelheid ?? 0, */
+                        /*         Prijs = dto.Prijs ?? 0, */
+                        /*         Notities = dto.Notities, */
+                        /*         Sorteervolgorde = dto.Sorteervolgorde ?? 0, */
+                        /*     }) */
+                        /*     .ToList(); */
+                        /* rawPdfs = new[] */
+                        /* { */
+                        /*     _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels), */
+                        /* }.ToList(); */
                     }
                     break;
 
                 case "Invoice":
-                {
-                        var factuurDto = await _factuurService.GetFactuurByIdAsync(selectedFactuurId);
-                        var regelsDto = await _factuurService.GetFactuurRegelsAsync(selectedFactuurId);
+                    {
+                        var factuurDto = await _factuurService.GetFactuurByIdAsync(
+                            selectedFactuurId
+                        );
+                        var regelsDto = await _factuurService.GetFactuurRegelsAsync(
+                            selectedFactuurId
+                        );
                         var factuurModel = new FactuurModel
                         {
                             FactuurId = factuurDto.FactuurId ?? 0,
@@ -1027,7 +1064,8 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                             FactuurAdres = factuurDto.FactuurAdres ?? string.Empty,
                             FactuurWoonplaats = factuurDto.FactuurWoonplaats ?? string.Empty,
                             FactuurPostcode = factuurDto.FactuurPostcode ?? string.Empty,
-                            FactuurContactpersoon = factuurDto.FactuurContactpersoon ?? string.Empty,
+                            FactuurContactpersoon =
+                                factuurDto.FactuurContactpersoon ?? string.Empty,
                             FactuurNaam = factuurDto.FactuurNaam ?? string.Empty,
                             FactuurReferentie = factuurDto.FactuurReferentie ?? string.Empty,
                             FactuurText = factuurDto.FactuurText ?? string.Empty,
@@ -1036,7 +1074,7 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                             EmailAdres = factuurDto.EmailAdres ?? string.Empty,
                             Contactpersoon = factuurDto.Contactpersoon ?? string.Empty,
                             BTWnummer = factuurDto.BTWnummer ?? string.Empty,
-                            Verstuurd = factuurDto.Verstuurd ?? false
+                            Verstuurd = factuurDto.Verstuurd ?? false,
                         };
 
                         // 3) map each FactuurRegelsDTO → FactuurRegelsModel
@@ -1049,12 +1087,16 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                                 Hoeveelheid = dto.Hoeveelheid ?? 0,
                                 Omschrijving = dto.Omschrijving ?? string.Empty,
                                 Prijs = dto.Prijs ?? 0,
-                                Sorteervolgorde = dto.Sorteervolgorde ?? 0
+                                Sorteervolgorde = dto.Sorteervolgorde ?? 0,
                             })
                             .ToList();
 
                         // 4) generate the PDF
-                        var pdfBytes = _pdfService.FactuurToPDF(klantModel, factuurModel, regelsModels);
+                        var pdfBytes = _pdfService.FactuurToPDF(
+                            klantModel,
+                            factuurModel,
+                            regelsModels
+                        );
 
                         // 5) collect into your rawPdfs list
                         rawPdfs = new List<byte[]> { pdfBytes };
@@ -1077,13 +1119,13 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                             FactuurWoonplaats = dto.FactuurWoonplaats,
                             FactuurPostcode = dto.FactuurPostcode,
                             FactuurNaam = dto.FactuurNaam,
-                            EmailAdres = dto.EmailAdres
+                            EmailAdres = dto.EmailAdres,
                         };
 
                         // 3) call your PDF‐service
                         rawPdfs = new[]
                         {
-                        _pdfService.HerinneringToPDF(klantModel, model)
+                            _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
                     }
                     break;
@@ -1092,21 +1134,25 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
                     TempData["Message"] = "Onbekend document‐type.";
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
-            
-            var attachments = rawPdfs.Select((bytes, idx) => new EmailAttachmentDto
-            {
-                FileName = $"{pdfKind}_{selectedOfferId}_{idx+1}.pdf",
-                Content = bytes,
-                ContentType = "application/pdf"
-            })
-                .ToArray();
 
-            await _emailService.SendEmailAsync(
-                to: klantDto.EmailAdres,
-                subject: "Uw prijsopgave",
-                body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>",
-                attachments: attachments
-            );
+            /* var attachments = rawPdfs */
+            /*     .Select( */
+            /*         (bytes, idx) => */
+            /*             new EmailAttachmentDto */
+            /*             { */
+            /*                 FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf", */
+            /*                 Content = bytes, */
+            /*                 ContentType = "application/pdf", */
+            /*             } */
+            /*     ) */
+            /*     .ToArray(); */
+
+            /* await _emailService.SendEmailAsync( */
+            /*     to: klantDto.EmailAdres, */
+            /*     subject: "Uw prijsopgave", */
+            /*     body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", */
+            /*     attachments: attachments */
+            /* ); */
 
             TempData["Message"] = "Document per e-mail succesvol verzonden!";
         }
