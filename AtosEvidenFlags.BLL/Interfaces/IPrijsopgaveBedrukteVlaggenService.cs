@@ -12,5 +12,6 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task<PrijsopgaveBedrukteVlaggenModel> GetOfferById(int offerId);
         Task<int> GetMaxPrijsopgaveId();
         /* Task UpdateOffer(PrijsopgaveBedrukteVlaggenDTO offer); */
+        Task<List<PrijsopgaveBedrukteVlaggenRegelsDTO>> GetPrintedOfferRules(int offerId);
     }
 }

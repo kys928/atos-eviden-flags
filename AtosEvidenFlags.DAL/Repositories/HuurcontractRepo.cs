@@ -57,4 +57,12 @@ public class HuurcontractRepo : IHuurcontractRepo
     {
         return await _context.Huurcontract.MaxAsync(r => (int?)r.HuurcontractId) ?? 0;
     }
+
+    public async Task<List<HuurcontractRegelsModel>> GetContractRegelsAsync(int contractId)
+    {
+        return await _context.HuurcontractRegels   
+                         .Where(r => r.HuurcontractId == contractId)
+                         .OrderBy(r => r.Sorteervolgorde)
+                         .ToListAsync();
+    }
 }

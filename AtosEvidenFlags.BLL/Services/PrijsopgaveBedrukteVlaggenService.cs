@@ -53,7 +53,6 @@ public class PrijsopgaveBedrukteVlaggenService : IPrijsopgaveBedrukteVlaggenServ
     public async Task<List<PrijsopgaveBedrukteVlaggenRegelsDTO>> GetPrintedOfferRules(int offerId)
     {
         var models = await _prijsopgaveBedrukteVlaggenRepo.GetAllOfferRules(offerId);
-
         return models.Select(x => new PrijsopgaveBedrukteVlaggenRegelsDTO(x)).ToList();
     }
 
