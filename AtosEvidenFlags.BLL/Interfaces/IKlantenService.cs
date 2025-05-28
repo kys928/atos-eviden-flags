@@ -9,10 +9,10 @@ public interface IKlantenService
 
     Task<List<FactuurDTO>> GetInvoicesAsync(int clientId);
     Task<List<HerinneringDTO>> GetRemindersAsync(int clientId);
-    Task<List<HuurcontractDTO>> GetContractsAsync(int clientId);
     Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagOffersAsync(int clientId);
     Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetPrintedOffersAsync(int clientId);
     Task<List<OrderVlaggenEnMastenDTO>> GetFlagOrdersAsync(int clientId);
     Task<List<OrderBedrukteVlaggenDTO>> GetPrintedOrdersAsync(int clientId);
+    public Task<List<KlantDTO>> GetAllClients();
     Task UpdateClientAsync(KlantDTO client);
 }

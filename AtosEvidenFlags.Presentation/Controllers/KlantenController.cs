@@ -13,6 +13,7 @@ public class KlantenController : Controller
 {
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
+    private readonly IHuurcontractService _contractService;
     private readonly IOfferteVlagMastService _offerService;
     private readonly IEmailService _emailService;
     private readonly PDFService _pdfService;
@@ -23,6 +24,7 @@ public class KlantenController : Controller
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
+        IHuurcontractService contractService,
         IOfferteVlagMastService offerService,
         IPDFService pdfService,
         IEmailService emailService,
@@ -33,6 +35,7 @@ public class KlantenController : Controller
     {
         _logger = logger;
         _clientService = clientService;
+        _contractService = contractService;
         _emailService = emailService;
         _offerService = offerService;
         _herinneringService = herinneringService;
@@ -241,17 +244,15 @@ public class KlantenController : Controller
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
-        if (!ModelState.IsValid)
-        {
-            return View(model);
-        }
-
+        
         try
         {
             model.NewOffer.Template = "";
             model.NewOffer.OfferteInfo = "";
             model.NewOffer.Bijzonderheden = "";
             model.NewOffer.Referentie = "";
+            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
+
             var client = await GetClientFromSessionAsync();
             if (client == null || client.KlantId == null)
             {
@@ -274,6 +275,7 @@ public class KlantenController : Controller
         }
     }
 
+
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
@@ -288,7 +290,6 @@ public class KlantenController : Controller
         var allOffers =
             await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
 
-        // Pass the selected offer and all offers to the view model
         var model = new FlagMastOffersViewModel
         {
             FlagMastOffers = allOffers,
@@ -298,30 +299,99 @@ public class KlantenController : Controller
 
         return View("CreateFlagMastOffer", model);
     }
+   [HttpPost]
+public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
+{
+    Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
 
-    [HttpPost]
-    public async Task<IActionResult> EditFlagMastOffer(int prijsopgaveId)
+    if (!ModelState.IsValid)
     {
-        var offer = await _offerService.GetOfferById(prijsopgaveId);
+        var errors = ModelState
+            .Where(ms => ms.Value.Errors.Any())
+            .Select(ms => new
+            {
+                Field = ms.Key,
+                Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
+            });
 
-        if (offer == null)
+        foreach (var error in errors)
         {
-            TempData["Error"] = "Offer not found.";
-            return RedirectToAction("CreateFlagMastOffer");
+            Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
         }
 
-        var allOffers = await _offerService.GetAllOffers();
-
-        var model = new FlagMastOffersViewModel
-        {
-            FlagMastOffers = allOffers,
-            SelectedOffer = offer,
-        };
-
-        // Pass the model back to the view with the modal open
-        ViewData["OpenEditModal"] = true;
-        return View("CreateFlagMastOffer", model);
+        return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
     }
+
+    try
+    {
+        offer.Bijzonderheden ??= string.Empty;
+        var result = await _offerService.UpdateOffer(offer);
+
+        if (result == null)
+        {
+            return Json(new { success = false, message = "Offer not found in the database." });
+        }
+
+        return Json(new { success = true, message = "Offer updated successfully." });
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error updating offer: {ex.Message}");
+        return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
+    }
+}
+    
+   [HttpPost]
+    public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
+    {
+        try
+        {
+            bool result = await _offerService.DeleteOffer(prijsopgaveId);
+            if (result)
+            {
+                return Json(new { success = true, message = "Offer deleted successfully." });
+            }
+            else
+            {
+                return Json(new { success = false, message = "Failed to delete offer." });
+            }
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = $"Error deleting offer: {ex.Message}" });
+        }
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetOfferDetails(int prijsopgaveId)
+    {
+        var offer = await _offerService.GetOfferById(prijsopgaveId);
+        if (offer == null)
+        {
+            return NotFound();
+        }
+
+        return Json(new
+        {
+            prijsopgaveId = offer.PrijsopgaveId,
+            emailAdres = offer.EmailAdres,
+            contactpersoon = offer.Contactpersoon,
+            bijzonderheden = offer.Bijzonderheden,
+            levertijd = offer.Levertijd,
+            referentie = offer.Referentie,
+            werkenmerId = offer.WerknemerId,
+            geprint = offer.Geprint,
+            offerteInfo = offer.OfferteInfo,
+            klantId = offer.KlantId,
+            datumPrijsopgave = offer.DatumPrijsopgave.ToString("yyyy-MM-dd"),
+            btw = offer.BTW,
+            notities = offer.Notities
+
+
+        });
+    }
+
+    
 
     [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOffer()
@@ -453,14 +523,78 @@ public class KlantenController : Controller
         }
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
 
-
         PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
 
         return View(model);
     }
 
     [HttpGet]
-    public IActionResult RentingContract() => View();
+    public async Task<IActionResult> RentingContract()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        if (client?.KlantId == null)
+        {
+            return View(
+                new HuurcontractViewModel
+                {
+                    AllContracts = new List<HuurcontractDTO>(),
+                    NewContract = new HuurcontractDTO(),
+                }
+            );
+        }
+
+        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
+        var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
+        var model = new HuurcontractViewModel
+        {
+            AllContracts = contracts,
+            NewContract = new HuurcontractDTO(),
+            MaxId = maxID,
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateContract(HuurcontractViewModel model)
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        if (client?.KlantId == null)
+        {
+            TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+            return RedirectToAction(nameof(Klanten));
+        }
+
+        if (!ModelState.IsValid)
+        {
+            model.AllContracts = await _contractService.GetContractsByClientIdAsync(
+                client.KlantId.Value
+            );
+            return View("RentingContract", model);
+        }
+
+        try
+        {
+            model.NewContract.KlantId = client.KlantId;
+            model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+
+            await _contractService.CreateContractAsync(model.NewContract);
+            TempData["ServiceResponse"] = "Contract successfully created.";
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError("", "Error creating contract: " + ex.Message);
+            model.AllContracts = await _contractService.GetContractsByClientIdAsync(
+                client.KlantId.Value
+            );
+            return View("RentingContract", model);
+        }
+
+        return RedirectToAction(nameof(RentingContract));
+    }
 
     [HttpGet]
     public IActionResult CreateInvoice() => View();
@@ -518,7 +652,9 @@ public class KlantenController : Controller
         {
             if (model.NewReminder.HerinneringId != null)
             {
-                var existing = await _herinneringService.GetReminderById(model.NewReminder.HerinneringId.Value);
+                var existing = await _herinneringService.GetReminderById(
+                    model.NewReminder.HerinneringId.Value
+                );
                 if (existing.HerinneringId != null)
                 {
                     if (IsUserAdmin())

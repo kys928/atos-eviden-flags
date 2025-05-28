@@ -1,3 +1,7 @@
+@using AtosEvidenFlags.Presentation.Models;
+@using AtosEvidenFlags.BLL.DTO;
+@using System.Text.Json;
+@model AtosEvidenFlags.Presentation.Models.SearchOrderViewModel;
 @{
    Layout = "~/Views/Shared/_SearchLayout.cshtml";
    ViewData["Title"] = "Search Order";
@@ -9,7 +13,7 @@
                <input
                   type="text"
                   id="search-client"
-                  placeholder="Zoek order..."
+                  placeholder="Zoek order op naam..."
                />
             </div>
 
@@ -25,34 +29,47 @@
                </thead>
                <tbody>
                   <tr>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                  </tr>
-                  <tr>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                  </tr>
-                  <tr>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                  </tr>
-                  <tr>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
-                     <td></td>
+                    <td id="orderNummer">N/A</td>
+                    <td id="orderDatum">N/A</td>
+                    <td id="klant">N/A</td>
+                    <td id="naamVlag">N/A</td>
+                    <td id="materiaal">N/A</td>
                   </tr>
                </tbody>
             </table>
          </section>
       </div>
+
+<script>
+    var orders = @Html.Raw(JsonSerializer.Serialize(Model.Orders));
+    var clients = @Html.Raw(JsonSerializer.Serialize(Model.Klanten));
+    var searchBar = document.getElementById("search-client");
+    let tbody = document.querySelector("#client-table tbody");
+
+    searchBar.addEventListener("input", function(){
+        let input = searchBar.value;
+        tbody.innerHTML = "";
+        for (const order of orders){
+            let name = "undefined";
+            for (const client of clients){
+                if (client.KlantId == order.KlantId){
+                    name = client.Naam;
+                    break;
+                }
+            }
+            let rawDate = order.Orderdatum;
+            let dateObj = new Date(rawDate);
+            let formattedDate = dateObj.toLocaleDateString('nl-NL');
+            if (order.NaamVlag.toLowerCase().includes(input.toLowerCase())){
+                let row = document.createElement("tr");
+                row.innerHTML = `
+                <td id="orderNummer">${order.Ordernummer}</td>
+                <td id="orderDatum">${formattedDate}</td>
+                <td id="klant">${name}</td>
+                <td id="naamVlag">${order.NaamVlag}</td>
+                <td id="materiaal">${order.Materiaal}</td>`;
+                tbody.appendChild(row);
+            }
+        }
+    });
+</script>

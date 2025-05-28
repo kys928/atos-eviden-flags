@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 
 public class KlantenService : IKlantenService
 {
@@ -10,6 +11,15 @@ public class KlantenService : IKlantenService
     public KlantenService(IKlantenRepo clientRepository)
     {
         this._clientRepository = clientRepository;
+    }
+
+    public async Task<List<KlantDTO>> GetAllClients() {
+        List<KlantModel> list = await _clientRepository.GetAllClientsAsync();
+        List<KlantDTO> result = new();
+        foreach(KlantModel x in list){
+            result.Add(new KlantDTO(x));
+        }
+        return result;
     }
 
     public async Task<int?> CreateClientAsync(KlantDTO client)
@@ -129,18 +139,6 @@ public class KlantenService : IKlantenService
         }
 
         return client.Herinnering.Select(reminder => new HerinneringDTO(reminder)).ToList();
-    }
-
-    public async Task<List<HuurcontractDTO>> GetContractsAsync(int clientId)
-    {
-        KlantModel client = await _clientRepository.GetClientWithContractsAsync(clientId);
-
-        if (client == null || client.Huurcontract == null)
-        {
-            return new List<HuurcontractDTO>();
-        }
-
-        return client.Huurcontract.Select(contract => new HuurcontractDTO(contract)).ToList();
     }
 
     public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetFlagOffersAsync(int clientId)
