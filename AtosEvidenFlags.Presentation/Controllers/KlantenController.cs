@@ -638,11 +638,13 @@ public class KlantenController : Controller
 
         int maxID = await _contractService.GetMaxContractIdAsync() + 1;
         var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
+        var employees = await _employeeService.GetAllEmployeesAsync();
         var model = new HuurcontractViewModel
         {
             AllContracts = contracts,
             NewContract = new HuurcontractDTO(),
             MaxId = maxID,
+            AllEmployees = employees,
         };
 
         return View(model);

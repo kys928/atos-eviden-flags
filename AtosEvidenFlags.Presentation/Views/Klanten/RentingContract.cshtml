@@ -4,19 +4,18 @@
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Renting Contract";
+   var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
       <div id="page-container">
          <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
+        <div id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </div>
             <table id="client-table">
                <thead>
                   <tr>
@@ -56,8 +55,8 @@
 <div id="firstModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe prijsopgave</h2>
-        <form>
+        <h2>Nieuwe Huurcontract</h2>
+        <form asp-action="CreateContract" asp-controller="Klanten" method="post">
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
@@ -168,7 +167,12 @@
                 </div>
                 <div class="form-pair">
                     <label>Algehondeld</label>
-                    <select class="form-select"></select>
+                    <select required id="WerknemerId" name="NewContract.WerknemerId" class="form-select">
+                    <option value="">Selecter...</option>
+                    @foreach(var employee in Model.AllEmployees){
+                        <option value="@employee.WerknemerId">@employee.Werknemer</option>
+                    }
+                    </select>
                 </div>
                 <div class="form-pair">
                     <button type="button">Inkoopinfo</button>
