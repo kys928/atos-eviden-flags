@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace AtosEvidenFlags.DAL.Repositories
 {
-    public class PrijsopgaveBedrukteVlaggenRegelsRepo
+    public class PrijsopgaveBedrukteVlaggenRegelsRepo : IPrijsopgaveBedrukteVlaggenRegelsRepo
     {
         private readonly ApplicationDbContext _context;
         public PrijsopgaveBedrukteVlaggenRegelsRepo(ApplicationDbContext context)

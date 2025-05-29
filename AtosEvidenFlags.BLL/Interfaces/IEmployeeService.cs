@@ -2,6 +2,7 @@ namespace AtosEvidenFlags.BLL.Interfaces;
 
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.BLL.DTO;
 
 public interface IEmployeeService
 {

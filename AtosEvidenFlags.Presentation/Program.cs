@@ -30,6 +30,7 @@ builder.Services.AddScoped<IFactuurService, FactuurService>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenService>();
 builder.Services.AddScoped<ILeverancierService, LeverancierService>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsService, OrderBedrukteVlaggenRegelsService>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsService, PrijsopgaveBedrukteVlaggenRegelsService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -45,7 +46,7 @@ builder.Services.AddScoped<IFactuurRepo, FactuurRepo>();
 builder.Services.AddScoped<ILeverancierRepo, LeverancierRepo>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsRepo, OrderBedrukteVlaggenRegelsRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
-builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsService, PrijsopgaveBedrukteVlaggenRegelsService>();
+builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsRepo, PrijsopgaveBedrukteVlaggenRegelsRepo>();
 
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<IEmailService, EmailService>();

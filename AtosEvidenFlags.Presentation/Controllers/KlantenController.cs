@@ -45,7 +45,7 @@ public class KlantenController : Controller
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
         IPrijsopgaveBedrukteVlaggenService prijsopgaveService,
-        IOrderVlaggenMastService orderVlaggenMastService
+        IIOrderVlaggenMastService orderVlaggenMastService
     )
     {
         _logger = logger;
@@ -656,6 +656,25 @@ public class KlantenController : Controller
         else
         {
             clientId = client.KlantId.Value;
+        }
+
+        List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
+        List<KlantDTO> klanten = await _clientService.GetAllClients();
+        List<LeverancierDTO> levers = await _leverancierService.GetAllLeveranciers();
+        List<OrderBedrukteVlaggenRegelsDTO> rows = await _orderBedrukteVlaggenRegelsService.GetAllRows();
+        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenRegelsService.GetAllOffers();
+        List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven.Where(x => x.KlantId == clientId).ToList();
+        List<PrijsopgaveBedrukteVlaggenRegelsDTO> prijsrows = await _offerRows.GetAllRows();
+        List<WerknemersDTO> emps = (await _employeeService.GetAllEmployeesAsync()).ToList();
+
+
+        PrintedOrdersViewModel model = new();
+        if (client != null)
+        {
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps, client);
+        }
+        else {
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps);
         }
 
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
