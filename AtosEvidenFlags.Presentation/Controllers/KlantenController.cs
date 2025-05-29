@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
@@ -156,14 +157,16 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
-        List<PrijsopgaveVlaggenEnMastenDTO> offers =
-            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-        FlagMastOffersViewModel model = new FlagMastOffersViewModel
+        var offers = await _offerService.GetAllOffers() 
+                    ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var lines  = await _offerService.GetOfferLines();
+
+        var model = new FlagMastOffersViewModel
         {
             FlagMastOffers = offers,
-            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
+            NewOffer       = new PrijsopgaveVlaggenEnMastenDTO(),
+            InsideLines    = lines
         };
-
         return View(model);
     }
 
@@ -235,105 +238,150 @@ public class KlantenController : Controller
     //     return File(pdf, "application/pdf", "document.pdf");
     // }
 
+    // [HttpPost]
+    // public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
+    // {
+        
+    //     try
+    //     {
+    //         model.NewOffer.Template = "";
+    //         model.NewOffer.OfferteInfo = "";
+    //         model.NewOffer.Bijzonderheden = "";
+    //         model.NewOffer.Referentie = "";
+    //         model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
+
+    //         var client = await GetClientFromSessionAsync();
+    //         if (client == null || client.KlantId == null)
+    //         {
+    //             TempData["ServiceResponse"] = "Client not found.";
+    //             return RedirectToAction("CreateFlagMastOffer");
+    //         }
+    //         model.NewOffer.KlantId = client.KlantId.Value;
+    //         var userid = HttpContext.Session.GetString("UserId");
+    //         model.NewOffer.WerknemerId = int.Parse(userid);
+    //         PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
+    //             model.NewOffer
+    //         );
+    //         TempData["ServiceResponse"] = "Offer created successfully.";
+    //         return RedirectToAction("CreateFlagMastOffer");
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         TempData["ServiceResponse"] = ex.Message;
+    //         return RedirectToAction("CreateFlagMastOffer");
+    //     }
+    // }
+    // …existing usings…
+
+
+// AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
-        
-        try
+        if (!ModelState.IsValid)
         {
-            model.NewOffer.Template = "";
-            model.NewOffer.OfferteInfo = "";
-            model.NewOffer.Bijzonderheden = "";
-            model.NewOffer.Referentie = "";
-            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
 
-            var client = await GetClientFromSessionAsync();
-            if (client == null || client.KlantId == null)
-            {
-                TempData["ServiceResponse"] = "Client not found.";
-                return RedirectToAction("CreateFlagMastOffer");
-            }
-            model.NewOffer.KlantId = client.KlantId.Value;
-            var userid = HttpContext.Session.GetString("UserId");
-            model.NewOffer.WerknemerId = int.Parse(userid);
-            PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
-                model.NewOffer
-            );
-            TempData["ServiceResponse"] = "Offer created successfully.";
-            return RedirectToAction("CreateFlagMastOffer");
+            return View("CreateFlagMastOffer", model);
         }
-        catch (Exception ex)
+
+        model.NewOffer.Template = "";
+        model.NewOffer.OfferteInfo = "";
+        model.NewOffer.Bijzonderheden = "";
+        model.NewOffer.Referentie = "";
+        model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities)? "No note" : model.NewOffer.Notities;
+
+        var client = await GetClientFromSessionAsync();
+        if (client == null || client.KlantId == null)
         {
-            TempData["ServiceResponse"] = ex.Message;
+            TempData["ServiceResponse"] = "Client not found.";
             return RedirectToAction("CreateFlagMastOffer");
         }
+        model.NewOffer.KlantId     = client.KlantId.Value;
+        var userid = HttpContext.Session.GetString("UserId");
+        model.NewOffer.WerknemerId = int.Parse(userid);
+
+        var created = await _offerService.CreateNewOffer(model.NewOffer);
+        Console.WriteLine($"Offer created with ID: {created?.PrijsopgaveId}");
+
+        var nl = model.NewLine;
+        if (!string.IsNullOrWhiteSpace(nl.Artikelnummer)
+            && nl.Hoeveelheid > 0
+            && nl.Prijs > 0)
+        {
+            nl.PrijsopgaveId = created!.PrijsopgaveId;
+            var savedLine = await _offerService.AddOfferLine(nl);
+            Console.WriteLine($"Line saved: {JsonSerializer.Serialize(savedLine)}");
+        }
+        return RedirectToAction("CreateFlagMastOffer");
     }
 
-
+    [HttpGet]
+    public async Task<IActionResult> PopulateInsideTable()
+    {
+        var lines = await _offerService.GetOfferLines();
+        System.Console.WriteLine($"Lines count: {lines.Count}");
+        return PartialView("_InsideLinesTable", lines);
+    }
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
         var offer = await _offerService.GetOfferById(PrijsopgaveId);
-
         if (offer == null)
-        {
-            TempData["Error"] = "Offer not found.";
             return RedirectToAction("CreateFlagMastOffer");
-        }
 
-        var allOffers =
-            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var offers = await _offerService.GetAllOffers() 
+                    ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var lines  = await _offerService.GetOfferLines();
 
         var model = new FlagMastOffersViewModel
         {
-            FlagMastOffers = allOffers,
-            SelectedOffer = offer,
-            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
+            FlagMastOffers = offers,
+            SelectedOffer  = offer,
+            InsideLines    = lines
         };
-
         return View("CreateFlagMastOffer", model);
     }
    [HttpPost]
-public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
-{
-    Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
-
-    if (!ModelState.IsValid)
+    public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
     {
-        var errors = ModelState
-            .Where(ms => ms.Value.Errors.Any())
-            .Select(ms => new
+        Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
+
+        if (!ModelState.IsValid)
+        {
+            var errors = ModelState
+                .Where(ms => ms.Value.Errors.Any())
+                .Select(ms => new
+                {
+                    Field = ms.Key,
+                    Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
+                });
+
+            foreach (var error in errors)
             {
-                Field = ms.Key,
-                Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
-            });
+                Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
+            }
 
-        foreach (var error in errors)
-        {
-            Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
+            return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
         }
 
-        return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
-    }
-
-    try
-    {
-        offer.Bijzonderheden ??= string.Empty;
-        var result = await _offerService.UpdateOffer(offer);
-
-        if (result == null)
+        try
         {
-            return Json(new { success = false, message = "Offer not found in the database." });
-        }
+            offer.Bijzonderheden ??= string.Empty;
+            var result = await _offerService.UpdateOffer(offer);
 
-        return Json(new { success = true, message = "Offer updated successfully." });
+            if (result == null)
+            {
+                return Json(new { success = false, message = "Offer not found in the database." });
+            }
+
+            return Json(new { success = true, message = "Offer updated successfully." });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating offer: {ex.Message}");
+            return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
+        }
     }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Error updating offer: {ex.Message}");
-        return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
-    }
-}
     
    [HttpPost]
     public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
@@ -429,6 +477,19 @@ public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggen
         FlagMastOrdersViewModel model = new FlagMastOrdersViewModel { ClientOrders = orders };
 
         return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddOfferLine([FromBody] PrijsopgaveVlaggenEnMastenRegelsDTO line)
+    {
+        if (line.PrijsopgaveId == 0)
+            return Json(new { success = false, message = "Onbekende prijsopgave." });
+
+        var created = await _offerService.AddOfferLine(line);
+        if (created == null)
+            return Json(new { success = false, message = "Opslaan mislukt." });
+
+        return Json(new { success = true });
     }
 
     [HttpGet]

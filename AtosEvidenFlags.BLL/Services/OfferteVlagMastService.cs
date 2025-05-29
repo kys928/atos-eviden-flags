@@ -75,7 +75,6 @@ namespace AtosEvidenFlags.BLL.Services
             throw new Exception("Offer not found.");
          }
 
-         // Update the properties
          existingOffer.EmailAdres = offer.EmailAdres;
          existingOffer.Contactpersoon = offer.Contactpersoon;
          existingOffer.Bijzonderheden = offer.Bijzonderheden;
@@ -89,15 +88,36 @@ namespace AtosEvidenFlags.BLL.Services
          existingOffer.BTW = offer.BTW;
          existingOffer.Notities = offer.Notities;
 
-         // Save changes
+
          await _prijsopgaveVlaggenEnMastenRepo.UpdateOffer(existingOffer);
 
-         // Return the updated offer as DTO
          return new PrijsopgaveVlaggenEnMastenDTO(existingOffer);
       }
       public async Task<bool> DeleteOffer(int offerId)
       {
          return await _prijsopgaveVlaggenEnMastenRepo.DeleteOffer(offerId);
+      }
+
+      public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetOfferLines()
+      {
+         var models = await _prijsopgaveVlaggenEnMastenRepo.GetOfferLines();
+         return models
+               .Select(m => new PrijsopgaveVlaggenEnMastenRegelsDTO(m))
+               .ToList();
+      }
+      
+      public async Task<PrijsopgaveVlaggenEnMastenRegelsDTO> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsDTO dto)
+      {
+         var model = new PrijsopgaveVlaggenEnMastenRegelsModel {
+            PrijsopgaveId = dto.PrijsopgaveId,
+            Artikelnummer = dto.Artikelnummer,
+            Omschrijving  = dto.Omschrijving,
+            Hoeveelheid   = dto.Hoeveelheid,
+            Prijs         = dto.Prijs,
+            Sorteervolgorde = dto.Sorteervolgorde
+         };
+         var saved = await _prijsopgaveVlaggenEnMastenRepo.AddOfferLine(model);
+         return saved == null ? null : new PrijsopgaveVlaggenEnMastenRegelsDTO(saved);
       }
     }
 }
