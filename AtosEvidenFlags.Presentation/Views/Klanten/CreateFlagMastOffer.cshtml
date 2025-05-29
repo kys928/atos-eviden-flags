@@ -23,7 +23,7 @@
         </section>
         <table id="client-table">
             <thead>
-                <tr>
+                    <tr style="cursor: pointer;" onclick="submitShowOfferDetailsForm(@offer.PrijsopgaveId)">
                     <th>Datum</th>
                     <th>Referentie</th>
                     <th>Contactpersoon</th>
@@ -119,22 +119,29 @@
                 </div>
             </div>
 
+           <div class="grid-row grid-cols-2">
             <table class="table mt-3 full-width">
-                <thead>
-                    <tr>
-                        <th>Artikel</th>
-                        <th>Omschrijving</th>
-                        <th>Aantal</th>
-                        <th>Prijs</th>
-                        <th>Totaal</th>
-                        <th>Sortee</th>
-                        <th>Marge</th>
-                        <th>Inkoop</th>
-                        <th>Totaal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
+            <thead>
+                <tr>
+                <th>Artikelnummer</th>
+                <th>Omschrijving</th>
+                <th>Aantal</th>
+                <th>Prijs</th>
+                <th>Totaal</th>
+                <th>Sorteervolgorde</th>
+                </tr>
+            </thead>
+            <tbody id="inside-lines-body">
+                @Html.Partial("_InsideLinesTable", Model.InsideLines)
+                <tr>
+        <td><input asp-for="NewLine.Artikelnummer" class="form-control" /></td>
+        <td><input asp-for="NewLine.Omschrijving"   class="form-control" /></td>
+        <td><input asp-for="NewLine.Hoeveelheid"    class="form-control" type="number" /></td>
+        <td><input asp-for="NewLine.Prijs"          class="form-control" type="number" step="0.01" /></td>
+        <td><!-- calc client-side if needed --></td>
+        <td><input asp-for="NewLine.Sorteervolgorde" class="form-control" type="number" /></td>
+      </tr>
+            </tbody>
             </table>
 
             <div class="grid-row grid-cols-4">
@@ -442,7 +449,56 @@
     });
 }
 </script>
+@section Scripts {
+<script>
+  const tbody = document.getElementById('inside-lines-body');
 
+  // whenever any input in the new‐line loses focus…
+  tbody.addEventListener('focusout', async e => {
+    const row = document.getElementById('new-line');
+    // check if all required fields have a value
+    const artikel = row.querySelector('.input-artikelnummer').value.trim();
+    const omschr  = row.querySelector('.input-omschrijving').value.trim();
+    const qty     = parseFloat(row.querySelector('.input-hoeveelheid').value) || 0;
+    const prijs   = parseFloat(row.querySelector('.input-prijs').value) || 0;
+    const sort    = parseInt(row.querySelector('.input-sorteer').value) || 0;
+
+    if (!artikel || !omschr || qty <= 0 || prijs <= 0) {
+      return; // still incomplete
+    }
+
+    // prepare DTO
+    const newLine = {
+      PrijsopgaveId: @Model.SelectedOffer?.PrijsopgaveId ?? 0,
+      Artikelnummer: artikel,
+      Omschrijving:  omschr,
+      Hoeveelheid:   qty,
+      Prijs:         prijs,
+      Sorteervolgorde: sort
+    };
+
+    // send to server
+    const resp = await fetch('@Url.Action("AddOfferLine","Klanten")', {
+      method: 'POST',
+      headers: {
+        'Content-Type':'application/json',
+        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+      },
+      body: JSON.stringify(newLine)
+    });
+
+    const result = await resp.json();
+    if (result.success) {
+      // clear inputs
+      row.querySelectorAll('input').forEach(i=>i.value='');
+      // reload the table
+      loadInsideLines();
+    } else {
+      alert(result.message || 'Kon regel niet opslaan.');
+    }
+  });
+</script>
+}
 
 
 

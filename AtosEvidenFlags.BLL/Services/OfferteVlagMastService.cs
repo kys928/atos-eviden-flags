@@ -58,46 +58,49 @@ namespace AtosEvidenFlags.BLL.Services
             return new PrijsopgaveVlaggenEnMastenDTO(offerModel);
         }
 
-        public async Task<PrijsopgaveVlaggenEnMastenModel> GetOfferById(int offerId, bool model)
-        {
-            var offerModel = await _prijsopgaveVlaggenEnMastenRepo.GetOfferById(offerId);
-            return offerModel;
-        }
+         existingOffer.EmailAdres = offer.EmailAdres;
+         existingOffer.Contactpersoon = offer.Contactpersoon;
+         existingOffer.Bijzonderheden = offer.Bijzonderheden;
+         existingOffer.Levertijd = offer.Levertijd;
+         existingOffer.Referentie = offer.Referentie;
+         existingOffer.WerknemerId = offer.WerknemerId;
+         existingOffer.Geprint = offer.Geprint;
+         existingOffer.OfferteInfo = offer.OfferteInfo;
+         existingOffer.KlantId = offer.KlantId;
+         existingOffer.DatumPrijsopgave = offer.DatumPrijsopgave;
+         existingOffer.BTW = offer.BTW;
+         existingOffer.Notities = offer.Notities;
 
-        public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(
-            int offerId
-        )
-        {
-            var models = await _prijsopgaveVlaggenEnMastenRepo.GetAllOfferRules(offerId);
-            return models.Select(m => new PrijsopgaveVlaggenEnMastenRegelsDTO(m)).ToList();
-        }
 
-        public async Task<bool> DeleteOffer(int offerId)
-        {
-            return await _prijsopgaveVlaggenEnMastenRepo.DeleteOffer(offerId);
-        }
+         await _prijsopgaveVlaggenEnMastenRepo.UpdateOffer(existingOffer);
 
-        public async Task UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerDto)
-        {
-            var updatedOffer = new PrijsopgaveVlaggenEnMastenModel
-            {
-                PrijsopgaveId = offerDto.PrijsopgaveId,
-                Bijzonderheden = offerDto.Bijzonderheden,
-                DatumPrijsopgave = offerDto.DatumPrijsopgave,
-                KlantId = offerDto.KlantId,
-                Levertijd = offerDto.Levertijd,
-                BTW = offerDto.BTW,
-                WerknemerId = offerDto.WerknemerId,
-                Notities = offerDto.Notities,
-                Geprint = offerDto.Geprint,
-                OfferteInfo = offerDto.OfferteInfo,
-                EmailAdres = offerDto.EmailAdres,
-                Contactpersoon = offerDto.Contactpersoon,
-                Template = offerDto.Template,
-                Referentie = offerDto.Referentie,
-            };
+         return new PrijsopgaveVlaggenEnMastenDTO(existingOffer);
+      }
+      public async Task<bool> DeleteOffer(int offerId)
+      {
+         return await _prijsopgaveVlaggenEnMastenRepo.DeleteOffer(offerId);
+      }
 
-            await _prijsopgaveVlaggenEnMastenRepo.UpdateOffer(updatedOffer);
-        }
+      public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetOfferLines()
+      {
+         var models = await _prijsopgaveVlaggenEnMastenRepo.GetOfferLines();
+         return models
+               .Select(m => new PrijsopgaveVlaggenEnMastenRegelsDTO(m))
+               .ToList();
+      }
+      
+      public async Task<PrijsopgaveVlaggenEnMastenRegelsDTO> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsDTO dto)
+      {
+         var model = new PrijsopgaveVlaggenEnMastenRegelsModel {
+            PrijsopgaveId = dto.PrijsopgaveId,
+            Artikelnummer = dto.Artikelnummer,
+            Omschrijving  = dto.Omschrijving,
+            Hoeveelheid   = dto.Hoeveelheid,
+            Prijs         = dto.Prijs,
+            Sorteervolgorde = dto.Sorteervolgorde
+         };
+         var saved = await _prijsopgaveVlaggenEnMastenRepo.AddOfferLine(model);
+         return saved == null ? null : new PrijsopgaveVlaggenEnMastenRegelsDTO(saved);
+      }
     }
 }
