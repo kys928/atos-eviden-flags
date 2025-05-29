@@ -176,7 +176,8 @@
 
             <div class="button-row">
                 <button type="button">Prijsopgave mailen</button>
-                <button type="button">Prijsopgave Gmail</button>
+                <input type="hidden" value="@(Model.SelectedOffer?.PrijsopgaveId ?? -1)" name="selectedOfferId"/>
+                <button type="submit" name="pdfKind" value="FlagAndMastOffer" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave Gmail</button>
             </div>
 
             <div class="grid-row grid-cols-2">

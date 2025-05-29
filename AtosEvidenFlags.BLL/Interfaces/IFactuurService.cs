@@ -89,5 +89,7 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task SendInvoiceEmailAsync(int factuurId, string recipientEmail);
         Task<byte[]> GenerateInvoicePdfAsync(int factuurId);
         Task<IEnumerable<FactuurDTO>> SearchFacturenAsync(string searchTerm);
+        Task<FactuurDTO> GetFactuurByIdAsync(int factuurId);
+        Task<List<FactuurRegelsDTO>> GetFactuurRegelsAsync(int factuurId);
     }
 }

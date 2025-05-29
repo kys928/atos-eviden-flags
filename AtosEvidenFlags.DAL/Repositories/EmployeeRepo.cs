@@ -6,11 +6,11 @@ namespace AtosEvidenFlags.DAL.Repositories
     using AtosEvidenFlags.DAL.Models;
     using Microsoft.EntityFrameworkCore;
 
-    public class EmployeeRepository : IEmployeeRepository
+    public class EmployeeRepo : IEmployeeRepo
     {
         private readonly ApplicationDbContext _context;
 
-        public EmployeeRepository(ApplicationDbContext context)
+        public EmployeeRepo(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -70,4 +70,3 @@ namespace AtosEvidenFlags.DAL.Repositories
         }
     }
 }
-

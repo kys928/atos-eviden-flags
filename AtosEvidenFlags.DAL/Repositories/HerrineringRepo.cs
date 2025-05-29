@@ -1,34 +1,32 @@
-﻿using AtosEvidenFlags.DAL.Models;
+﻿using AtosEvidenFlags.DAL.Interfaces;
+using AtosEvidenFlags.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using AtosEvidenFlags.DAL.Interfaces;
 
 namespace AtosEvidenFlags.DAL.Repositories
 {
-	public class HerrinneringRepo : IHerrinneringRepo
-	{
-		private readonly ApplicationDbContext _context;
+    public class HerrinneringRepo : IHerrinneringRepo
+    {
+        private readonly ApplicationDbContext _context;
 
-		public HerrinneringRepo(ApplicationDbContext context)
-		{
-			_context = context;
-		}
+        public HerrinneringRepo(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
-		public async Task<HerinneringModel> CreateNewReminder(HerinneringModel reminderModel)
-		{
-			_context.Herinnering.Add(reminderModel);
-			await _context.SaveChangesAsync();
-			return reminderModel;
-		}
+        public async Task<HerinneringModel> CreateNewReminder(HerinneringModel reminderModel)
+        {
+            _context.Herinnering.Add(reminderModel);
+            await _context.SaveChangesAsync();
+            return reminderModel;
+        }
 
-		public async Task<List<HerinneringModel>> GetAllReminders()
-		{
-			return await _context.Herinnering
-								 .Include(r => r.Werknemer)
-								 .Include(r => r.Klant)
-								 .ToListAsync();
-		}
+        public async Task<List<HerinneringModel>> GetAllReminders()
+        {
+            return await _context
+                .Herinnering.Include(r => r.Werknemer)
+                .Include(r => r.Klant)
+                .ToListAsync();
+        }
 
 		public async Task<HerinneringModel> GetReminderById(int reminderId)
 		{
@@ -66,5 +64,24 @@ namespace AtosEvidenFlags.DAL.Repositories
 			await _context.SaveChangesAsync();
 		}
 
+		public async Task<List<HerinneringFactuurModel>> GetAllHerinneringFactuurAsync()
+		{
+			return await _context.HerinneringFactuur.ToListAsync();
+		}
+		public async Task AddHerinneringFacturenAsync(int herinneringId, IEnumerable<int> factuurIds)
+		{
+			foreach (var factuurId in factuurIds)
+			{
+				var entity = new HerinneringFactuurModel
+				{
+					HerinneringId = herinneringId,
+					FactuurId = factuurId
+				};
+				_context.HerinneringFactuur.Add(entity);
+			}
+			await _context.SaveChangesAsync();
+		}
+
 	}
 }
+
