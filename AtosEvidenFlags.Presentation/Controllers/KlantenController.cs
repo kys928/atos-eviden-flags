@@ -1716,24 +1716,25 @@ public class KlantenController : Controller
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
 
-            /* var attachments = rawPdfs */
-            /*     .Select( */
-            /*         (bytes, idx) => */
-            /*             new EmailAttachmentDto */
-            /*             { */
-            /*                 FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf", */
-            /*                 Content = bytes, */
-            /*                 ContentType = "application/pdf", */
-            /*             } */
-            /*     ) */
-            /*     .ToArray(); */
+            var attachments = rawPdfs 
+                .Select(
+                    (bytes, idx) => 
+                        new EmailAttachmentDto
+                        { 
+                            FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf", 
+                             Content = bytes, 
+                             ContentType = "application/pdf", 
+                         } 
+                 ) 
+                 .ToArray(); 
 
-            /* await _emailService.SendEmailAsync( */
-            /*     to: klantDto.EmailAdres, */
-            /*     subject: "Uw prijsopgave", */
-            /*     body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", */
-            /*     attachments: attachments */
-            /* ); */
+             await _emailService.SendEmailAsync( 
+                 //to: klantDto.EmailAdres, 
+                 to: "aleyna111hasanova@gmail.com",
+                 subject: "Uw prijsopgave", 
+                 body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", 
+                 attachments: attachments 
+             ); 
 
             TempData["Message"] = "Document per e-mail succesvol verzonden!";
         }
