@@ -6,6 +6,7 @@ using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
+using MailKit.Search;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
@@ -27,8 +28,9 @@ public class KlantenController : Controller
     private readonly IFactuurService _factuurService;
     private readonly IEmployeeService _employeeService;
     private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
+    private readonly IOrderVlaggenMastService _orderVlaggenMastService;
 
-    public KlantenController(
+	public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
         IHuurcontractService contractService,
@@ -43,8 +45,9 @@ public class KlantenController : Controller
         IFactuurService factuurService,
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
-        IPrijsopgaveBedrukteVlaggenService prijsopgaveService
-    )
+        IPrijsopgaveBedrukteVlaggenService prijsopgaveService,
+		IOrderVlaggenMastService orderVlaggenMastService
+	)
     {
         _logger = logger;
         _clientService = clientService;
@@ -61,7 +64,8 @@ public class KlantenController : Controller
         _herinneringService = herinneringService;
         _employeeService = employeeService;
         _prijsopgaveService = prijsopgaveService;
-    }
+		_orderVlaggenMastService = orderVlaggenMastService;
+	}
 
     [HttpGet]
     public async Task<IActionResult> Klanten()
@@ -443,28 +447,105 @@ public class KlantenController : Controller
         }
     }
 
-    [HttpGet]
-    public async Task<IActionResult> CreateFlagMastOrder()
-    {
-        KlantDTO client = await GetClientFromSessionAsync();
+	[HttpGet]
+	public async Task<IActionResult> CreateFlagMastOrder()
+	{
+		KlantDTO client = await GetClientFromSessionAsync();
+		var model = new FlagMastOrdersViewModel();
 
-        int clientId;
-        if (client == null || client.KlantId == null)
-        {
-            clientId = 0;
-        }
-        else
-        {
-            clientId = client.KlantId.Value; // Safe because we checked for null
-        }
-        List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagOrdersAsync(clientId);
+		if (client?.KlantId != null)
+		{
+			int werknemerId = 0;
+			if (HttpContext.Session.GetString("UserId") != null)
+				int.TryParse(HttpContext.Session.GetString("UserId"), out werknemerId);
 
-        FlagMastOrdersViewModel model = new FlagMastOrdersViewModel { ClientOrders = orders };
+			WerknemersModel werknemerModel = await _employeeService.GetEmployeeAsync(werknemerId);
+			WerknemersDTO werknemer = werknemerModel != null ? new WerknemersDTO(werknemerModel) : null;
+
+			var orders = await _orderVlaggenMastService.GetAllClientOrders(client.KlantId.Value);
+            var employees = await _employeeService.GetAllEmployeesAsync();
+
+			model.AllWerkenemrs = employees
+	        .Select(e => new WerknemersDTO(e))
+	        .ToList();
+
+			int maxOrderId = await _orderVlaggenMastService.GetMaxOrderIdAsync();
+			int nextOrderId = maxOrderId + 1;
+
+			model.Client = client;
+			model.CurrentWerknemer = werknemer;
+			model.ClientOrders = orders;
+            model.NextOrderId = nextOrderId;
+			model.CurrentOrder = new OrderVlaggenEnMastenDTO
+			{
+				KlantId = client.KlantId.Value,
+				Orderdatum = DateTime.Today,
+				Geprint = "Nee",
+				Gefactureerd = "Nee",
+				Contactpersoon = werknemer?.Werknemer ?? client.Contactpersoon ?? string.Empty,
+				EmailAdres = string.Empty,
+				AfleverNaam = client.Naam ?? string.Empty,
+				AfleverAdres = client.Adres ?? string.Empty,
+				AfleverPostcode = client.Postcode ?? string.Empty,
+				AfleverWoonplaats = client.Woonplaats ?? string.Empty,
+				AfleverTelefoon = client.Telefoon ?? string.Empty,
+				AfleverContactpersoon = client.Contactpersoon ?? string.Empty,
+			};
+		}
+		else
+		{
+			model.ClientOrders = new List<OrderVlaggenEnMastenDTO>();
+			model.CurrentOrder = new OrderVlaggenEnMastenDTO();
+		}
 
         return View(model);
     }
-
     [HttpPost]
+	public async Task<IActionResult> CreateFlagMastOrder(FlagMastOrdersViewModel model)
+	{
+		KlantDTO client = await GetClientFromSessionAsync();
+
+		if (client?.KlantId == null)
+		{
+			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+			return RedirectToAction(nameof(Klanten));
+		}
+
+		model.CurrentOrder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+		model.CurrentOrder.Afgeleverd = "0";
+
+		try
+		{
+            if (model.CurrentOrder.OrderId != null)
+            {
+				bool exists = await _orderVlaggenMastService.OrderExistsAsync(model.CurrentOrder.OrderId);
+
+				if (!exists)
+                {
+                    await _orderVlaggenMastService.CreateFlagMastOrderAsync(model.CurrentOrder);
+                    TempData["ServiceResponse"] = "New order created successfully!";
+                }
+                else
+                {
+                    if (IsUserAdmin())
+                    {
+                        bool updated = await _orderVlaggenMastService.UpdateFlagMastOrderAsync(model.CurrentOrder);
+                        TempData["ServiceResponse"] = updated
+                            ? "Order updated successfully (Admin)!"
+                            : "Order update failed (Admin).";
+                    }
+                }
+            }
+		}
+		catch (Exception ex)
+		{
+			TempData["ServiceResponse"] = $"An error occurred: {ex.Message}";
+		}
+
+		return RedirectToAction(nameof(CreateFlagMastOrder));
+	}
+
+        [HttpPost]
     public async Task<IActionResult> AddOfferLine(
         [FromBody] PrijsopgaveVlaggenEnMastenRegelsDTO line
     )
@@ -479,7 +560,7 @@ public class KlantenController : Controller
         return Json(new { success = true });
     }
 
-    [HttpGet]
+	[HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOrder()
     {
         KlantDTO client = await GetClientFromSessionAsync();

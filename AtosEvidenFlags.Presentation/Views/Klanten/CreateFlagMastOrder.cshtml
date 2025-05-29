@@ -1,126 +1,168 @@
-@model FlagMastOrdersViewModel
+@model AtosEvidenFlags.Presentation.Models.FlagMastOrdersViewModel
 
 @{
-   Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-   ViewData["Title"] = "Create Order";
-   var currentAction = ViewContext.RouteData. Values["action"]?. ToString();
+    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
+    ViewData["Title"] = "Create Order";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
-      <div id="page-container">
-         <section id="table-section">
-            <section id="search-container">
-   <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+<div id="page-container">
+    <section id="table-section">
+        <section id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
       <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
       <input
          type="text"
-         id="search-client"
-         name="clientName"
+                       id="search-client"
+                       name="clientName"
          placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
       />
-      <button type="submit" style="display:none;">Submit</button>
-   </form>
-            </section>
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>Orderdatum</th>
-                     <th>Afleverdatum</th>
-                     <th>Print</th>
-                     <th>Factuur</th>
-                     <th>Totaal</th>
-                     <th>Referentie</th>
-                     <th>Contactpersoon</th>
-                     <th>E-mail</th>
-                  </tr>
-               </thead>
-               <tbody>
-               @foreach (var order in Model.ClientOrders)
-               {
-               <tr>
-                  <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>
-                  <td>@order.Afleverdatum</td>
-                  <td>@order.Geprint</td>
-                  <td>@order.Gefactureerd</td>
-                  <td></td>
-                  <td></td>
-                  <!-- <td>€@order.</td> -->
-                  <!-- <td>@order.</td> -->
-                  <td>@order.Contactpersoon</td>
-                  <td>@order.EmailAdres</td>
-               </tr>
-               }
-               </tbody>
-            </table>
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </section>
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>Orderdatum</th>
+                    <th>Afleverdatum</th>
+                    <th>Print</th>
+                    <th>Factuur</th>
+                    <th>Totaal</th>
+                    <th>Referentie</th>
+                    <th>Contactpersoon</th>
+                    <th>E-mail</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.ClientOrders != null && Model.ClientOrders.Any())
+                {
+                    @foreach (var order in Model.ClientOrders)
+                    {
+                        <tr class="order-row" data-order-id="@order.OrderId">
+                            <td>@order.Orderdatum.ToString("yyyy-MM-dd")</td>
+                            <td>@order.Afleverdatum.ToString("yyyy-MM-dd")</td>
+                            <td>@order.Geprint</td>
+                            <td>@order.Gefactureerd</td>
+                            <td></td>
+                            <td>@order.Ordernummer</td>
+                            <td>@order.Contactpersoon</td>
+                            <td>@order.EmailAdres</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
         <div class="button-container">
-            <button onclick="openModal()">Nieuwe order</button>
-            <button onclick="openSecondModal()">Prijsopgave...</button>
+            <button type="button" onclick="openModalForNewOrder()">Nieuwe order</button>
+            <button type="button" onclick="openSecondModal()">Prijsopgave...</button>
         </div>
-         </section>
-      </div>
-
+    </section>
+</div>
 
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe order</h2>
-        <form>
+        <form method="post" asp-action="CreateFlagMastOrder">
+            <input type="hidden" id="CurrentOrder_KlantId" name="CurrentOrder.KlantId" value="@(Model.Client?.KlantId ?? 0)" />
+
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
-                    <input type="email" class="form-control" />
+                    <input type="email" class="form-control" id="CurrentOrder_EmailAdres" name="CurrentOrder.EmailAdres" />
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_Contactpersoon" name="CurrentOrder.Contactpersoon" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>OrderId</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_OrderId" name="CurrentOrder.OrderId" value="@Model.NextOrderId" readonly />
                 </div>
                 <div class="form-pair">
                     <label>Betaling</label>
-                    <select class="form-select"></select>
+                    <select class="form-select" id="CurrentOrder_Betaling" name="CurrentOrder.Betaling">
+                        <option value="Binnen 10 dagen netto.">Binnen 10 dagen netto.</option>
+                        <option value="Binnen 14 dagen netto.">Binnen 14 dagen netto.</option>
+                        <option value="Binnen 30 dagen netto.">Binnen 30 dagen netto.</option>
+                        <option value="Contant">Contant</option>
+                        <option value="Contant bij aflevering.">Contant bij aflevering.</option>
+                        <option value="Contant bij aflevering.(Rembours)">Contant bij aflevering.(Rembours)</option>
+                        <option value="Contant bij levering of vooruitbetaling per bank.">Contant bij levering of vooruitbetaling per bank.</option>
+                        <option value="Contant bij afhalden (Pinnen is mogelijk)">Contant bij afhalden (Pinnen is mogelijk)</option>
+                        <option value="REEDS BETAALD PER BANK">REEDS BETAALD PER BANK</option>
+                        <option value="Betaald per pin of contant">Betaald per pin of contant</option>
+                        <option value="50% voor de levering en 50% binnen 10 dagen na aflevering.">50% voor de levering en 50% binnen 10 dagen na aflevering.</option>
+                        <option value="REEDS BETAALD PER IDEAL">REEDS BETAALD PER IDEAL</option>
+                        <option value="Levering onder rembours of na vooruilbetaling. Levering op rekening is mogelijk na overleg.">Levering onder rembours of na vooruilbetaling. Levering op rekening is mogelijk na overleg.</option>
+                    </select>
                 </div>
+                <div class="form-pair">
+                    <label>Prijsopgave</label>
+                    <input type="text" class="form-control" id="CurrentOrder_PrijsopgaveId" name="CurrentOrder.PrijsopgaveId" />
+                </div>
+                <div class="form-pair">
+                    <label>Bevestiging</label>
+                    <select class="form-select" id="CurrentOrder_Bevestiging" name="CurrentOrder.Bevestiging">
+                        <option value="Gelieve alie gegevens le contoleren, voor accoord te ondertekenen en retour zenden.">Gelieve alie gegevens le contoleren, voor accoord te ondertekenen en retour zenden.</option>
+                        <option value="Gelieve duplicaat voor accoord ondertekend retour te zenden.">Gelieve duplicaat voor accoord ondertekend retour te zenden.</option>
+                        <option value="Gelieve voor accoord ondertekenen en retour faxen">Gelieve voor accoord ondertekenen en retour faxen</option>
+                        <option value="Voor accoord deze bevestiging ondertekend retour zenden.">Voor accoord deze bevestiging ondertekend retour zenden.</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Ordernummer</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_Ordernummer" name="CurrentOrder.Ordernummer" />
                 </div>
                 <div class="form-pair">
-                    <label>Red-Ordernr</label>
-                    <select class="form-select"></select>
+                    <label>Ref_Ordernr</label>
+                    <select class="form-select" id="CurrentOrder_Bijzonderheden" name="CurrentOrder.Bijzonderheden">
+                        <option value="Geleverd volgens afspraak">Geleverd volgens afspraak</option>
+                        <option value="mail:">mail:</option>
+                        <option value="Uw aanvraag per mail">Uw aanvraag per mail</option>
+                        <option value="Uw aanvraag per telefoon">Uw aanvraag per telefoon</option>
+                        <option value="Uw opdracht per telefoon">Uw opdracht per telefoon</option>
+                        <option value="Uw opdracht via vlaggenhuis.nl">Uw opdracht via vlaggenhuis.nl</option>
+                    </select>
                 </div>
             </div>
 
-            <div class="grid-row grid-cols-4">
-                <div class="form-pair">
-                    <label>Order Datum</label>
-                    <input type="date" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>Werkenemer</label>
-                    <select class="form-select"></select>
-                </div>
-                <div class="form-pair">
-                    <label>Aflever Datum</label>
-                    <input type="date" class="form-control" />
-                </div>
-                <div class="form-pair">
 
+            <div class="grid-row grid-cols-2">
+                <div class="form-pair">
+					<label>Orderdatum</label>
+					<input type="date" class="form-control" id="CurrentOrder_Orderdatum" name="CurrentOrder.Orderdatum" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="form-pair">
+                    <label>Werknemer:</label>
+                    <select class="form-select" id="CurrentOrder_WerknemerId" name="CurrentOrder.WerknemerId">
+                        @foreach (var werknemer in Model.AllWerkenemrs ?? new List<AtosEvidenFlags.BLL.DTO.WerknemersDTO>())
+                        {
+                            <option value="@werknemer.WerknemerId">@werknemer.Werknemer</option>
+                        }
+                    </select>
                 </div>
             </div>
+
             <div class="grid-row grid-cols-2">
                 <div class="form-pair notes-row">
-                    <label>Notities:</label>
-                    <textarea rows="2" class="form-control"></textarea>
-                    <button type="submit">Opslaan</button>
+                    <label>Aflever Datum</label>
+                    <input type="date"/>
                 </div>
                 <div class="form-pair">
-                    
+                    <label>Notities:</label>
+                    <textarea rows="2" class="form-control" id="CurrentOrder_Notities" name="CurrentOrder.Notities"></textarea>
+                    <button type="submit">Opslaan</button>
                 </div>
             </div>
+
+
 
             <table class="table mt-3 full-width">
                 <thead>
@@ -140,71 +182,65 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Naam:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverNaam" name="CurrentOrder.AfleverNaam" />
                 </div>
                 <div class="form-pair">
                     <label>Netto totaal</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="NettoTotaal" readonly />
                 </div>
                 <div class="form-pair">
                     <label>Aflever adres:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverAdres" name="CurrentOrder.AfleverAdres" />
                 </div>
                 <div class="form-pair">
                     <label>B.T.W.%</label>
-                    <input type="number" class="form-control" />
+                    <input type="number" class="form-control" id="CurrentOrder_BTW" name="CurrentOrder.BTW" />
                 </div>
             </div>
-
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>B.T.W. bedrag</label>
-                    <input type="number" class="form-control" />
+                    <input type="number" class="form-control" id="BTWBedrag" readonly />
                 </div>
                 <div class="form-pair">
                     <label>T.a.v.</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverContactpersoon" name="CurrentOrder.AfleverContactpersoon" />
                 </div>
                 <div class="form-pair">
                     <label>Totaal</label>
-                    <input type="number" class="form-control" />
+                    <input type="number" class="form-control" id="Totaal" readonly />
                 </div>
                 <div class="form-pair">
                     <label>Postcode/woonplaats:</label>
-                    <input type="text" class="form-control" />
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverPostcode" name="CurrentOrder.AfleverPostcode" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverWoonplaats" name="CurrentOrder.AfleverWoonplaats" />
                 </div>
             </div>
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Telefoonnummer:</label>
-                    <input type="text" class="form-control" />
+                    <input type="text" class="form-control" id="CurrentOrder_AfleverTelefoon" name="CurrentOrder.AfleverTelefoon" />
                 </div>
                 <div class="form-pair">
                 </div>
             </div>
-
             <div class="button-row">
-                <button type="button">Order afdrukken</button>
+                <button type="button" class="btn btn-primary">Order afdrukken</button>
                 <button type="submit" name="pdfKind" value="FlagAndMastOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging e-mailen</button>
-                <button type="button">Naar kalender</button>
             </div>
-
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Geprint</label>
-                    <select class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
+                    <select class="form-select" id="CurrentOrder_Geprint" name="CurrentOrder.Geprint">
+                        <option value="0">Nee</option>
+                        <option value="1">Ja</option>
                     </select>
                 </div>
                 <div class="form-pair">
                     <label>Factuur</label>
-                    <select class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
+                    <select class="form-select" id="CurrentOrder_Gefactureerd" name="CurrentOrder.Gefactureerd">
+                        <option value="0">Nee</option>
+                        <option value="1">Ja</option>
                     </select>
                 </div>
             </div>
@@ -233,21 +269,95 @@
     </div>
 </div>
 
-<script>
-    function openModal() {
-       document.getElementById('offerModal').style.display = 'flex';
-    }
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const clientOrders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ClientOrders ?? new List<AtosEvidenFlags.BLL.DTO.OrderVlaggenEnMastenDTO>()));
+        const werknemer = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CurrentWerknemer ?? new Object()));
+        const klant = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Client ?? new Object()));
 
-    function closeModal() {
-       document.getElementById('offerModal').style.display = 'none';
-    }
+        function openModalForNewOrder() {
+            $('#CurrentOrder_OrderId').val('@Model.NextOrderId');
+            $('#CurrentOrder_OrderIdDisplay').val('@Model.NextOrderId');
+            $('#CurrentOrder_KlantId').val(klant.KlantId || 0);
+            $('#CurrentOrder_WerknemerId').val('');
+            $('#CurrentOrder_EmailAdres').val('');
+            $('#CurrentOrder_Contactpersoon').val(werknemer.Werknemer || klant.Contactpersoon || '');
+            $('#CurrentOrder_Ordernummer').val('');
+            $('#CurrentOrder_Orderdatum').val('@DateTime.Today.ToString("yyyy-MM-dd")');
+            $('#CurrentOrder_Afleverdatum').val('');
+            $('#CurrentOrder_Betaling').val('');
+            $('#CurrentOrder_Bevestiging').val('');
+            $('#CurrentOrder_PrijsopgaveId').val('');
+            $('#CurrentOrder_BTW').val('');
+            $('#CurrentOrder_Bijzonderheden').val('');
+            $('#CurrentOrder_Notities').val('');
+            $('#CurrentOrder_Geprint').val('Nee');
+            $('#CurrentOrder_Gefactureerd').val('Nee');
+            $('#CurrentOrder_AfleverNaam').val(klant.Naam || '');
+            $('#NettoTotaal').val('');
+            $('#CurrentOrder_AfleverAdres').val(klant.Adres || '');
+            $('#BTWBedrag').val('');
+            $('#CurrentOrder_AfleverContactpersoon').val(klant.Contactpersoon || '');
+            $('#Totaal').val('');
+            $('#CurrentOrder_AfleverPostcode').val(klant.Postcode || '');
+            $('#CurrentOrder_AfleverWoonplaats').val(klant.Woonplaats || '');
+            $('#CurrentOrder_AfleverTelefoon').val(klant.Telefoon || '');
 
-    function openSecondModal() {
-        document.getElementById('secondModal').style.display = 'flex';
-    }
+            document.getElementById('offerModal').style.display = 'flex';
+        }
 
-    function closeSecondModal() {
-        document.getElementById('secondModal').style.display = 'none';
-    }
-</script>
+        function closeModal() {
+            document.getElementById('offerModal').style.display = 'none';
+        }
 
+        function openSecondModal() {
+            document.getElementById('secondModal').style.display = 'flex';
+        }
+
+        function closeSecondModal() {
+            document.getElementById('secondModal').style.display = 'none';
+        }
+
+        $(document).ready(function () {
+            $('.order-row').on('click', function () {
+                const orderId = $(this).data('order-id');
+                const order = clientOrders.find(o => o.OrderId === orderId);
+
+                if (!order) {
+                    console.error('Order not found for ID:', orderId);
+                    return;
+                }
+
+                $('#CurrentOrder_OrderId').val(order.OrderId || 0);
+                $('#CurrentOrder_OrderIdDisplay').val(order.OrderId || '');
+                $('#CurrentOrder_KlantId').val(order.KlantId || 0);
+                $('#CurrentOrder_WerknemerId').val(order.WerknemerId || '');
+                $('#CurrentOrder_EmailAdres').val(order.EmailAdres || '');
+                $('#CurrentOrder_Contactpersoon').val(order.Contactpersoon || '');
+                $('#CurrentOrder_Ordernummer').val(order.Ordernummer || '');
+                $('#CurrentOrder_Orderdatum').val(order.Orderdatum ? new Date(order.Orderdatum).toISOString().split('T')[0] : '');
+                $('#CurrentOrder_Afleverdatum').val(order.Afleverdatum ? new Date(order.Afleverdatum).toISOString().split('T')[0] : '');
+                $('#CurrentOrder_Betaling').val(order.Betaling || '');
+                $('#CurrentOrder_Bevestiging').val(order.Bevestiging || '');
+                $('#CurrentOrder_PrijsopgaveId').val(order.PrijsopgaveId || '');
+                $('#CurrentOrder_BTW').val(order.BTW || '');
+                $('#CurrentOrder_Bijzonderheden').val(order.Bijzonderheden || '');
+                $('#CurrentOrder_Notities').val(order.Notities || '');
+                $('#CurrentOrder_Geprint').val(order.Geprint || 'Nee');
+                $('#CurrentOrder_Gefactureerd').val(order.Gefactureerd || 'Nee');
+                $('#CurrentOrder_AfleverNaam').val(order.AfleverNaam || '');
+                $('#NettoTotaal').val(order.NettoTotaal || '');
+                $('#CurrentOrder_AfleverAdres').val(order.AfleverAdres || '');
+                $('#BTWBedrag').val(order.BTWBedrag || '');
+                $('#CurrentOrder_AfleverContactpersoon').val(order.AfleverContactpersoon || '');
+                $('#Totaal').val(order.Totaal || '');
+                $('#CurrentOrder_AfleverPostcode').val(order.AfleverPostcode || '');
+                $('#CurrentOrder_AfleverWoonplaats').val(order.AfleverWoonplaats || '');
+                $('#CurrentOrder_AfleverTelefoon').val(order.AfleverTelefoon || '');
+
+                document.getElementById('offerModal').style.display = 'flex';
+            });
+        });
+    </script>
+}
