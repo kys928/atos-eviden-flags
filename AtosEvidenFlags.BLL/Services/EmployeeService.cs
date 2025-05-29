@@ -3,6 +3,7 @@ using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using Microsoft.AspNetCore.Identity;
+using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.BLL.Services
 {
@@ -95,9 +96,14 @@ namespace AtosEvidenFlags.BLL.Services
             return await _employeeRepository.GetEmployeeAsync(employeeEmail);
         }
 
-        public async Task<IEnumerable<WerknemersModel>> GetAllEmployeesAsync()
+        public async Task<IEnumerable<WerknemersDTO>> GetAllEmployeesAsync()
         {
-            return await _employeeRepository.GetAllEmployeesAsync();
+            List<WerknemersDTO> rs = new();
+            foreach (WerknemersModel x in await _employeeRepository.GetAllEmployeesAsync())
+            {
+                rs.Add(new WerknemersDTO(x));
+            }
+            return rs;
         }
 
         public async Task<bool> UpdateEmployeeAsync(WerknemersModel employee)

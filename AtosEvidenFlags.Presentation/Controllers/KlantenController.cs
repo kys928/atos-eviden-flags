@@ -35,7 +35,7 @@ public class KlantenController : Controller
         ILeverancierService leverancier,
         IOrderBedrukteVlaggenRegelsService orderregels,
         IPrijsopgaveBedrukteVlaggenService offerBedrukteVlaggenRegelsService,
-        PrijsopgaveBedrukteVlaggenRegelsService offerrows
+        IPrijsopgaveBedrukteVlaggenRegelsService offerrows
     )
     {
         _logger = logger;
@@ -399,14 +399,16 @@ public class KlantenController : Controller
         List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenRegelsService.GetAllOffers();
         List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven.Where(x => x.KlantId == clientId).ToList();
         List<PrijsopgaveBedrukteVlaggenRegelsDTO> prijsrows = await _offerRows.GetAllRows();
+        List<WerknemersDTO> emps = (await _employeeService.GetAllEmployeesAsync()).ToList();
+
 
         PrintedOrdersViewModel model = new();
         if (client != null)
         {
-            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, client);
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps, client);
         }
         else {
-            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows);
+            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps);
         }
 
         return View(model);
