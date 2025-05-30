@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
@@ -95,9 +96,10 @@ namespace AtosEvidenFlags.BLL.Services
             return await _employeeRepository.GetEmployeeAsync(employeeEmail);
         }
 
-        public async Task<IEnumerable<WerknemersModel>> GetAllEmployeesAsync()
+        public async Task<List<WerknemersDTO>> GetAllEmployeesAsync()
         {
-            return await _employeeRepository.GetAllEmployeesAsync();
+            var employees = await _employeeRepository.GetAllEmployeesAsync();
+            return employees.Select(e => new WerknemersDTO(e)).ToList();
         }
 
         public async Task<bool> UpdateEmployeeAsync(WerknemersModel employee)

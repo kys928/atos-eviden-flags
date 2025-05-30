@@ -4,19 +4,18 @@
 @{
    Layout = "~/Views/Shared/_KlantenLayout.cshtml";
    ViewData["Title"] = "Renting Contract";
+   var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
       <div id="page-container">
          <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
+        <div id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </div>
             <table id="client-table">
                <thead>
                   <tr>
@@ -32,18 +31,18 @@
                </thead>
                <tbody>
                 @foreach (var contract in Model.AllContracts)
-                {
-                    <tr class="contract-row" data-id="@contract.HuurcontractId">
-                        <td>@contract.Orderdatum?.ToString("yyyy-MM-dd")</td>
-                        <td>@contract.HurenVanaf</td>
-                        <td>@contract.HurenTot</td>
-                        <td>@contract.Referentie</td>
-                        <td>@contract.Geprint</td>
-                        <td>@contract.Afgeleverd</td>
-                        <td>@contract.Gefactureerd</td>
-                        <td>@contract.ContactPersoon</td>
-                    </tr>
-                }
+                  {
+                      <tr class="contract-row" data-id="@contract.HuurcontractId">
+                          <td>@contract.Orderdatum?.ToString("yyyy-MM-dd")</td>
+                          <td>@contract.HurenVanaf</td>
+                          <td>@contract.HurenTot</td>
+                          <td>@contract.Referentie</td>
+                          <td>@(contract.Geprint == true ? "Ja" : "Nee")</td>
+                          <td>@(contract.Afgeleverd == "true" ? "Ja" : "Nee")</td>
+                          <td>@contract.Gefactureerd</td>
+                          <td>@contract.ContactPersoon</td>
+                      </tr>
+                  }
                </tbody>
             </table>
          </section>
@@ -56,16 +55,16 @@
 <div id="firstModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe prijsopgave</h2>
-        <form>
+        <h2>Nieuwe Huurcontract</h2>
+        <form asp-action="CreateContract" asp-controller="Klanten" method="post">
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
-                    <label>Email adres:</label>
-                    <input type="text" class="form-control" name="NewContract.EmailAdres" id="EmailAdres" />
+                    <label>Email adres*:</label>
+                    <input type="text" class="form-control" name="NewContract.EmailAdres" id="EmailAdres" required />
                 </div>
                 <div class="form-pair">
-                    <label>Contactpersoon:</label>
-                    <input type="text" class="form-control" name="NewContract.ContactPersoon" id="ContactPersoon"/>
+                    <label>Contactpersoon*:</label>
+                    <input type="text" class="form-control" name="NewContract.ContactPersoon" id="ContactPersoon" required />
                 </div>
             </div>
 
@@ -75,8 +74,8 @@
                     <input type="text" class="form-control" name="NewContract.HuurcontractId" id="HuurcontractId" value="@Model.MaxId" readonly />
                 </div>
                 <div class="form-pair">
-                    <label>Bevestiging</label>
-                    <input list="bevestigingOptions" name="NewContract.Bevestiging" id="Bevestiging" class="form-control">
+                    <label>Bevestiging*</label>
+                     <input list="bevestigingOptions" name="NewContract.Acceptatie" id="Bevestiging" class="form-control" required>
                     <datalist id="bevestigingOptions">
                         <option value="Gelieve alle gegevens te controleren, voor akkoord te ondertekenen en retour te zenden.">Gelieve alle gegevens te controleren, voor akkoord te ondertekenen en retour te zenden.</option>
                         <option value="Gelieve een ondertekend duplicaat voor akkoord retour te zenden.">Gelieve een ondertekend duplicaat voor akkoord retour te zenden.</option>
@@ -85,12 +84,12 @@
                     </datalist>
                 </div>
                 <div class="form-pair">
-                    <label>Order Datum</label>
-                    <input type="date" class="form-control" name="NewContract.Orderdatum" id="Orderdatum"/>
+                    <label>Order Datum*</label>
+                    <input type="date" class="form-control" name="NewContract.Orderdatum" id="Orderdatum" required />
                 </div>
                 <div class="form-pair">
-                    <label>Betaling</label>
-                    <input list="betalingOptions" name="NewContract.Betaling" id="Betaling" class="form-control">
+                    <label>Betaling*</label>
+                    <input list="betalingOptions" name="NewContract.Betaling" id="Betaling" class="form-control" required >
                     <datalist id="betalingOptions">
                         <option value="50% voor de levering en 50% binnen 10 dagen na aflevering.">
                             50% voor de levering en 50% binnen 10 dagen na aflevering.
@@ -137,12 +136,12 @@
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Huren Vanaf</label>
-                    <input type="date" class="form-control" name="NewContract.HurenVanaf" id="HurenVanaf"/>
+                    <label>Huren Vanaf*</label>
+                    <input type="date" class="form-control" name="NewContract.HurenVanaf" id="HurenVanaf" required />
                 </div>
                 <div class="form-pair">
-                    <label>Referentie</label>
-                    <input list="referentieOptions" name="NewContract.Referentie" id="Referentie" class="form-control">
+                    <label>Referentie*</label>
+                    <input list="referentieOptions" name="NewContract.Referentie" id="Referentie" class="form-control" required >
                     <datalist id="referentieOptions">
                         <option value="Geleverd volgens afspraak">Geleverd volgens afspraak</option>
                         <option value="mail:">mail:</option>
@@ -153,8 +152,8 @@
                     </datalist>
                 </div>
                 <div class="form-pair">
-                    <label>Huren tot</label>
-                    <input type="date" class="form-control" name="NewContract.HurenTot" id="HurenTot"/>
+                    <label>Huren tot*</label>
+                    <input type="date" class="form-control" name="NewContract.HurenTot" id="HurenTot" required />
                 </div>
                 <div class="form-pair">
                 </div>
@@ -163,12 +162,17 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair notes-row">
                     <label>Notities:</label>
-                    <textarea rows="2" class="form-control"></textarea>
+                    <textarea id="Notities" name="NewContract.Notities" rows="2" class="form-control"></textarea>
                     <button type="submit">Opslaan</button>
                 </div>
                 <div class="form-pair">
-                    <label>Algehondeld</label>
-                    <select class="form-select"></select>
+                    <label>Algehondeld*</label>
+                    <select required id="WerknemerId" name="NewContract.WerknemerId" class="form-select">
+                    <option value="">Selecter...</option>
+                    @foreach(var employee in Model.AllEmployees){
+                        <option value="@employee.WerknemerId">@employee.Werknemer</option>
+                    }
+                    </select>
                 </div>
                 <div class="form-pair">
                     <button type="button">Inkoopinfo</button>
@@ -181,11 +185,9 @@
             <table class="table mt-3 full-width">
                 <thead>
                     <tr>
+                        <th>Artikel</th>
                         <th>Omschrijving</th>
-                        <th>Aantal</th>
-                        <th>Prijs</th>
-                        <th>Totaal</th>
-                        <th>Volgorde</th>
+                        <th>Aa</th>
                         <th>Notities</th>
                     </tr>
                 </thead>
@@ -195,82 +197,80 @@
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Aflever aan</label>
-                    <input type="text" class="form-control" id="AfleverAan" />
+                    <label>Aflever aan*</label>
+                    <input type="text" class="form-control" id="AfleverAan" name="NewContract.AfleverNaam" required />
                 </div>
                 <div class="form-pair">
-                    <label>Netto totaal</label>
-                    <input type="text" class="form-control" id="NettoTotal" readonly value="{Calculated}" />
+                    <label>Adres*</label>
+                    <input type="text" class="form-control" id="Adres" name="NewContract.AfleverAdres" required />
                 </div>
                 <div class="form-pair">
-                    <label>Adres</label>
-                    <input type="text" class="form-control" id="Adres" />
                 </div>
                 <div class="form-pair">
-                    <label>BTW</label>
-                    <input type="text" class="form-control" id="BTW" />
+                   <label>Netto totaal*</label>
+                   <input type="text" class="form-control" id="NettoTotal" value="100" required readonly />
+                </div>
+            </div>
+
+            <div class="grid-row grid-cols-4">
+               <div class="form-pair">
+                  <label>T.a.v.*</label>
+                  <input type="text" class="form-control" id="TAV" name="NewContract.AfleverContactpersoon" required />
+               </div>
+               <div class="form-pair">
+                  <label>Postcode*</label>
+                  <input type="text" class="form-control" id="Postcode" name="NewContract.AfleverPostcode" required />
+               </div>
+               <div class="form-pair">
+                  <label>BTW*</label>
+                  <input type="text" class="form-control" id="BTW" name="NewContract.BTW" required />
+               </div>
+                <div class="form-pair">
+                   <label>BTW bedrag:</label>
+                   <input type="text" class="form-control" readonly id="BTWBedrag" value="{Calculated}" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>BTW bedrag:</label>
-                    <input type="text" class="form-control" readonly id="BTWBedrag" value="{Calculated}" />
+                    <label>Woonplaats*</label>
+                    <input type="text" class="form-control" id="Woonplaats" name="NewContract.AfleverWoonplaats" required />
                 </div>
                 <div class="form-pair">
-                    <label>T.a.v.</label>
-                    <input type="text" class="form-control" id="TAV" />
+                    <label>Telefoonnummer*</label>
+                    <input type="text" class="form-control" id="Telefoonnummer" name="NewContract.AfleverTelefoon" required />
                 </div>
                 <div class="form-pair">
-                    <label>Totaal</label>
-                    <input type="text" class="form-control" readonly id="Totaal" value="{Calculated}" />
                 </div>
                 <div class="form-pair">
-                    <label>Postcode</label>
-                    <input type="text" class="form-control" id="Postcode" />
+                   <label>Totaal</label>
+                   <input type="text" class="form-control" readonly id="Totaal" value="{Calculated}" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
-                    <label>Woonplaats</label>
-                    <input type="text" class="form-control" id="Woonplaats" />
-                </div>
-                <div class="form-pair">
-                    <label>Telefoonnummer</label>
-                    <input type="text" class="form-control" id="Telefoonnummer" />
-                </div>
-                <div class="form-pair">
-                </div>
-                <div class="form-pair">
-                </div>
-            </div>
-
-            <div class="grid-row grid-cols-4">
-                <div class="form-pair">
-                    <label>Offerte</label>
-                    <select class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
+                    <label>Offerte*</label>
+                    <select name="NewContract.Geprint" class="form-select" required>
+                        <option value="false">Nee</option>
+                        <option value="true">Ja</option>
                     </select>
                 </div>
                 <div class="form-pair">
-                    <label>Order</label>
-                    <select class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
+                    <label>Order*</label>
+                    <select name="NewContract.Afgeleverd" class="form-select" required>
+                        <option value="false">Nee</option>
+                        <option value="true">Ja</option>
                     </select>
                 </div>
                 <div class="form-pair">
-                    <label>Factuur</label>
-                    <select class="form-select">
+                    <label>Factuur*</label>
+                    <select name="NewContract.Gefactureerd" class="form-select" required>
                         <option value="Nee">Nee</option>
                         <option value="Ja">Ja</option>
                         <option value="Kas">Kas</option>
                         <option value="Nvt">Nvt</option>
                     </select>
-                </div>
-                <div class="form-pair">
                 </div>
             </div>
 
@@ -291,81 +291,8 @@
 </div>
 
 <script>
-    function openModal() {
-        document.getElementById('EmailAdres').value = '';
-        document.getElementById('ContactPersoon').value = '';
-        document.getElementById('HuurcontractId').value = '@Model.MaxId';
-        document.getElementById('Bevestiging').value = '';
-        document.getElementById('Orderdatum').value = '';
-        document.getElementById('Betaling').value = '';
-        document.getElementById('HurenVanaf').value = '';
-        document.getElementById('Referentie').value = '';
-        document.getElementById('HurenTot').value = '';
-        document.getElementById('AfleverAan').value = '';
-        document.getElementById('NettoTotal').value = '';
-        document.getElementById('Adres').value = '';
-        document.getElementById('BTW').value = '';
-        document.getElementById('BTWBedrag').value = '';
-        document.getElementById('TAV').value = '';
-        document.getElementById('Totaal').value = '';
-        document.getElementById('Postcode').value = '';
-        document.getElementById('Woonplaats').value = '';
-        document.getElementById('Telefoonnummer').value = '';
-
-        // Clear invoice table
-        const invoiceTableBody = document.querySelector("#firstModal .table tbody");
-        if (invoiceTableBody) {
-            invoiceTableBody.innerHTML = '';
-        }
-
-        document.getElementById('firstModal').style.display = 'flex';
-    }
-
-    function closeModal() {
-        document.getElementById('firstModal').style.display = 'none';
-    }
-
-    const contracts = @Html.Raw(Json.Serialize(Model.AllContracts));
-
-      document.querySelectorAll('.contract-row').forEach(row => {
-          row.addEventListener('click', () => {
-              const id = row.dataset.id;
-              const contract = contracts.find(c => c.huurcontractId == id);
-              console.log(contracts);
-      
-              if (!contract) {
-                  console.error('Contract not found for ID:', id);
-                  return;
-              }
-      
-              document.getElementById('HuurcontractId').value = contract.huurcontractId || '';
-              document.getElementById('Orderdatum').value = contract.orderdatum ? contract.orderdatum.split('T')[0] : '';
-              document.getElementById('HurenVanaf').value = contract.hurenVanaf ? contract.hurenVanaf.split('T')[0] : '';
-              document.getElementById('HurenTot').value = contract.hurenTot ? contract.hurenTot.split('T')[0] : '';
-              document.getElementById('Referentie').value = contract.referentie || '';
-              document.getElementById('ContactPersoon').value = contract.contactPersoon || '';
-              document.getElementById('EmailAdres').value = contract.emailAdres || '';
-      
-              // These were incorrectly named
-              document.getElementById('AfleverAan').value = contract.afleverNaam || '';
-              document.getElementById('Adres').value = contract.afleverAdres || '';
-              document.getElementById('Postcode').value = contract.afleverPostcode || '';
-              document.getElementById('Woonplaats').value = contract.afleverWoonplaats || '';
-              document.getElementById('Telefoonnummer').value = contract.afleverTelefoon || '';
-              document.getElementById('TAV').value = contract.afleverContactpersoon || '';
-      
-              document.getElementById('BTW').value = contract.btw || '';
-              document.getElementById('BTWBedrag').value = contract.btwBedrag || '';
-              document.getElementById('NettoTotal').value = contract.nettoTotal || '';
-              document.getElementById('Totaal').value = contract.totaal || '';
-      
-              // Clear invoice table (if any details should be added dynamically later)
-              const invoiceTableBody = document.querySelector("#firstModal .table tbody");
-              if (invoiceTableBody) {
-                  invoiceTableBody.innerHTML = '';
-              }
-      
-              document.getElementById('firstModal').style.display = 'flex';
-          });
-      });
-</script>
+        // Pass server-side data to JS
+        window.contractData = @Html.Raw(Json.Serialize(Model.AllContracts));
+        window.maxContractId = @Model.MaxId;
+    </script>
+    <script src="~/js/RentingContractScript.js"></script>
