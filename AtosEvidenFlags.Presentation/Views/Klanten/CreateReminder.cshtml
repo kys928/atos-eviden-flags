@@ -163,7 +163,6 @@
         const allHerinneringFactuur = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllHerinneringFactuur));
 
         function openModal() {
-            // Clear all fields for new reminder
             document.getElementById('HerinneringId').value = '@Model.MaxId';
             document.getElementById('Herinneringdatum').value = '';
             document.getElementById('Onderwerp').value = '';
@@ -176,7 +175,6 @@
             document.getElementById('Afgehandeld').value = 'false';
             document.getElementById('HerinneringText').value = '';
 
-            // Build invoice table with NO checkboxes checked
             const invoiceTableBody = document.querySelector("#invoicesModalTable tbody");
             invoiceTableBody.innerHTML = '';
 
@@ -189,7 +187,7 @@
                 checkbox.className = 'invoice-checkbox';
                 checkbox.value = factuur.FactuurId;
                 checkbox.dataset.openstaandBedrag = factuur.OpenstaandBedrag || 0;
-                checkbox.checked = false; // Always unchecked for new reminder
+                checkbox.checked = false;
                 checkboxCell.appendChild(checkbox);
                 row.insertCell().textContent = factuur.Factuurnummer || '';
                 row.insertCell().textContent = factuur.Factuurdatum ? new Date(factuur.Factuurdatum).toISOString().split('T')[0] : '';
@@ -238,12 +236,10 @@
                 document.getElementById('Afgehandeld').value = reminder.Afgehandeld ? 'true' : 'false';
                 document.getElementById('HerinneringText').value = reminder.HerinneringText || '';
 
-                // Build invoice table and check related factuurs
                 const invoiceTableBody = document.querySelector("#invoicesModalTable tbody");
                 invoiceTableBody.innerHTML = '';
                 document.getElementById('totalReminderAmount').value = '';
 
-                // Find related factuur IDs for this reminder
                 const relatedFactuurIds = allHerinneringFactuur
                     .filter(hf => hf.HerinneringId == id)
                     .map(hf => hf.FactuurId);
@@ -257,7 +253,6 @@
                     checkbox.className = 'invoice-checkbox';
                     checkbox.value = factuur.FactuurId;
                     checkbox.dataset.openstaandBedrag = factuur.OpenstaandBedrag || 0;
-                    // Check the box if this factuur is related to the reminder
                     if (relatedFactuurIds.includes(factuur.FactuurId)) {
                         checkbox.checked = true;
                     }
@@ -275,8 +270,6 @@
                 document.getElementById('offerModal').style.display = 'flex';
             });
         });
-
-        // Collect checked invoice IDs before submitting the form
         document.getElementById('reminderForm').addEventListener('submit', function (e) {
             const checked = Array.from(document.querySelectorAll('.invoice-checkbox:checked'))
                 .map(cb => cb.value);
