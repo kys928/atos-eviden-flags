@@ -19,6 +19,7 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task<bool> DeleteOffer(int offerId);
         Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetOfferLines();
         Task<PrijsopgaveVlaggenEnMastenRegelsDTO> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsDTO line);
+		Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetOffersByKlantId(int klantId);
 
-    }
+	}
 }

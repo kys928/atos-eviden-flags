@@ -11,4 +11,5 @@ public class FlagMastOrdersViewModel
 	public OrderVlaggenEnMastenDTO CurrentOrder { get; set; } = new OrderVlaggenEnMastenDTO();
 	public List<WerknemersDTO> AllWerkenemrs { get; set; } = new List<WerknemersDTO>();
 	public int NextOrderId { get; set; } = 0;
+	public List<PrijsopgaveVlaggenEnMastenDTO> VlagMastOffers { get; set; }
 }

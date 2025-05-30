@@ -108,5 +108,11 @@ namespace AtosEvidenFlags.DAL.Repositories
                 .Include(r => r.Prijsopgave)
                 .ToListAsync();
         }
-    }
+		public async Task<List<PrijsopgaveVlaggenEnMastenModel>> GetOffersByKlantId(int klantId)
+		{
+			return await _context.PrijsopgaveVlaggenEnMasten
+				.Where(o => o.KlantId == klantId)
+				.ToListAsync();
+		}
+	}
 }
