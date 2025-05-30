@@ -84,16 +84,29 @@ namespace AtosEvidenFlags.DAL.Repositories
 
         public async Task<List<PrijsopgaveVlaggenEnMastenRegelsModel>> GetOfferLines()
         {
-            return await _context.PrijsopgaveVlaggenEnMastenRegels
-                .Include(r => r.Prijsopgave)
+            return await _context
+                .PrijsopgaveVlaggenEnMastenRegels.Include(r => r.Prijsopgave)
                 .Where(r => r.Prijsopgave != null)
                 .ToListAsync();
         }
-        public async Task<PrijsopgaveVlaggenEnMastenRegelsModel> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsModel m)
+
+        public async Task<PrijsopgaveVlaggenEnMastenRegelsModel> AddOfferLine(
+            PrijsopgaveVlaggenEnMastenRegelsModel m
+        )
         {
             _context.PrijsopgaveVlaggenEnMastenRegels.Add(m);
             await _context.SaveChangesAsync();
             return m;
+        }
+
+        public async Task<IEnumerable<PrijsopgaveVlaggenEnMastenRegelsModel>> GetAllOfferRules(
+            int offerId
+        )
+        {
+            return await _context
+                .PrijsopgaveVlaggenEnMastenRegels.Where(r => r.PrijsopgaveId == offerId)
+                .Include(r => r.Prijsopgave)
+                .ToListAsync();
         }
     }
 }

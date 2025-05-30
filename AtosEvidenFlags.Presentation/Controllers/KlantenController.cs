@@ -182,145 +182,29 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
-        var offers = await _offerService.GetAllOffers() 
-                    ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-        var lines  = await _offerService.GetOfferLines();
+        var offers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var lines = await _offerService.GetOfferLines();
 
         var model = new FlagMastOffersViewModel
         {
             FlagMastOffers = offers,
-            NewOffer       = new PrijsopgaveVlaggenEnMastenDTO(),
-            InsideLines    = lines
+            NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
+            InsideLines = lines,
         };
         return View(model);
     }
 
-    // public async Task<IActionResult> GenerateFlagMastOfferPdf(string KlantId)
-    // {
-    //     if (!int.TryParse(KlantId, out int clientId))
-    //     {
-    //         return BadRequest("KlantId must be a valid integer.");
-    //     }
-
-    //     KlantDTO client = await _clientService.GetClientAsync(clientId);
-
-    //     List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers();
-    //     PrijsopgaveVlaggenEnMastenDTO offer = offers[0];
-
-    //     List<ArtikelDTO> artikels = new List<ArtikelDTO>
-    //     {
-    //         new ArtikelDTO
-    //         {
-    //             ArtikelId = 1,
-    //             ArtikelGroep = 10,
-    //             ArtikelSubgroep = 101,
-    //             Artikelnummer = "VLAG001",
-    //             Omschrijving = "Nederlandse vlag",
-    //             OmschrijvingLang = "Vlag van Nederland met standaard afmetingen",
-    //             OmschrijvingVoorKoppeling = "NL vlag",
-    //             FormaatId = 5,
-    //             MastId = 2,
-    //             Prijs = 49.99m,
-    //             Actieprijs = 39.99m,
-    //             Inkoopprijs = 25.00m,
-    //             VoorraadArtikel = "Ja",
-    //             Afbeelding = "vlag_nl.jpg",
-    //             Aantal = 10,
-    //             ActieVan = DateTime.Today,
-    //             ActieTot = DateTime.Today.AddDays(10),
-    //             Verzendkosten = "5.95",
-    //             DatumWijziging = DateTime.Now,
-    //         },
-    //         new ArtikelDTO
-    //         {
-    //             ArtikelId = 2,
-    //             ArtikelGroep = 10,
-    //             ArtikelSubgroep = 102,
-    //             Artikelnummer = "MAST002",
-    //             Omschrijving = "Vlaggenmast aluminium",
-    //             OmschrijvingLang = "Vlaggenmast van 6 meter, aluminium",
-    //             OmschrijvingVoorKoppeling = "Mast 6m ALU",
-    //             FormaatId = null,
-    //             MastId = 2,
-    //             Prijs = 120.00m,
-    //             Actieprijs = 99.99m,
-    //             Inkoopprijs = 80.00m,
-    //             VoorraadArtikel = "Ja",
-    //             Afbeelding = "mast_alu.jpg",
-    //             Aantal = 5,
-    //             ActieVan = DateTime.Today.AddDays(-5),
-    //             ActieTot = DateTime.Today.AddDays(5),
-    //             Verzendkosten = "10.00",
-    //             DatumWijziging = DateTime.Now,
-    //         },
-    //     };
-    //     Console.WriteLine($"Klant: {client.KlantId}");
-    //     Console.WriteLine($"Offer: {offer.PrijsopgaveId}");
-    //     Console.WriteLine($"Artikel: {artikels[0].ArtikelId}");
-    //     Console.WriteLine($"PDFService: {_pdfService.GetType()}");
-
-    //     byte[] pdf = _pdfService.PrijsopgaveVlaggenEnMastenToPDF(client, offer, artikels);
-    //     return File(pdf, "application/pdf", "document.pdf");
-    // }
-
-    // [HttpPost]
-    // public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
-    // {
-        
-    //     try
-    //     {
-    //         model.NewOffer.Template = "";
-    //         model.NewOffer.OfferteInfo = "";
-    //         model.NewOffer.Bijzonderheden = "";
-    //         model.NewOffer.Referentie = "";
-    //         model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
-
-    //         var client = await GetClientFromSessionAsync();
-    //         if (client == null || client.KlantId == null)
-    //         {
-    //             TempData["ServiceResponse"] = "Client not found.";
-    //             return RedirectToAction("CreateFlagMastOffer");
-    //         }
-    //         model.NewOffer.KlantId = client.KlantId.Value;
-    //         var userid = HttpContext.Session.GetString("UserId");
-    //         model.NewOffer.WerknemerId = int.Parse(userid);
-    //         PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
-    //             model.NewOffer
-    //         );
-    //         TempData["ServiceResponse"] = "Offer created successfully.";
-    //         return RedirectToAction("CreateFlagMastOffer");
-    //     }
-    //     catch (Exception ex)
-    //     {
-    //         TempData["ServiceResponse"] = ex.Message;
-    //         return RedirectToAction("CreateFlagMastOffer");
-    //     }
-    // }
-    // …existing usings…
-
-
-// AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
     [HttpPost]
     public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
     {
-        try
-        {
-            model.NewOffer.Template = "";
-            model.NewOffer.OfferteInfo = "";
-            model.NewOffer.Bijzonderheden = "";
-            model.NewOffer.Referentie = "";
-            model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities)
-                ? "No note"
-                : model.NewOffer.Notities;
-
-            return View("CreateFlagMastOffer", model);
-        }
-
         model.NewOffer.Template = "";
         model.NewOffer.OfferteInfo = "";
         model.NewOffer.Bijzonderheden = "";
         model.NewOffer.Referentie = "";
-        model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities)? "No note" : model.NewOffer.Notities;
+        model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities)
+            ? "No note"
+            : model.NewOffer.Notities;
 
         var client = await GetClientFromSessionAsync();
         if (client == null || client.KlantId == null)
@@ -328,7 +212,7 @@ public class KlantenController : Controller
             TempData["ServiceResponse"] = "Client not found.";
             return RedirectToAction("CreateFlagMastOffer");
         }
-        model.NewOffer.KlantId     = client.KlantId.Value;
+        model.NewOffer.KlantId = client.KlantId.Value;
         var userid = HttpContext.Session.GetString("UserId");
         model.NewOffer.WerknemerId = int.Parse(userid);
 
@@ -336,9 +220,7 @@ public class KlantenController : Controller
         Console.WriteLine($"Offer created with ID: {created?.PrijsopgaveId}");
 
         var nl = model.NewLine;
-        if (!string.IsNullOrWhiteSpace(nl.Artikelnummer)
-            && nl.Hoeveelheid > 0
-            && nl.Prijs > 0)
+        if (!string.IsNullOrWhiteSpace(nl.Artikelnummer) && nl.Hoeveelheid > 0 && nl.Prijs > 0)
         {
             nl.PrijsopgaveId = created!.PrijsopgaveId;
             var savedLine = await _offerService.AddOfferLine(nl);
@@ -354,6 +236,7 @@ public class KlantenController : Controller
         System.Console.WriteLine($"Lines count: {lines.Count}");
         return PartialView("_InsideLinesTable", lines);
     }
+
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
@@ -361,15 +244,15 @@ public class KlantenController : Controller
         if (offer == null)
             return RedirectToAction("CreateFlagMastOffer");
 
-        var offers = await _offerService.GetAllOffers() 
-                    ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-        var lines  = await _offerService.GetOfferLines();
+        var offers =
+            await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
+        var lines = await _offerService.GetOfferLines();
 
         var model = new FlagMastOffersViewModel
         {
             FlagMastOffers = offers,
-            SelectedOffer  = offer,
-            InsideLines    = lines
+            SelectedOffer = offer,
+            InsideLines = lines,
         };
         return View("CreateFlagMastOffer", model);
     }
@@ -388,7 +271,7 @@ public class KlantenController : Controller
                 .Select(ms => new
                 {
                     Field = ms.Key,
-                    Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
+                    Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList(),
                 });
 
             foreach (var error in errors)
@@ -411,12 +294,7 @@ public class KlantenController : Controller
         try
         {
             offer.Bijzonderheden ??= string.Empty;
-            var result = await _offerService.UpdateOffer(offer);
-
-            if (result == null)
-            {
-                return Json(new { success = false, message = "Offer not found in the database." });
-            }
+            await _offerService.UpdateOffer(offer);
 
             return Json(new { success = true, message = "Offer updated successfully." });
         }
@@ -587,7 +465,9 @@ public class KlantenController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddOfferLine([FromBody] PrijsopgaveVlaggenEnMastenRegelsDTO line)
+    public async Task<IActionResult> AddOfferLine(
+        [FromBody] PrijsopgaveVlaggenEnMastenRegelsDTO line
+    )
     {
         if (line.PrijsopgaveId == 0)
             return Json(new { success = false, message = "Onbekende prijsopgave." });
