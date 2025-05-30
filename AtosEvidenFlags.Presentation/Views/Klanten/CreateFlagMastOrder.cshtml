@@ -10,13 +10,11 @@
     <section id="table-section">
         <section id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-      <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-      <input
-         type="text"
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text"
                        id="search-client"
                        name="clientName"
-         placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")"
-      />
+                       placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
                 <button type="submit" style="display:none;">Submit</button>
             </form>
         </section>
@@ -65,7 +63,6 @@
         <h2>Nieuwe order</h2>
         <form method="post" asp-action="CreateFlagMastOrder">
             <input type="hidden" id="CurrentOrder_KlantId" name="CurrentOrder.KlantId" value="@(Model.Client?.KlantId ?? 0)" />
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
@@ -76,7 +73,6 @@
                     <input type="text" class="form-control" id="CurrentOrder_Contactpersoon" name="CurrentOrder.Contactpersoon" />
                 </div>
             </div>
-
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>OrderId</label>
@@ -114,7 +110,6 @@
                     </select>
                 </div>
             </div>
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Ordernummer</label>
@@ -132,12 +127,10 @@
                     </select>
                 </div>
             </div>
-
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
-					<label>Orderdatum</label>
-					<input type="date" class="form-control" id="CurrentOrder_Orderdatum" name="CurrentOrder.Orderdatum" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    <label>Orderdatum</label>
+                    <input type="date" class="form-control" id="CurrentOrder_Orderdatum" name="CurrentOrder.Orderdatum" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
                 </div>
                 <div class="form-pair">
                     <label>Werknemer:</label>
@@ -149,11 +142,10 @@
                     </select>
                 </div>
             </div>
-
             <div class="grid-row grid-cols-2">
                 <div class="form-pair notes-row">
                     <label>Aflever Datum</label>
-                    <input type="date"/>
+                    <input type="date" />
                 </div>
                 <div class="form-pair">
                     <label>Notities:</label>
@@ -161,9 +153,6 @@
                     <button type="submit">Opslaan</button>
                 </div>
             </div>
-
-
-
             <table class="table mt-3 full-width">
                 <thead>
                     <tr>
@@ -178,7 +167,6 @@
                 <tbody>
                 </tbody>
             </table>
-
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Naam:</label>
@@ -252,7 +240,7 @@
     <div class="modal-content">
         <span class="close" onclick="closeSecondModal()">&times;</span>
         <h2>Prijsopgave order accessoires</h2>
-        <table class="table mt-3">
+        <table class="table mt-3" id="offersTable">
             <thead>
                 <tr>
                     <th>Prijsopgave</th>
@@ -261,13 +249,32 @@
                     <th>Btw</th>
                     <th>Bruto</th>
                     <th>Levertijd</th>
+                    <th>Contactpersoon</th>
+                    <th>E-mail</th>
                 </tr>
             </thead>
             <tbody>
+                @if (Model.VlagMastOffers != null && Model.VlagMastOffers.Any())
+                {
+                    foreach (var offer in Model.VlagMastOffers)
+                    {
+                        <tr class="offer-row" data-offer='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(offer))'>
+                            <td>@offer.PrijsopgaveId</td>
+                            <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
+                            <td></td>
+                            <td>@offer.BTW</td>
+                            <td></td>
+                            <td>@offer.Levertijd</td>
+                            <td>@offer.Contactpersoon</td>
+                            <td>@offer.EmailAdres</td>
+                        </tr>
+                    }
+                }
             </tbody>
         </table>
     </div>
 </div>
+
 
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -275,6 +282,7 @@
         const clientOrders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ClientOrders ?? new List<AtosEvidenFlags.BLL.DTO.OrderVlaggenEnMastenDTO>()));
         const werknemer = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CurrentWerknemer ?? new Object()));
         const klant = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Client ?? new Object()));
+        const vlagMastOffers = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.VlagMastOffers ?? new List<AtosEvidenFlags.BLL.DTO.PrijsopgaveVlaggenEnMastenDTO>()));
 
         function openModalForNewOrder() {
             $('#CurrentOrder_OrderId').val('@Model.NextOrderId');
@@ -303,7 +311,6 @@
             $('#CurrentOrder_AfleverPostcode').val(klant.Postcode || '');
             $('#CurrentOrder_AfleverWoonplaats').val(klant.Woonplaats || '');
             $('#CurrentOrder_AfleverTelefoon').val(klant.Telefoon || '');
-
             document.getElementById('offerModal').style.display = 'flex';
         }
 
@@ -323,12 +330,7 @@
             $('.order-row').on('click', function () {
                 const orderId = $(this).data('order-id');
                 const order = clientOrders.find(o => o.OrderId === orderId);
-
-                if (!order) {
-                    console.error('Order not found for ID:', orderId);
-                    return;
-                }
-
+                if (!order) return;
                 $('#CurrentOrder_OrderId').val(order.OrderId || 0);
                 $('#CurrentOrder_OrderIdDisplay').val(order.OrderId || '');
                 $('#CurrentOrder_KlantId').val(order.KlantId || 0);
@@ -355,8 +357,34 @@
                 $('#CurrentOrder_AfleverPostcode').val(order.AfleverPostcode || '');
                 $('#CurrentOrder_AfleverWoonplaats').val(order.AfleverWoonplaats || '');
                 $('#CurrentOrder_AfleverTelefoon').val(order.AfleverTelefoon || '');
-
                 document.getElementById('offerModal').style.display = 'flex';
+            });
+
+            $('#offersTable').on('click', '.offer-row', function () {
+                var offer = $(this).data('offer');
+                $('#CurrentOrder_PrijsopgaveId').val(offer.PrijsopgaveId || '');
+                $('#CurrentOrder_Bijzonderheden').val(offer.Bijzonderheden || '');
+                $('#CurrentOrder_Orderdatum').val(offer.DatumPrijsopgave ? offer.DatumPrijsopgave.split('T')[0] : '');
+                $('#CurrentOrder_KlantId').val(offer.KlantId || '');
+                $('#CurrentOrder_BTW').val(offer.BTW || '');
+                $('#CurrentOrder_WerknemerId').val(offer.WerknemerId || '');
+                $('#CurrentOrder_Notities').val(offer.Notities || '');
+                $('#CurrentOrder_Geprint').val(offer.Geprint || '');
+                $('#CurrentOrder_Contactpersoon').val(offer.Contactpersoon || '');
+                $('#CurrentOrder_EmailAdres').val(offer.EmailAdres || '');
+                $('#CurrentOrder_Bevestiging').val('');
+                $('#CurrentOrder_Betaling').val('');
+                $('#CurrentOrder_Ordernummer').val('');
+                $('#CurrentOrder_Afleverdatum').val('');
+                $('#CurrentOrder_AfleverNaam').val('');
+                $('#CurrentOrder_AfleverAdres').val('');
+                $('#CurrentOrder_AfleverContactpersoon').val('');
+                $('#CurrentOrder_AfleverPostcode').val('');
+                $('#CurrentOrder_AfleverWoonplaats').val('');
+                $('#CurrentOrder_AfleverTelefoon').val('');
+                $('#CurrentOrder_Gefactureerd').val('Nee');
+                document.getElementById('offerModal').style.display = 'flex';
+                document.getElementById('secondModal').style.display = 'none';
             });
         });
     </script>

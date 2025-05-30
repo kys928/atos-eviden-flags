@@ -109,7 +109,7 @@
    padding: 8px;
    border: 1px solid var(--light-border-color);
    text-align: left;
-   color: var(--text-color);
+   color: black;
 }
 
 .bottombutton .modal-content table th {

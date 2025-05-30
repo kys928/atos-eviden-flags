@@ -462,12 +462,11 @@ public class KlantenController : Controller
 			WerknemersModel werknemerModel = await _employeeService.GetEmployeeAsync(werknemerId);
 			WerknemersDTO werknemer = werknemerModel != null ? new WerknemersDTO(werknemerModel) : null;
 
+            var offers = await _offerService.GetAllOffers();
 			var orders = await _orderVlaggenMastService.GetAllClientOrders(client.KlantId.Value);
             var employees = await _employeeService.GetAllEmployeesAsync();
 
-			model.AllWerkenemrs = employees
-	        .Select(e => new WerknemersDTO(e))
-	        .ToList();
+            model.AllWerkenemrs = employees;
 
 			int maxOrderId = await _orderVlaggenMastService.GetMaxOrderIdAsync();
 			int nextOrderId = maxOrderId + 1;
@@ -476,6 +475,7 @@ public class KlantenController : Controller
 			model.CurrentWerknemer = werknemer;
 			model.ClientOrders = orders;
             model.NextOrderId = nextOrderId;
+            model.VlagMastOffers = offers;
 			model.CurrentOrder = new OrderVlaggenEnMastenDTO
 			{
 				KlantId = client.KlantId.Value,
