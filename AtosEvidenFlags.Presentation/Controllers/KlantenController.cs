@@ -664,6 +664,12 @@ public class KlantenController : Controller
 
         if (!ModelState.IsValid)
         {
+            // Debugging
+            foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                Console.WriteLine("Model error: " + error.ErrorMessage);
+            }
+            //
             model.AllContracts = await _contractService.GetContractsByClientIdAsync(
                 client.KlantId.Value
             );
@@ -712,7 +718,7 @@ public class KlantenController : Controller
                 NewReminder = new HerinneringDTO(),
                 MaxId = MaxID,
                 AllFactuurs = factuur,
-                AllHerinneringFactuur = factuurherinering
+                AllHerinneringFactuur = factuurherinering,
             };
         }
 
@@ -731,11 +737,11 @@ public class KlantenController : Controller
             return RedirectToAction(nameof(Klanten));
         }
 
-		//if (!ModelState.IsValid)
-		//{
-		//	model.AllReminders = await _herinneringService.GetRemindersForClient(client);
-		//	return View(model);
-		//}
+        //if (!ModelState.IsValid)
+        //{
+        //	model.AllReminders = await _herinneringService.GetRemindersForClient(client);
+        //	return View(model);
+        //}
 
         model.NewReminder.KlantId = client.KlantId;
         model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
@@ -751,23 +757,23 @@ public class KlantenController : Controller
                 {
                     if (IsUserAdmin())
                     {
-						await _herinneringService.UpdateReminder(model.NewReminder);
-						TempData["ServiceResponse"] = "Reminder updated successfully.";
-					}
-				}
-				else
-				{
-					await _herinneringService.CreateNewReminder(model.NewReminder);
-					TempData["ServiceResponse"] = "Reminder created successfully.";
-					if (model.SelectedFactuurIds != null && model.SelectedFactuurIds.Any())
-					{
-						await _herinneringService.AddHerinneringFacturenAsync(
-							model.NewReminder.HerinneringId.Value,
-							model.SelectedFactuurIds
-						);
-					}
-				}
-			}
+                        await _herinneringService.UpdateReminder(model.NewReminder);
+                        TempData["ServiceResponse"] = "Reminder updated successfully.";
+                    }
+                }
+                else
+                {
+                    await _herinneringService.CreateNewReminder(model.NewReminder);
+                    TempData["ServiceResponse"] = "Reminder created successfully.";
+                    if (model.SelectedFactuurIds != null && model.SelectedFactuurIds.Any())
+                    {
+                        await _herinneringService.AddHerinneringFacturenAsync(
+                            model.NewReminder.HerinneringId.Value,
+                            model.SelectedFactuurIds
+                        );
+                    }
+                }
+            }
 
             return RedirectToAction(nameof(CreateReminder));
         }

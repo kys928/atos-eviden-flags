@@ -48,6 +48,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Afgeleverd = x.Afgeleverd;
             Gefactureerd = x.Gefactureerd;
             AfleverAdres = x.AfleverAdres;
+            AfleverPostcode = x.AfleverPostcode;
             AfleverWoonplaats = x.AfleverWoonplaats;
             AfleverContactpersoon = x.AfleverContactpersoon;
             AfleverTelefoon = x.AfleverTelefoon;
