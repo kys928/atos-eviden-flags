@@ -104,14 +104,20 @@
         background-color: var(--dark-background-color);
     }
 
-        .bottombutton .modal-content table th,
-        .bottombutton .modal-content table td {
+        
+        .bottombutton .modal-content table th {
             padding: 8px;
             border: 1px solid var(--light-border-color);
             text-align: left;
             color: var(--text-color);
         }
 
+        .bottombutton .modal-content table td {
+            padding: 8px;
+            border: 1px solid var(--light-border-color);
+            text-align: left;
+            color: var(--table-row-text);
+        }
         .bottombutton .modal-content table th {
             background-color: var(--table-header-bg);
         }
