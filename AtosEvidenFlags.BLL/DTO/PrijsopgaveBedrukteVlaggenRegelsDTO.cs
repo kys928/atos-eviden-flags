@@ -1,4 +1,4 @@
-﻿using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Models;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AtosEvidenFlags.BLL.DTO
