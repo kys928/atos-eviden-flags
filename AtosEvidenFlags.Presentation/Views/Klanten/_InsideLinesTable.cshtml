@@ -1,0 +1,31 @@
+@model List<AtosEvidenFlags.BLL.DTO.PrijsopgaveVlaggenEnMastenRegelsDTO>
+
+@if (Model != null && Model.Any())
+{
+  foreach (var line in Model)
+  {
+    <tr id="line">
+      <td>@line.Artikelnummer</td>
+      <td>@line.Omschrijving</td>
+      <td>@line.Hoeveelheid</td>
+      <td>@line.Prijs.ToString("0.00")</td>
+      <td>@(line.Prijs * line.Hoeveelheid)</td>
+      <td>@line.Sorteervolgorde</td>
+    </tr>
+  }
+}
+else
+{
+  <tr><td colspan="6">Geen regels gevonden.</td></tr>
+}
+<style>
+.modal-content table td {
+    padding: 8px;
+    border: 1px solid var(--light-border-color);
+    text-align: left;
+    color: black; !important;
+}
+.inside-lines-body{
+   color:  black !important;
+}
+</style>

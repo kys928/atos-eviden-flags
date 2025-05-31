@@ -1,4 +1,6 @@
-using AtosEvidenFlags.BLL.DTO;
+﻿using AtosEvidenFlags.BLL.DTO;
+
+namespace AtosEvidenFlags.BLL.Interfaces;
 
 public interface IHuurcontractService
 {
@@ -8,4 +10,5 @@ public interface IHuurcontractService
     Task UpdateContractAsync(HuurcontractDTO contract);
     Task DeleteContractAsync(int contractId);
     Task<int> GetMaxContractIdAsync();
+    /* Task<List<HuurcontractRegelsDTO>> GetContractRegelsAsync(int contractId); */
 }

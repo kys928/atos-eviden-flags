@@ -3,16 +3,18 @@
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
     ViewData["Title"] = "Create Reminder";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
 <div id="page-container">
     <section id="table-section">
-        <section id="search-container">
-            <form method="get" asp-action="Klanten">
-                <input type="text" id="search-client" name="clientName" placeholder="Search client..." />
-                <button type="submit">Search</button>
+        <div id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <button type="submit" style="display:none;">Submit</button>
             </form>
-        </section>
+        </div>
 
         <table id="client-table">
             <thead>
@@ -44,7 +46,8 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe herinnering</h2>
-        <form method="post" asp-action="CreateReminder">
+        <form method="post" asp-action="CreateReminder" id="reminderForm">
+            <input type="hidden" id="SelectedFactuurIds" name="SelectedFactuurIds" />
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Herinnering</label>
@@ -119,9 +122,10 @@
             </div>
         </form>
 
-        <table class="table mt-3 full-width">
+        <table class="table mt-3 full-width" id="invoicesModalTable">
             <thead>
                 <tr>
+                    <th></th>
                     <th>Factuur</th>
                     <th>Datum</th>
                     <th>Vervaldatum</th>
@@ -136,7 +140,7 @@
         <div class="grid-row grid-cols-2">
             <div class="form-pair">
                 <label>Totaal van deze herinnering</label>
-                <input type="text" class="form-control" />
+                <input type="text" class="form-control" id="totalReminderAmount" readonly />
             </div>
             <div class="form-pair"></div>
         </div>
@@ -155,6 +159,8 @@
 
     <script>
         const reminders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllReminders));
+        const allFactuurs = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllFactuurs));
+        const allHerinneringFactuur = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllHerinneringFactuur));
 
         function openModal() {
             document.getElementById('HerinneringId').value = '@Model.MaxId';
@@ -168,21 +174,44 @@
             document.getElementById('BriefTerAttentieVan').value = '';
             document.getElementById('Afgehandeld').value = 'false';
             document.getElementById('HerinneringText').value = '';
-            const invoiceTableBody = document.querySelector("#offerModal .table tbody");
-            if (invoiceTableBody) {
-                invoiceTableBody.innerHTML = '';
-            }
-            const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
-             if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
-                totalInput.value = '';
-            }
 
+            const invoiceTableBody = document.querySelector("#invoicesModalTable tbody");
+            invoiceTableBody.innerHTML = '';
+
+            allFactuurs.forEach(factuur => {
+                const row = invoiceTableBody.insertRow();
+                row.dataset.factuurId = factuur.FactuurId;
+                const checkboxCell = row.insertCell();
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'invoice-checkbox';
+                checkbox.value = factuur.FactuurId;
+                checkbox.dataset.openstaandBedrag = factuur.OpenstaandBedrag || 0;
+                checkbox.checked = false;
+                checkboxCell.appendChild(checkbox);
+                row.insertCell().textContent = factuur.Factuurnummer || '';
+                row.insertCell().textContent = factuur.Factuurdatum ? new Date(factuur.Factuurdatum).toISOString().split('T')[0] : '';
+                row.insertCell().textContent = factuur.Vervaldatum ? new Date(factuur.Vervaldatum).toISOString().split('T')[0] : '';
+                row.insertCell().textContent = factuur.FactuurReferentie || '';
+                row.insertCell().textContent = factuur.BTW !== null ? factuur.BTW.toFixed(2) : '';
+                row.insertCell().textContent = factuur.OpenstaandBedrag !== null ? factuur.OpenstaandBedrag.toFixed(2) : '';
+                checkbox.addEventListener('change', updateTotalReminderAmount);
+            });
+            updateTotalReminderAmount();
 
             document.getElementById('offerModal').style.display = 'flex';
         }
 
         function closeModal() {
             document.getElementById('offerModal').style.display = 'none';
+        }
+
+        function updateTotalReminderAmount() {
+            let currentTotal = 0;
+            document.querySelectorAll('.invoice-checkbox:checked').forEach(checkbox => {
+                currentTotal += parseFloat(checkbox.dataset.openstaandBedrag);
+            });
+            document.getElementById('totalReminderAmount').value = currentTotal.toFixed(2);
         }
 
         document.querySelectorAll('.reminder-row').forEach(row => {
@@ -207,18 +236,44 @@
                 document.getElementById('Afgehandeld').value = reminder.Afgehandeld ? 'true' : 'false';
                 document.getElementById('HerinneringText').value = reminder.HerinneringText || '';
 
-                const invoiceTableBody = document.querySelector("#offerModal .table tbody");
-                if (invoiceTableBody) {
-                    invoiceTableBody.innerHTML = '';
-                }
-                const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
-                if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
-                     totalInput.value = '';
-                }
+                const invoiceTableBody = document.querySelector("#invoicesModalTable tbody");
+                invoiceTableBody.innerHTML = '';
+                document.getElementById('totalReminderAmount').value = '';
 
+                const relatedFactuurIds = allHerinneringFactuur
+                    .filter(hf => hf.HerinneringId == id)
+                    .map(hf => hf.FactuurId);
 
+                allFactuurs.forEach(factuur => {
+                    const row = invoiceTableBody.insertRow();
+                    row.dataset.factuurId = factuur.FactuurId;
+                    const checkboxCell = row.insertCell();
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'invoice-checkbox';
+                    checkbox.value = factuur.FactuurId;
+                    checkbox.dataset.openstaandBedrag = factuur.OpenstaandBedrag || 0;
+                    if (relatedFactuurIds.includes(factuur.FactuurId)) {
+                        checkbox.checked = true;
+                    }
+                    checkboxCell.appendChild(checkbox);
+                    row.insertCell().textContent = factuur.Factuurnummer || '';
+                    row.insertCell().textContent = factuur.Factuurdatum ? new Date(factuur.Factuurdatum).toISOString().split('T')[0] : '';
+                    row.insertCell().textContent = factuur.Vervaldatum ? new Date(factuur.Vervaldatum).toISOString().split('T')[0] : '';
+                    row.insertCell().textContent = factuur.FactuurReferentie || '';
+                    row.insertCell().textContent = factuur.BTW !== null ? factuur.BTW.toFixed(2) : '';
+                    row.insertCell().textContent = factuur.OpenstaandBedrag !== null ? factuur.OpenstaandBedrag.toFixed(2) : '';
+                    checkbox.addEventListener('change', updateTotalReminderAmount);
+                });
+
+                updateTotalReminderAmount();
                 document.getElementById('offerModal').style.display = 'flex';
             });
+        });
+        document.getElementById('reminderForm').addEventListener('submit', function (e) {
+            const checked = Array.from(document.querySelectorAll('.invoice-checkbox:checked'))
+                .map(cb => cb.value);
+            document.getElementById('SelectedFactuurIds').value = checked.join(',');
         });
     </script>
 }

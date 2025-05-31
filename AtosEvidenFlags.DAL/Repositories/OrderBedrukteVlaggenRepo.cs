@@ -49,4 +49,13 @@ public class OrderBedrukteVlaggenRepo : IOrderBedrukteVlaggenRepo
         _context.OrderBedrukteVlaggen.Update(order);
         return await _context.SaveChangesAsync() > 0;
     }
+
+    public async Task<OrderBedrukteVlaggenModel?> GetOrderBedrukteVlaggenByIdAsync(int orderId)
+    => await _context.OrderBedrukteVlaggen
+            .FirstOrDefaultAsync(o => o.OrderId == orderId);
+
+    public async Task<IEnumerable<OrderBedrukteVlaggenRegelsModel>> GetOrderBedrukteVlaggenRowsAsync(int orderId)
+        => await _context.OrderBedrukteVlaggenRegels
+                .Where(r => r.OrderId == orderId)
+                .ToListAsync();
 }

@@ -60,13 +60,31 @@ namespace AtosEvidenFlags.DAL.Repositories
         {
             return await _context
                 .Factuur.Where(f =>
-                    f.Factuurnummer.ToString()!.Contains(searchTerm)
-                    || f.FactuurNaam!.Contains(searchTerm)
-                    || f.FactuurReferentie!.Contains(searchTerm)
-                    || f.EmailAdres!.Contains(searchTerm)
+                    (f.Factuurnummer != null && f.Factuurnummer.ToString()!.Contains(searchTerm))
+                    || (f.FactuurNaam != null && f.FactuurNaam.Contains(searchTerm))
+                    || (f.FactuurReferentie != null && f.FactuurReferentie.Contains(searchTerm))
+                    || (f.EmailAdres != null && f.EmailAdres.Contains(searchTerm))
                 )
                 .Include(f => f.Klant)
                 .ToListAsync();
+        }
+
+        //public async Task<List<FactuurModel>> SearchFacturenAsync(string searchTerm)
+        //{
+        //    return await _context
+        //        .Factuur.Where(f =>
+        //            f.Factuurnummer.ToString()!.Contains(searchTerm)
+        //            || f.FactuurNaam!.Contains(searchTerm)
+        //            || f.FactuurReferentie!.Contains(searchTerm)
+        //            || f.EmailAdres!.Contains(searchTerm)
+        //        )
+        //        .Include(f => f.Klant)
+        //        .ToListAsync();
+        //}
+
+        public async Task<List<FactuurRegelsModel>> GetFactuurRegelsAsync(int factuurId)
+        {
+            return await _context.FactuurRegels.Where(r => r.FactuurId == factuurId).ToListAsync();
         }
     }
 }

@@ -1,8 +1,6 @@
 using System.Diagnostics;
-using System.Threading.Tasks;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
-using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,7 +13,12 @@ public class SearchController : Controller
     private readonly IKlantenService _klantenService;
     private readonly IOrderBedrukteVlaggenService _orderService;
 
-    public SearchController(ILogger<SearchController> logger, IFactuurService factuurService, IKlantenService klantens, IOrderBedrukteVlaggenService orderService)
+    public SearchController(
+        ILogger<SearchController> logger,
+        IFactuurService factuurService,
+        IKlantenService klantens,
+        IOrderBedrukteVlaggenService orderService
+    )
     {
         _logger = logger;
         _factuurService = factuurService;

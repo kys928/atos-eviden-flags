@@ -4,30 +4,30 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class FactuurDTO
     {
-        public int? FactuurId { get; private set; }
-        public int? Factuurnummer { get; private set; }
-        public int? Order { get; private set; }
-        public int? Huurcontract { get; private set; }
-        public int? KlantId { get; private set; }
-        public DateTime? Factuurdatum { get; private set; }
-        public DateTime? Vervaldatum { get; private set; }
-        public string Betaling { get; private set; }
-        public double? BTW { get; private set; }
-        public bool? Geprint { get; private set; }
-        public bool? DigitaalGeprint { get; private set; }
-        public string FactuurAdres { get; private set; }
-        public string FactuurWoonplaats { get; private set; }
-        public string FactuurPostcode { get; private set; }
-        public string FactuurContactpersoon { get; private set; }
-        public string FactuurNaam { get; private set; }
-        public string FactuurReferentie { get; private set; }
-        public string FactuurText { get; private set; }
-        public bool? Betaald { get; private set; }
-        public decimal? OpenstaandBedrag { get; private set; }
-        public string EmailAdres { get; private set; }
-        public string Contactpersoon { get; private set; }
-        public string BTWnummer { get; private set; }
-        public bool? Verstuurd { get; private set; }
+        public int? FactuurId { get; set; }
+        public int? Factuurnummer { get; set; }
+        public int? Order { get; set; }
+        public int? Huurcontract { get; set; }
+        public int? KlantId { get; set; }
+        public DateTime? Factuurdatum { get; set; }
+        public DateTime? Vervaldatum { get; set; }
+        public string Betaling { get; set; }
+        public double? BTW { get; set; }
+        public bool? Geprint { get; set; }
+        public bool? DigitaalGeprint { get; set; }
+        public string FactuurAdres { get; set; }
+        public string FactuurWoonplaats { get; set; }
+        public string FactuurPostcode { get; set; }
+        public string FactuurContactpersoon { get; set; }
+        public string FactuurNaam { get; set; }
+        public string FactuurReferentie { get; set; }
+        public string FactuurText { get; set; }
+        public bool? Betaald { get; set; }
+        public decimal? OpenstaandBedrag { get; set; }
+        public string EmailAdres { get; set; }
+        public string Contactpersoon { get; set; }
+        public string BTWnummer { get; set; }
+        public bool? Verstuurd { get; set; }
 
         public FactuurDTO() { }
 

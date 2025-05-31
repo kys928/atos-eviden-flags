@@ -4,7 +4,7 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class HuurcontractDTO
     {
-        public int? HuurcontractId { get; set; }
+        public int? HuurcontractId { get; set; } = null;
         public int? KlantId { get; set; }
         public DateTime? HurenVanaf { get; set; }
         public DateTime? HurenTot { get; set; }
@@ -48,6 +48,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Afgeleverd = x.Afgeleverd;
             Gefactureerd = x.Gefactureerd;
             AfleverAdres = x.AfleverAdres;
+            AfleverPostcode = x.AfleverPostcode;
             AfleverWoonplaats = x.AfleverWoonplaats;
             AfleverContactpersoon = x.AfleverContactpersoon;
             AfleverTelefoon = x.AfleverTelefoon;

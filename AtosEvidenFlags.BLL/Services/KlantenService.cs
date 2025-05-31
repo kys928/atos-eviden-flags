@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
-using Microsoft.EntityFrameworkCore.Migrations.Operations;
 
 public class KlantenService : IKlantenService
 {
@@ -13,10 +12,12 @@ public class KlantenService : IKlantenService
         this._clientRepository = clientRepository;
     }
 
-    public async Task<List<KlantDTO>> GetAllClients() {
+    public async Task<List<KlantDTO>> GetAllClients()
+    {
         List<KlantModel> list = await _clientRepository.GetAllClientsAsync();
         List<KlantDTO> result = new();
-        foreach(KlantModel x in list){
+        foreach (KlantModel x in list)
+        {
             result.Add(new KlantDTO(x));
         }
         return result;
