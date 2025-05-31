@@ -6,6 +6,7 @@
   }
 
   // Update BTWBedrag and Totaal based on inputs
+  // Update BTWBedrag and Totaal based on BTW % and fixed NettoTotal
   function calculateTotals() {
     const nettoInput = document.getElementById("NettoTotal");
     const btwInput = document.getElementById("BTW");
@@ -39,7 +40,7 @@
       "EmailAdres",
       "ContactPersoon",
       "HuurcontractId",
-      "Acceptatie",
+      "Bevestiging",
       "Orderdatum",
       "Betaling",
       "HurenVanaf",
@@ -56,19 +57,32 @@
       "Telefoonnummer",
       "WerknemerId",
       "Notities",
+      "NettoTotal",
     ];
 
     fieldsToClear.forEach((id) => {
       const el = document.getElementById(id);
-      if (el)
-        el.value = id === "HuurcontractId" ? window.maxContractId || "" : "";
+      if (el) {
+        if (id === "HuurcontractId") {
+          el.value = window.maxContractId || "";
+        } else if (id !== "NettoTotal") {
+          el.value = "";
+        }
+      }
     });
 
+    // Reset dropdowns explicitly
+    document.getElementById("Geprint").value = "false";
+    document.getElementById("Afgeleverd").value = "false";
+    document.getElementById("Gefactureerd").value = "Nee";
+
+    // Clear invoice rows
     const invoiceTableBody = document.querySelector("#firstModal .table tbody");
     if (invoiceTableBody) {
       invoiceTableBody.innerHTML = "";
     }
 
+    // Show modal and recalculate totals
     document.getElementById("firstModal").style.display = "flex";
     calculateTotals();
   };
@@ -80,6 +94,9 @@
   // On DOM ready
   document.addEventListener("DOMContentLoaded", function () {
     const contracts = window.contractData || [];
+
+    document.getElementById("BTW")?.addEventListener("change", calculateTotals);
+    document.getElementById("BTW")?.addEventListener("input", calculateTotals);
 
     document.querySelectorAll(".contract-row").forEach((row) => {
       row.addEventListener("click", () => {
@@ -107,9 +124,13 @@
           TAV: contract.afleverContactpersoon,
           BTW: contract.btw,
           BTWBedrag: contract.btwBedrag,
-          NettoTotal: contract.nettoTotal,
+          // NettoTotal: contract.nettoTotal,
           Totaal: contract.totaal,
         };
+
+        // const nettoValue = contract.nettoTotal || "100";
+        const nettoValue = "100";
+        document.getElementById("NettoTotal").value = nettoValue;
 
         Object.entries(fieldMap).forEach(([id, value]) => {
           const el = document.getElementById(id);
@@ -117,7 +138,7 @@
         });
 
         document.querySelector('select[name="NewContract.Geprint"]').value =
-          contract.geprint || "Nee";
+          contract.geprint === true ? "true" : "false";
         document.querySelector('select[name="NewContract.Afgeleverd"]').value =
           contract.afgeleverd || "Nee";
         document.querySelector(
