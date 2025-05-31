@@ -30,7 +30,7 @@ public class KlantenController : Controller
     private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
     private readonly IOrderVlaggenMastService _orderVlaggenMastService;
 
-	public KlantenController(
+    public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
         IHuurcontractService contractService,
@@ -46,8 +46,8 @@ public class KlantenController : Controller
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
         IPrijsopgaveBedrukteVlaggenService prijsopgaveService,
-		IOrderVlaggenMastService orderVlaggenMastService
-	)
+        IOrderVlaggenMastService orderVlaggenMastService
+    )
     {
         _logger = logger;
         _clientService = clientService;
@@ -64,8 +64,8 @@ public class KlantenController : Controller
         _herinneringService = herinneringService;
         _employeeService = employeeService;
         _prijsopgaveService = prijsopgaveService;
-		_orderVlaggenMastService = orderVlaggenMastService;
-	}
+        _orderVlaggenMastService = orderVlaggenMastService;
+    }
 
     [HttpGet]
     public async Task<IActionResult> Klanten()
@@ -447,20 +447,21 @@ public class KlantenController : Controller
         }
     }
 
-	[HttpGet]
-	public async Task<IActionResult> CreateFlagMastOrder()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-		var model = new FlagMastOrdersViewModel();
+    [HttpGet]
+    public async Task<IActionResult> CreateFlagMastOrder()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+        var model = new FlagMastOrdersViewModel();
 
-		if (client?.KlantId != null)
-		{
-			int werknemerId = 0;
-			if (HttpContext.Session.GetString("UserId") != null)
-				int.TryParse(HttpContext.Session.GetString("UserId"), out werknemerId);
+        if (client?.KlantId != null)
+        {
+            int werknemerId = 0;
+            if (HttpContext.Session.GetString("UserId") != null)
+                int.TryParse(HttpContext.Session.GetString("UserId"), out werknemerId);
 
-			WerknemersModel werknemerModel = await _employeeService.GetEmployeeAsync(werknemerId);
-			WerknemersDTO werknemer = werknemerModel != null ? new WerknemersDTO(werknemerModel) : null;
+            WerknemersModel werknemerModel = await _employeeService.GetEmployeeAsync(werknemerId);
+            WerknemersDTO werknemer =
+                werknemerModel != null ? new WerknemersDTO(werknemerModel) : null;
 
             var offers = await _offerService.GetAllOffers();
 			var orders = await _orderVlaggenMastService.GetAllClientOrders(client.KlantId.Value);
@@ -468,12 +469,12 @@ public class KlantenController : Controller
 
             model.AllWerkenemrs = employees;
 
-			int maxOrderId = await _orderVlaggenMastService.GetMaxOrderIdAsync();
-			int nextOrderId = maxOrderId + 1;
+            int maxOrderId = await _orderVlaggenMastService.GetMaxOrderIdAsync();
+            int nextOrderId = maxOrderId + 1;
 
-			model.Client = client;
-			model.CurrentWerknemer = werknemer;
-			model.ClientOrders = orders;
+            model.Client = client;
+            model.CurrentWerknemer = werknemer;
+            model.ClientOrders = orders;
             model.NextOrderId = nextOrderId;
             model.VlagMastOffers = offers;
 			model.CurrentOrder = new OrderVlaggenEnMastenDTO
@@ -500,27 +501,30 @@ public class KlantenController : Controller
 
         return View(model);
     }
+
     [HttpPost]
-	public async Task<IActionResult> CreateFlagMastOrder(FlagMastOrdersViewModel model)
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
+    public async Task<IActionResult> CreateFlagMastOrder(FlagMastOrdersViewModel model)
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
 
-		if (client?.KlantId == null)
-		{
-			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
-			return RedirectToAction(nameof(Klanten));
-		}
+        if (client?.KlantId == null)
+        {
+            TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+            return RedirectToAction(nameof(Klanten));
+        }
 
-		model.CurrentOrder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
-		model.CurrentOrder.Afgeleverd = "0";
+        model.CurrentOrder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+        model.CurrentOrder.Afgeleverd = "0";
 
-		try
-		{
+        try
+        {
             if (model.CurrentOrder.OrderId != null)
             {
-				bool exists = await _orderVlaggenMastService.OrderExistsAsync(model.CurrentOrder.OrderId);
+                bool exists = await _orderVlaggenMastService.OrderExistsAsync(
+                    model.CurrentOrder.OrderId
+                );
 
-				if (!exists)
+                if (!exists)
                 {
                     await _orderVlaggenMastService.CreateFlagMastOrderAsync(model.CurrentOrder);
                     TempData["ServiceResponse"] = "New order created successfully!";
@@ -529,23 +533,25 @@ public class KlantenController : Controller
                 {
                     if (IsUserAdmin())
                     {
-                        bool updated = await _orderVlaggenMastService.UpdateFlagMastOrderAsync(model.CurrentOrder);
+                        bool updated = await _orderVlaggenMastService.UpdateFlagMastOrderAsync(
+                            model.CurrentOrder
+                        );
                         TempData["ServiceResponse"] = updated
                             ? "Order updated successfully (Admin)!"
                             : "Order update failed (Admin).";
                     }
                 }
             }
-		}
-		catch (Exception ex)
-		{
-			TempData["ServiceResponse"] = $"An error occurred: {ex.Message}";
-		}
+        }
+        catch (Exception ex)
+        {
+            TempData["ServiceResponse"] = $"An error occurred: {ex.Message}";
+        }
 
-		return RedirectToAction(nameof(CreateFlagMastOrder));
-	}
+        return RedirectToAction(nameof(CreateFlagMastOrder));
+    }
 
-        [HttpPost]
+    [HttpPost]
     public async Task<IActionResult> AddOfferLine(
         [FromBody] PrijsopgaveVlaggenEnMastenRegelsDTO line
     )
@@ -560,7 +566,7 @@ public class KlantenController : Controller
         return Json(new { success = true });
     }
 
-	[HttpGet]
+    [HttpGet]
     public async Task<IActionResult> CreatePrintedFlagOrder()
     {
         KlantDTO client = await GetClientFromSessionAsync();
@@ -593,6 +599,7 @@ public class KlantenController : Controller
                 {
                     AllContracts = new List<HuurcontractDTO>(),
                     NewContract = new HuurcontractDTO(),
+                    MaxId = await _contractService.GetMaxContractIdAsync() + 1,
                 }
             );
         }
@@ -625,33 +632,38 @@ public class KlantenController : Controller
 
         if (!ModelState.IsValid)
         {
-            // Debugging
             foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
             {
                 Console.WriteLine("Model error: " + error.ErrorMessage);
             }
-            //
             model.AllContracts = await _contractService.GetContractsByClientIdAsync(
                 client.KlantId.Value
             );
+            model.AllEmployees = await _employeeService.GetAllEmployeesAsync();
             return View("RentingContract", model);
         }
 
-        try
-        {
-            model.NewContract.KlantId = client.KlantId;
-            model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
+        model.NewContract.KlantId = client.KlantId;
+        /* model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId")); */
+        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
 
+        if (model.NewContract.HuurcontractId < maxID)
+        {
+            int id = model.NewContract.HuurcontractId.Value;
+
+            // Existing contract - update
+            var existing = await _contractService.GetContractAsync(id);
+            if (existing != null)
+            {
+                await _contractService.UpdateContractAsync(model.NewContract);
+                TempData["ServiceResponse"] = "Contract successfully updated.";
+            }
+        }
+        else
+        {
+            // New contract - create
             await _contractService.CreateContractAsync(model.NewContract);
             TempData["ServiceResponse"] = "Contract successfully created.";
-        }
-        catch (Exception ex)
-        {
-            ModelState.AddModelError("", "Error creating contract: " + ex.Message);
-            model.AllContracts = await _contractService.GetContractsByClientIdAsync(
-                client.KlantId.Value
-            );
-            return View("RentingContract", model);
         }
 
         return RedirectToAction(nameof(RentingContract));

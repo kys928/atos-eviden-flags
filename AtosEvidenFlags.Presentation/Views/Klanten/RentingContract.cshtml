@@ -34,8 +34,8 @@
                   {
                       <tr class="contract-row" data-id="@contract.HuurcontractId">
                           <td>@contract.Orderdatum?.ToString("yyyy-MM-dd")</td>
-                          <td>@contract.HurenVanaf</td>
-                          <td>@contract.HurenTot</td>
+                          <td>@contract.HurenVanaf?.ToString("yyyy-MM-dd")</td>
+                          <td>@contract.HurenTot?.ToString("yyyy-MM-dd")</td>
                           <td>@contract.Referentie</td>
                           <td>@(contract.Geprint == true ? "Ja" : "Nee")</td>
                           <td>@(contract.Afgeleverd == "true" ? "Ja" : "Nee")</td>
@@ -251,21 +251,21 @@
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Offerte*</label>
-                    <select name="NewContract.Geprint" class="form-select" required>
+                    <select name="NewContract.Geprint" class="form-select" id="Geprint" required>
                         <option value="false">Nee</option>
                         <option value="true">Ja</option>
                     </select>
                 </div>
                 <div class="form-pair">
                     <label>Order*</label>
-                    <select name="NewContract.Afgeleverd" class="form-select" required>
+                    <select name="NewContract.Afgeleverd" class="form-select" id="Afgeleverd" required>
                         <option value="false">Nee</option>
                         <option value="true">Ja</option>
                     </select>
                 </div>
                 <div class="form-pair">
                     <label>Factuur*</label>
-                    <select name="NewContract.Gefactureerd" class="form-select" required>
+                    <select name="NewContract.Gefactureerd" class="form-select" id="Gefactureerd" required>
                         <option value="Nee">Nee</option>
                         <option value="Ja">Ja</option>
                         <option value="Kas">Kas</option>
