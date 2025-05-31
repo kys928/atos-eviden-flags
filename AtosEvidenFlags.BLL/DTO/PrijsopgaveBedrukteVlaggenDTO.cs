@@ -1,4 +1,4 @@
-﻿using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Models;
 
 namespace AtosEvidenFlags.BLL.DTO
 {
