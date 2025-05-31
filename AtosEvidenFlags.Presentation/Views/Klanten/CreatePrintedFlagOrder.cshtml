@@ -99,26 +99,24 @@
             <label>NaamVlag</label>
             <input type="text" class="form-control" id="naamVlag" />
 
-            <button type="button" id="sticker">Sticker</button>
-
             <label>Prijsopgave</label>
             <input type="number" class="form-control" id="prijsopgave" />
 
             <label>Bevestiging</label>
-            <select class="form-select" id="bevestiging">
-                <option value=""></option>
+            <input list="Bevestiging" name="bevestiging" id="bevestiging">
+            <datalist id="Bevestiging">
                 <option value="Gelieve alle gegevens te contoleren, voor accoord te ondertekenen en retour zenden.">Gelieve alle gegevens te contoleren, voor accoord te ondertekenen en retour zenden.</option>
                 <option value="Gelieve duplicaat voor accoord ondertekend retour te zenden.">Gelieve duplicaat voor accoord ondertekend retour te zenden.</option>
                 <option value="Gelieve voor accoord ondertekenen en retour faxen.">Gelieve voor accoord ondertekenen en retour faxen.</option>
                 <option value="Voor accoord deze bevestiging ondertekend retour zenden.">Voor accoord deze bevestiging ondertekend retour zenden.</option>
-            </select>
+            </datalist>
 
             <label>Herhaalorder</label>
             <input type="number" class="form-control" id="herhaalorder" />
 
             <label>Materiaal</label>
-            <select class="form-select" id="materiaal">
-                <option value=""></option>
+            <input list="Materiaal" name="materiaal" id="materiaal">
+            <datalist id="Materiaal">
                 <option value="115gr/m2 glanspolyester.">115gr/m2 glanspolyester.</option>
                 <option value="160 gr/m2 Spunpolyester.">160 gr/m2 Spunpolyester.</option>
                 <option value="70 gr/m2 polyester.">70 gr/m2 polyester.</option>
@@ -129,14 +127,14 @@
                 <option value="205 gr/m2 Decodoek.">205 gr/m2 Decodoek.</option>
                 <option value="Pvc meshdoek.">Pvc meshdoek.</option>
                 <option value="Nvt.">Nvt.</option>
-            </select>
+            </datalist>
 
             <label>Ordernummer</label>
-            <input type="number" class="form-control" id="ordernummer" />
+            <input type="text" class="form-control" id="ordernummer" />
 
             <label>Betaling</label>
-            <select class="form-select" id="betaling">
-                <option value=""></option>
+            <input list="Betaling" name="betaling" id="betaling">
+            <datalist id="Betaling">
                 <option value="Binnen 10 dagen netto.">Binnen 10 dagen netto.</option>
                 <option value="Binnen 14 dagen netto.">Binnen 14 dagen netto.</option>
                 <option value="Binnen 30 dagen netto.">Binnen 30 dagen netto.</option>
@@ -150,39 +148,40 @@
                 <option value="50% voor de levering en 50% binnen 10 dagen na aflevering.">50% voor de levering en 50% binnen 10 dagen na aflevering.</option>
                 <option value="REEDS BETAALD PER IDEAL.">REEDS BETAALD PER IDEAL.</option>
                 <option value="Levering onder rembours of na vooruitbetaling. Levering op rekening is mogelijk na overleg.">Levering onder rembours of na vooruitbetaling. Levering op rekening is mogelijk na overleg.</option>
-            </select>
+            </datalist>
 
             <label>Order datum</label>
             <input type="date" class="form-control" id="orderDatum" />
 
             <label>Leverancier</label>
-            <select class="form-select" id="leverancier">
-                <option value=""></option>
+            <input list="Leverancier" name="leverancier" id="leverancier">
+            <datalist id="Leverancier">
                 @foreach (LeverancierDTO x in Model.AllLeveranciers)
                 {
                     <option value="@x.Naam">@x.Naam</option>
                 }
-            </select>
+            </datalist>
 
             <label>Produktie klaar</label>
             <input type="date" class="form-control" id="productieKlaar" />
 
             <label>Verpakking</label>
-            <select class="form-select" id="verpakking">
+            <input list="Verpakking" name="verpakking" id="verpakking">
+            <datalist id="Verpakking">
                 <option value="onverpakt">onverpakt</option>
                 <option value="opgerold per stuk.">opgerold per stuk.</option>
                 <option value="per 10 stuks verpakt.">per 10 stuks verpakt.</option>
                 <option value="per stuk in folie verpakt met wasvoorschrift.">per stuk in folie verpakt met wasvoorschrift.</option>
                 <option value="per stuk in folie verpakt neutraal.">per stuk in folie verpakt neutraal.</option>
                 <option value="per stuk in papier.">per stuk in papier.</option>
-            </select>
+            </datalist>
 
             <label>Aflever datum</label>
             <input type="date" class="form-control" id="afleverDatum" />
 
             <label>Beeldmateriaal</label>
-            <select class="form-select" id="beeldmateriaal">
-                <option value=""></option>
+            <input list="Beeldmateriaal" name="beeldmateriaal" id="beeldmateriaal">
+            <datalist id="Beeldmateriaal">
                 <option value="Als eerdere levering">Als eerdere levering</option>
                 <option value="Als tekening per post">Als tekening per post</option>
                 <option value="Bestand per FTP">Bestand per FTP</option>
@@ -190,11 +189,11 @@
                 <option value="DROPBOX">DROPBOX</option>
                 <option value="Per e-mail toegezonden">Per e-mail toegezonden</option>
                 <option value="We Transfer">We Transfer</option>
-            </select>
+            </datalist>
 
             <label>Afwerking</label>
-            <select class="form-select" id="afwerking">
-                <option value=""></option>
+            <input list="Afwerking" name="afwerking" id="afwerking">
+            <datalist id="Afwerking">
                 <option value="Rondom gezoomd met kopband en d ringen.">Rondom gezoomd met kopband en d ringen.</option>
                 <option value="Rondom gezoomd met kopband koord en lusje.">Rondom gezoomd met kopband koord en lusje.</option>
                 <option value="als baniervlag tekst van beneden naar boven.">als baniervlag tekst van beneden naar boven.</option>
@@ -210,18 +209,18 @@
                 <option value="rondom gezoomd met ogen elke . . .  Cm.">rondom gezoomd met ogen elke . . .  Cm.</option>
                 <option value="als tafelvlag met tunnel.">als tafelvlag met tunnel.</option>
                 <option value="Hoogformaatvlag met kopband en clips.">Hoogformaatvlag met kopband en clips.</option>
-            </select>
+            </datalist>
 
             <label>Referentie</label>
-            <select class="form-select" id="referentie">
-                <option value=""></option>
+            <input list="Referentie" id="referentie" name="referentie">
+            <datalist id="Referentie">
                 <option value="Geleverd volgens afspraak">Geleverd volgens afspraak</option>
                 <option value="mail:">mail:</option>
                 <option value="Uw aanvraag per mail">Uw aanvraag per mail</option>
                 <option value="Uw aanvraag per telefoon">Uw aanvraag per telefoon</option>
                 <option value="Uw opdracht per telefoon">Uw opdracht per telefoon</option>
                 <option value="Uw opdracht via vlaggenhuis.nl">Uw opdracht via vlaggenhuis.nl</option>
-            </select>
+            </datalist>
 
             <label>Notities inkoop</label>
             <textarea rows="2" class="form-control" id="notitiesInkoop"></textarea>
@@ -244,10 +243,15 @@
             </select>
 
             <label>Levering</label>
-            <select class="form-select" id="levering"></select>
-
-            <label>Sticker</label>
-            <select class="form-select" id="sticker"></select>
+            <input list="Levering" name="levering" id="levering">
+            <datalist id="Levering">
+                <option value="VERZENDEN">VERZENDEN</option>
+                <option value="AFGEVEN">AFGEVEN</option>
+                <option value="AFHALEN (klant bellen)">AFHALEN (klant bellen)</option>
+                <option value="KLANT BELLEN INDIEN GEREED">KLANT BELLEN INDIEN GEREED</option>
+                <option value="OPHANGEN (samen met masten)">OPHANGEN (samen met masten)</option>
+                <option value="OPHANGEN (samen met huurmasten)">OPHANGEN (samen met huurmasten)</option>
+            </datalist>
 
             <form class="form-inner">
                 <label>Regel</label>
@@ -257,39 +261,63 @@
                 <textarea rows="4" class="form-control" id="kleuren"></textarea>
 
                 <label>Formaat</label>
-                <select class="form-select" id="formaat"></select>
+                <input type="text" name="formaat" id="formaat">
 
                 <label>Afbeelding</label>
                 <textarea rows="4" class="form-control" id="afbeelding"></textarea>
 
                 <label>Type</label>
-                <select class="form-select" id="type"></select>
+                <input list="Type" name="type" id="type">
+                <datalist id="Type">
+                    <option value="Zeefdruk">Zeefdruk</option>
+                    <option value="W-Zeefdruk met raster">W-Zeefdruk met raster</option>
+                    <option value="Digitaal">Digitaal</option>
+                    <option value="Zeefdruk met raster">Zeefdruk met raster</option>
+                    <option value="W-Digitaal">W-Digitaal</option>
+                    <option value="Autovlag">Autovlag</option>
+                    <option value="Tafelvlag">Tafelvlag</option>
+                    <option value="W-Tafelvlag">W-Tafelvlag</option>
+                    <option value="W-Beachflag">W-Beachflag</option>
+                    <option value="W-Quickbanner">W-Quickbanner</option>
+                    <option value="W-Roll-up banner lux">W-Roll-up banner lux</option>
+                    <option value="Zeefdruk Azie">Zeefdruk Azie</option>
+                    <option value="W-Autovlag">W-Autovlag</option>
+                    <option value="Beachflag">Beachflag</option>
+                    <option value="Quickbanner">Quickbanner</option>
+                    <option value="W-Roll-up banner eco">W-Roll-up banner eco</option>
+                    <option value="Roll up banner luxe">Roll up banner luxe</option>
+                    <option value="Roll up banner eco">Roll up banner eco</option>
+                    <option value="Zeefdruk FC">Zeefdruk FC</option>
+                    <option value="W-Zeefdruk FC">W-Zeefdruk FC</option>
+                    <option value="W-Zeefdruk Azie">W-Zeefdruk Azie</option>
+                    <option value="TW-Beachflag">TW-Beachflag</option>
+                </datalist>
 
                 <label>Hoeveelheid</label>
                 <input type="number" class="form-control" id="hoeveelheid" />
 
                 <label>Prijs</label>
-                <input type="number" class="form-control" id="prijs" />
+                <input type="number" class="form-control" id="prijs" step="0.01" />
 
                 <label>Totaal</label>
-                <input type="number" class="form-control" id="totaal" />
+                <input type="number" class="form-control" id="totaal" step="0.01" readonly />
 
                 <label>B.T.W.%</label>
-                <input type="number" class="form-control" id="btw" />
+                <input type="number" class="form-control" id="btw" step="0.01" />
 
                 <label>Totaal inc BTW</label>
-                <input type="number" class="form-control" id="totaalIncBtw" />
+                <input type="number" class="form-control" id="totaalIncBtw" step="0.01" readonly />
 
                 <label>Extra levering</label>
-                <input type="number" class="form-control" id="extraLevering" />
+                <input type="number" class="form-control" id="extraLevering" step="0.01" />
 
                 <textarea rows="2" class="form-control" id="extraLeveringInfo"></textarea>
 
                 <label>Inkoopprijs</label>
-                <input type="number" class="form-control" id="inkoopprijs" />
+                <input type="number" class="form-control" id="inkoopprijs" step="0.01" />
 
                 <label>Marge</label>
-                <input type="number" class="form-control" id="marge" />
+                <input type="number" class="form-control" id="marge" step="0.01" readonly />
 
                 <label>Opmerking bevestiging</label>
                 <textarea rows="2" class="form-control" id="opmerkingBevestiging"></textarea>
@@ -366,7 +394,7 @@
                 </thead>
                 <tbody>
                     @foreach (PrijsopgaveBedrukteVlaggenDTO x in Model.AllPrijsopgaves) {
-                        <tr>
+                        <tr class="rowthatshouldbeclickable" onclick="offerToOrder(@x.PrijsopgaveId)">
                             @{
                                 string formaat = "N/A";
                                 string type = "N/A";
@@ -457,22 +485,133 @@
 
     function repeatOrder(orderId){
         let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
+        let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllRows));
+        let allleveranciers = @Html.Raw(JsonSerializer.Serialize(Model.AllLeveranciers));
         const data = allorders.find(o => o.OrderId === orderId);
+        const nextOrderId = Math.max(...allorders.map(o => o.OrderId)) + 1;
+        const relevantRows = allrows.filter(r => r.OrderId === orderId);
+        const firstRow = relevantRows[0];
 
+        //Basic fields like text or numbers
         document.getElementById('emailAdres').value = data.EmailAdres;
         document.getElementById('contactpersoon').value = data.Contactpersoon;
         document.getElementById('prijsopgave').value = data.PrijsopgaveId;
-        document.getElementById('afwerking').value = data.Afwerking;
-        document.getElementById('notitiesInkoop').value = data.Notities;
-        document.getElementById('materiaal').value = data.Materiaal;
+        document.getElementById('order').value = nextOrderId;
+        document.getElementById('naamVlag').value = data.NaamVlag;
+        document.getElementById('herhaalorder').value = data.OrderId;
+        document.getElementById('ordernummer').value = '54354-2';
+        document.getElementById('regel').value = firstRow.OrderRegelId;
+        document.getElementById('kleuren').value = firstRow.Kleuren;
+        document.getElementById('afbeelding').value = firstRow.Afbeelding;
+        document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid;
+        document.getElementById('prijs').value = firstRow.Prijs.toFixed(2);
+        document.getElementById('btw').value = (firstRow.BTW * 100).toFixed(2);
+        document.getElementById('inkoopprijs').value = firstRow.Inkoopprijs.toFixed(2);
+        document.getElementById('extraLevering').value = firstRow.ExtraLeveringPrijs.toFixed(2);
+        document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering;
+        document.getElementById('extraInfoOrderbon').value = data.Notities;
+        document.getElementById('notitiesInkoop').value = data.NotitiesInkoop;
+        document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden;
+        
+        //Complex fields like dates and selectors
+        document.getElementById('bevestiging').value = data.Bevestiging;
+        document.getElementById('betaling').value = data.Betaling;
         document.getElementById('verpakking').value = data.Verpakking;
-        document.getElementById('geprint').value = data.Geprint;
-        document.getElementById('btw').value = data.BTW;
-        document.getElementById('extraInfoOrderbon').value = data.OfferteInfo;
+        document.getElementById('materiaal').value = data.Materiaal;
+        const correctLev = allleveranciers.find(x => x.LeverancierId == data.LeverancierId);
+        const levName = correctLev.Naam;
+        document.getElementById('leverancier').value = levName;
+        document.getElementById('beeldmateriaal').value = data.Beeldmateriaal;
+        document.getElementById('afwerking').value = data.Afwerking;
+        document.getElementById('levering').value = data.Levering;
+        document.getElementById('formaat').value = firstRow.Formaat;
+        document.getElementById('type').value = firstRow.Type;
+
+        //Dates
+        dateTime = data.Orderdatum;
+        dateOnly = dateTime.split('T')[0];
+        document.getElementById('orderDatum').value = dateOnly;
+
+        dateTime = data.Afleverdatum;
+        dateOnly = dateTime.split('T')[0];
+        document.getElementById('afleverDatum').value = dateOnly;
+
+        dateTime = data.Produktiedatum;
+        dateOnly = dateTime.split('T')[0];
+        document.getElementById('productieKlaar').value = dateOnly;
+
+        //Math
+        const totaal = (firstRow.Hoeveelheid * firstRow.Prijs);
+        document.getElementById('totaal').value = totaal.toFixed(2);
+        document.getElementById('totaalIncBtw').value = (totaal + (totaal * firstRow.BTW)).toFixed(2);
+        const margeValue = ((firstRow.Prijs - firstRow.Inkoopprijs) / firstRow.Prijs) * 100;
+        document.getElementById('marge').value = margeValue.toFixed(2);
 
         closeSecondModal();
         openFirstModal();
     }
+
+    function offerToOrder(prijsId){
+        let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
+        let alloffers = @Html.Raw(JsonSerializer.Serialize(Model.AllPrijsopgaves));
+        let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllPrijsopgaveRows));
+        let allleveranciers = @Html.Raw(JsonSerializer.Serialize(Model.AllLeveranciers));
+        const data = alloffers.find(o => o.PrijsopgaveId === prijsId);
+        const nextOrderId = Math.max(...allorders.map(o => o.OrderId)) + 1;
+        const nextRowId = Math.max(...alloffers.map(o => o.PrijsopgaveRegelId)) + 1;
+        const relevantRows = allrows.filter(r => r.PrijsopgaveId === prijsId);
+        const firstRow = relevantRows[0];
+
+        //Basic fields like text or numbers
+        document.getElementById('emailAdres').value = data.EmailAdres;
+        document.getElementById('contactpersoon').value = data.Contactpersoon;
+        document.getElementById('prijsopgave').value = data.PrijsopgaveId;
+        document.getElementById('order').value = nextOrderId;
+        document.getElementById('ordernummer').value = '54354-2';
+        document.getElementById('regel').value = nextRowId;
+        document.getElementById('kleuren').value = firstRow.Kleuren;
+        document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid;
+        document.getElementById('prijs').value = firstRow.Prijs.toFixed(2);
+        document.getElementById('btw').value = (data.BTW * 100).toFixed(2);
+        document.getElementById('inkoopprijs').value = firstRow.Inkoopprijs.toFixed(2);
+        document.getElementById('extraInfoOrderbon').value = data.Notities;
+        document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden;
+
+        //Complex fields like dates and selectors
+        document.getElementById('verpakking').value = data.Verpakking;
+        document.getElementById('materiaal').value = data.Materiaal;
+        document.getElementById('afwerking').value = data.Afwerking;
+        document.getElementById('formaat').value = firstRow.Formaat;
+        document.getElementById('type').value = firstRow.Type;
+
+        //Math
+        const totaal = (firstRow.Hoeveelheid * firstRow.Prijs);
+        document.getElementById('totaal').value = totaal.toFixed(2);
+        document.getElementById('totaalIncBtw').value = (totaal + (totaal * firstRow.BTW)).toFixed(2);
+        const margeValue = ((firstRow.Prijs - firstRow.Inkoopprijs) / firstRow.Prijs) * 100;
+        document.getElementById('marge').value = margeValue.toFixed(2);
+
+        closeThirdModal();
+        openFirstModal();
+    }
+
+    hoeveelheid.addEventListener("input", updateMath); 
+    prijs.addEventListener("input", updateMath); 
+    btw.addEventListener("input", updateMath); 
+    inkoop.addEventListener("input", updateMath);
+
+    function updateMath(){
+        const hoeveel = document.getElementById('hoeveelheid').value;
+        const prijs = document.getElementById('prijs').value;
+        const btw = document.getElementById('btw').value / 100;
+        const inkoop = document.getElementById('inkoopprijs').value;
+
+        const totaal = hoeveel * prijs;
+        document.getElementById('totaal').value = totaal.toFixed(2);
+        document.getElementById('totaalIncBtw').value = (totaal + (totaal * btw)).toFixed(2);
+        document.getElementById('marge').value = ((prijs - inkoop) / prijs) * 100;
+    }
+
 </script>
 
 <style>
@@ -515,5 +654,6 @@
 
     .rowthatshouldbeclickable{
         cursor: pointer;
+        
     }
 </style>
