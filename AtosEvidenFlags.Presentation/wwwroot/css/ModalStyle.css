@@ -1,4 +1,4 @@
-﻿.bottombutton.modal {
+.bottombutton.modal {
    position: fixed;
    top: 0;
    left: 50%;
@@ -104,17 +104,23 @@
    background-color: var(--dark-background-color);
 }
 
-.bottombutton .modal-content table th,
-.bottombutton .modal-content table td {
-   padding: 8px;
-   border: 1px solid var(--light-border-color);
-   text-align: left;
-   color: black;
-}
+        
+        .bottombutton .modal-content table th {
+            padding: 8px;
+            border: 1px solid var(--light-border-color);
+            text-align: left;
+            color: var(--text-color);
+        }
 
-.bottombutton .modal-content table th {
-   background-color: var(--table-header-bg);
-}
+        .bottombutton .modal-content table td {
+            padding: 8px;
+            border: 1px solid var(--light-border-color);
+            text-align: left;
+            color: var(--table-row-text);
+        }
+        .bottombutton .modal-content table th {
+            background-color: var(--table-header-bg);
+        }
 
 .bottombutton .modal-content table tr:nth-child(even) {
    background-color: var(--table-row-even);
