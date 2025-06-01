@@ -116,7 +116,7 @@ namespace AtosEvidenFlags.BLL.Services
 
         public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(
             int offerId
-        )
+)
         {
             var regels = await _prijsopgaveVlaggenEnMastenRepo.GetAllOfferRules(offerId);
             return regels.Select(r => new PrijsopgaveVlaggenEnMastenRegelsDTO(r)).ToList();
