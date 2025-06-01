@@ -215,6 +215,7 @@
             </div>
             <div class="button-row">
                 <button type="button" class="btn btn-primary">Order afdrukken</button>
+                <input type="hidden" id="selectedFlagAndMastOrderId" value="0" name="selectedFlagAndMastOrderId"/>
                 <button type="submit" name="pdfKind" value="FlagAndMastOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging e-mailen</button>
             </div>
             <div class="grid-row grid-cols-2">
