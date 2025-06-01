@@ -800,15 +800,21 @@ public class KlantenController : Controller
             );
         }
 
-        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
+        int maxID = await _factuurService.GetMaxInvoiceIdAsync() + 1;
         var invoices = await _factuurService.GetFacturenByKlantIdAsync(client.KlantId.Value);
         var employees = await _employeeService.GetAllEmployeesAsync();
+        var printedFlagOrders = await _clientService.GetPrintedOrdersAsync(client.KlantId.Value);
+        var flagMastOrders = await _clientService.GetFlagOrdersAsync(client.KlantId.Value);
+        var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
         var model = new FactuurViewModel
         {
             AllInvoices = invoices,
             NewInvoice = new FactuurDTO(),
             MaxId = maxID,
             AllEmployees = employees,
+            PrintedFlagOrders = printedFlagOrders,
+            FlagMastOrders = flagMastOrders,
+            Contracts = contracts,
         };
 
         return View(model);
@@ -828,27 +834,30 @@ public class KlantenController : Controller
 
         if (!ModelState.IsValid)
         {
-            foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            foreach (var kvp in ModelState)
             {
-                Console.WriteLine("Model error: " + error.ErrorMessage);
+                foreach (var error in kvp.Value.Errors)
+                {
+                    Console.WriteLine($"Field: {kvp.Key}, Error: {error.ErrorMessage}");
+                }
             }
             model.AllInvoices = await _factuurService.GetFacturenByKlantIdAsync(
                 client.KlantId.Value
             );
             model.AllEmployees = await _employeeService.GetAllEmployeesAsync();
-            return View("RentingContract", model);
+            return View("CreateInvoice", model);
         }
 
         model.NewInvoice.KlantId = client.KlantId;
         /* model.NewInvoice.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId")); */
-        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
+        int maxID = await _factuurService.GetMaxInvoiceIdAsync() + 1;
 
         if (model.NewInvoice.FactuurId < maxID)
         {
             int id = model.NewInvoice.FactuurId.Value;
 
             // Existing contract - update
-            var existing = await _contractService.GetContractAsync(id);
+            var existing = await _factuurService.GetFactuurByIdAsync(id);
             if (existing != null)
             {
                 await _factuurService.UpdateFactuurAsync(model.NewInvoice);
@@ -862,7 +871,7 @@ public class KlantenController : Controller
             TempData["ServiceResponse"] = "Contract successfully created.";
         }
 
-        return RedirectToAction(nameof(RentingContract));
+        return RedirectToAction(nameof(CreateInvoice));
     }
 
     [HttpGet]
