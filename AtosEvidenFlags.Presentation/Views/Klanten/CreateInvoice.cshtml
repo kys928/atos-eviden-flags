@@ -1,3 +1,5 @@
+@model AtosEvidenFlags.Presentation.Models.FactuurViewModel
+
 @using System.Text.Json
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 
@@ -6,41 +8,53 @@
    ViewData["Title"] = "Create Invoice";
    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
-      <div id="page-container">
-         <section id="table-section">
-            <section id="search-container">
-               <form action="">
-                  <input
-                     type="text"
-                     id="search-client"
-                     placeholder="Zoek klant..."
-                  />
-               </form>
-            </section>
-            <table id="client-table">
-               <thead>
-                  <tr>
-                     <th>Factuurnummer</th>
-                     <th>Factuurdatum</th>
-                     <th>Geprint</th>
-                     <th>Referentie</th>
-                     <th>Totaal</th>
-                     <th>Vervaldatum</th>
-                     <th>Openstaand</th>
-                     <th>Verstuurd</th>
-                  </tr>
-               </thead>
-               <tbody>
-               </tbody>
-            </table>
-         </section>
-         <section class="button-container">
-            <button onclick="openFirstModal()">Nieuwe factuur...</button>
-            <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
-            <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
-            <button onclick="openFourthModal()">Factuur huurcontract</button>
-         </section>
-      </div>
+
+<div id="page-container">
+    <section id="table-section">
+        <div id="search-container">
+            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </div>
+        <table id="client-table">
+            <thead>
+                <tr>
+                    <th>Factuurnummer</th>
+                    <th>Factuurdatum</th>
+                    <th>Geprint</th>
+                    <th>Referentie</th>
+                    <th>Totaal</th>
+                    <th>Vervaldatum</th>
+                    <th>Openstaand</th>
+                    <th>Verstuurd</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var invoice in Model.AllInvoices)
+                {
+                    <tr class="invoice-row" data-id="@invoice.FactuurId">
+                        <td>@invoice.Factuurnummer</td>
+                        <td>@invoice.Factuurdatum?.ToString("yyyy-MM-dd")</td>
+                        <td>@(invoice.Geprint == true ? "Ja" : "Nee")</td>
+                        <td>@invoice.FactuurReferentie</td>
+                        <td>{needs to be calculated}</td>
+                        <td>@invoice.Vervaldatum?.ToString("yyyy-MM-dd")</td>
+                        <td>@(invoice.OpenstaandBedrag?.ToString("0.00") ?? "")</td>
+                        <td>@invoice.Verstuurd</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+    <div class="button-container">
+        <button onclick="openFirstModal()">Nieuwe factuur...</button>
+        <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
+        <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
+        <button onclick="openFourthModal()">Factuur huurcontract</button>
+    </div>
+</div>
 
 <div id="firstModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
@@ -73,7 +87,7 @@
                </div>
                <div class="form-pair">
                   <label>Referentie</label>
-                  <input type="text" class="form-control" name="NewInvoice.FactuurReferentie" id="FactuurReferentie" />
+                  <input type="text" class="form-control" name="NewInvoice.FactuurReferentie" id="FactuurReferentie" required />
                </div>
                <div class="form-pair">
                   <label>Betaling*</label>
@@ -145,10 +159,10 @@
                </div>
                <div class="form-pair">
                   <label>Openstaand bedrag*</label>
-                  <input type="number" class="form-control" id="OpenstaandBedrag" name="NewInvoice.OpenstaandBedrag" required />
+                  <input type="number" step="0.01" class="form-control" id="OpenstaandBedrag" name="NewInvoice.OpenstaandBedrag" required />
                </div>
                <div class="form-pair">
-                  <label>BTW*</label>
+                  <label>BTW(%)*</label>
                   <input type="number" class="form-control" name="NewInvoice.BTW" id="BTW" required />
                </div>
                 <div class="form-pair">
@@ -265,7 +279,7 @@
                         <td>@flagMast.OrderId</td>
                         <td>@flagMast.Referentie</td>
                         <td>@flagMast.Ordernummer</td>
-                        <td>@flagMast.Orderdatum?.ToString("yyyy-MM-dd")</td>
+                        <td>@flagMast.Orderdatum.ToString("yyyy-MM-dd")</td>
                      </tr>
                   }
                 </tbody>

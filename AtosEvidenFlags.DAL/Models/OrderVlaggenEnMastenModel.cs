@@ -31,6 +31,8 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(255)]
         public string Bevestiging { get; set; } = string.Empty;
 
+        public string Referentie { get; set; } = string.Empty;
+
         [Required]
         public int PrijsopgaveId { get; set; }
 
