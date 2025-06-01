@@ -44,7 +44,7 @@
             <tbody>
                 @foreach (var order in Model.PrintedOrders)
                 {
-                    <tr>
+                    <tr onclick="editOrder(@(order.OrderId))">
                         <td>@order.Orderdatum?.ToString("dd/MM/yyyy")</td>
                         <td>@order.Afleverdatum?.ToString("dd/MM/yyyy")</td>
                         <td>@order.NaamVlag</td>
@@ -484,69 +484,75 @@
         });
     });
 
-    function repeatOrder(orderId){
+     function repeatOrder(orderId) {
         clearForm();
         let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
         let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllRows));
         let allleveranciers = @Html.Raw(JsonSerializer.Serialize(Model.AllLeveranciers));
-        const data = allorders.find(o => o.OrderId === orderId);
+
+        const data = allorders.find(o => o.OrderId === orderId) ?? {};
         const nextOrderId = Math.max(...allorders.map(o => o.OrderId)) + 1;
         const relevantRows = allrows.filter(r => r.OrderId === orderId);
-        const firstRow = relevantRows[0];
+        const firstRow = relevantRows[0] ?? {};
 
-        //Basic fields like text or numbers
-        document.getElementById('emailAdres').value = data.EmailAdres;
-        document.getElementById('contactpersoon').value = data.Contactpersoon;
-        document.getElementById('prijsopgave').value = data.PrijsopgaveId;
+        // Basic fields like text or numbers
+        document.getElementById('emailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('contactpersoon').value = data.Contactpersoon ?? "";
+        document.getElementById('prijsopgave').value = data.PrijsopgaveId ?? "";
         document.getElementById('order').value = nextOrderId;
-        document.getElementById('naamVlag').value = data.NaamVlag;
-        document.getElementById('herhaalorder').value = data.OrderId;
+        document.getElementById('naamVlag').value = data.NaamVlag ?? "";
+        document.getElementById('herhaalorder').value = data.OrderId ?? "";
         document.getElementById('ordernummer').value = '54354-2';
-        document.getElementById('regel').value = firstRow.OrderRegelId;
-        document.getElementById('kleuren').value = firstRow.Kleuren;
-        document.getElementById('afbeelding').value = firstRow.Afbeelding;
-        document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid;
-        document.getElementById('prijs').value = firstRow.Prijs.toFixed(2);
-        document.getElementById('btw').value = (firstRow.BTW * 100).toFixed(2);
-        document.getElementById('inkoopprijs').value = firstRow.Inkoopprijs.toFixed(2);
-        document.getElementById('extraLevering').value = firstRow.ExtraLeveringPrijs.toFixed(2);
-        document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering;
-        document.getElementById('extraInfoOrderbon').value = data.Notities;
-        document.getElementById('notitiesInkoop').value = data.NotitiesInkoop;
-        document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden;
-        
-        //Complex fields like dates and selectors
-        document.getElementById('bevestiging').value = data.Bevestiging;
-        document.getElementById('betaling').value = data.Betaling;
-        document.getElementById('verpakking').value = data.Verpakking;
-        document.getElementById('materiaal').value = data.Materiaal;
-        const correctLev = allleveranciers.find(x => x.LeverancierId == data.LeverancierId);
-        const levName = correctLev.Naam;
-        document.getElementById('leverancier').value = levName;
-        document.getElementById('beeldmateriaal').value = data.Beeldmateriaal;
-        document.getElementById('afwerking').value = data.Afwerking;
-        document.getElementById('levering').value = data.Levering;
-        document.getElementById('formaat').value = firstRow.Formaat;
-        document.getElementById('type').value = firstRow.Type;
+        document.getElementById('regel').value = firstRow.OrderRegelId ?? "";
+        document.getElementById('kleuren').value = firstRow.Kleuren ?? "";
+        document.getElementById('afbeelding').value = firstRow.Afbeelding ?? "";
+        document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid ?? 0;
+        document.getElementById('prijs').value = (firstRow.Prijs ?? 0).toFixed(2);
+        document.getElementById('btw').value = ((firstRow.BTW ?? 0) * 100).toFixed(2);
+        document.getElementById('inkoopprijs').value = (firstRow.Inkoopprijs ?? 0).toFixed(2);
+        document.getElementById('extraLevering').value = (firstRow.ExtraLeveringPrijs ?? 0).toFixed(2);
+        document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering ?? "";
+        document.getElementById('extraInfoOrderbon').value = data.Notities ?? "";
+        document.getElementById('notitiesInkoop').value = data.NotitiesInkoop ?? "";
+        document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden ?? "";
 
-        //Dates
-        dateTime = data.Orderdatum;
-        dateOnly = dateTime.split('T')[0];
+        // Complex fields like dates and selectors
+        document.getElementById('bevestiging').value = data.Bevestiging ?? "";
+        document.getElementById('betaling').value = data.Betaling ?? "";
+        document.getElementById('verpakking').value = data.Verpakking ?? "";
+        document.getElementById('materiaal').value = data.Materiaal ?? "";
+
+        const correctLev = allleveranciers.find(x => x.LeverancierId == data.LeverancierId);
+        const levName = correctLev?.Naam ?? "";
+        document.getElementById('leverancier').value = levName;
+
+        document.getElementById('beeldmateriaal').value = data.Beeldmateriaal ?? "";
+        document.getElementById('afwerking').value = data.Afwerking ?? "";
+        document.getElementById('levering').value = data.Levering ?? "";
+        document.getElementById('formaat').value = firstRow.Formaat ?? "";
+        document.getElementById('type').value = firstRow.Type ?? "";
+
+        // Dates
+        let dateOnly = (data.Orderdatum ?? "").split("T")[0] ?? "";
         document.getElementById('orderDatum').value = dateOnly;
 
-        dateTime = data.Afleverdatum;
-        dateOnly = dateTime.split('T')[0];
+        dateOnly = (data.Afleverdatum ?? "").split("T")[0] ?? "";
         document.getElementById('afleverDatum').value = dateOnly;
 
-        dateTime = data.Produktiedatum;
-        dateOnly = dateTime.split('T')[0];
+        dateOnly = (data.Produktiedatum ?? "").split("T")[0] ?? "";
         document.getElementById('productieKlaar').value = dateOnly;
 
-        //Math
-        const totaal = (firstRow.Hoeveelheid * firstRow.Prijs);
+        // Math
+        const prijs = firstRow.Prijs ?? 0;
+        const hoeveelheid = firstRow.Hoeveelheid ?? 0;
+        const totaal = hoeveelheid * prijs;
+        const btw = firstRow.BTW ?? 0;
+        const inkoop = firstRow.Inkoopprijs ?? 0;
+
         document.getElementById('totaal').value = totaal.toFixed(2);
-        document.getElementById('totaalIncBtw').value = (totaal + (totaal * firstRow.BTW)).toFixed(2);
-        const margeValue = ((firstRow.Prijs - firstRow.Inkoopprijs) / firstRow.Prijs) * 100;
+        document.getElementById('totaalIncBtw').value = (totaal + (totaal * btw)).toFixed(2);
+
+        const margeValue = prijs !== 0 ? ((prijs - inkoop) / prijs) * 100 : 0;
         document.getElementById('marge').value = margeValue.toFixed(2);
 
         closeSecondModal();
@@ -598,6 +604,76 @@
         openFirstModal();
     }
 
+    function editOrder(orderId) {
+        clearForm();
+        let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
+        let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllRows));
+        let allleveranciers = @Html.Raw(JsonSerializer.Serialize(Model.AllLeveranciers));
+
+        const data = allorders.find(o => o.OrderId === orderId) ?? {};
+        const relevantRows = allrows.filter(r => r.OrderId === orderId);
+        const firstRow = relevantRows[0] ?? {};
+
+        // Basic fields
+        document.getElementById('emailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('contactpersoon').value = data.Contactpersoon ?? "";
+        document.getElementById('prijsopgave').value = data.PrijsopgaveId ?? "";
+        document.getElementById('order').value = data.OrderId ?? "";
+        document.getElementById('naamVlag').value = data.NaamVlag ?? "";
+        document.getElementById('ordernummer').value = '54354-2';
+        document.getElementById('regel').value = firstRow.OrderRegelId ?? "";
+        document.getElementById('kleuren').value = firstRow.Kleuren ?? "";
+        document.getElementById('afbeelding').value = firstRow.Afbeelding ?? "";
+        document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid ?? 0;
+        document.getElementById('prijs').value = (firstRow.Prijs ?? 0).toFixed(2);
+        document.getElementById('btw').value = ((firstRow.BTW ?? 0) * 100).toFixed(2);
+        document.getElementById('inkoopprijs').value = (firstRow.Inkoopprijs ?? 0).toFixed(2);
+        document.getElementById('extraLevering').value = (firstRow.ExtraLeveringPrijs ?? 0).toFixed(2);
+        document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering ?? "";
+        document.getElementById('extraInfoOrderbon').value = data.Notities ?? "";
+        document.getElementById('notitiesInkoop').value = data.NotitiesInkoop ?? "";
+        document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden ?? "";
+
+        // Complex fields
+        document.getElementById('bevestiging').value = data.Bevestiging ?? "";
+        document.getElementById('betaling').value = data.Betaling ?? "";
+        document.getElementById('verpakking').value = data.Verpakking ?? "";
+        document.getElementById('materiaal').value = data.Materiaal ?? "";
+
+        const correctLev = allleveranciers.find(x => x.LeverancierId == data.LeverancierId);
+        document.getElementById('leverancier').value = correctLev?.Naam ?? "";
+
+        document.getElementById('beeldmateriaal').value = data.Beeldmateriaal ?? "";
+        document.getElementById('afwerking').value = data.Afwerking ?? "";
+        document.getElementById('levering').value = data.Levering ?? "";
+        document.getElementById('formaat').value = firstRow.Formaat ?? "";
+        document.getElementById('type').value = firstRow.Type ?? "";
+
+        // Dates
+        let dateOnly = (data.Orderdatum ?? "").split("T")[0] ?? "";
+        document.getElementById('orderDatum').value = dateOnly;
+
+        dateOnly = (data.Afleverdatum ?? "").split("T")[0] ?? "";
+        document.getElementById('afleverDatum').value = dateOnly;
+
+        dateOnly = (data.Produktiedatum ?? "").split("T")[0] ?? "";
+        document.getElementById('productieKlaar').value = dateOnly;
+
+        // Math
+        const prijs = firstRow.Prijs ?? 0;
+        const hoeveelheid = firstRow.Hoeveelheid ?? 0;
+        const btw = firstRow.BTW ?? 0;
+        const inkoop = firstRow.Inkoopprijs ?? 0;
+        const totaal = prijs * hoeveelheid;
+
+        document.getElementById('totaal').value = totaal.toFixed(2);
+        document.getElementById('totaalIncBtw').value = (totaal + totaal * btw).toFixed(2);
+        const margeValue = prijs !== 0 ? ((prijs - inkoop) / prijs) * 100 : 0;
+        document.getElementById('marge').value = margeValue.toFixed(2);
+
+        openFirstModal();
+    }
+
     hoeveelheid.addEventListener("input", updateMath); 
     prijs.addEventListener("input", updateMath); 
     btw.addEventListener("input", updateMath); 
@@ -615,7 +691,7 @@
         document.getElementById('marge').value = ((prijs - inkoop) / prijs) * 100;
     }
 
-        function clearForm() {
+    function clearForm() {
         const fields = [
             'emailAdres', 'contactpersoon', 'prijsopgave', 'order', 'naamVlag',
             'herhaalorder', 'ordernummer', 'regel', 'kleuren', 'afbeelding',
