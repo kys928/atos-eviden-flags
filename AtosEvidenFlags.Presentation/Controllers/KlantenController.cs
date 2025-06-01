@@ -265,7 +265,7 @@ public class KlantenController : Controller
 
         var offers =
             await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-        var lines = await _offerService.GetOfferLines();
+        var lines = await _offerService.GetAllOfferRulesAsync(PrijsopgaveId);
 
         var model = new FlagMastOffersViewModel
         {
@@ -314,7 +314,7 @@ public class KlantenController : Controller
         {
             offer.Bijzonderheden ??= string.Empty;
             await _offerService.UpdateOffer(offer);
-
+    
             return Json(new { success = true, message = "Offer updated successfully." });
         }
         catch (Exception ex)
@@ -353,6 +353,12 @@ public class KlantenController : Controller
         {
             return NotFound();
         }
+        var lines = await _offerService.GetAllOfferRulesAsync(prijsopgaveId);
+        if (lines == null || lines.Count == 0)
+        {
+            return Json(new { success = false, message = "No offer lines found." });
+        }
+        Console.WriteLine($"Offer details: {System.Text.Json.JsonSerializer.Serialize(offer)}");
 
         return Json(
             new
