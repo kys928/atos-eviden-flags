@@ -18,4 +18,5 @@ public class FactuurViewModel
     public KlantDTO Client { get; set; } = new KlantDTO();
     public int MaxId { get; set; } = new int();
     public FactuurDTO SelectedInvoice { get; set; } = new FactuurDTO();
+    public List<KlantDTO> AllClients { get; set; } = new();
 }

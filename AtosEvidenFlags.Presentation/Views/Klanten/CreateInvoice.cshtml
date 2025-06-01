@@ -1,5 +1,7 @@
 @model AtosEvidenFlags.Presentation.Models.FactuurViewModel
-
+@{
+    var allclients = JsonSerializer.Serialize(Model.AllClients.Select(name => name.Naam));
+}
 @using System.Text.Json
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 
@@ -14,7 +16,8 @@
         <div id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
                 <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
-                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" autocomplete="off"/>
+                <div id="autocomplete"></div>
                 <button type="submit" style="display:none;">Submit</button>
             </form>
         </div>
@@ -353,5 +356,77 @@
     function closeFourthModal() {
        document.getElementById('FourthModal').style.display = 'none';
     }
+    
+    const klanten = @Html.Raw(Json.Serialize(Model.AllClients.Select(name => name.Naam)));
+    
+    const input = document.getElementById('search-client');
+    const autocomplete = document.getElementById('autocomplete');
+
+    input.addEventListener("input", function() {
+        const typedText = this.value.toLowerCase();
+        autocomplete.innerHTML = "";
+
+        if (!typedText) return;
+
+        const candidates = klanten.filter(x => x.toLowerCase().includes(typedText));
+
+        candidates.forEach(x => {
+            const option = document.createElement("div");
+            option.textContent = x;
+            option.style.padding = "5px";
+            option.style.cursor = "pointer";
+            option.className = "autocomplete-option";
+
+            option.addEventListener("click", function(){
+                input.value = x;
+                autocomplete.innerHTML = "";
+            });
+
+            autocomplete.appendChild(option);
+        });
+    });
 </script>
 <script src="~/js/InvoiceScript.js"></script>
+
+<style>
+    #search-client {
+        margin-bottom: 0rem !important;
+    }
+
+    #autocomplete {
+        display: flex;
+        flex-flow: column nowrap;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
+    }
+
+    .autocomplete-option {
+        width: 58rem;
+        padding: 10px;
+        border: 1px solid var(--primary-color);
+        border-radius: 5px;
+        font-size: 16px;
+        background-color: var(--search-bar-bg);
+        color: var(--text-color);
+        outline: none;
+    }
+
+        .autocomplete-option:hover {
+            filter: brightness(1.25);
+        }
+
+    #search-container {
+        position: relative;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        margin-bottom: 4rem;
+    }
+
+    .rowthatshouldbeclickable {
+        cursor: pointer;
+    }
+</style>

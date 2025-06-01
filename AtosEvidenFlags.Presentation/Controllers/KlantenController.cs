@@ -811,6 +811,7 @@ public class KlantenController : Controller
     public async Task<IActionResult> CreateInvoice()
     {
         KlantDTO client = await GetClientFromSessionAsync();
+        var clients = await _clientService.GetAllClients();
 
         if (client?.KlantId == null)
         {
@@ -819,6 +820,7 @@ public class KlantenController : Controller
                 {
                     AllInvoices = new List<FactuurDTO>(),
                     NewInvoice = new FactuurDTO(),
+                    AllClients = clients,
                     MaxId = await _factuurService.GetMaxInvoiceIdAsync() + 1,
                 }
             );
@@ -839,6 +841,7 @@ public class KlantenController : Controller
             PrintedFlagOrders = printedFlagOrders,
             FlagMastOrders = flagMastOrders,
             Contracts = contracts,
+            AllClients = clients
         };
 
         return View(model);
