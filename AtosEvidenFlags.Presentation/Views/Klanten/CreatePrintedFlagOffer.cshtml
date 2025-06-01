@@ -54,6 +54,7 @@
         <h2>Nieuwe prijsopgave</h2>
         <form method="post" asp-action="CreatePrintedFlagOffer">
             @Html.AntiForgeryToken()
+            @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Email adres:</label>
@@ -319,7 +320,10 @@
                 document.getElementById('Geprint').value = offer.Geprint || 'Nee';
                 document.getElementById('bedrukteOfferId').value = offer.PrisopgaveId;
 
-				
+                const tableBody = document.querySelector("#offerModal .table tbody");
+                if (tableBody) {
+                    tableBody.innerHTML = '';
+                }
 
 				const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
 				if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
