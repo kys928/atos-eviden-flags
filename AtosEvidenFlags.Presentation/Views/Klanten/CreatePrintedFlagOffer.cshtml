@@ -54,49 +54,67 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe prijsopgave</h2>
-        <form>
-            <label>Email adres:</label>
-            <input type="email" class="form-control" />
-            <label>Contactpersoon:</label>
-            <input type="text" class="form-control" />
-            <label>Prijsopgave</label>
-            <input type="number" class="form-control" />
-            <label>Datum</label>
-            <input type="date" class="form-control" />
-            <button type="button">Wijzig klant</button>
-            <label>Afwerking</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Levertijd</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Afgehandeld door:</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Materiaal:</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Verpakking:</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Referentie:</label>
-            <select class="form-select">
-                <option value="-">-</option>
-                <option value="-">-</option>
-            </select>
-            <label>Notities inkoop</label>
-            <textarea rows="2" class="form-control"></textarea>
-            <button type="button">Inkoopprijs</button>
+        <form method="post" asp-action="CreatePrintedFlagOffer">
+            @Html.AntiForgeryToken()
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Email adres:</label>
+                    <input type="email" class="form-control" name="NewPrijsopgave.EmailAdres" id="EmailAdres" />
+                </div>
+                <div class="form-pair">
+                    <label>Contactpersoon:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Contactpersoon" id="Contactpersoon" />
+                </div>
+                <div class="form-pair">
+                    <label>Prijsopgave:</label>
+                    <input type="number" class="form-control" name="NewPrijsopgave.PrijsopgaveId" id="PrijsopgaveId" />
+                </div>
+                <div class="form-pair">
+                    <label>Datum:</label>
+                    <input type="date" class="form-control" name="NewPrijsopgave.DatumPrijsopgave" id="DatumPrijsopgave" />
+                </div>
+            </div>
+ 
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Afwerking:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Afwerking" id="Afwerking" />
+                </div>
+                <div class="form-pair">
+                    <label>Levertijd:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Levertijd" id="Levertijd" />
+                </div>
+                <div class="form-pair">
+                    <label>Afgehandeld door:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.AfgehandeldDoor" id="AfgehandeldDoor" />
+                </div>
+                <div class="form-pair">
+                    <label>Materiaal:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Materiaal" id="Materiaal"  />
+                </div>
+            </div>
+ 
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Verpakking:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Verpakking" id="Verpakking" />
+                </div>
+                <div class="form-pair">
+                    <label>Referentie:</label>
+                    <input type="text" class="form-control" name="NewPrijsopgave.Referentie" id="Referentie" />
+                </div>
+                <div class="form-pair">
+                    <label>Notities inkoop:</label>
+                    <textarea rows="2" class="form-control" name="NewPrijsopgave.NotitiesInkoop" id="NotitiesInkoop"></textarea>
+                </div>
+                <div class="form-pair">
+                    <button type="submit" class="btn btn-primary">Opslaan</button>
+                </div>
+            </div>
+   
+
             <table class="table mt-3">
                 <thead>
                     <tr>
@@ -110,20 +128,42 @@
                 <tbody>
                 </tbody>
             </table>
-            <label>B.T.W. %</label>
-            <input type="number" class="form-control" />
-            <label>Netto totaal</label>
-            <input type="number" class="form-control" />
-            <label>B.T.W. bedrag</label>
-            <input type="number" class="form-control" />
-            <label>Totaal</label>
-            <input type="number" class="form-control" />
-            <button type="button">Prijsopgave afdrukken</button>
-            <label>Geprint</label>
-            <select class="form-select">
-                <option value="Nee">Nee</option>
-                <option value="Ja">Ja</option>
-            </select>
+     
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>B.T.W. %:</label>
+                    <input type="number" class="form-control"  id="BTW" />
+                </div>
+                <div class="form-pair">
+                    <label>Netto totaal:</label>
+                    <input type="number" class="form-control" id="NettoTotaal" />
+                </div>
+                <div class="form-pair">
+                    <label>B.T.W. bedrag:</label>
+                    <input type="number" class="form-control" id="BTWBedrag" />
+                </div>
+                <div class="form-pair">
+                    <label>Totaal:</label>
+                    <input type="number" class="form-control" id="Totaal" />
+                </div>
+            </div>
+          
+
+            <div class="grid-row grid-cols-4">
+                <div class="form-pair">
+                    <label>Geprint:</label>
+                    <select class="form-select" name="NewPrijsopgave.Geprint" id="Geprint">
+                        <option value="Nee">Nee</option>
+                        <option value="Ja">Ja</option>
+                    </select>
+                </div>
+                <div class="form-pair">
+                    <button type="button">Prijsopgave afdrukken</button>
+                    <input type="hidden" name="bedrukteOfferId" id="bedrukteOfferId" value="0"></input>
+                    <button type="submit" name="pdfKind" value="PrintedFlagOffers" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave e-mailen</button>
+                </div>
+            </div>
         </form>
         <form asp-controller="Klanten"
               asp-action="SendOfferEmail"
@@ -263,22 +303,23 @@
 					return;
 				}
 
-				document.getElementById('EmailAdres').value = offer.EmailAdres || '';
-				document.getElementById('Contactpersoon').value = offer.Contactpersoon || '';
-				document.getElementById('PrijsopgaveId').value = offer.PrijsopgaveId || '';
-				document.getElementById('DatumPrijsopgave').value = offer.DatumPrijsopgave ? offer.DatumPrijsopgave.split('T')[0] : '';
-				document.getElementById('Afwerking').value = offer.Afwerking || '-';
-				document.getElementById('Levertijd').value = offer.Levertijd || '-';
-				document.getElementById('AfgehandeldDoor').value = offer.WerknemerId || '-';
-				document.getElementById('Materiaal').value = offer.Materiaal || '';
-				document.getElementById('Verpakking').value = offer.Verpakking || '';
-				document.getElementById('Referentie').value = offer.Referentie || '';
-				document.getElementById('NotitiesInkoop').value = offer.NotitiesInkoop || '';
-				document.getElementById('BTW').value = offer.BTW * 100 || '';
-				document.getElementById('NettoTotaal').value = offer.NettoTotaal || '';
-				document.getElementById('BTWBedrag').value = offer.BTWBedrag || '';
-				document.getElementById('Totaal').value = offer.Totaal || '';
-				document.getElementById('Geprint').value = offer.Geprint || 'Nee';
+                document.getElementById('EmailAdres').value = offer.EmailAdres || '';
+                document.getElementById('Contactpersoon').value = offer.Contactpersoon || '';
+                document.getElementById('PrijsopgaveId').value = offer.PrijsopgaveId || '';
+                document.getElementById('DatumPrijsopgave').value = offer.DatumPrijsopgave ? offer.DatumPrijsopgave.split('T')[0] : '';
+                document.getElementById('Afwerking').value = offer.Afwerking || '-';
+                document.getElementById('Levertijd').value = offer.Levertijd || '-';
+                document.getElementById('AfgehandeldDoor').value = offer.WerknemerId || '-';
+                document.getElementById('Materiaal').value = offer.Materiaal || '';
+                document.getElementById('Verpakking').value = offer.Verpakking || '';
+                document.getElementById('Referentie').value = offer.Referentie || '';
+                document.getElementById('NotitiesInkoop').value = offer.NotitiesInkoop || '';
+                document.getElementById('BTW').value = offer.BTW * 100 || '';
+                document.getElementById('NettoTotaal').value = offer.NettoTotaal || '';
+                document.getElementById('BTWBedrag').value = offer.BTWBedrag || '';
+                document.getElementById('Totaal').value = offer.Totaal || '';
+                document.getElementById('Geprint').value = offer.Geprint || 'Nee';
+                document.getElementById('bedrukteOfferId').value = offer.PrisopgaveId;
 
 				
 

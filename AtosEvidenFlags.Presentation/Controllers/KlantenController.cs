@@ -1721,7 +1721,7 @@ public class KlantenController : Controller
                     (bytes, idx) => 
                         new EmailAttachmentDto
                         { 
-                            FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf", 
+                            FileName = $"{pdfKind}_{idx + 1}.pdf", 
                              Content = bytes, 
                              ContentType = "application/pdf", 
                          } 
