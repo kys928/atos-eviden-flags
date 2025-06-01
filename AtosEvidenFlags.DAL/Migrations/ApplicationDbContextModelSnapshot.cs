@@ -34,8 +34,25 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.ToTable("Afmeting");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.AfmetingModel", b =>
+                {
+                    b.Property<int>("FormaatId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Formaat")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("FormaatId");
+
+                    b.ToTable("Afmeting");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.ArtikelModel", b =>
                 {
+                    b.Property<int?>("ArtikelId")
                     b.Property<int?>("ArtikelId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -45,14 +62,18 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<int?>("Aantal")
+                    b.Property<int?>("Aantal")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("ActieTot")
                     b.Property<DateTime?>("ActieTot")
                         .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("ActieVan")
+                    b.Property<DateTime?>("ActieVan")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<decimal?>("Actieprijs")
                     b.Property<decimal?>("Actieprijs")
                         .HasColumnType("decimal(65,30)");
 
@@ -61,8 +82,10 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<int?>("ArtikelGroep")
+                    b.Property<int?>("ArtikelGroep")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ArtikelSubgroep")
                     b.Property<int?>("ArtikelSubgroep")
                         .HasColumnType("int");
 
@@ -73,14 +96,18 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("DatumWijziging")
+                    b.Property<DateTime?>("DatumWijziging")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int?>("FormaatId")
                     b.Property<int?>("FormaatId")
                         .HasColumnType("int");
 
                     b.Property<decimal?>("Inkoopprijs")
+                    b.Property<decimal?>("Inkoopprijs")
                         .HasColumnType("decimal(65,30)");
 
+                    b.Property<int?>("MastId")
                     b.Property<int?>("MastId")
                         .HasColumnType("int");
 
@@ -96,6 +123,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<decimal?>("Prijs")
                     b.Property<decimal?>("Prijs")
                         .HasColumnType("decimal(65,30)");
 
@@ -114,10 +142,12 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasIndex("ArtikelsubgroepModelArtikelsubgroepId");
 
                     b.ToTable("Artikel");
+                    b.ToTable("Artikel");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.ArtikelgroepModel", b =>
                 {
+                    b.Property<int?>("ArtikelGroepId")
                     b.Property<int?>("ArtikelGroepId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -134,6 +164,7 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.ArtikelsubgroepModel", b =>
                 {
                     b.Property<int?>("ArtikelsubgroepId")
+                    b.Property<int?>("ArtikelsubgroepId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
@@ -141,6 +172,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<int?>("Sorteervolgorde")
                     b.Property<int?>("Sorteervolgorde")
                         .HasColumnType("int");
 
@@ -151,6 +183,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.BeeldmateriaalModel", b =>
                 {
+                    b.Property<int?>("BeeldmateriaalId")
                     b.Property<int?>("BeeldmateriaalId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -167,10 +200,13 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.BetalingsvormModel", b =>
                 {
                     b.Property<int?>("BetalingsvormId")
+                    b.Property<int?>("BetalingsvormId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     b.Property<string>("Betalingsvorm")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
@@ -230,18 +266,73 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.ToTable("Doeksoort");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.BriefModel", b =>
+                {
+                    b.Property<int>("BriefId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("BriefTerAttentieVan")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("BriefText")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("Briefdatum")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("KlantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Onderwerp")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("WerknemerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BriefId");
+
+                    b.HasIndex("KlantId");
+
+                    b.HasIndex("WerknemerId");
+
+                    b.ToTable("Brief");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.DoeksoortModel", b =>
+                {
+                    b.Property<int>("DoeksoortId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Doeksoort")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("DoeksoortId");
+
+                    b.ToTable("Doeksoort");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.DruktypeModel", b =>
                 {
+                    b.Property<int?>("TypeId")
                     b.Property<int?>("TypeId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     b.Property<decimal?>("Korting")
+                    b.Property<decimal?>("Korting")
                         .HasColumnType("decimal(65,30)");
 
                     b.Property<int?>("LeverancierId")
+                    b.Property<int?>("LeverancierId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("Marge")
                     b.Property<decimal?>("Marge")
                         .HasColumnType("decimal(65,30)");
 
@@ -257,11 +348,14 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.HasIndex("LeverancierId");
 
+                    b.HasIndex("LeverancierId");
+
                     b.ToTable("Druktype");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurModel", b =>
                 {
+                    b.Property<int?>("FactuurId")
                     b.Property<int?>("FactuurId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -275,6 +369,8 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.Property<bool?>("Betaald")
                         .HasColumnType("TINYINT(1)");
+                    b.Property<bool?>("Betaald")
+                        .HasColumnType("TINYINT(1)");
 
                     b.Property<string>("Betaling")
                         .IsRequired()
@@ -286,6 +382,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<bool>("DigitaalGeprint")
+                        .HasColumnType("TINYINT(1)");
                         .HasColumnType("TINYINT(1)");
 
                     b.Property<string>("EmailAdres")
@@ -325,23 +422,31 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<int?>("Factuurnummer")
+                    b.Property<int?>("Factuurnummer")
                         .HasColumnType("int");
 
                     b.Property<bool>("Geprint")
                         .HasColumnType("TINYINT(1)");
+                        .HasColumnType("TINYINT(1)");
 
+                    b.Property<int?>("Huurcontract")
                     b.Property<int?>("Huurcontract")
                         .HasColumnType("int");
 
                     b.Property<int?>("KlantId")
+                    b.Property<int?>("KlantId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("OpenstaandBedrag")
                     b.Property<decimal?>("OpenstaandBedrag")
                         .HasColumnType("decimal(65,30)");
 
                     b.Property<int?>("Order")
+                    b.Property<int?>("Order")
                         .HasColumnType("int");
 
+                    b.Property<bool?>("Verstuurd")
+                        .HasColumnType("TINYINT(1)");
                     b.Property<bool?>("Verstuurd")
                         .HasColumnType("TINYINT(1)");
 
@@ -351,12 +456,14 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("FactuurId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
                     b.ToTable("Factuur");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurRegelsModel", b =>
                 {
+                    b.Property<int?>("FactuurregelId")
                     b.Property<int?>("FactuurregelId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -366,8 +473,10 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.Property<int?>("FactuurId")
+                    b.Property<int?>("FactuurId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("Hoeveelheid")
                     b.Property<int?>("Hoeveelheid")
                         .HasColumnType("int");
 
@@ -376,12 +485,16 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(70)");
 
                     b.Property<double?>("Prijs")
+                    b.Property<double?>("Prijs")
                         .HasColumnType("double");
 
+                    b.Property<int?>("Sorteervolgorde")
                     b.Property<int?>("Sorteervolgorde")
                         .HasColumnType("int");
 
                     b.HasKey("FactuurregelId");
+
+                    b.HasIndex("FactuurId");
 
                     b.HasIndex("FactuurId");
 
@@ -391,10 +504,13 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurTextModel", b =>
                 {
                     b.Property<int?>("FactuurTextId")
+                    b.Property<int?>("FactuurTextId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     b.Property<string>("FactuurText")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
@@ -406,17 +522,21 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HerinneringFactuurModel", b =>
                 {
                     b.Property<int?>("HerinneringId")
+                    b.Property<int?>("HerinneringId")
                         .HasColumnType("int");
 
                     b.Property<int?>("FactuurId")
+                    b.Property<int?>("FactuurId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("FactuurBedrag")
                     b.Property<decimal?>("FactuurBedrag")
                         .HasColumnType("decimal(65,30)");
 
                     b.Property<int?>("HerinneringModelHerinneringId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("OpenstaandBedrag")
                     b.Property<decimal?>("OpenstaandBedrag")
                         .HasColumnType("decimal(65,30)");
 
@@ -429,6 +549,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HerinneringModel", b =>
                 {
+                    b.Property<int?>("HerinneringId")
                     b.Property<int?>("HerinneringId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -461,8 +582,10 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<DateTime?>("Herinneringdatum")
+                    b.Property<DateTime?>("Herinneringdatum")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int?>("KlantId")
                     b.Property<int?>("KlantId")
                         .HasColumnType("int");
 
@@ -471,12 +594,15 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<int?>("WerknemerId")
+                    b.Property<int?>("WerknemerId")
                         .HasColumnType("int");
 
                     b.HasKey("HerinneringId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
+                    b.HasIndex("WerknemerId");
                     b.HasIndex("WerknemerId");
 
                     b.ToTable("Herinnering");
@@ -484,6 +610,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HerinneringTextModel", b =>
                 {
+                    b.Property<int?>("HerinneringTextId")
                     b.Property<int?>("HerinneringTextId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -502,6 +629,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractModel", b =>
                 {
+                    b.Property<int?>("HuurcontractId")
                     b.Property<int?>("HuurcontractId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -530,6 +658,10 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<string>("AfleverPostcode")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
                     b.Property<string>("AfleverTelefoon")
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)");
@@ -538,6 +670,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<double?>("BTW")
                     b.Property<double?>("BTW")
                         .HasColumnType("double");
 
@@ -563,13 +696,18 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.Property<bool?>("Geprint")
                         .HasColumnType("TINYINT(1)");
+                    b.Property<bool?>("Geprint")
+                        .HasColumnType("TINYINT(1)");
 
+                    b.Property<DateTime?>("HurenTot")
                     b.Property<DateTime?>("HurenTot")
                         .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("HurenVanaf")
+                    b.Property<DateTime?>("HurenVanaf")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int?>("KlantId")
                     b.Property<int?>("KlantId")
                         .HasColumnType("int");
 
@@ -580,18 +718,22 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<DateTime?>("Orderdatum")
+                    b.Property<DateTime?>("Orderdatum")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Referentie")
                         .HasColumnType("longtext");
 
                     b.Property<int?>("WerknemerId")
+                    b.Property<int?>("WerknemerId")
                         .HasColumnType("int");
 
                     b.HasKey("HuurcontractId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
+                    b.HasIndex("WerknemerId");
                     b.HasIndex("WerknemerId");
 
                     b.ToTable("Huurcontract");
@@ -599,6 +741,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractRegelsModel", b =>
                 {
+                    b.Property<int?>("HuurcontractRegelId")
                     b.Property<int?>("HuurcontractRegelId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -608,8 +751,10 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.Property<int?>("Hoeveelheid")
+                    b.Property<int?>("Hoeveelheid")
                         .HasColumnType("int");
 
+                    b.Property<int?>("HuurcontractId")
                     b.Property<int?>("HuurcontractId")
                         .HasColumnType("int");
 
@@ -621,12 +766,16 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<double?>("Prijs")
+                    b.Property<double?>("Prijs")
                         .HasColumnType("double");
 
+                    b.Property<int?>("Sorteervolgorde")
                     b.Property<int?>("Sorteervolgorde")
                         .HasColumnType("int");
 
                     b.HasKey("HuurcontractRegelId");
+
+                    b.HasIndex("HuurcontractId");
 
                     b.HasIndex("HuurcontractId");
 
@@ -744,8 +893,120 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.ToTable("Keizen");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.InternetOfferteModel", b =>
+                {
+                    b.Property<int>("OfferteId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Afwerking")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Betaling")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Bijzonderheden")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Contactpersoon")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("DatumOfferte")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("EmailAdres")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool?>("Geprint")
+                        .HasColumnType("TINYINT(1)");
+
+                    b.Property<int?>("KlantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Levertijd")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Verpakking")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int?>("WerknemerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("OfferteId");
+
+                    b.HasIndex("KlantId");
+
+                    b.HasIndex("WerknemerId");
+
+                    b.ToTable("InternetOfferte");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.InternetOfferteRegelsModel", b =>
+                {
+                    b.Property<int>("OfferteRegelId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("Aantal")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Breedte")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Hoogte")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InternetOfferteOfferteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OfferteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Omschrijving")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Stuksprijs")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.HasKey("OfferteRegelId");
+
+                    b.HasIndex("InternetOfferteOfferteId");
+
+                    b.ToTable("InternetOfferteRegels");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.KiezenIIModel", b =>
+                {
+                    b.Property<string>("Kiezen")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Kiezen");
+
+                    b.ToTable("KeizenII");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.KiezenModel", b =>
+                {
+                    b.Property<string>("Kiezen")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Kiezen");
+
+                    b.ToTable("Keizen");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.KlantModel", b =>
                 {
+                    b.Property<int?>("KlantId")
                     b.Property<int?>("KlantId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -762,6 +1023,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<int?>("Debiteurnummer")
                     b.Property<int?>("Debiteurnummer")
                         .HasColumnType("int");
 
@@ -835,6 +1097,7 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.LeverancierModel", b =>
                 {
                     b.Property<int?>("LeverancierId")
+                    b.Property<int?>("LeverancierId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
@@ -881,6 +1144,7 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.LeveringModel", b =>
                 {
                     b.Property<int?>("LeveringId")
+                    b.Property<int?>("LeveringId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
@@ -895,6 +1159,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.LevertijdModel", b =>
                 {
+                    b.Property<int?>("LevertijdId")
                     b.Property<int?>("LevertijdId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -924,8 +1189,25 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.ToTable("MastStokLengte");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.MastStokLengteModel", b =>
+                {
+                    b.Property<int>("MastId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Lengte")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("MastId");
+
+                    b.ToTable("MastStokLengte");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.MyCompanyInformationModel", b =>
                 {
+                    b.Property<int?>("SetupId")
                     b.Property<int?>("SetupId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
@@ -954,12 +1236,14 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<int?>("Factuurnummer")
+                    b.Property<int?>("Factuurnummer")
                         .HasColumnType("int");
 
                     b.Property<string>("FaxNumber")
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<int?>("KassaBonnummer")
                     b.Property<int?>("KassaBonnummer")
                         .HasColumnType("int");
 
@@ -971,6 +1255,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<double?>("SalesTaxRate")
                     b.Property<double?>("SalesTaxRate")
                         .HasColumnType("double");
 
@@ -986,12 +1271,15 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderBedrukteVlaggenModel", b =>
                 {
                     b.Property<int?>("OrderId")
+                    b.Property<int?>("OrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     b.Property<bool>("Afgeleverd")
                         .HasColumnType("TINYINT(1)");
+                        .HasColumnType("TINYINT(1)");
 
+                    b.Property<DateTime?>("Afleverdatum")
                     b.Property<DateTime?>("Afleverdatum")
                         .HasColumnType("datetime(6)");
 
@@ -1029,10 +1317,13 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.Property<bool>("Geprint")
                         .HasColumnType("TINYINT(1)");
+                        .HasColumnType("TINYINT(1)");
 
+                    b.Property<int?>("HerhaalOrderId")
                     b.Property<int?>("HerhaalOrderId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("KlantId")
                     b.Property<int?>("KlantId")
                         .HasColumnType("int");
 
@@ -1040,6 +1331,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasMaxLength(5)
                         .HasColumnType("varchar(5)");
 
+                    b.Property<int?>("LeverancierId")
                     b.Property<int?>("LeverancierId")
                         .HasColumnType("int");
 
@@ -1066,6 +1358,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<DateTime?>("Orderdatum")
+                    b.Property<DateTime?>("Orderdatum")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Ordernummer")
@@ -1073,13 +1366,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(10)");
 
                     b.Property<int?>("PrijsopgaveId")
+                    b.Property<int?>("PrijsopgaveId")
                         .HasColumnType("int");
 
                     b.Property<bool>("ProduktieKlaar")
                         .HasColumnType("TINYINT(1)");
+                        .HasColumnType("TINYINT(1)");
 
                     b.Property<DateTime?>("Produktiedatum")
+                    b.Property<DateTime?>("Produktiedatum")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Referentie")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Sticker")
                         .HasMaxLength(50)
@@ -1090,12 +1390,15 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<int?>("WerknemerId")
+                    b.Property<int?>("WerknemerId")
                         .HasColumnType("int");
 
                     b.HasKey("OrderId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
+                    b.HasIndex("WerknemerId");
                     b.HasIndex("WerknemerId");
 
                     b.ToTable("OrderBedrukteVlaggen");
@@ -1155,6 +1458,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("OrderRegelId");
 
                     b.HasIndex("OrderId");
+                    b.HasIndex("OrderId");
 
                     b.ToTable("OrderBedrukteVlaggenRegels");
                 });
@@ -1169,10 +1473,28 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
 
                     b.HasKey("BetalingId");
 
                     b.ToTable("OrderBetaling");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderBevestigingModel", b =>
+                {
+                    b.Property<int>("BevestigingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Bevestiging")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.HasKey("BevestigingId");
+
+                    b.ToTable("OrderBevestiging");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderBevestigingModel", b =>
@@ -1247,6 +1569,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("Bijzonderheden")
                         .HasMaxLength(50)
@@ -1295,9 +1619,12 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("OrderId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
                     b.HasIndex("WerknemerId");
+                    b.HasIndex("WerknemerId");
 
+                    b.ToTable("OrderVlaggenEnMasten", (string)null);
                     b.ToTable("OrderVlaggenEnMasten", (string)null);
                 });
 
@@ -1338,8 +1665,39 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("OrderRegelId");
 
                     b.HasIndex("OrderId");
+                    b.HasIndex("OrderId");
 
                     b.ToTable("OrderVlaggenEnMastenRegels");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.PrijslijstModel", b =>
+                {
+                    b.Property<int>("PrijslijstId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("ArtikelCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("FormaatId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Hoeveelheid")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Kleuren")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Prijs")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TypeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PrijslijstId");
+
+                    b.ToTable("Prijslijst");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.PrijslijstModel", b =>
@@ -1439,9 +1797,12 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("PrijsopgaveId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
                     b.HasIndex("WerknemerId");
+                    b.HasIndex("WerknemerId");
 
+                    b.ToTable("PrijsopgaveBedrukteVlaggen", (string)null);
                     b.ToTable("PrijsopgaveBedrukteVlaggen", (string)null);
                 });
 
@@ -1480,6 +1841,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.HasKey("PrijsopgaveRegelId");
 
+                    b.HasIndex("PrijsopgaveId");
                     b.HasIndex("PrijsopgaveId");
 
                     b.ToTable("PrijsopgaveBedrukteVlaggenRegels");
@@ -1536,6 +1898,9 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.Property<string>("Referentie")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("Referentie")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Template")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -1547,9 +1912,12 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("PrijsopgaveId");
 
                     b.HasIndex("KlantId");
+                    b.HasIndex("KlantId");
 
                     b.HasIndex("WerknemerId");
+                    b.HasIndex("WerknemerId");
 
+                    b.ToTable("PrijsopgaveVlaggenEnMasten", (string)null);
                     b.ToTable("PrijsopgaveVlaggenEnMasten", (string)null);
                 });
 
@@ -1587,8 +1955,138 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.HasKey("PrijsopgaveRegelId");
 
                     b.HasIndex("PrijsopgaveId");
+                    b.HasIndex("PrijsopgaveId");
 
                     b.ToTable("PrijsopgaveVlaggenEnMastenRegels");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.ReferentieTextModel", b =>
+                {
+                    b.Property<int>("ReferentieId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReferentieText")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("ReferentieId");
+
+                    b.ToTable("ReferentieText");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.StickerModel", b =>
+                {
+                    b.Property<int>("StickerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Sticker")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("StickerId");
+
+                    b.ToTable("Sticker");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.TransactieModel", b =>
+                {
+                    b.Property<int>("TransactieId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Beschrijving")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("BetalingsvormId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FactuurId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("HuurcontractId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Kassabonnummer")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("OrderIdBedrukteVlaggen")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderIdVlaggenenMasten")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TransactieBedrag")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("TransactieDatum")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool?>("Verwerkt")
+                        .HasColumnType("TINYINT(1)");
+
+                    b.Property<int?>("WerknemerId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WinkelVerkoopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TransactieId");
+
+                    b.ToTable("Transactie");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.VlagAfwerkingModel", b =>
+                {
+                    b.Property<int>("AfwerkingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Afwerking")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.HasKey("AfwerkingId");
+
+                    b.ToTable("VlagAfwerking");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.VlagMaterialModel", b =>
+                {
+                    b.Property<int>("MateriaalId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Materiaal")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("MateriaalId");
+
+                    b.ToTable("VlagMaterial");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.VlagVerpakkingModel", b =>
+                {
+                    b.Property<int>("VerpakkingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Verpakking")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("VerpakkingId");
+
+                    b.ToTable("VlagVerpakking");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.ReferentieTextModel", b =>
@@ -1752,6 +2250,22 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.ToTable("VoorraadText");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.VoorraadTextModel", b =>
+                {
+                    b.Property<int>("VoorraadTextId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("VoorraadText")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("VoorraadTextId");
+
+                    b.ToTable("VoorraadText");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.WerknemersModel", b =>
                 {
                     b.Property<int>("WerknemerId")
@@ -1759,6 +2273,7 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasColumnType("int");
 
                     b.Property<bool>("Admin")
+                        .HasColumnType("TINYINT(1)");
                         .HasColumnType("TINYINT(1)");
 
                     b.Property<string>("Ondergetekende")
@@ -1778,6 +2293,98 @@ namespace AtosEvidenFlags.DAL.Migrations
 
                     b.HasKey("WerknemerId");
 
+                    b.ToTable("Werknemer", (string)null);
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.WinkelverkoopModel", b =>
+                {
+                    b.Property<int>("WinkelVerkoopId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Adres")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<double>("BTW")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Betalingsvorm")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("DatumWinkelverkoop")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool?>("Geprint")
+                        .HasColumnType("TINYINT(1)");
+
+                    b.Property<string>("Kassabonnummer")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("KlantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Naam")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Notities")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Postcode")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Referentie")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Werknemer")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Woonplaats")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("WinkelVerkoopId");
+
+                    b.ToTable("Winkelverkoop");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.WinkelverkoopRegelsModel", b =>
+                {
+                    b.Property<int>("WinkelVerkoopRegelId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Artikelnummer")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("Hoeveelheid")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Omschrijving")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Prijs")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Sorteervolgorde")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WinkelVerkoopId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WinkelVerkoopRegelId");
+
+                    b.HasIndex("WinkelVerkoopId");
+
+                    b.ToTable("WinkelverkoopRegels");
                     b.ToTable("Werknemer", (string)null);
                 });
 
@@ -1907,10 +2514,47 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.Navigation("Leverancier");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.BriefModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                        .WithMany()
+                        .HasForeignKey("KlantId");
+
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                        .WithMany()
+                        .HasForeignKey("WerknemerId");
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.DruktypeModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.LeverancierModel", "Leverancier")
+                        .WithMany("Druktypes")
+                        .HasForeignKey("LeverancierId");
+
+                    b.Navigation("Leverancier");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
                         .WithMany("Factuur")
+                        .HasForeignKey("KlantId");
+
+                    b.Navigation("Klant");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurRegelsModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.FactuurModel", "Factuur")
+                        .WithMany("Factuurregels")
+                        .HasForeignKey("FactuurId");
+
+                    b.Navigation("Factuur");
                         .HasForeignKey("KlantId");
 
                     b.Navigation("Klant");
@@ -1935,9 +2579,18 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HerinneringModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
                         .WithMany("Herinnering")
                         .HasForeignKey("KlantId");
+                        .HasForeignKey("KlantId");
 
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                        .WithMany("Herinnerings")
+                        .HasForeignKey("WerknemerId");
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("Herinnerings")
                         .HasForeignKey("WerknemerId");
@@ -1950,11 +2603,52 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
                         .WithMany("Huurcontract")
+                        .HasForeignKey("KlantId");
                         .HasForeignKey("KlantId");
 
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("Huurcontract")
+                        .HasForeignKey("WerknemerId");
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractRegelsModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.HuurcontractModel", "Huurcontract")
+                        .WithMany("Huurcontractregels")
+                        .HasForeignKey("HuurcontractId");
+
+                    b.Navigation("Huurcontract");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.InternetOfferteModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                        .WithMany()
+                        .HasForeignKey("KlantId");
+
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                        .WithMany()
+                        .HasForeignKey("WerknemerId");
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.InternetOfferteRegelsModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.InternetOfferteModel", "InternetOfferte")
+                        .WithMany()
+                        .HasForeignKey("InternetOfferteOfferteId");
+
+                    b.Navigation("InternetOfferte");
                         .HasForeignKey("WerknemerId");
 
                     b.Navigation("Klant");
@@ -1998,11 +2692,19 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderBedrukteVlaggenModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
                         .WithMany("OrderBedrukteVlaggen")
+                        .HasForeignKey("KlantId");
                         .HasForeignKey("KlantId");
 
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("OrderBedrukteVlaggenModel")
+                        .HasForeignKey("WerknemerId");
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
                         .HasForeignKey("WerknemerId");
 
                     b.Navigation("Klant");
@@ -2013,7 +2715,13 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderBedrukteVlaggenRegelsModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.OrderBedrukteVlaggenModel", "Order")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.OrderBedrukteVlaggenModel", "Order")
                         .WithMany("OrderBedrukteVlaggenRegelsModel")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2028,9 +2736,22 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasForeignKey("KlantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                        .WithMany("OrderVlaggenEnMasten")
+                        .HasForeignKey("KlantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("OrderVlaggenEnMastenModel")
+                        .HasForeignKey("WerknemerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
                         .HasForeignKey("WerknemerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2043,7 +2764,13 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.OrderVlaggenEnMastenRegelsModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.OrderVlaggenEnMastenModel", "Order")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.OrderVlaggenEnMastenModel", "Order")
                         .WithMany("OrderVlaggenEnMastenRegelsModel")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2058,9 +2785,22 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasForeignKey("KlantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                        .WithMany("PrijsopgaveBedrukteVlaggen")
+                        .HasForeignKey("KlantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("PrijsopgaveBedrukteVlaggenModel")
+                        .HasForeignKey("WerknemerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
                         .HasForeignKey("WerknemerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2073,7 +2813,13 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.PrijsopgaveBedrukteVlaggenRegelsModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.PrijsopgaveBedrukteVlaggenModel", "Prijsopgave")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.PrijsopgaveBedrukteVlaggenModel", "Prijsopgave")
                         .WithMany("PrijsopgaveBedrukteVlaggenRegelsModel")
+                        .HasForeignKey("PrijsopgaveId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Prijsopgave");
                         .HasForeignKey("PrijsopgaveId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2088,9 +2834,22 @@ namespace AtosEvidenFlags.DAL.Migrations
                         .HasForeignKey("KlantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                    b.HasOne("AtosEvidenFlags.DAL.Models.KlantModel", "Klant")
+                        .WithMany("PrijsopgaveVlaggenEnMasten")
+                        .HasForeignKey("KlantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WerknemersModel", "Werknemer")
                         .WithMany("PrijsopgaveVlaggenEnMastenModel")
+                        .HasForeignKey("WerknemerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Klant");
+
+                    b.Navigation("Werknemer");
                         .HasForeignKey("WerknemerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2103,7 +2862,24 @@ namespace AtosEvidenFlags.DAL.Migrations
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.PrijsopgaveVlaggenEnMastenRegelsModel", b =>
                 {
                     b.HasOne("AtosEvidenFlags.DAL.Models.PrijsopgaveVlaggenEnMastenModel", "Prijsopgave")
+                    b.HasOne("AtosEvidenFlags.DAL.Models.PrijsopgaveVlaggenEnMastenModel", "Prijsopgave")
                         .WithMany("PrijsopgaveVlaggenEnMastenRegelsModel")
+                        .HasForeignKey("PrijsopgaveId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Prijsopgave");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.WinkelverkoopRegelsModel", b =>
+                {
+                    b.HasOne("AtosEvidenFlags.DAL.Models.WinkelverkoopModel", "Winkelverkoop")
+                        .WithMany()
+                        .HasForeignKey("WinkelVerkoopId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Winkelverkoop");
                         .HasForeignKey("PrijsopgaveId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2137,9 +2913,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.Navigation("Factuurregels");
                 });
 
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.FactuurModel", b =>
+                {
+                    b.Navigation("Factuurregels");
+                });
+
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HerinneringModel", b =>
                 {
                     b.Navigation("HerinneringFactuur");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractModel", b =>
+                {
+                    b.Navigation("Huurcontractregels");
                 });
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.HuurcontractModel", b =>
@@ -2158,9 +2944,17 @@ namespace AtosEvidenFlags.DAL.Migrations
                     b.Navigation("OrderBedrukteVlaggen");
 
                     b.Navigation("OrderVlaggenEnMasten");
+                    b.Navigation("OrderVlaggenEnMasten");
 
                     b.Navigation("PrijsopgaveBedrukteVlaggen");
+                    b.Navigation("PrijsopgaveBedrukteVlaggen");
 
+                    b.Navigation("PrijsopgaveVlaggenEnMasten");
+                });
+
+            modelBuilder.Entity("AtosEvidenFlags.DAL.Models.LeverancierModel", b =>
+                {
+                    b.Navigation("Druktypes");
                     b.Navigation("PrijsopgaveVlaggenEnMasten");
                 });
 
@@ -2191,6 +2985,7 @@ namespace AtosEvidenFlags.DAL.Migrations
 
             modelBuilder.Entity("AtosEvidenFlags.DAL.Models.WerknemersModel", b =>
                 {
+                    b.Navigation("Herinnerings");
                     b.Navigation("Herinnerings");
 
                     b.Navigation("Huurcontract");

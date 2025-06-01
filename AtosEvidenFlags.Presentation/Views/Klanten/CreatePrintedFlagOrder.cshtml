@@ -87,20 +87,21 @@
         <span class="close" onclick="closeFirstModal()">&times;</span>
         <h2>Nieuwe order</h2>
         <form>
+            <input type="hidden" name="klantId" value="@Model.selectedClient?.KlantId">
             <label>Email adres:</label>
-            <input type="email" class="form-control" id="emailAdres" />
+            <input type="email" class="form-control" id="emailAdres" name="emailAdres"/>
 
             <label>Contactpersoon:</label>
-            <input type="text" class="form-control" id="contactpersoon" />
+            <input type="text" class="form-control" id="contactpersoon" name="contactpersoon"/>
 
             <label>Order</label>
-            <input type="number" class="form-control" id="order" />
+            <input type="number" class="form-control" id="order" name="order" readonly/>
 
             <label>NaamVlag</label>
-            <input type="text" class="form-control" id="naamVlag" />
+            <input type="text" class="form-control" id="naamVlag" name="naamVlag"/>
 
             <label>Prijsopgave</label>
-            <input type="number" class="form-control" id="prijsopgave" />
+            <input type="number" class="form-control" id="prijsopgave" name="prijsopgave" readonly/>
 
             <label>Bevestiging</label>
             <input list="Bevestiging" name="bevestiging" id="bevestiging">
@@ -112,7 +113,7 @@
             </datalist>
 
             <label>Herhaalorder</label>
-            <input type="number" class="form-control" id="herhaalorder" />
+            <input type="number" class="form-control" id="herhaalorder" name="herhaalorder" readonly/>
 
             <label>Materiaal</label>
             <input list="Materiaal" name="materiaal" id="materiaal">
@@ -130,7 +131,7 @@
             </datalist>
 
             <label>Ordernummer</label>
-            <input type="text" class="form-control" id="ordernummer" />
+            <input type="text" class="form-control" id="ordernummer" name="ordernummer" readonly/>
 
             <label>Betaling</label>
             <input list="Betaling" name="betaling" id="betaling">
@@ -151,19 +152,19 @@
             </datalist>
 
             <label>Order datum</label>
-            <input type="date" class="form-control" id="orderDatum" />
+            <input type="date" class="form-control" id="orderDatum" name="orderDatum"/>
 
             <label>Leverancier</label>
             <input list="Leverancier" name="leverancier" id="leverancier">
             <datalist id="Leverancier">
                 @foreach (LeverancierDTO x in Model.AllLeveranciers)
                 {
-                    <option value="@x.Naam">@x.Naam</option>
+                    <option value="@x.LeverancierId">@x.Naam</option>
                 }
             </datalist>
 
             <label>Produktie klaar</label>
-            <input type="date" class="form-control" id="productieKlaar" />
+            <input type="date" class="form-control" id="productieKlaar" name="productieKlaar"/>
 
             <label>Verpakking</label>
             <input list="Verpakking" name="verpakking" id="verpakking">
@@ -177,7 +178,7 @@
             </datalist>
 
             <label>Aflever datum</label>
-            <input type="date" class="form-control" id="afleverDatum" />
+            <input type="date" class="form-control" id="afleverDatum" name="afleverDatum"/>
 
             <label>Beeldmateriaal</label>
             <input list="Beeldmateriaal" name="beeldmateriaal" id="beeldmateriaal">
@@ -223,13 +224,13 @@
             </datalist>
 
             <label>Notities inkoop</label>
-            <textarea rows="2" class="form-control" id="notitiesInkoop"></textarea>
+            <textarea rows="2" class="form-control" id="notitiesInkoop" name="notitiesInkoop"></textarea>
 
             <label>Extra info orderbon</label>
-            <textarea rows="2" class="form-control" id="extraInfoOrderbon"></textarea>
+            <textarea rows="2" class="form-control" id="extraInfoOrderbon" name="extraInfoOrderbon"></textarea>
 
             <label>Afgehandeld</label>
-            <select class="form-select" id="klantSelect">
+            <select class="form-select" id="klantSelect" name="klantSelect">
                 @foreach (WerknemersDTO x in Model.AllEmployees)
                 {
                     <option value="@x.Werknemer">@x.Werknemer"</option>
@@ -253,18 +254,17 @@
                 <option value="OPHANGEN (samen met huurmasten)">OPHANGEN (samen met huurmasten)</option>
             </datalist>
 
-            <form class="form-inner">
                 <label>Regel</label>
-                <input type="text" class="form-control" id="regel" />
+                <input type="number" class="form-control" id="regel" name="regel" readonly/>
 
                 <label>Kleuren</label>
-                <textarea rows="4" class="form-control" id="kleuren"></textarea>
+                <textarea rows="4" class="form-control" id="kleuren" name="kleuren"></textarea>
 
                 <label>Formaat</label>
                 <input type="text" name="formaat" id="formaat">
 
                 <label>Afbeelding</label>
-                <textarea rows="4" class="form-control" id="afbeelding"></textarea>
+                <textarea rows="4" class="form-control" id="afbeelding" name="afbeelding"></textarea>
 
                 <label>Type</label>
                 <input list="Type" name="type" id="type">
@@ -294,34 +294,33 @@
                 </datalist>
 
                 <label>Hoeveelheid</label>
-                <input type="number" class="form-control" id="hoeveelheid" />
+                <input type="number" class="form-control" id="hoeveelheid" name="hoeveelheid"/>
 
                 <label>Prijs</label>
-                <input type="number" class="form-control" id="prijs" step="0.01" />
+                <input type="number" class="form-control" id="prijs" step="0.01" name="prijs"/>
 
                 <label>Totaal</label>
-                <input type="number" class="form-control" id="totaal" step="0.01" readonly />
+                <input type="number" class="form-control" id="totaal" step="0.01" readonly/>
 
                 <label>B.T.W.%</label>
-                <input type="number" class="form-control" id="btw" step="0.01" />
+                <input type="number" class="form-control" id="btw" step="0.01" name="btw"/>
 
                 <label>Totaal inc BTW</label>
-                <input type="number" class="form-control" id="totaalIncBtw" step="0.01" readonly />
+                <input type="number" class="form-control" id="totaalIncBtw" step="0.01" readonly/>
 
                 <label>Extra levering</label>
-                <input type="number" class="form-control" id="extraLevering" step="0.01" />
+                <input type="number" class="form-control" id="extraLevering" step="0.01" name="extraLevering"/>
 
-                <textarea rows="2" class="form-control" id="extraLeveringInfo"></textarea>
+                <textarea rows="2" class="form-control" id="extraLeveringInfo" name="extraLeveringInfo"></textarea>
 
                 <label>Inkoopprijs</label>
-                <input type="number" class="form-control" id="inkoopprijs" step="0.01" />
+                <input type="number" class="form-control" id="inkoopprijs" step="0.01" name="inkoopprijs"/>
 
                 <label>Marge</label>
-                <input type="number" class="form-control" id="marge" step="0.01" readonly />
+                <input type="number" class="form-control" id="marge" step="0.01" readonly/>
 
                 <label>Opmerking bevestiging</label>
-                <textarea rows="2" class="form-control" id="opmerkingBevestiging"></textarea>
-            </form>
+                <textarea rows="2" class="form-control" id="opmerkingBevestiging" name="opmerkingBevestiging"></textarea>
 
             <button type="button" id="mailBevestiging">Orderbevestiging mailen</button>
             <button type="button" id="orderEnPakbon">Order en pakbon</button>
@@ -338,6 +337,8 @@
                 <option value="Nee">Nee</option>
                 <option value="Ja">Ja</option>
             </select>
+            
+                <button type="submit" id="save" formaction="@Url.Action("UpdateOrderPrintedFlag","Klanten")" formmethod="post">Opslaan</button>
         </form>
     </div>
 </div>
@@ -484,6 +485,7 @@
     });
 
     function repeatOrder(orderId){
+        clearForm();
         let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
         let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllRows));
         let allleveranciers = @Html.Raw(JsonSerializer.Serialize(Model.AllLeveranciers));
@@ -552,6 +554,7 @@
     }
 
     function offerToOrder(prijsId){
+        clearForm();
         let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedOrders));
         let alloffers = @Html.Raw(JsonSerializer.Serialize(Model.AllPrijsopgaves));
         let allrows = @Html.Raw(JsonSerializer.Serialize(Model.AllPrijsopgaveRows));
@@ -598,7 +601,7 @@
     hoeveelheid.addEventListener("input", updateMath); 
     prijs.addEventListener("input", updateMath); 
     btw.addEventListener("input", updateMath); 
-    inkoop.addEventListener("input", updateMath);
+    inkoopprijs.addEventListener("input", updateMath);
 
     function updateMath(){
         const hoeveel = document.getElementById('hoeveelheid').value;
@@ -610,6 +613,26 @@
         document.getElementById('totaal').value = totaal.toFixed(2);
         document.getElementById('totaalIncBtw').value = (totaal + (totaal * btw)).toFixed(2);
         document.getElementById('marge').value = ((prijs - inkoop) / prijs) * 100;
+    }
+
+        function clearForm() {
+        const fields = [
+            'emailAdres', 'contactpersoon', 'prijsopgave', 'order', 'naamVlag',
+            'herhaalorder', 'ordernummer', 'regel', 'kleuren', 'afbeelding',
+            'hoeveelheid', 'prijs', 'btw', 'inkoopprijs', 'extraLevering',
+            'extraLeveringInfo', 'extraInfoOrderbon', 'notitiesInkoop', 'opmerkingBevestiging',
+            'bevestiging', 'betaling', 'verpakking', 'materiaal', 'leverancier',
+            'beeldmateriaal', 'afwerking', 'levering', 'formaat', 'type',
+            'orderDatum', 'afleverDatum', 'productieKlaar',
+            'totaal', 'totaalIncBtw', 'marge'
+        ];
+
+        fields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.value = '';
+            }
+        });
     }
 
 </script>

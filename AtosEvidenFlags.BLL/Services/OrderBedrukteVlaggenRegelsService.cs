@@ -14,7 +14,7 @@ namespace AtosEvidenFlags.BLL.Services
     public class OrderBedrukteVlaggenRegelsService : IOrderBedrukteVlaggenRegelsService
     {
         private readonly IOrderBedrukteVlaggenRegelsRepo _regelsRepo;
-        public OrderBedrukteVlaggenRegelsService(IOrderBedrukteVlaggenRegelsRepo regelsRepo){
+        public OrderBedrukteVlaggenRegelsService(IOrderBedrukteVlaggenRegelsRepo regelsRepo) {
             _regelsRepo = regelsRepo;
         }
 
@@ -33,6 +33,14 @@ namespace AtosEvidenFlags.BLL.Services
                 res.Add(new OrderBedrukteVlaggenRegelsDTO(x));
             }
             return res;
+        }
+
+        public async Task UpdateRowAsync(OrderBedrukteVlaggenRegelsModel row) {
+            await _regelsRepo.UpdateRowAsync(row);
+        }
+
+        public async Task AddRowAsync(OrderBedrukteVlaggenRegelsModel row) {
+            await _regelsRepo.AddRowAsync(row);
         }
     }
 }

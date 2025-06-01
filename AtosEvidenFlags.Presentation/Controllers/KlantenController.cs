@@ -4,6 +4,7 @@ using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -23,11 +24,12 @@ public class KlantenController : Controller
     private readonly IOrderVlaggenMastService _orderService;
     private readonly IOrderBedrukteVlaggenService _orderBedrukteVlaggen;
     private readonly IHerrinneringService _herinneringService;
-    private readonly IHuurcontractService _huurcontractService;
-    private readonly IFactuurService _factuurService;
-    private readonly IEmployeeService _employeeService;
-    private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
-    private readonly IOrderVlaggenMastService _orderVlaggenMastService;
+	private readonly IEmployeeService _employeeService;
+    private readonly ILeverancierService _leverancierService;
+    private readonly IOrderBedrukteVlaggenRegelsService _orderBedrukteVlaggenRegelsService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _offerBedrukteVlaggenRegelsService;
+    private readonly IPrijsopgaveBedrukteVlaggenRegelsService _offerRows;
+     private readonly IOrderBedrukteVlaggenService _orderbedruktevlaggenservice;
 
     public KlantenController(
         ILogger<KlantenController> logger,
@@ -45,7 +47,8 @@ public class KlantenController : Controller
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
         IPrijsopgaveBedrukteVlaggenService prijsopgaveService,
-        IIOrderVlaggenMastService orderVlaggenMastService
+        IIOrderVlaggenMastService orderVlaggenMastService,
+        IOrderBedrukteVlaggenService orderbedruktevlaggenservice
     )
     {
         _logger = logger;
@@ -64,6 +67,7 @@ public class KlantenController : Controller
         _employeeService = employeeService;
         _prijsopgaveService = prijsopgaveService;
         _orderVlaggenMastService = orderVlaggenMastService;
+        _orderbedruktevlaggenservice = orderbedruktevlaggenservice;
     }
 
     [HttpGet]
@@ -981,6 +985,336 @@ public class KlantenController : Controller
 
         return RedirectToAction("CreatePrintedFlagOffer");
     }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateOrderPrintedFlag(
+    #region 500 parameters
+        string? EmailAdres,
+        string? Contactpersoon,
+        int Order,
+        string? NaamVlag,
+        decimal Prijsopgave,
+        string? Bevestiging,
+        int Herhaalorder,
+        string? Materiaal,
+        string? Ordernummer,
+        string? Betaling,
+        DateTime OrderDatum,
+        int Leverancier,
+        DateTime ProductieKlaar,
+        string? Verpakking,
+        DateTime AfleverDatum,
+        string? Beeldmateriaal,
+        string? Afwerking,
+        string? Referentie,
+        string? NotitiesInkoop,
+        string? ExtraInfoOrderbon,
+        int klantId,
+        string? Labels,
+        string? Levering,
+        int Regel,
+        string? Kleuren,
+        string? Formaat,
+        string? Afbeelding,
+        string? Type,
+        int Hoeveelheid,
+        decimal Prijs,
+        decimal Btw,
+        decimal ExtraLevering,
+        string? ExtraLeveringInfo,
+        decimal Inkoopprijs,
+        string? OpmerkingBevestiging
+    #endregion
+        )
+
+    {
+        #region Nullable bullshit
+        EmailAdres ??= "";
+        Contactpersoon ??= "";
+        NaamVlag ??= "";
+        Bevestiging ??= "";
+        Materiaal ??= "";
+        Ordernummer ??= "";
+        Betaling ??= "";
+        Verpakking ??= "";
+        Beeldmateriaal ??= "";
+        Afwerking ??= "";
+        Referentie ??= "";
+        NotitiesInkoop ??= "";
+        ExtraInfoOrderbon ??= "";
+        Labels ??= "";
+        Levering ??= "";
+        Kleuren ??= "";
+        Formaat ??= "";
+        Afbeelding ??= "";
+        Type ??= "";
+        ExtraLeveringInfo ??= "";
+        OpmerkingBevestiging ??= "";
+        #endregion
+
+        Console.WriteLine(klantId);
+        var allorders = await _orderbedruktevlaggenservice.GetAllPrintedOrders();
+        var allleveranciers = await _leverancierService.GetAllLeveranciers();
+
+        bool alreadyExists = allorders.Any(x => x.OrderId == Order);
+
+        if (alreadyExists)
+        {
+            OrderBedrukteVlaggenModel model = new()
+            {
+                OrderId = Order,
+                EmailAdres = EmailAdres,
+                Contactpersoon = Contactpersoon,
+                NaamVlag = NaamVlag,
+                PrijsopgaveId = (int?)Prijsopgave,
+                Bevestiging = Bevestiging,
+                HerhaalOrderId = Herhaalorder,
+                Materiaal = Materiaal,
+                Ordernummer = Ordernummer,
+                Betaling = Betaling,
+                Orderdatum = OrderDatum,
+                LeverancierId = Leverancier,
+                Produktiedatum = ProductieKlaar,
+                Verpakking = Verpakking,
+                Afleverdatum = AfleverDatum,
+                Beeldmateriaal = Beeldmateriaal,
+                Afwerking = Afwerking,
+                NotitiesInkoop = NotitiesInkoop,
+                Notities = ExtraInfoOrderbon,
+                KlantId = klantId,
+                Label = Labels,
+                Levering = Levering,
+                LokatieVlag = Kleuren,
+                Gefactureerd = Formaat,
+                Bijzonderheden = OpmerkingBevestiging,
+                Referentie = Referentie
+            };
+            OrderBedrukteVlaggenRegelsModel regel = new()
+            {
+                OrderRegelId = Regel,
+                Afbeelding = Afbeelding,
+                Type = Type,
+                Hoeveelheid = Hoeveelheid,
+                Prijs = Prijs,
+                BTW = (double)Btw,
+                ExtraLeveringPrijs = ExtraLevering,
+                ExtraLevering = ExtraLeveringInfo,
+                Inkoopprijs = Inkoopprijs,
+            };
+            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
+            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
+        }
+        else {
+            OrderBedrukteVlaggenModel model = new()
+            {
+                EmailAdres = EmailAdres,
+                Contactpersoon = Contactpersoon,
+                NaamVlag = NaamVlag,
+                PrijsopgaveId = (int?)Prijsopgave,
+                Bevestiging = Bevestiging,
+                HerhaalOrderId = Herhaalorder,
+                Materiaal = Materiaal,
+                Ordernummer = Ordernummer,
+                Betaling = Betaling,
+                Orderdatum = OrderDatum,
+                LeverancierId = Leverancier,
+                Produktiedatum = ProductieKlaar,
+                Verpakking = Verpakking,
+                Afleverdatum = AfleverDatum,
+                Beeldmateriaal = Beeldmateriaal,
+                Afwerking = Afwerking,
+                NotitiesInkoop = NotitiesInkoop,
+                Notities = ExtraInfoOrderbon,
+                KlantId = klantId,
+                Label = Labels,
+                Levering = Levering,
+                LokatieVlag = Kleuren,
+                Gefactureerd = Formaat,
+                Bijzonderheden = OpmerkingBevestiging,
+                Referentie = Referentie
+            };
+            OrderBedrukteVlaggenRegelsModel regel = new() {
+                OrderId = Order,
+                Afbeelding = Afbeelding,
+                Type = Type,
+                Hoeveelheid = Hoeveelheid,
+                Prijs = Prijs,
+                BTW = (double)Btw,
+                ExtraLeveringPrijs = ExtraLevering,
+                ExtraLevering = ExtraLeveringInfo,
+                Inkoopprijs = Inkoopprijs,
+            };
+            await _orderbedruktevlaggenservice.AddOrderAsync(model);
+            await _orderBedrukteVlaggenRegelsService.AddRowAsync(regel);
+        }
+        return RedirectToAction("CreatePrintedFlagOrder");
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateOrderPrintedFlag(
+    #region 500 parameters
+        string? EmailAdres,
+        string? Contactpersoon,
+        int Order,
+        string? NaamVlag,
+        decimal Prijsopgave,
+        string? Bevestiging,
+        int Herhaalorder,
+        string? Materiaal,
+        string? Ordernummer,
+        string? Betaling,
+        DateTime OrderDatum,
+        int Leverancier,
+        DateTime ProductieKlaar,
+        string? Verpakking,
+        DateTime AfleverDatum,
+        string? Beeldmateriaal,
+        string? Afwerking,
+        string? Referentie,
+        string? NotitiesInkoop,
+        string? ExtraInfoOrderbon,
+        int klantId,
+        string? Labels,
+        string? Levering,
+        int Regel,
+        string? Kleuren,
+        string? Formaat,
+        string? Afbeelding,
+        string? Type,
+        int Hoeveelheid,
+        decimal Prijs,
+        decimal Btw,
+        decimal ExtraLevering,
+        string? ExtraLeveringInfo,
+        decimal Inkoopprijs,
+        string? OpmerkingBevestiging
+    #endregion
+        )
+
+    {
+        #region Nullable bullshit
+        EmailAdres ??= "";
+        Contactpersoon ??= "";
+        NaamVlag ??= "";
+        Bevestiging ??= "";
+        Materiaal ??= "";
+        Ordernummer ??= "";
+        Betaling ??= "";
+        Verpakking ??= "";
+        Beeldmateriaal ??= "";
+        Afwerking ??= "";
+        Referentie ??= "";
+        NotitiesInkoop ??= "";
+        ExtraInfoOrderbon ??= "";
+        Labels ??= "";
+        Levering ??= "";
+        Kleuren ??= "";
+        Formaat ??= "";
+        Afbeelding ??= "";
+        Type ??= "";
+        ExtraLeveringInfo ??= "";
+        OpmerkingBevestiging ??= "";
+        #endregion
+
+        Console.WriteLine(klantId);
+        var allorders = await _orderbedruktevlaggenservice.GetAllPrintedOrders();
+        var allleveranciers = await _leverancierService.GetAllLeveranciers();
+
+        bool alreadyExists = allorders.Any(x => x.OrderId == Order);
+
+        if (alreadyExists)
+        {
+            OrderBedrukteVlaggenModel model = new()
+            {
+                OrderId = Order,
+                EmailAdres = EmailAdres,
+                Contactpersoon = Contactpersoon,
+                NaamVlag = NaamVlag,
+                PrijsopgaveId = (int?)Prijsopgave,
+                Bevestiging = Bevestiging,
+                HerhaalOrderId = Herhaalorder,
+                Materiaal = Materiaal,
+                Ordernummer = Ordernummer,
+                Betaling = Betaling,
+                Orderdatum = OrderDatum,
+                LeverancierId = Leverancier,
+                Produktiedatum = ProductieKlaar,
+                Verpakking = Verpakking,
+                Afleverdatum = AfleverDatum,
+                Beeldmateriaal = Beeldmateriaal,
+                Afwerking = Afwerking,
+                NotitiesInkoop = NotitiesInkoop,
+                Notities = ExtraInfoOrderbon,
+                KlantId = klantId,
+                Label = Labels,
+                Levering = Levering,
+                LokatieVlag = Kleuren,
+                Gefactureerd = Formaat,
+                Bijzonderheden = OpmerkingBevestiging,
+                Referentie = Referentie
+            };
+            OrderBedrukteVlaggenRegelsModel regel = new()
+            {
+                OrderRegelId = Regel,
+                Afbeelding = Afbeelding,
+                Type = Type,
+                Hoeveelheid = Hoeveelheid,
+                Prijs = Prijs,
+                BTW = (double)Btw,
+                ExtraLeveringPrijs = ExtraLevering,
+                ExtraLevering = ExtraLeveringInfo,
+                Inkoopprijs = Inkoopprijs,
+            };
+            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
+            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
+        }
+        else {
+            OrderBedrukteVlaggenModel model = new()
+            {
+                EmailAdres = EmailAdres,
+                Contactpersoon = Contactpersoon,
+                NaamVlag = NaamVlag,
+                PrijsopgaveId = (int?)Prijsopgave,
+                Bevestiging = Bevestiging,
+                HerhaalOrderId = Herhaalorder,
+                Materiaal = Materiaal,
+                Ordernummer = Ordernummer,
+                Betaling = Betaling,
+                Orderdatum = OrderDatum,
+                LeverancierId = Leverancier,
+                Produktiedatum = ProductieKlaar,
+                Verpakking = Verpakking,
+                Afleverdatum = AfleverDatum,
+                Beeldmateriaal = Beeldmateriaal,
+                Afwerking = Afwerking,
+                NotitiesInkoop = NotitiesInkoop,
+                Notities = ExtraInfoOrderbon,
+                KlantId = klantId,
+                Label = Labels,
+                Levering = Levering,
+                LokatieVlag = Kleuren,
+                Gefactureerd = Formaat,
+                Bijzonderheden = OpmerkingBevestiging,
+                Referentie = Referentie
+            };
+            OrderBedrukteVlaggenRegelsModel regel = new() {
+                OrderId = Order,
+                Afbeelding = Afbeelding,
+                Type = Type,
+                Hoeveelheid = Hoeveelheid,
+                Prijs = Prijs,
+                BTW = (double)Btw,
+                ExtraLeveringPrijs = ExtraLevering,
+                ExtraLevering = ExtraLeveringInfo,
+                Inkoopprijs = Inkoopprijs,
+            };
+            await _orderbedruktevlaggenservice.AddOrderAsync(model);
+            await _orderBedrukteVlaggenRegelsService.AddRowAsync(regel);
+        }
+        return RedirectToAction("CreatePrintedFlagOrder");
+    }
+
 
     [HttpPost]
     [ValidateAntiForgeryToken]
