@@ -156,5 +156,17 @@ namespace AtosEvidenFlags.BLL.Services
 
             await _prijsopgaveBedrukteVlaggenRepo.UpdateRegels(updatedRegel);
         }
+
+        public async Task<List<PrijsopgaveBedrukteVlaggenRegelsDTO>> GetPrintedOfferRules(int offerId)
+        {
+            var regelsModels = await _prijsopgaveBedrukteVlaggenRepo.GetRegelsByPrijsopgaveId(offerId);
+
+            var regelsDtos = regelsModels
+                .Select(r => new PrijsopgaveBedrukteVlaggenRegelsDTO(r))
+                .ToList();
+
+            return regelsDtos;
+        }
+
     }
 }

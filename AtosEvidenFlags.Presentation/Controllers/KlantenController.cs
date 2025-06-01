@@ -8,7 +8,6 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1215,7 +1214,6 @@ public class KlantenController : Controller
         int selectedReminderId
     )
     {
-        
         try
         {
             var klantDto = await GetClientFromSessionAsync();
@@ -1284,8 +1282,26 @@ public class KlantenController : Controller
 
                 case "PrintedFlagOffers":
                     {
-                        var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
+                        var offerDto = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
                         var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(bedrukteOfferId);
+                        var offerModel = new PrijsopgaveBedrukteVlaggenModel
+                        {
+                            PrijsopgaveId = offerDto.PrijsopgaveId,
+                            Afwerking = offerDto.Afwerking,
+                            Bijzonderheden = offerDto.Bijzonderheden,
+                            DatumPrijsopgave = offerDto.DatumPrijsopgave,
+                            KlantId = offerDto.KlantId,
+                            Levertijd = offerDto.Levertijd,
+                            Materiaal = offerDto.Materiaal,
+                            Verpakking = offerDto.Verpakking,
+                            WerknemerId = offerDto.WerknemerId,
+                            BTW = offerDto.BTW,
+                            Notities = offerDto.Notities,
+                            Geprint = offerDto.Geprint,
+                            OfferteInfo = offerDto.OfferteInfo,
+                            EmailAdres = offerDto.EmailAdres,
+                            Contactpersoon = offerDto.Contactpersoon
+                        };
                         var regelsModels = regelsDto
                             .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
                              { 
@@ -1303,7 +1319,7 @@ public class KlantenController : Controller
                          { 
                              _pdfService.PrijsopgaveBedrukteVlaggenToPDF( 
                                  klantModel, 
-                                 offer, 
+                                 offerModel, 
                                  regelsModels 
                              ), 
                          }.ToList();
@@ -1364,7 +1380,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Vlag_Mast.pdf";
+                        FileNameString = "Order_Vlaggen_En_Masten.pdf";
                     }
                     break;
 
@@ -1433,7 +1449,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Bedrukte_Vlag.pdf";
+                        FileNameString = "Order_Bedrukte_Vlad.pdf";
                     }
                     break;
 
@@ -1576,7 +1592,7 @@ public class KlantenController : Controller
                         {
                             _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
-                        FileNameString = "Herinnering.pdf";
+                        FileNameString = "Herrinering.pdf";
                     }
                     break;
 
@@ -1585,24 +1601,22 @@ public class KlantenController : Controller
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
 
-            var attachments = rawPdfs 
-                .Select(
-                    (bytes, idx) => 
-                        new EmailAttachmentDto
-                        {  
-                             FileName = FileNameString,
-                             Content = bytes, 
-                             ContentType = "application/pdf", 
-                        } 
-                 ) 
-                 .ToArray(); 
+            var attachments = rawPdfs
+            .Select((bytes, idx) => new EmailAttachmentDto
+            {
+                FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf",
+                Content = bytes,
+                ContentType = "application/pdf",
+            })
+            .ToArray();
 
-             await _emailService.SendEmailAsync(
-                 klantDto.EmailAdres, 
-                 subject: "Uw prijsopgave", 
-                 body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", 
-                 attachments: attachments 
-             ); 
+            await _emailService.SendEmailAsync(
+                to: klantDto.EmailAdres,
+                subject: "Uw prijsopgave",
+                body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>",
+                attachments: attachments
+            );
+
 
             TempData["Message"] = "Document per e-mail succesvol verzonden!";
         }
