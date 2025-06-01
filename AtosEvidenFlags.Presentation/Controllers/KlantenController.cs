@@ -747,7 +747,86 @@ public class KlantenController : Controller
     }
 
     [HttpGet]
-    public IActionResult CreateInvoice() => View();
+    public async Task<IActionResult> CreateInvoice()
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        if (client?.KlantId == null)
+        {
+            return View(
+                new FactuurViewModel
+                {
+                    AllInvoices = new List<FactuurDTO>(),
+                    NewInvoice = new FactuurDTO(),
+                    MaxId = await _factuurService.GetMaxInvoiceIdAsync() + 1,
+                }
+            );
+        }
+
+        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
+        var invoices = await _factuurService.GetFacturenByKlantIdAsync(client.KlantId.Value);
+        var employees = await _employeeService.GetAllEmployeesAsync();
+        var model = new FactuurViewModel
+        {
+            AllInvoices = invoices,
+            NewInvoice = new FactuurDTO(),
+            MaxId = maxID,
+            AllEmployees = employees,
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateInvoice(FactuurViewModel model)
+    {
+        KlantDTO client = await GetClientFromSessionAsync();
+
+        if (client?.KlantId == null)
+        {
+            TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
+            return RedirectToAction(nameof(Klanten));
+        }
+
+        if (!ModelState.IsValid)
+        {
+            foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                Console.WriteLine("Model error: " + error.ErrorMessage);
+            }
+            model.AllInvoices = await _factuurService.GetFacturenByKlantIdAsync(
+                client.KlantId.Value
+            );
+            model.AllEmployees = await _employeeService.GetAllEmployeesAsync();
+            return View("RentingContract", model);
+        }
+
+        model.NewInvoice.KlantId = client.KlantId;
+        /* model.NewInvoice.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId")); */
+        int maxID = await _contractService.GetMaxContractIdAsync() + 1;
+
+        if (model.NewInvoice.FactuurId < maxID)
+        {
+            int id = model.NewInvoice.FactuurId.Value;
+
+            // Existing contract - update
+            var existing = await _contractService.GetContractAsync(id);
+            if (existing != null)
+            {
+                await _factuurService.UpdateFactuurAsync(model.NewInvoice);
+                TempData["ServiceResponse"] = "Contract successfully updated.";
+            }
+        }
+        else
+        {
+            // New contract - create
+            await _factuurService.CreateFactuurAsync(model.NewInvoice);
+            TempData["ServiceResponse"] = "Contract successfully created.";
+        }
+
+        return RedirectToAction(nameof(RentingContract));
+    }
 
     [HttpGet]
     public async Task<IActionResult> CreateReminder()

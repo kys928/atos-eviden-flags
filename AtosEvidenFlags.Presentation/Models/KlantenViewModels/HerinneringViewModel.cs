@@ -1,4 +1,4 @@
-﻿using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.Presentation.Models
 {
@@ -13,4 +13,3 @@ namespace AtosEvidenFlags.Presentation.Models
         public List<int> SelectedFactuurIds { get; set; } = new List<int>();
     }
 }
-

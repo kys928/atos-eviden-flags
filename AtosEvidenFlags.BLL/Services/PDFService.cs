@@ -1457,12 +1457,12 @@ namespace AtosEvidenFlags.BLL.Services
                 new XPoint(40, klantypos)
             );
             drawer.DrawString(
-                $"BTW {(factuur.BTW.ToString("0.00") ?? "")}%: €",
+                $"BTW {(factuur.BTW?.ToString("0.00") ?? "")}%: €",
                 mainfont,
                 XBrushes.Black,
                 new XPoint(410, klantypos)
             );
-            double btwnetto = totaalGeenBtw * factuur.BTW / 100;
+            double btwnetto = totaalGeenBtw * factuur.BTW.Value / 100;
             drawer.DrawString(
                 btwnetto.ToString("0.00"),
                 mainfont,
