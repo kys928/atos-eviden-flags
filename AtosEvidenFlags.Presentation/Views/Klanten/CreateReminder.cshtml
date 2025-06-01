@@ -101,8 +101,8 @@
                     <input type="text" class="form-control" name="NewReminder.BriefTerAttentieVan" id="BriefTerAttentieVan" />
                 </div>
                 <div class="form-pair">
-                <label>Afgehandeld door</label>
-                    <select required id="WerknemerId" name="NewContract.WerknemerId" class="form-select">
+                    <label>Afgehandeld door</label>
+                    <select required id="WerknemerId" name="NewReminder.WerknemerId" class="form-select">
                         @foreach (var employee in Model.AllWerkenemrs)
                         {
                             <option value="@employee.WerknemerId">@employee.Werknemer</option>
