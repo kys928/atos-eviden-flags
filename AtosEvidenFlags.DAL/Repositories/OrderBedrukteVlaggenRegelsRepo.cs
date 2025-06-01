@@ -32,5 +32,16 @@ namespace AtosEvidenFlags.DAL.Repositories
         public async Task<List<OrderBedrukteVlaggenRegelsModel>> GetAllRows() {
             return await _context.OrderBedrukteVlaggenRegels.ToListAsync();
         }
+
+        public async Task UpdateRowAsync(OrderBedrukteVlaggenRegelsModel row) {
+            _context.OrderBedrukteVlaggenRegels.Update(row);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task AddRowAsync(OrderBedrukteVlaggenRegelsModel row)
+        {
+            _context.OrderBedrukteVlaggenRegels.Add(row);
+            await _context.SaveChangesAsync();
+        }
     }
 }

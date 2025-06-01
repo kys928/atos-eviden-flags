@@ -1,4 +1,5 @@
 ﻿using AtosEvidenFlags.BLL.DTO;
+using AtosEvidenFlags.DAL.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,5 +11,9 @@ namespace AtosEvidenFlags.BLL.Interfaces
     public interface IOrderBedrukteVlaggenService
     {
         public Task<List<OrderBedrukteVlaggenDTO>> GetAllPrintedOrders();
+
+        public Task AddOrderAsync(OrderBedrukteVlaggenModel model);
+
+        public Task UpdateOrderAsync(OrderBedrukteVlaggenModel model);
     }
 }

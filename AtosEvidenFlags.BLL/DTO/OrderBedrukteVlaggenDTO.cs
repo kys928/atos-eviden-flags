@@ -34,6 +34,7 @@ namespace AtosEvidenFlags.BLL.DTO
         public string Sticker { get; private set; }
         public string EmailAdres { get; private set; }
         public string Contactpersoon { get; private set; }
+        public string Referentie { get; private set; }
 
         public OrderBedrukteVlaggenDTO() { }
 
@@ -69,6 +70,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Sticker = x.Sticker;
             EmailAdres = x.EmailAdres;
             Contactpersoon = x.Contactpersoon;
+            Referentie = x.Referentie;
         }
     }
 }

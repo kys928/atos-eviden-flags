@@ -25,5 +25,13 @@ namespace AtosEvidenFlags.BLL.Services
             }
             return result;
         }
+
+        public async Task AddOrderAsync(OrderBedrukteVlaggenModel model) {
+            await _orderBedrukteVlaggenRepo.AddOrderAsync(model);
+        }
+
+        public async Task UpdateOrderAsync(OrderBedrukteVlaggenModel model) {
+            await _orderBedrukteVlaggenRepo.UpdateOrderAsync(model);
+        }
     }
 }
