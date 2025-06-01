@@ -4,36 +4,37 @@ namespace AtosEvidenFlags.BLL.DTO
 {
     public class OrderBedrukteVlaggenDTO
     {
-        public int? OrderId { get; private set; }
-        public string Ordernummer { get; private set; }
-        public DateTime? Orderdatum { get; private set; }
-        public DateTime? Afleverdatum { get; private set; }
-        public DateTime? Produktiedatum { get; private set; }
-        public int? KlantId { get; private set; }
-        public int? LeverancierId { get; private set; }
-        public string NaamVlag { get; private set; }
-        public string Materiaal { get; private set; }
-        public string Afwerking { get; private set; }
-        public string Betaling { get; private set; }
-        public string Bevestiging { get; private set; }
-        public string Verpakking { get; private set; }
-        public string Beeldmateriaal { get; private set; }
-        public int? PrijsopgaveId { get; private set; }
-        public int? HerhaalOrderId { get; private set; }
-        public string Notities { get; private set; }
-        public string NotitiesInkoop { get; private set; }
-        public string Bijzonderheden { get; private set; }
-        public bool Geprint { get; private set; }
-        public bool ProduktieKlaar { get; private set; }
-        public bool Afgeleverd { get; private set; }
-        public string Gefactureerd { get; private set; }
-        public int? WerknemerId { get; private set; }
-        public string LokatieVlag { get; private set; }
-        public string Label { get; private set; }
-        public string Levering { get; private set; }
-        public string Sticker { get; private set; }
-        public string EmailAdres { get; private set; }
-        public string Contactpersoon { get; private set; }
+        public int? OrderId { get; set; }
+        public string Ordernummer { get; set; }
+        public DateTime? Orderdatum { get; set; }
+        public DateTime? Afleverdatum { get; set; }
+        public DateTime? Produktiedatum { get; set; }
+        public int? KlantId { get; set; }
+        public int? LeverancierId { get; set; }
+        public string NaamVlag { get; set; }
+        public string Materiaal { get; set; }
+        public string Afwerking { get; set; }
+        public string Betaling { get; set; }
+        public string Referentie { get; set; }
+        public string Bevestiging { get; set; }
+        public string Verpakking { get; set; }
+        public string Beeldmateriaal { get; set; }
+        public int? PrijsopgaveId { get; set; }
+        public int? HerhaalOrderId { get; set; }
+        public string Notities { get; set; }
+        public string NotitiesInkoop { get; set; }
+        public string Bijzonderheden { get; set; }
+        public bool Geprint { get; set; }
+        public bool ProduktieKlaar { get; set; }
+        public bool Afgeleverd { get; set; }
+        public string Gefactureerd { get; set; }
+        public int? WerknemerId { get; set; }
+        public string LokatieVlag { get; set; }
+        public string Label { get; set; }
+        public string Levering { get; set; }
+        public string Sticker { get; set; }
+        public string EmailAdres { get; set; }
+        public string Contactpersoon { get; set; }
 
         public OrderBedrukteVlaggenDTO() { }
 
@@ -50,6 +51,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Materiaal = x.Materiaal;
             Afwerking = x.Afwerking;
             Betaling = x.Betaling;
+            Referentie = x.Referentie;
             Bevestiging = x.Bevestiging;
             Verpakking = x.Verpakking;
             Beeldmateriaal = x.Beeldmateriaal;

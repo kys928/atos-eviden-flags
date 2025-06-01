@@ -16,6 +16,7 @@ public class OrderBedrukteVlaggenModelMap : ClassMap<OrderBedrukteVlaggenModel>
         Map(m => m.Materiaal).Name("Materiaal");
         Map(m => m.Afwerking).Name("Afwerking");
         Map(m => m.Betaling).Name("Betaling");
+        Map(m => m.Referentie).Name("Referentie");
         Map(m => m.Bevestiging).Name("Bevestiging");
         Map(m => m.Verpakking).Name("Verpakking");
         Map(m => m.Beeldmateriaal).Name("Beeldmateriaal");
