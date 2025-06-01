@@ -10,6 +10,7 @@ namespace AtosEvidenFlags.BLL.DTO
         public DateTime Afleverdatum { get; set; }
         public int KlantId { get; set; }
         public string Betaling { get; set; }
+        public string Referentie { get; set; }
         public string Bevestiging { get; set; }
         public int PrijsopgaveId { get; set; }
         public double BTW { get; set; }
@@ -38,6 +39,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Afleverdatum = x.Afleverdatum;
             KlantId = x.KlantId;
             Betaling = x.Betaling;
+            Referentie = x.Referentie;
             Bevestiging = x.Bevestiging;
             PrijsopgaveId = x.PrijsopgaveId;
             BTW = x.BTW;

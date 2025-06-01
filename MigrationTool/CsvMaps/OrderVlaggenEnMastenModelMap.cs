@@ -11,6 +11,7 @@ public sealed class OrderVlaggenEnMastenModelMap : ClassMap<OrderVlaggenEnMasten
         Map(m => m.Afleverdatum).Name("Afleverdatum");
         Map(m => m.KlantId).Name("KlantId");
         Map(m => m.Betaling).Name("Betaling");
+        Map(m => m.Referentie).Name("Referentie");
         Map(m => m.Bevestiging).Name("Bevestiging");
         Map(m => m.PrijsopgaveId).Name("PrijsopgaveId");
         Map(m => m.BTW).Name("BTW");
