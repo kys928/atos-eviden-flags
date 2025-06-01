@@ -8,6 +8,7 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1214,6 +1215,7 @@ public class KlantenController : Controller
         int selectedReminderId
     )
     {
+        
         try
         {
             var klantDto = await GetClientFromSessionAsync();
@@ -1248,6 +1250,7 @@ public class KlantenController : Controller
             };
 
             List<byte[]> rawPdfs;
+            string FileNameString;
             string FileNameString;
             switch (pdfKind)
             {
@@ -1380,7 +1383,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Vlaggen_En_Masten.pdf";
+                        FileNameString = "Order_Vlag_Mast.pdf";
                     }
                     break;
 
@@ -1449,7 +1452,6 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Bedrukte_Vlad.pdf";
                     }
                     break;
 
@@ -1504,6 +1506,7 @@ public class KlantenController : Controller
                          {
                         _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),
                     }.ToList();
+                        FileNameString = "Huurcontract.pdf";
                     }
                     break;
 
@@ -1592,6 +1595,7 @@ public class KlantenController : Controller
                             _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
                         FileNameString = "Herrinering.pdf";
+                        FileNameString = "Herinnering.pdf";
                     }
                     break;
 
@@ -1600,6 +1604,17 @@ public class KlantenController : Controller
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
 
+            var attachments = rawPdfs 
+                .Select(
+                    (bytes, idx) => 
+                        new EmailAttachmentDto
+                        {  
+                             FileName = FileNameString,
+                             Content = bytes, 
+                             ContentType = "application/pdf", 
+                        } 
+                 ) 
+                 .ToArray(); 
             var attachments = rawPdfs
             .Select((bytes, idx) => new EmailAttachmentDto
             {
