@@ -57,7 +57,8 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe prijsopgave</h2>
-        <form>
+        <form asp-controller="Klanten" method="post">
+            @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>

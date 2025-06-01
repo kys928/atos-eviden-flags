@@ -52,7 +52,7 @@
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe prijsopgave</h2>
         <form method="post" asp-action="CreatePrintedFlagOffer">
-
+            @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Email adres:</label>
@@ -156,14 +156,10 @@
                 </div>
                 <div class="form-pair">
                     <button type="button">Prijsopgave afdrukken</button>
+                    <input type="hidden" name="bedrukteOfferId" id="bedrukteOfferId" value="0"></input>
+                    <button type="submit" name="pdfKind" value="PrintedFlagOffers" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave e-mailen</button>
                 </div>
             </div>
-        </form>
-       
-
-        <form asp-controller="Klanten" asp-action="SendOfferEmail" method="post" class="modal-footer">
-            @Html.AntiForgeryToken()
-            <button type="submit" class="btn btn-primary">Prijsopgave e-mailen</button>
         </form>
     </div>
 </div>
@@ -233,6 +229,7 @@
                 document.getElementById('BTWBedrag').value = offer.BTWBedrag || '';
                 document.getElementById('Totaal').value = offer.Totaal || '';
                 document.getElementById('Geprint').value = offer.Geprint || 'Nee';
+                document.getElementById('bedrukteOfferId').value = offer.PrisopgaveId;
 
                 const tableBody = document.querySelector("#offerModal .table tbody");
                 if (tableBody) {

@@ -63,7 +63,8 @@
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Nieuwe order</h2>
-        <form>
+        <form asp-action="SendOfferEmail" asp-controller="Klanten" method="post">
+            @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres:</label>
@@ -187,6 +188,7 @@
 
             <div class="button-row">
                 <button type="button">Order afdrukken</button>
+                <input type="hidden" name=""></input>
                 <button type="submit" name="pdfKind" value="FlagAndMastOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging e-mailen</button>
                 <button type="button">Naar kalender</button>
             </div>
