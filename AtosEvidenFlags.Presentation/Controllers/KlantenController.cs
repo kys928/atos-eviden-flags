@@ -27,10 +27,13 @@ public class KlantenController : Controller
 	private readonly IEmployeeService _employeeService;
     private readonly ILeverancierService _leverancierService;
     private readonly IOrderBedrukteVlaggenRegelsService _orderBedrukteVlaggenRegelsService;
-    private readonly IPrijsopgaveBedrukteVlaggenService _offerBedrukteVlaggenRegelsService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _offerBedrukteVlaggenService; //this one
     private readonly IPrijsopgaveBedrukteVlaggenRegelsService _offerRows;
      private readonly IOrderBedrukteVlaggenService _orderbedruktevlaggenservice;
-
+    private readonly IFactuurService _factuurService;
+    private readonly IHuurcontractService _huurcontractService;
+    private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
+    private readonly IOrderVlaggenMastService _orderVlaggenMastService;
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
@@ -47,8 +50,13 @@ public class KlantenController : Controller
         IHerrinneringService herinneringService,
         IEmployeeService employeeService,
         IPrijsopgaveBedrukteVlaggenService prijsopgaveService,
-        IIOrderVlaggenMastService orderVlaggenMastService,
-        IOrderBedrukteVlaggenService orderbedruktevlaggenservice
+        IOrderVlaggenMastService orderVlaggenMastService,
+        IOrderBedrukteVlaggenService orderbedruktevlaggenservice,
+        ILeverancierService leverancierService,
+        IOrderBedrukteVlaggenRegelsService orderBedrukteVlaggenRegelsService,
+        IPrijsopgaveBedrukteVlaggenRegelsService prijsopgaveBedrukteVlaggenRegelsService
+
+
     )
     {
         _logger = logger;
@@ -68,6 +76,10 @@ public class KlantenController : Controller
         _prijsopgaveService = prijsopgaveService;
         _orderVlaggenMastService = orderVlaggenMastService;
         _orderbedruktevlaggenservice = orderbedruktevlaggenservice;
+        _leverancierService = leverancierService;
+        _orderBedrukteVlaggenRegelsService = orderBedrukteVlaggenRegelsService;
+        _offerBedrukteVlaggenService = bedrukteVlaggen;
+        _offerRows = prijsopgaveBedrukteVlaggenRegelsService;
     }
 
     [HttpGet]
@@ -437,7 +449,7 @@ public class KlantenController : Controller
 
         if (!ModelState.IsValid)
         {
-            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
+            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client.KlantId);
             Console.WriteLine($"Fetched {model.PrintedOffers.Count} PrintedOffers for client.");
 
             var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
@@ -525,7 +537,7 @@ public class KlantenController : Controller
         catch (Exception ex)
         {
             ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
-            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
+            model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client.KlantId);
             var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
             return View(model);
         }
@@ -666,7 +678,7 @@ public class KlantenController : Controller
         List<KlantDTO> klanten = await _clientService.GetAllClients();
         List<LeverancierDTO> levers = await _leverancierService.GetAllLeveranciers();
         List<OrderBedrukteVlaggenRegelsDTO> rows = await _orderBedrukteVlaggenRegelsService.GetAllRows();
-        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenRegelsService.GetAllOffers();
+        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenService.GetAllOffers(clientId);
         List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven.Where(x => x.KlantId == clientId).ToList();
         List<PrijsopgaveBedrukteVlaggenRegelsDTO> prijsrows = await _offerRows.GetAllRows();
         List<WerknemersDTO> emps = (await _employeeService.GetAllEmployeesAsync()).ToList();
@@ -680,10 +692,6 @@ public class KlantenController : Controller
         else {
             model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps);
         }
-
-        List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
-
-        PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
 
         return View(model);
     }
@@ -1091,172 +1099,7 @@ public class KlantenController : Controller
             };
             OrderBedrukteVlaggenRegelsModel regel = new()
             {
-                OrderRegelId = Regel,
                 OrderId = model.OrderId ?? 0,
-                Afbeelding = Afbeelding,
-                Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
-                ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
-            };
-            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
-        }
-        else {
-            OrderBedrukteVlaggenModel model = new()
-            {
-                EmailAdres = EmailAdres,
-                Contactpersoon = Contactpersoon,
-                NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
-                Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
-                Materiaal = Materiaal,
-                Ordernummer = Ordernummer,
-                Betaling = Betaling,
-                Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
-                Produktiedatum = ProductieKlaar,
-                Verpakking = Verpakking,
-                Afleverdatum = AfleverDatum,
-                Beeldmateriaal = Beeldmateriaal,
-                Afwerking = Afwerking,
-                NotitiesInkoop = NotitiesInkoop,
-                Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
-                Label = Labels,
-                Levering = Levering,
-                LokatieVlag = Kleuren,
-                Gefactureerd = Formaat,
-                Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
-            };
-            OrderBedrukteVlaggenRegelsModel regel = new() {
-                OrderId = Order,
-                Afbeelding = Afbeelding,
-                Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
-                ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
-            };
-            await _orderbedruktevlaggenservice.AddOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.AddRowAsync(regel);
-        }
-        return RedirectToAction("CreatePrintedFlagOrder");
-    }
-
-
-    [HttpPost]
-    public async Task<IActionResult> UpdateOrderPrintedFlag(
-    #region 500 parameters
-        string? EmailAdres,
-        string? Contactpersoon,
-        int Order,
-        string? NaamVlag,
-        decimal Prijsopgave,
-        string? Bevestiging,
-        int Herhaalorder,
-        string? Materiaal,
-        string? Ordernummer,
-        string? Betaling,
-        DateTime OrderDatum,
-        int Leverancier,
-        DateTime ProductieKlaar,
-        string? Verpakking,
-        DateTime AfleverDatum,
-        string? Beeldmateriaal,
-        string? Afwerking,
-        string? Referentie,
-        string? NotitiesInkoop,
-        string? ExtraInfoOrderbon,
-        int klantId,
-        string? Labels,
-        string? Levering,
-        int Regel,
-        string? Kleuren,
-        string? Formaat,
-        string? Afbeelding,
-        string? Type,
-        int Hoeveelheid,
-        decimal Prijs,
-        decimal Btw,
-        decimal ExtraLevering,
-        string? ExtraLeveringInfo,
-        decimal Inkoopprijs,
-        string? OpmerkingBevestiging
-    #endregion
-        )
-
-    {
-        #region Nullable bullshit
-        EmailAdres ??= "";
-        Contactpersoon ??= "";
-        NaamVlag ??= "";
-        Bevestiging ??= "";
-        Materiaal ??= "";
-        Ordernummer ??= "";
-        Betaling ??= "";
-        Verpakking ??= "";
-        Beeldmateriaal ??= "";
-        Afwerking ??= "";
-        Referentie ??= "";
-        NotitiesInkoop ??= "";
-        ExtraInfoOrderbon ??= "";
-        Labels ??= "";
-        Levering ??= "";
-        Kleuren ??= "";
-        Formaat ??= "";
-        Afbeelding ??= "";
-        Type ??= "";
-        ExtraLeveringInfo ??= "";
-        OpmerkingBevestiging ??= "";
-        #endregion
-
-        Console.WriteLine(klantId);
-        var allorders = await _orderbedruktevlaggenservice.GetAllPrintedOrders();
-        var allleveranciers = await _leverancierService.GetAllLeveranciers();
-
-        bool alreadyExists = allorders.Any(x => x.OrderId == Order);
-
-        if (alreadyExists)
-        {
-            OrderBedrukteVlaggenModel model = new()
-            {
-                OrderId = Order,
-                EmailAdres = EmailAdres,
-                Contactpersoon = Contactpersoon,
-                NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
-                Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
-                Materiaal = Materiaal,
-                Ordernummer = Ordernummer,
-                Betaling = Betaling,
-                Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
-                Produktiedatum = ProductieKlaar,
-                Verpakking = Verpakking,
-                Afleverdatum = AfleverDatum,
-                Beeldmateriaal = Beeldmateriaal,
-                Afwerking = Afwerking,
-                NotitiesInkoop = NotitiesInkoop,
-                Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
-                Label = Labels,
-                Levering = Levering,
-                LokatieVlag = Kleuren,
-                Gefactureerd = Formaat,
-                Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
-            };
-            OrderBedrukteVlaggenRegelsModel regel = new()
-            {
                 OrderRegelId = Regel,
                 Afbeelding = Afbeelding,
                 Type = Type,

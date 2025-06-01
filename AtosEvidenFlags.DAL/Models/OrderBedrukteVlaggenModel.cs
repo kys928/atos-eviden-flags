@@ -35,8 +35,6 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(255)]
         public string? Betaling { get; set; } = string.Empty;
 
-        public string Referentie { get; set; } = string.Empty;
-
         [MaxLength(255)]
         public string? Bevestiging { get; set; } = string.Empty;
 
