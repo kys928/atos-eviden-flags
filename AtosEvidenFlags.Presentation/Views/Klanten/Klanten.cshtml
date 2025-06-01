@@ -1,4 +1,9 @@
 @model KlantenViewModel
+@using System.Text.Json
+@using AtosEvidenFlags.BLL.DTO;
+@{
+    var allclients = JsonSerializer.Serialize(Model.AllClients.Select(name => name.Naam));
+}
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
@@ -14,130 +19,163 @@
 </header>
 
 <section id="search-container">
-   <div id="filler-div"></div>
+    <div id="filler-div"></div>
     <form id="search-form" method="post" asp-action="SearchClient" asp-controller="Klanten">
         <input type="hidden" value="@currentAction" name="currentAction" />
         @if (!Model.IsEditing)
-         {
+        {
             <input
-               type="text"
-               id="search-client"
-               name="clientName"
-               placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+            type="text"
+            id="search-client"
+            name="clientName"
+            autocomplete="off"
+            placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
             />
-         }
-         else
-         {
+            <div id="autocomplete"></div>
+        } 
+        else
+        {
             <input
-               type="text"
-               id="search-client"
-               name="clientName"
-               disabled
-               placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+            type="text"
+            id="search-client"
+            name="clientName"
+            autocomplete="off"
+            disabled
+            placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
             />
-         }
+            <div id="autocomplete"></div>
+        }
 
         <button type="submit" style="display:none;">Submit</button>
     </form>
     <section id="button-container">
-       <form asp-action="NewClient" asp-controller="Klanten">
-          @if(!Model.IsEditing){
-          <button type="submit">Nieuwe Klant</button>
-          }
-          else{
-          <button disabled type="submit">Nieuwe Klant</button>
-          }
-       </form>
-       <form>
-          <button id="edit-save-btn" type="button">
-             @(Model.IsEditing ? "Opslaan" : "Wijzig")
-          </button>
-       </form>
-       <form>
-          @if(!Model.IsEditing){
-            <button style="display: none;" id="cancel-btn" type="button">Cancel</button>
-          }
-          else{
-            <button id="cancel-btn" type="button">Cancel</button>
-          }
-       </form>
+        <form asp-action="NewClient" asp-controller="Klanten">
+            @if(!Model.IsEditing){
+                <button type="submit">Nieuwe Klant</button>
+            }
+            else{
+                <button disabled type="submit">Nieuwe Klant</button>
+            }
+        </form>
+        <form>
+            <button id="edit-save-btn" type="button">
+                @(Model.IsEditing ? "Opslaan" : "Wijzig")
+            </button>
+        </form>
+        <form>
+            @if(!Model.IsEditing){
+                <button style="display: none;" id="cancel-btn" type="button">Cancel</button>
+            }
+            else{
+                <button id="cancel-btn" type="button">Cancel</button>
+            }
+        </form>
     </section>
 
 </section>
 <form asp-action="UpdateClient" asp-controller="Klanten" method="post">
-   <!-- Hidden Buttons to submit the form -->
-   <button type="submit" name="toggleEdit" value="true" id="hidden-edit-btn" style="display: none;"></button>
+    <!-- Hidden Buttons to submit the form -->
+    <button type="submit" name="toggleEdit" value="true" id="hidden-edit-btn" style="display: none;"></button>
     <button type="submit" name="saveClient" value="true" id="hidden-save-btn" style="display: none;"></button>
 
-   <!-- Hidden input fields to store data -->
-   <input type="hidden" asp-for="IsEditing" />
-   <input type="hidden" asp-for="IsCreatingNewClient" />
+    <!-- Hidden input fields to store data -->
+    <input type="hidden" asp-for="IsEditing" />
+    <input type="hidden" asp-for="IsCreatingNewClient" />
 
-   <table style="width: 100%; border-collapse: collapse">
-       <tr>
-           <td style="vertical-align: top">
-               <label for="naam">Naam*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Naam"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="adres">Adres*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Adres"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="postcode">Postcode*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Postcode"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="woonplaats">Woonplaats*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Woonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
-           </td>
-   
-           <td style="vertical-align: top">
-               <label for="telefoonnummer">Telefoonnummer*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Telefoon"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="mobiel">Mobiel:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Fax"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="email">E-mail adres*:</label>
-               <input class="client-data-field" type="email" asp-for="Client.EmailAdres"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="contactpersoon">Contactpersoon*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.Contactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
-           </td>
-   
-           <td style="vertical-align: top">
-               <label for="factuurNaam">Naam (factuur)*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurNaam"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="factuurAdres">Adres (factuur)*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurAdres"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="factuurPostcode">Postcode (factuur)*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurPostcode"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="factuurWoonplaats">Woonplaats (factuur)*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurWoonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="factuurContactpersoon">Factuur t.a.v.*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="factuurEmail">Digi factuur*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.FactuurEmail"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="BTWnummer">Btw-Vat nr*:</label>
-               <input class="client-data-field" type="text" asp-for="Client.BTWnummer"readonly="@(isReadOnly ? "readonly" : null)" />
-   
-               <label for="NotitiesContactpersoon">Notities Contact:</label>
-               <input class="client-data-field" type="text" asp-for="Client.NotitiesContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
-           </td>
-       </tr>
-   </table>
+    <table style="width: 100%; border-collapse: collapse">
+        <tr>
+            <td style="vertical-align: top">
+                <label for="naam">Naam*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Naam"readonly="@(isReadOnly ? "readonly" : null)" />
 
-   <div id="notities-container">
-      <label for="notes">Notities:</label>
-      <textarea id="notes" class="client-data-field" asp-for="Client.Notities" readonly="@(isReadOnly ? "readonly" : null)"></textarea>
-   </div>
+                <label for="adres">Adres*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Adres"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="postcode">Postcode*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Postcode"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="woonplaats">Woonplaats*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Woonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
+            </td>
+
+            <td style="vertical-align: top">
+                <label for="telefoonnummer">Telefoonnummer*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Telefoon"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="mobiel">Mobiel:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Fax"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="email">E-mail adres*:</label>
+                <input class="client-data-field" type="email" asp-for="Client.EmailAdres"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="contactpersoon">Contactpersoon*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.Contactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
+            </td>
+
+            <td style="vertical-align: top">
+                <label for="factuurNaam">Naam (factuur)*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurNaam"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="factuurAdres">Adres (factuur)*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurAdres"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="factuurPostcode">Postcode (factuur)*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurPostcode"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="factuurWoonplaats">Woonplaats (factuur)*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurWoonplaats"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="factuurContactpersoon">Factuur t.a.v.*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="factuurEmail">Digi factuur*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.FactuurEmail"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="BTWnummer">Btw-Vat nr*:</label>
+                <input class="client-data-field" type="text" asp-for="Client.BTWnummer"readonly="@(isReadOnly ? "readonly" : null)" />
+
+                <label for="NotitiesContactpersoon">Notities Contact:</label>
+                <input class="client-data-field" type="text" asp-for="Client.NotitiesContactpersoon"readonly="@(isReadOnly ? "readonly" : null)" />
+            </td>
+        </tr>
+    </table>
+
+    <div id="notities-container">
+        <label for="notes">Notities:</label>
+        <textarea id="notes" class="client-data-field" asp-for="Client.Notities" readonly="@(isReadOnly ? "readonly" : null)"></textarea>
+    </div>
 </form>
 
 <script>
+
+    const klanten = @Html.Raw(allclients);
+    const input = document.getElementById('search-client');
+    const autocomplete = document.getElementById('autocomplete');
+
+    input.addEventListener("input", function(){
+        const typedText = this.value.toLowerCase();
+        autocomplete.innerHTML = "";
+
+        if (!typedText) return;
+
+        const candidates = klanten.filter(x => x.toLowerCase().includes(typedText));
+
+        candidates.forEach(x => {
+            const option = document.createElement("div");
+            option.textContent = x;
+            option.style.padding = "5px";
+            option.style.cursor = "pointer";
+            option.className = "autocomplete-option";
+            
+            option.addEventListener("click", function(){
+                input.value = x;
+                autocomplete.innerHTML = "";
+            });
+
+            autocomplete.appendChild(option);   
+        });
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         const updateButton = document.getElementById('edit-save-btn');
         const cancelButton = document.getElementById('cancel-btn');
@@ -167,4 +205,6 @@
          })
 
     });
+
+
 </script>

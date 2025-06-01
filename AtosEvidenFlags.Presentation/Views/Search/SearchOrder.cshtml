@@ -47,7 +47,7 @@
     let tbody = document.querySelector("#client-table tbody");
 
     searchBar.addEventListener("input", function(){
-        let input = searchBar.value;
+        let input = searchBar.value.trim().toLowerCase();
         tbody.innerHTML = "";
         for (const order of orders){
             let name = "undefined";
@@ -60,7 +60,7 @@
             let rawDate = order.Orderdatum;
             let dateObj = new Date(rawDate);
             let formattedDate = dateObj.toLocaleDateString('nl-NL');
-            if (order.NaamVlag.toLowerCase().includes(input.toLowerCase())){
+            if ((name || "").toLowerCase().includes(input.trim().toLowerCase())){
                 let row = document.createElement("tr");
                 row.innerHTML = `
                 <td id="orderNummer">${order.Ordernummer}</td>
@@ -72,4 +72,6 @@
             }
         }
     });
+
+    
 </script>

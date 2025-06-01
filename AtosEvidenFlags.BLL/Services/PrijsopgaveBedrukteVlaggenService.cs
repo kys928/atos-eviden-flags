@@ -16,11 +16,6 @@ namespace AtosEvidenFlags.BLL.Services
             _prijsopgaveBedrukteVlaggenRepo = prijsopgaveBedrukteVlaggenRepo;
         }
 
-        public async Task<IEnumerable<PrijsopgaveBedrukteVlaggenModel>> GetAllOffers()
-        {
-            return await _prijsopgaveBedrukteVlaggenRepo.GetAllOffers();
-        }
-
         public async Task<PrijsopgaveBedrukteVlaggenDTO> CreateNewOffer(
             PrijsopgaveBedrukteVlaggenDTO offerDto
         )
@@ -47,10 +42,10 @@ namespace AtosEvidenFlags.BLL.Services
             return new PrijsopgaveBedrukteVlaggenDTO(createdOffer);
         }
 
-        public async Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers(KlantDTO client)
+        public async Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers(int? clientId)
         {
             var offers = await _prijsopgaveBedrukteVlaggenRepo.GetAllOffers();
-            var clientOffers = offers.Where(r => r.KlantId == client.KlantId).ToList();
+            var clientOffers = offers.Where(r => r.KlantId == clientId).ToList();
             return clientOffers.Select(r => new PrijsopgaveBedrukteVlaggenDTO(r)).ToList();
         }
 

@@ -6,7 +6,7 @@ namespace AtosEvidenFlags.BLL.Interfaces
 	public interface IPrijsopgaveBedrukteVlaggenService
 	{
 		Task<PrijsopgaveBedrukteVlaggenDTO> CreateNewOffer(PrijsopgaveBedrukteVlaggenDTO offerModel);
-		Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers(KlantDTO klant);
+		Task<List<PrijsopgaveBedrukteVlaggenDTO>> GetAllOffers(int? clientId);
 		Task<PrijsopgaveBedrukteVlaggenDTO> GetOfferById(int offerId);
 		Task<int> GetMaxPrijsopgaveId();
 		Task UpdateOffer(PrijsopgaveBedrukteVlaggenDTO offer);

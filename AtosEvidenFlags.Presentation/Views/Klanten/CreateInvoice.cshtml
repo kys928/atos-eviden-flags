@@ -6,52 +6,41 @@
    ViewData["Title"] = "Create Invoice";
    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
-
-<div id="page-container">
-    <section id="table-section">
-        <div id="search-container">
-            <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
-                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
-                <button type="submit" style="display:none;">Submit</button>
-            </form>
-        </div>
-        <table id="client-table">
-            <thead>
-                <tr>
-                    <th>Factuurnummer</th>
-                    <th>Factuurdatum</th>
-                    <th>Geprint</th>
-                    <th>Referentie</th>
-                    <th>Totaal</th>
-                    <th>Vervaldatum</th>
-                    <th>Openstaand</th>
-                    <th>Verstuurd</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var invoice in Model.AllInvoices)
-                {
-                    <tr class="invoice-row" data-id="@invoice.FactuurId">
-                        <td>@invoice.Factuurnummer</td>
-                        <td>@invoice.Factuurdatum?.ToString("yyyy-MM-dd")</td>
-                        <td>@(invoice.Geprint == true ? "Ja" : "Nee")</td>
-                        <td>@invoice.Referentie</td>
-                        <td>@invoice.Vervaldatum?.ToString("yyyy-MM-dd")</td>
-                        <td>@invoice.OpenstaandBedrag</td>
-                        <td>@invoice.Verstuurd</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </section>
-    <div class="button-container">
-        <button onclick="openModal()">Nieuwe factuur...</button>
-        <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
-        <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
-        <button onclick="openFourthModal()">Factuur huurcontract</button>
-    </div>
-</div>
+      <div id="page-container">
+         <section id="table-section">
+            <section id="search-container">
+               <form action="">
+                  <input
+                     type="text"
+                     id="search-client"
+                     placeholder="Zoek klant..."
+                  />
+               </form>
+            </section>
+            <table id="client-table">
+               <thead>
+                  <tr>
+                     <th>Factuurnummer</th>
+                     <th>Factuurdatum</th>
+                     <th>Geprint</th>
+                     <th>Referentie</th>
+                     <th>Totaal</th>
+                     <th>Vervaldatum</th>
+                     <th>Openstaand</th>
+                     <th>Verstuurd</th>
+                  </tr>
+               </thead>
+               <tbody>
+               </tbody>
+            </table>
+         </section>
+         <section class="button-container">
+            <button onclick="openFirstModal()">Nieuwe factuur...</button>
+            <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
+            <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
+            <button onclick="openFourthModal()">Factuur huurcontract</button>
+         </section>
+      </div>
 
 <div id="firstModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
