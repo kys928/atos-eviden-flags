@@ -6,7 +6,6 @@ using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
-using MailKit.Search;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
@@ -14,39 +13,6 @@ namespace AtosEvidenFlags.Presentation.Controllers;
 [SessionAuthorize]
 public class KlantenController : Controller
 {
-<<<<<<< AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
-	private readonly ILogger<KlantenController> _logger;
-	private readonly IKlantenService _clientService;
-	private readonly IHuurcontractService _contractService;
-	private readonly IOfferteVlagMastService _offerService;
-	private readonly IEmailService _emailService;
-	private readonly PDFService _pdfService;
-	private readonly IHerrinneringService _herinneringService;
-	private readonly IEmployeeService _employeeService;
-	private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
-
-	public KlantenController(
-		ILogger<KlantenController> logger,
-		IKlantenService clientService,
-		IHuurcontractService contractService,
-		IOfferteVlagMastService offerService,
-		IPDFService pdfService,
-		IEmailService emailService,
-		IHerrinneringService herinneringService,
-		IEmployeeService employeeService,
-		IPrijsopgaveBedrukteVlaggenService prijsopgaveService
-	)
-	{
-		_logger = logger;
-		_clientService = clientService;
-		_contractService = contractService;
-		_emailService = emailService;
-		_offerService = offerService;
-		_herinneringService = herinneringService;
-		_employeeService = employeeService;
-		_prijsopgaveService = prijsopgaveService;
-	}
-=======
     private readonly ILogger<KlantenController> _logger;
     private readonly IKlantenService _clientService;
     private readonly IHuurcontractService _contractService;
@@ -99,241 +65,123 @@ public class KlantenController : Controller
         _prijsopgaveService = prijsopgaveService;
         _orderVlaggenMastService = orderVlaggenMastService;
     }
->>>>>>> AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
 
-	[HttpGet]
-	public async Task<IActionResult> Klanten()
-	{
-		var model = new KlantenViewModel { Client = await GetClientFromSessionAsync() };
-		return View(model);
-	}
+    [HttpGet]
+    public async Task<IActionResult> Klanten()
+    {
+        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync() };
+        return View(model);
+    }
 
-	[HttpPost]
-	public IActionResult Klanten(KlantenViewModel model)
-	{
-		if (!ModelState.IsValid)
-		{
-			return View();
-		}
+    [HttpPost]
+    public IActionResult Klanten(KlantenViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View();
+        }
 
-		return View(model);
-	}
+        return View(model);
+    }
 
-	[HttpPost]
-	public async Task<IActionResult> SearchClient(string clientName, string currentAction)
-	{
-		if (string.IsNullOrWhiteSpace(clientName))
-		{
-			HttpContext.Session.SetString("ClientId", "");
-			return RedirectToAction(currentAction ?? "Klanten");
-		}
+    [HttpPost]
+    public async Task<IActionResult> SearchClient(string clientName, string currentAction)
+    {
+        if (string.IsNullOrWhiteSpace(clientName))
+        {
+            HttpContext.Session.SetString("ClientId", "");
+            return RedirectToAction(currentAction ?? "Klanten");
+        }
 
-		try
-		{
-			KlantDTO client = await _clientService.GetClientAsync(clientName);
-			// Store client ID in session if client is found
-			HttpContext.Session.SetString("ClientId", client.KlantId.ToString());
-		}
-		catch (ArgumentException ex)
-		{
-			TempData["ServiceResponse"] = ex.Message;
-			HttpContext.Session.SetString("ClientId", "");
-		}
-		catch (InvalidOperationException ex)
-		{
-			TempData["ServiceResponse"] = ex.Message;
-			HttpContext.Session.SetString("ClientId", "");
-		}
+        try
+        {
+            KlantDTO client = await _clientService.GetClientAsync(clientName);
+            // Store client ID in session if client is found
+            HttpContext.Session.SetString("ClientId", client.KlantId.ToString());
+        }
+        catch (ArgumentException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ServiceResponse"] = ex.Message;
+            HttpContext.Session.SetString("ClientId", "");
+        }
 
-		return RedirectToAction(currentAction ?? "Klanten");
-	}
+        return RedirectToAction(currentAction ?? "Klanten");
+    }
 
-	[HttpPost]
-	public async Task<IActionResult> UpdateClient(
-		KlantenViewModel model,
-		string toggleEdit,
-		string saveClient
-	)
-	{
-		var sessionClient = await GetClientFromSessionAsync();
+    [HttpPost]
+    public async Task<IActionResult> UpdateClient(
+        KlantenViewModel model,
+        string toggleEdit,
+        string saveClient
+    )
+    {
+        var sessionClient = await GetClientFromSessionAsync();
 
-		// Toggle edit mode
-		if (!string.IsNullOrEmpty(toggleEdit) && !model.IsEditing)
-		{
-			model.Client = sessionClient;
-			model.IsEditing = true;
-			model.IsCreatingNewClient = false;
-			return View("Klanten", model);
-		}
+        // Toggle edit mode
+        if (!string.IsNullOrEmpty(toggleEdit) && !model.IsEditing)
+        {
+            model.Client = sessionClient;
+            model.IsEditing = true;
+            model.IsCreatingNewClient = false;
+            return View("Klanten", model);
+        }
 
-		// Handle save logic
-		if (!string.IsNullOrEmpty(saveClient))
-		{
-			if (!ModelState.IsValid)
-			{
-				if (model.IsCreatingNewClient)
-				{
-					model.IsEditing = true;
-					model.IsCreatingNewClient = true;
-					return View("Klanten", model);
-				}
-				else
-				{
-					model.IsEditing = true;
-					model.IsCreatingNewClient = false;
-					return View("Klanten", model);
-				}
-			}
+        // Handle save logic
+        if (!string.IsNullOrEmpty(saveClient))
+        {
+            if (!ModelState.IsValid)
+            {
+                if (model.IsCreatingNewClient)
+                {
+                    model.IsEditing = true;
+                    model.IsCreatingNewClient = true;
+                    return View("Klanten", model);
+                }
+                else
+                {
+                    model.IsEditing = true;
+                    model.IsCreatingNewClient = false;
+                    return View("Klanten", model);
+                }
+            }
 
-			if (sessionClient == null || sessionClient.KlantId == null || model.IsCreatingNewClient)
-			{
-				model.Client.KlantId = await _clientService.CreateClientAsync(model.Client);
-			}
-			else
-			{
-				model.Client.KlantId = sessionClient.KlantId;
-				await _clientService.UpdateClientAsync(model.Client);
-			}
+            if (sessionClient == null || sessionClient.KlantId == null || model.IsCreatingNewClient)
+            {
+                model.Client.KlantId = await _clientService.CreateClientAsync(model.Client);
+            }
+            else
+            {
+                model.Client.KlantId = sessionClient.KlantId;
+                await _clientService.UpdateClientAsync(model.Client);
+            }
 
-			HttpContext.Session.SetString("ClientId", model.Client.KlantId.ToString());
-			return RedirectToAction("Klanten");
-		}
+            HttpContext.Session.SetString("ClientId", model.Client.KlantId.ToString());
+            return RedirectToAction("Klanten");
+        }
 
-		return View("Klanten", model);
-	}
+        return View("Klanten", model);
+    }
 
-	[HttpPost]
-	public IActionResult NewClient()
-	{
-		var model = new KlantenViewModel
-		{
-			IsEditing = true,
-			IsCreatingNewClient = true,
-			Client = new KlantDTO(), // empty fields
-		};
+    [HttpPost]
+    public IActionResult NewClient()
+    {
+        var model = new KlantenViewModel
+        {
+            IsEditing = true,
+            IsCreatingNewClient = true,
+            Client = new KlantDTO(), // empty fields
+        };
 
-		HttpContext.Session.SetString("ClientId", "");
+        HttpContext.Session.SetString("ClientId", "");
 
-		return View("Klanten", model);
-	}
+        return View("Klanten", model);
+    }
 
-<<<<<<< AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
-	[HttpGet]
-	public async Task<IActionResult> CreateFlagMastOffer()
-	{
-		List<PrijsopgaveVlaggenEnMastenDTO> offers =
-			await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-		FlagMastOffersViewModel model = new FlagMastOffersViewModel
-		{
-			FlagMastOffers = offers,
-			NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
-		};
-
-		return View(model);
-	}
-
-	// public async Task<IActionResult> GenerateFlagMastOfferPdf(string KlantId)
-	// {
-	//     if (!int.TryParse(KlantId, out int clientId))
-	//     {
-	//         return BadRequest("KlantId must be a valid integer.");
-	//     }
-
-	//     KlantDTO client = await _clientService.GetClientAsync(clientId);
-
-	//     List<PrijsopgaveVlaggenEnMastenDTO> offers = await _offerService.GetAllOffers();
-	//     PrijsopgaveVlaggenEnMastenDTO offer = offers[0];
-
-	//     List<ArtikelDTO> artikels = new List<ArtikelDTO>
-	//     {
-	//         new ArtikelDTO
-	//         {
-	//             ArtikelId = 1,
-	//             ArtikelGroep = 10,
-	//             ArtikelSubgroep = 101,
-	//             Artikelnummer = "VLAG001",
-	//             Omschrijving = "Nederlandse vlag",
-	//             OmschrijvingLang = "Vlag van Nederland met standaard afmetingen",
-	//             OmschrijvingVoorKoppeling = "NL vlag",
-	//             FormaatId = 5,
-	//             MastId = 2,
-	//             Prijs = 49.99m,
-	//             Actieprijs = 39.99m,
-	//             Inkoopprijs = 25.00m,
-	//             VoorraadArtikel = "Ja",
-	//             Afbeelding = "vlag_nl.jpg",
-	//             Aantal = 10,
-	//             ActieVan = DateTime.Today,
-	//             ActieTot = DateTime.Today.AddDays(10),
-	//             Verzendkosten = "5.95",
-	//             DatumWijziging = DateTime.Now,
-	//         },
-	//         new ArtikelDTO
-	//         {
-	//             ArtikelId = 2,
-	//             ArtikelGroep = 10,
-	//             ArtikelSubgroep = 102,
-	//             Artikelnummer = "MAST002",
-	//             Omschrijving = "Vlaggenmast aluminium",
-	//             OmschrijvingLang = "Vlaggenmast van 6 meter, aluminium",
-	//             OmschrijvingVoorKoppeling = "Mast 6m ALU",
-	//             FormaatId = null,
-	//             MastId = 2,
-	//             Prijs = 120.00m,
-	//             Actieprijs = 99.99m,
-	//             Inkoopprijs = 80.00m,
-	//             VoorraadArtikel = "Ja",
-	//             Afbeelding = "mast_alu.jpg",
-	//             Aantal = 5,
-	//             ActieVan = DateTime.Today.AddDays(-5),
-	//             ActieTot = DateTime.Today.AddDays(5),
-	//             Verzendkosten = "10.00",
-	//             DatumWijziging = DateTime.Now,
-	//         },
-	//     };
-	//     Console.WriteLine($"Klant: {client.KlantId}");
-	//     Console.WriteLine($"Offer: {offer.PrijsopgaveId}");
-	//     Console.WriteLine($"Artikel: {artikels[0].ArtikelId}");
-	//     Console.WriteLine($"PDFService: {_pdfService.GetType()}");
-
-	//     byte[] pdf = _pdfService.PrijsopgaveVlaggenEnMastenToPDF(client, offer, artikels);
-	//     return File(pdf, "application/pdf", "document.pdf");
-	// }
-
-	[HttpPost]
-	public async Task<IActionResult> NewFlagMastOffer(FlagMastOffersViewModel model)
-	{
-
-		try
-		{
-			model.NewOffer.Template = "";
-			model.NewOffer.OfferteInfo = "";
-			model.NewOffer.Bijzonderheden = "";
-			model.NewOffer.Referentie = "";
-			model.NewOffer.Notities = string.IsNullOrWhiteSpace(model.NewOffer.Notities) ? "No note" : model.NewOffer.Notities;
-
-			var client = await GetClientFromSessionAsync();
-			if (client == null || client.KlantId == null)
-			{
-				TempData["ServiceResponse"] = "Client not found.";
-				return RedirectToAction("CreateFlagMastOffer");
-			}
-			model.NewOffer.KlantId = client.KlantId.Value;
-			var userid = HttpContext.Session.GetString("UserId");
-			model.NewOffer.WerknemerId = int.Parse(userid);
-			PrijsopgaveVlaggenEnMastenDTO newOffer = await _offerService.CreateNewOffer(
-				model.NewOffer
-			);
-			TempData["ServiceResponse"] = "Offer created successfully.";
-			return RedirectToAction("CreateFlagMastOffer");
-		}
-		catch (Exception ex)
-		{
-			TempData["ServiceResponse"] = ex.Message;
-			return RedirectToAction("CreateFlagMastOffer");
-		}
-	}
-=======
     [HttpGet]
     public async Task<IActionResult> CreateFlagMastOffer()
     {
@@ -383,7 +231,6 @@ public class KlantenController : Controller
         }
         return RedirectToAction("CreateFlagMastOffer");
     }
->>>>>>> AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
 
     [HttpGet]
     public async Task<IActionResult> PopulateInsideTable()
@@ -393,619 +240,6 @@ public class KlantenController : Controller
         return PartialView("_InsideLinesTable", lines);
     }
 
-<<<<<<< AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
-	[HttpPost]
-	public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
-	{
-		var offer = await _offerService.GetOfferById(PrijsopgaveId);
-
-		if (offer == null)
-		{
-			TempData["Error"] = "Offer not found.";
-			return RedirectToAction("CreateFlagMastOffer");
-		}
-
-		var allOffers =
-			await _offerService.GetAllOffers() ?? new List<PrijsopgaveVlaggenEnMastenDTO>();
-
-		var model = new FlagMastOffersViewModel
-		{
-			FlagMastOffers = allOffers,
-			SelectedOffer = offer,
-			NewOffer = new PrijsopgaveVlaggenEnMastenDTO(),
-		};
-
-		return View("CreateFlagMastOffer", model);
-	}
-	[HttpPost]
-	public async Task<IActionResult> EditFlagMastOffer([FromBody] PrijsopgaveVlaggenEnMastenDTO offer)
-	{
-		Console.WriteLine($"Incoming data: {System.Text.Json.JsonSerializer.Serialize(offer)}");
-
-		if (!ModelState.IsValid)
-		{
-			var errors = ModelState
-				.Where(ms => ms.Value.Errors.Any())
-				.Select(ms => new
-				{
-					Field = ms.Key,
-					Errors = ms.Value.Errors.Select(e => e.ErrorMessage).ToList()
-				});
-
-			foreach (var error in errors)
-			{
-				Console.WriteLine($"Validation failed for field {error.Field}: {string.Join(", ", error.Errors)}");
-			}
-
-			return Json(new { success = false, message = "Invalid data. Please check the form.", errors });
-		}
-
-		try
-		{
-			offer.Bijzonderheden ??= string.Empty;
-			var result = await _offerService.UpdateOffer(offer);
-
-			if (result == null)
-			{
-				return Json(new { success = false, message = "Offer not found in the database." });
-			}
-
-			return Json(new { success = true, message = "Offer updated successfully." });
-		}
-		catch (Exception ex)
-		{
-			Console.WriteLine($"Error updating offer: {ex.Message}");
-			return Json(new { success = false, message = $"Error updating offer: {ex.Message}" });
-		}
-	}
-
-	[HttpPost]
-	public async Task<IActionResult> DeleteFlagMastOffer(int prijsopgaveId)
-	{
-		try
-		{
-			bool result = await _offerService.DeleteOffer(prijsopgaveId);
-			if (result)
-			{
-				return Json(new { success = true, message = "Offer deleted successfully." });
-			}
-			else
-			{
-				return Json(new { success = false, message = "Failed to delete offer." });
-			}
-		}
-		catch (Exception ex)
-		{
-			return Json(new { success = false, message = $"Error deleting offer: {ex.Message}" });
-		}
-	}
-
-	[HttpGet]
-	public async Task<IActionResult> GetOfferDetails(int prijsopgaveId)
-	{
-		var offer = await _offerService.GetOfferById(prijsopgaveId);
-		if (offer == null)
-		{
-			return NotFound();
-		}
-
-		return Json(new
-		{
-			prijsopgaveId = offer.PrijsopgaveId,
-			emailAdres = offer.EmailAdres,
-			contactpersoon = offer.Contactpersoon,
-			bijzonderheden = offer.Bijzonderheden,
-			levertijd = offer.Levertijd,
-			referentie = offer.Referentie,
-			werkenmerId = offer.WerknemerId,
-			geprint = offer.Geprint,
-			offerteInfo = offer.OfferteInfo,
-			klantId = offer.KlantId,
-			datumPrijsopgave = offer.DatumPrijsopgave.ToString("yyyy-MM-dd"),
-			btw = offer.BTW,
-			notities = offer.Notities
-
-
-		});
-	}
-
-
-
-	[HttpGet]
-	public async Task<IActionResult> CreatePrintedFlagOffer()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-		int clientId;
-
-		if (client?.KlantId == null)
-		{
-			var emptyModel = new PrintedOffersViewModel
-			{
-				PrintedOffers = new List<PrijsopgaveBedrukteVlaggenDTO>(),
-				NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
-
-			};
-			return View(emptyModel);
-		}
-		else
-		{
-			clientId = client.KlantId.Value; // Safe because we checked for null
-		}
-
-
-		int MaxID = await _prijsopgaveService.GetMaxPrijsopgaveId() + 1;
-		List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(clientId);
-
-		Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>> regelsPerOffer = new();
-
-		foreach (var offer in offers)
-		{
-			Console.WriteLine($"Offer ID: {offer.PrijsopgaveId}");
-
-			if (offer.PrijsopgaveId != null)
-			{
-				var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(offer.PrijsopgaveId.Value);
-				Console.WriteLine($"Offer {offer.PrijsopgaveId.Value} returned {regels.Count} regels");
-				regelsPerOffer[offer.PrijsopgaveId.Value] = regels;
-				Console.WriteLine($"Aantal offers gevonden: {offers.Count}");
-				foreach (var regel in regels)
-				{
-					Console.WriteLine($"PrijsopgaveId: {offer.PrijsopgaveId.Value}, RegelId: {regel.PrijsopgaveRegelId}");
-				}
-
-			}
-		}
-		PrintedOffersViewModel model = new PrintedOffersViewModel
-		{
-			PrintedOffers = offers,
-			NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
-			MaxId = MaxID,
-			RegelsPerOffer = regelsPerOffer,
-
-		};
-
-		return View(model);
-	}
-
-	[HttpPost]
-	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> CreatePrintedFlagOffer(PrintedOffersViewModel model)
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-
-		if (client?.KlantId == null)
-		{
-
-			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
-			return RedirectToAction(nameof(Klanten));
-		}
-		Console.WriteLine("Si kokot?");
-
-
-
-		if (!ModelState.IsValid)
-		{
-			model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
-			Console.WriteLine($"Fetched {model.PrintedOffers.Count} PrintedOffers for client.");
-
-			var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
-
-
-
-			foreach (var offer in model.PrintedOffers)
-			{
-				if (offer.PrijsopgaveId != null)
-				{
-					var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(offer.PrijsopgaveId.Value);
-					Console.WriteLine($"Fetched {regels.Count} regels for PrijsopgaveId: {offer.PrijsopgaveId.Value}");
-
-					regelsPerOffer[offer.PrijsopgaveId.Value] = regels;
-
-
-				}
-			}
-			model.RegelsPerOffer = regelsPerOffer;
-			Console.WriteLine($"Regels per offer{regelsPerOffer.Count}");
-			return View(model);
-		}
-
-		model.NewPrijsopgave.KlantId = (int)client.KlantId;
-		model.NewPrijsopgave.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
-
-
-
-		try
-		{
-
-			if (model?.NewPrijsopgave.PrijsopgaveId != null)
-			{
-
-				var existing = await _prijsopgaveService.GetOfferById(model.NewPrijsopgave.PrijsopgaveId.Value);
-				model.NewRegels.PrijsopgaveId = existing.PrijsopgaveId;
-				if (existing.PrijsopgaveId != null)
-				{
-					Console.WriteLine("PrijsopgaveId is not null");
-					Console.WriteLine($"PrijsopgaveId: {model.NewRegels.PrijsopgaveId}");
-
-					if (IsUserAdmin())
-					{
-
-						await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave);
-
-
-						var existingRegels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(existing.PrijsopgaveId.Value);
-						var matchingRegel = existingRegels.FirstOrDefault(r => r.PrijsopgaveId == model.NewRegels.PrijsopgaveId);
-
-						if (matchingRegel != null)
-						{
-							model.NewRegels.PrijsopgaveRegelId = matchingRegel.PrijsopgaveRegelId;
-							Console.WriteLine($"Matched regel with ID: {model.NewRegels.PrijsopgaveRegelId}");
-						}
-						else
-						{
-							Console.WriteLine("No matching regel found; will not update.");
-							TempData["ServiceResponse"] = "No matching regel found to update.";
-							return RedirectToAction(nameof(CreatePrintedFlagOffer));
-						}
-
-						await _prijsopgaveService.UpdateRegels(model.NewRegels);
-						TempData["ServiceResponse"] = "Offer updated successfully.";
-					}
-				}
-				else
-				{
-					Console.WriteLine("PrijsopgaveId is null");
-					var createdOffer = await _prijsopgaveService.CreateNewOffer(model.NewPrijsopgave);
-					await _prijsopgaveService.AddRegelToOffer(createdOffer.PrijsopgaveId.Value, model.NewRegels);
-					TempData["ServiceResponse"] = "Offer created successfully.";
-				}
-			}
-
-			return RedirectToAction(nameof(CreatePrintedFlagOffer));
-		}
-		catch (Exception ex)
-		{
-			ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
-			model.PrintedOffers = await _prijsopgaveService.GetAllOffers(client);
-			var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
-			return View(model);
-		}
-
-	}
-
-
-
-	[HttpGet]
-	public async Task<IActionResult> CreateFlagMastOrder()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		int clientId;
-		if (client == null || client.KlantId == null)
-		{
-			clientId = 0;
-		}
-		else
-		{
-			clientId = client.KlantId.Value; // Safe because we checked for null
-		}
-		List<OrderVlaggenEnMastenDTO> orders = await _clientService.GetFlagOrdersAsync(clientId);
-
-		FlagMastOrdersViewModel model = new FlagMastOrdersViewModel { ClientOrders = orders };
-
-		return View(model);
-	}
-
-	[HttpGet]
-	public async Task<IActionResult> CreatePrintedFlagOrder()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		int clientId;
-		if (client == null || client.KlantId == null)
-		{
-			clientId = 0;
-		}
-		else
-		{
-			clientId = client.KlantId.Value;
-		}
-		List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
-
-		PrintedOrdersViewModel model = new PrintedOrdersViewModel { PrintedOrders = orders };
-
-		return View(model);
-	}
-
-	[HttpGet]
-	public async Task<IActionResult> RentingContract()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		if (client?.KlantId == null)
-		{
-			return View(
-				new HuurcontractViewModel
-				{
-					AllContracts = new List<HuurcontractDTO>(),
-					NewContract = new HuurcontractDTO(),
-				}
-			);
-		}
-
-		int maxID = await _contractService.GetMaxContractIdAsync() + 1;
-		var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
-		var model = new HuurcontractViewModel
-		{
-			AllContracts = contracts,
-			NewContract = new HuurcontractDTO(),
-			MaxId = maxID,
-		};
-
-		return View(model);
-	}
-
-	[HttpPost]
-	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> CreateContract(HuurcontractViewModel model)
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		if (client?.KlantId == null)
-		{
-			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
-			return RedirectToAction(nameof(Klanten));
-		}
-
-		if (!ModelState.IsValid)
-		{
-			model.AllContracts = await _contractService.GetContractsByClientIdAsync(
-				client.KlantId.Value
-			);
-			return View("RentingContract", model);
-		}
-
-		try
-		{
-			model.NewContract.KlantId = client.KlantId;
-			model.NewContract.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
-
-			await _contractService.CreateContractAsync(model.NewContract);
-			TempData["ServiceResponse"] = "Contract successfully created.";
-		}
-		catch (Exception ex)
-		{
-			ModelState.AddModelError("", "Error creating contract: " + ex.Message);
-			model.AllContracts = await _contractService.GetContractsByClientIdAsync(
-				client.KlantId.Value
-			);
-			return View("RentingContract", model);
-		}
-
-		return RedirectToAction(nameof(RentingContract));
-	}
-
-	[HttpGet]
-	public IActionResult CreateInvoice() => View();
-
-	[HttpGet]
-	public async Task<IActionResult> CreateReminder()
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		if (client?.KlantId == null)
-		{
-			var emptyModel = new HerrineringViewModel
-			{
-				AllReminders = new List<HerinneringDTO>(),
-				NewReminder = new HerinneringDTO()
-			};
-
-			return View(emptyModel);
-		}
-
-		int MaxID = await _herinneringService.GetMaxReminderId() + 1;
-		var reminders = await _herinneringService.GetRemindersForClient(client);
-		var model = new HerrineringViewModel
-		{
-			AllReminders = reminders,
-			NewReminder = new HerinneringDTO(),
-			MaxId = MaxID
-		};
-
-		return View(model);
-	}
-
-	[HttpPost]
-	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> CreateReminder(HerrineringViewModel model)
-	{
-		KlantDTO client = await GetClientFromSessionAsync();
-
-		if (client?.KlantId == null)
-		{
-			TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
-			return RedirectToAction(nameof(Klanten));
-		}
-
-		if (!ModelState.IsValid)
-		{
-			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
-			return View(model);
-		}
-
-		model.NewReminder.KlantId = client.KlantId;
-		model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
-
-		try
-		{
-			if (model.NewReminder.HerinneringId != null)
-			{
-				var existing = await _herinneringService.GetReminderById(
-					model.NewReminder.HerinneringId.Value
-				);
-				if (existing.HerinneringId != null)
-				{
-					if (IsUserAdmin())
-					{
-						await _herinneringService.UpdateReminder(model.NewReminder);
-						TempData["ServiceResponse"] = "Reminder updated successfully.";
-					}
-				}
-				else
-				{
-					await _herinneringService.CreateNewReminder(model.NewReminder);
-					TempData["ServiceResponse"] = "Reminder created successfully.";
-				}
-			}
-			//else
-			//{
-
-			//	await _herinneringService.CreateNewReminder(model.NewReminder);
-			//	TempData["ServiceResponse"] = "Reminder created successfully.";
-			//}
-
-			return RedirectToAction(nameof(CreateReminder));
-		}
-		catch (Exception ex)
-		{
-			ModelState.AddModelError("", "Error saving reminder: " + ex.Message);
-			model.AllReminders = await _herinneringService.GetRemindersForClient(client);
-			return View(model);
-		}
-	}
-
-
-
-	private async Task<KlantDTO> GetClientFromSessionAsync()
-	{
-		string clientIdStr = HttpContext.Session.GetString("ClientId");
-
-		if (int.TryParse(clientIdStr, out int clientId))
-		{
-			return await _clientService.GetClientAsync(clientId);
-		}
-
-		return null;
-	}
-
-	private bool IsUserAdmin()
-	{
-		var isAdminString = HttpContext.Session.GetString("IsAdmin");
-		return bool.TryParse(isAdminString, out bool isAdmin) && isAdmin;
-	}
-
-
-
-	[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-	public IActionResult Error()
-	{
-		return View(
-			new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier }
-		);
-	}
-
-	[HttpPost]
-	public async Task<IActionResult> SendTestEmail()
-	{
-		try
-		{
-			await _emailService.SendEmailAsync(
-				"aleyna111hasanova@gmail.com",
-				" God did",
-				"<p>Test.</p>"
-			);
-
-			TempData["Message"] = "Test email sent successfully!";
-		}
-		catch (Exception ex)
-		{
-			_logger.LogError(ex, "? Email sending failed");
-			TempData["Message"] = "Failed to send email: " + ex.Message;
-		}
-
-		return RedirectToAction("CreatePrintedFlagOffer");
-	}
-
-	//     [HttpPost]
-	//     [ValidateAntiForgeryToken]
-	//     public async Task<IActionResult> SendOfferEmail()
-	//     {
-	//         try
-	//         {
-	//             var klantDto = await GetClientFromSessionAsync();
-	//             if (klantDto == null)
-	//             {
-	//                 TempData["Message"] = "Geen klant geselecteerd.";
-	//                 return RedirectToAction("CreatePrintedFlagOffer");
-	//             }
-
-	//             // 2) Get the specific offer DTO and its articles
-	//             //    (you�ll need an ID or the �latest� offer � adjust as needed)
-	//             var offerDto = await _offerService.GetOfferByClientAsync(klantDto.KlantId.Value);
-	//             var artikelenDto = await _offerService.GetOfferArticlesAsync(offerDto.OfferteId);
-
-	//             // 3) Map to your PDFService models
-	//             var klantModel = new KlantModel
-	//             {
-	//                 Naam = klantDto.Naam,
-	//                 Adres = klantDto.Adres,
-	//                 Postcode = klantDto.Postcode,
-	//                 Woonplaats = klantDto.Woonplaats,
-	//                 Telefoon = klantDto.Telefoon,
-	//                 Contactpersoon = klantDto.Contactpersoon
-	//             };
-
-	//             var prijsModel = new PrijsopgaveVlaggenEnMastenModel
-	//             {
-	//                 BTW = offerDto.BTW,
-	//                 DatumPrijsopgave = offerDto.DatumPrijsopgave,
-	//                 Notities = offerDto.Notities,
-	//                 Referentie = offerDto.Referentie,
-	//                 Levertijd = offerDto.Levertijd
-	//             };
-
-	//             var artikelModels = artikelenDto.Select(a => new ArtikelModel
-	//             {
-	//                 Aantal = a.Aantal,
-	//                 Omschrijving = a.Omschrijving,
-	//                 Prijs = a.Prijs
-	//             }).ToList();
-
-	//             // 4) Generate the PDF bytes
-	//             byte[] pdfBytes = _pdfService
-	//                 .PrijsopgaveVlaggenEnMastenToPDF(klantModel, prijsModel, artikelModels);
-
-	//             // 5) Build attachment (with .pdf extension!)
-	//             var attachment = new EmailAttachmentDto
-	//             {
-	//                 FileName = $"Offerte_{offerDto.OfferteId}.pdf",
-	//                 Content = pdfBytes,
-	//                 ContentType = "application/pdf"
-	//             };
-
-	//             // 6) Send it
-	//             await _emailService.SendEmailAsync(
-	//                 to: klantDto.EmailAdres,
-	//                 subject: "Uw prijsopgave",
-	//                 body: "<p>Beste klant, in de bijlage vindt u uw prijsopgave.</p>",
-	//                 attachments: new[] { attachment }
-	//             );
-
-	//             TempData["Message"] = "Offerte per e-mail succesvol verzonden!";
-	//         }
-	//         catch (Exception ex)
-	//         {
-	//             _logger.LogError(ex, "Fout bij e-mailen van offerte");
-	//             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
-	//         }
-
-	//         return RedirectToAction("CreatePrintedFlagOffer");
-
-	//     }
-	// }
-=======
     [HttpPost]
     public async Task<IActionResult> ShowOfferDetails(int PrijsopgaveId)
     {
@@ -1136,7 +370,6 @@ public class KlantenController : Controller
             {
                 PrintedOffers = new List<PrijsopgaveBedrukteVlaggenDTO>(),
                 NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
-
             };
             return View(emptyModel);
         }
@@ -1145,9 +378,10 @@ public class KlantenController : Controller
             clientId = client.KlantId.Value; // Safe because we checked for null
         }
 
-
         int MaxID = await _prijsopgaveService.GetMaxPrijsopgaveId() + 1;
-        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(clientId);
+        List<PrijsopgaveBedrukteVlaggenDTO> offers = await _clientService.GetPrintedOffersAsync(
+            clientId
+        );
 
         Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>> regelsPerOffer = new();
 
@@ -1157,15 +391,20 @@ public class KlantenController : Controller
 
             if (offer.PrijsopgaveId != null)
             {
-                var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(offer.PrijsopgaveId.Value);
-                Console.WriteLine($"Offer {offer.PrijsopgaveId.Value} returned {regels.Count} regels");
+                var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(
+                    offer.PrijsopgaveId.Value
+                );
+                Console.WriteLine(
+                    $"Offer {offer.PrijsopgaveId.Value} returned {regels.Count} regels"
+                );
                 regelsPerOffer[offer.PrijsopgaveId.Value] = regels;
                 Console.WriteLine($"Aantal offers gevonden: {offers.Count}");
                 foreach (var regel in regels)
                 {
-                    Console.WriteLine($"PrijsopgaveId: {offer.PrijsopgaveId.Value}, RegelId: {regel.PrijsopgaveRegelId}");
+                    Console.WriteLine(
+                        $"PrijsopgaveId: {offer.PrijsopgaveId.Value}, RegelId: {regel.PrijsopgaveRegelId}"
+                    );
                 }
-
             }
         }
         PrintedOffersViewModel model = new PrintedOffersViewModel
@@ -1174,7 +413,6 @@ public class KlantenController : Controller
             NewPrijsopgave = new PrijsopgaveBedrukteVlaggenDTO(),
             MaxId = MaxID,
             RegelsPerOffer = regelsPerOffer,
-
         };
 
         return View(model);
@@ -1186,16 +424,12 @@ public class KlantenController : Controller
     {
         KlantDTO client = await GetClientFromSessionAsync();
 
-
         if (client?.KlantId == null)
         {
-
             TempData["ServiceResponse"] = "No client selected. Please search for a client first.";
             return RedirectToAction(nameof(Klanten));
         }
         Console.WriteLine("Si kokot?");
-
-
 
         if (!ModelState.IsValid)
         {
@@ -1204,18 +438,18 @@ public class KlantenController : Controller
 
             var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
 
-
-
             foreach (var offer in model.PrintedOffers)
             {
                 if (offer.PrijsopgaveId != null)
                 {
-                    var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(offer.PrijsopgaveId.Value);
-                    Console.WriteLine($"Fetched {regels.Count} regels for PrijsopgaveId: {offer.PrijsopgaveId.Value}");
+                    var regels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(
+                        offer.PrijsopgaveId.Value
+                    );
+                    Console.WriteLine(
+                        $"Fetched {regels.Count} regels for PrijsopgaveId: {offer.PrijsopgaveId.Value}"
+                    );
 
                     regelsPerOffer[offer.PrijsopgaveId.Value] = regels;
-
-
                 }
             }
             model.RegelsPerOffer = regelsPerOffer;
@@ -1226,15 +460,13 @@ public class KlantenController : Controller
         model.NewPrijsopgave.KlantId = (int)client.KlantId;
         model.NewPrijsopgave.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
-
-
         try
         {
-
             if (model?.NewPrijsopgave.PrijsopgaveId != null)
             {
-
-                var existing = await _prijsopgaveService.GetOfferById(model.NewPrijsopgave.PrijsopgaveId.Value);
+                var existing = await _prijsopgaveService.GetOfferById(
+                    model.NewPrijsopgave.PrijsopgaveId.Value
+                );
                 model.NewRegels.PrijsopgaveId = existing.PrijsopgaveId;
                 if (existing.PrijsopgaveId != null)
                 {
@@ -1243,17 +475,21 @@ public class KlantenController : Controller
 
                     if (IsUserAdmin())
                     {
-
                         await _prijsopgaveService.UpdateOffer(model.NewPrijsopgave);
 
-
-                        var existingRegels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(existing.PrijsopgaveId.Value);
-                        var matchingRegel = existingRegels.FirstOrDefault(r => r.PrijsopgaveId == model.NewRegels.PrijsopgaveId);
+                        var existingRegels = await _prijsopgaveService.GetRegelsByPrijsopgaveId(
+                            existing.PrijsopgaveId.Value
+                        );
+                        var matchingRegel = existingRegels.FirstOrDefault(r =>
+                            r.PrijsopgaveId == model.NewRegels.PrijsopgaveId
+                        );
 
                         if (matchingRegel != null)
                         {
                             model.NewRegels.PrijsopgaveRegelId = matchingRegel.PrijsopgaveRegelId;
-                            Console.WriteLine($"Matched regel with ID: {model.NewRegels.PrijsopgaveRegelId}");
+                            Console.WriteLine(
+                                $"Matched regel with ID: {model.NewRegels.PrijsopgaveRegelId}"
+                            );
                         }
                         else
                         {
@@ -1269,8 +505,13 @@ public class KlantenController : Controller
                 else
                 {
                     Console.WriteLine("PrijsopgaveId is null");
-                    var createdOffer = await _prijsopgaveService.CreateNewOffer(model.NewPrijsopgave);
-                    await _prijsopgaveService.AddRegelToOffer(createdOffer.PrijsopgaveId.Value, model.NewRegels);
+                    var createdOffer = await _prijsopgaveService.CreateNewOffer(
+                        model.NewPrijsopgave
+                    );
+                    await _prijsopgaveService.AddRegelToOffer(
+                        createdOffer.PrijsopgaveId.Value,
+                        model.NewRegels
+                    );
                     TempData["ServiceResponse"] = "Offer created successfully.";
                 }
             }
@@ -1284,7 +525,6 @@ public class KlantenController : Controller
             var regelsPerOffer = new Dictionary<int, List<PrijsopgaveBedrukteVlaggenRegelsDTO>>();
             return View(model);
         }
-
     }
 
     [HttpGet]
@@ -1304,7 +544,7 @@ public class KlantenController : Controller
                 werknemerModel != null ? new WerknemersDTO(werknemerModel) : null;
 
             var offers = await _offerService.GetAllOffers();
-			var orders = await _orderVlaggenMastService.GetAllClientOrders(client.KlantId.Value);
+            var orders = await _orderVlaggenMastService.GetAllClientOrders(client.KlantId.Value);
             var employees = await _employeeService.GetAllEmployeesAsync();
 
             model.AllWerkenemrs = employees;
@@ -1317,27 +557,27 @@ public class KlantenController : Controller
             model.ClientOrders = orders;
             model.NextOrderId = nextOrderId;
             model.VlagMastOffers = offers;
-			model.CurrentOrder = new OrderVlaggenEnMastenDTO
-			{
-				KlantId = client.KlantId.Value,
-				Orderdatum = DateTime.Today,
-				Geprint = "Nee",
-				Gefactureerd = "Nee",
-				Contactpersoon = werknemer?.Werknemer ?? client.Contactpersoon ?? string.Empty,
-				EmailAdres = string.Empty,
-				AfleverNaam = client.Naam ?? string.Empty,
-				AfleverAdres = client.Adres ?? string.Empty,
-				AfleverPostcode = client.Postcode ?? string.Empty,
-				AfleverWoonplaats = client.Woonplaats ?? string.Empty,
-				AfleverTelefoon = client.Telefoon ?? string.Empty,
-				AfleverContactpersoon = client.Contactpersoon ?? string.Empty,
-			};
-		}
-		else
-		{
-			model.ClientOrders = new List<OrderVlaggenEnMastenDTO>();
-			model.CurrentOrder = new OrderVlaggenEnMastenDTO();
-		}
+            model.CurrentOrder = new OrderVlaggenEnMastenDTO
+            {
+                KlantId = client.KlantId.Value,
+                Orderdatum = DateTime.Today,
+                Geprint = "Nee",
+                Gefactureerd = "Nee",
+                Contactpersoon = werknemer?.Werknemer ?? client.Contactpersoon ?? string.Empty,
+                EmailAdres = string.Empty,
+                AfleverNaam = client.Naam ?? string.Empty,
+                AfleverAdres = client.Adres ?? string.Empty,
+                AfleverPostcode = client.Postcode ?? string.Empty,
+                AfleverWoonplaats = client.Woonplaats ?? string.Empty,
+                AfleverTelefoon = client.Telefoon ?? string.Empty,
+                AfleverContactpersoon = client.Contactpersoon ?? string.Empty,
+            };
+        }
+        else
+        {
+            model.ClientOrders = new List<OrderVlaggenEnMastenDTO>();
+            model.CurrentOrder = new OrderVlaggenEnMastenDTO();
+        }
 
         return View(model);
     }
@@ -1358,28 +598,25 @@ public class KlantenController : Controller
 
         try
         {
-            if (model.CurrentOrder.OrderId != null)
-            {
-                bool exists = await _orderVlaggenMastService.OrderExistsAsync(
-                    model.CurrentOrder.OrderId
-                );
+            bool exists = await _orderVlaggenMastService.OrderExistsAsync(
+                model.CurrentOrder.OrderId
+            );
 
-                if (!exists)
+            if (!exists)
+            {
+                await _orderVlaggenMastService.CreateFlagMastOrderAsync(model.CurrentOrder);
+                TempData["ServiceResponse"] = "New order created successfully!";
+            }
+            else
+            {
+                if (IsUserAdmin())
                 {
-                    await _orderVlaggenMastService.CreateFlagMastOrderAsync(model.CurrentOrder);
-                    TempData["ServiceResponse"] = "New order created successfully!";
-                }
-                else
-                {
-                    if (IsUserAdmin())
-                    {
-                        bool updated = await _orderVlaggenMastService.UpdateFlagMastOrderAsync(
-                            model.CurrentOrder
-                        );
-                        TempData["ServiceResponse"] = updated
-                            ? "Order updated successfully (Admin)!"
-                            : "Order update failed (Admin).";
-                    }
+                    bool updated = await _orderVlaggenMastService.UpdateFlagMastOrderAsync(
+                        model.CurrentOrder
+                    );
+                    TempData["ServiceResponse"] = updated
+                        ? "Order updated successfully (Admin)!"
+                        : "Order update failed (Admin).";
                 }
             }
         }
@@ -2057,5 +1294,4 @@ public class KlantenController : Controller
 
         return RedirectToAction("CreatePrintedFlagOffer");
     }
->>>>>>> AtosEvidenFlags.Presentation/Controllers/KlantenController.cs
 }
