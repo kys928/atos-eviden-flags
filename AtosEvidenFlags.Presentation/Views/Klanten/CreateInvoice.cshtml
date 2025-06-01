@@ -43,6 +43,7 @@
             <span class="close" onclick="closeFirstModal()">&times;</span>
             <h2>Factuur voor Duikvereniging Ad Fundum! uit Drunen</h2>
             <form>
+            @Html.AntiForgeryToken()
             <label>Email adres:</label>
             <input type="email" class="form-control" />
             <label>Factuur ID</label>

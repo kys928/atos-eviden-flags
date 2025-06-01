@@ -66,6 +66,7 @@
         <span class="close" onclick="closeFirstModal()">&times;</span>
         <h2>Nieuwe order</h2>
         <form>
+            @Html.AntiForgeryToken()
             <label>Email adres:</label>
             <input type="email" class="form-control" />
             <label>Contactpersoon:</label>
@@ -170,6 +171,7 @@
                 <label>Opmerking bevestiging</label>
                 <textarea rows="2" class="form-control"></textarea>
             </form>
+            <input type="hidden" id="selectedPrintedFlagOrderId" value="0" name="selectedPrintedFlagOrderId" />
             <button type="submit" name="pdfKind" value="PrintedFlagOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging mailen</button>
             <button type="button">Order en pakbon</button>
             <button type="button">Leverancier mailen</button>
