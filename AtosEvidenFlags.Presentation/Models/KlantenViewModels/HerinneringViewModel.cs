@@ -11,5 +11,6 @@ namespace AtosEvidenFlags.Presentation.Models
         public List<HerinneringFactuurDTO> AllHerinneringFactuur { get; set; } =
             new List<HerinneringFactuurDTO>();
         public List<int> SelectedFactuurIds { get; set; } = new List<int>();
-    }
+		public List<WerknemersDTO> AllWerkenemrs { get; set; } = new List<WerknemersDTO>();
+	}
 }
