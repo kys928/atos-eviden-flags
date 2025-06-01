@@ -1597,9 +1597,8 @@ public class KlantenController : Controller
                  ) 
                  .ToArray(); 
 
-             await _emailService.SendEmailAsync( 
-                 //to: klantDto.EmailAdres, 
-                 to: "aleyna111hasanova@gmail.com",
+             await _emailService.SendEmailAsync(
+                 klantDto.EmailAdres, 
                  subject: "Uw prijsopgave", 
                  body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", 
                  attachments: attachments 
@@ -1613,6 +1612,6 @@ public class KlantenController : Controller
             TempData["Message"] = "E-mail verzenden mislukt: " + ex.Message;
         }
 
-        return RedirectToAction("CreatePrintedFlagOffer");
+        return RedirectToAction("Klanten");
     }
 }
