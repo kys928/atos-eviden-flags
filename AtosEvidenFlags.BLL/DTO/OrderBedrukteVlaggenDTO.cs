@@ -71,6 +71,7 @@ namespace AtosEvidenFlags.BLL.DTO
             Sticker = x.Sticker;
             EmailAdres = x.EmailAdres;
             Contactpersoon = x.Contactpersoon;
+            Referentie = x.Referentie;
         }
     }
 }

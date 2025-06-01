@@ -35,8 +35,6 @@ namespace AtosEvidenFlags.DAL.Models
         [MaxLength(255)]
         public string? Betaling { get; set; } = string.Empty;
 
-        public string Referentie { get; set; } = string.Empty;
-
         [MaxLength(255)]
         public string? Bevestiging { get; set; } = string.Empty;
 
@@ -89,6 +87,9 @@ namespace AtosEvidenFlags.DAL.Models
 
         [MaxLength(50)]
         public string? Contactpersoon { get; set; } = string.Empty;
+
+        [MaxLength(50)]
+        public string? Referentie { get; set; } = string.Empty;
 
         public ICollection<OrderBedrukteVlaggenRegelsModel>? OrderBedrukteVlaggenRegelsModel { get; set; } =
             new List<OrderBedrukteVlaggenRegelsModel>();
