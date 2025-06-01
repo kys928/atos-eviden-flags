@@ -46,6 +46,14 @@ public class OrderBedrukteVlaggenRepo : IOrderBedrukteVlaggenRepo
 
     public async Task<bool> UpdateOrderAsync(OrderBedrukteVlaggenModel order)
     {
+        var trackedEntity = _context.ChangeTracker.Entries<OrderBedrukteVlaggenModel>()
+        .FirstOrDefault(e => e.Entity.OrderId == order.OrderId);
+
+        if (trackedEntity != null)
+        {
+            trackedEntity.State = EntityState.Detached;
+        }
+
         _context.OrderBedrukteVlaggen.Update(order);
         return await _context.SaveChangesAsync() > 0;
     }

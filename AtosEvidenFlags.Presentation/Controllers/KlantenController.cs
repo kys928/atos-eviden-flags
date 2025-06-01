@@ -1092,6 +1092,7 @@ public class KlantenController : Controller
             OrderBedrukteVlaggenRegelsModel regel = new()
             {
                 OrderRegelId = Regel,
+                OrderId = model.OrderId ?? 0,
                 Afbeelding = Afbeelding,
                 Type = Type,
                 Hoeveelheid = Hoeveelheid,
