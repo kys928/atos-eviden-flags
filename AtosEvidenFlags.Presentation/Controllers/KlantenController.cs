@@ -8,6 +8,7 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1214,6 +1215,7 @@ public class KlantenController : Controller
         int selectedReminderId
     )
     {
+        
         try
         {
             var klantDto = await GetClientFromSessionAsync();
@@ -1248,6 +1250,7 @@ public class KlantenController : Controller
             };
 
             List<byte[]> rawPdfs;
+            string FileNameString;
             switch (pdfKind)
             {
                 case "FlagAndMastOffer":
@@ -1275,6 +1278,7 @@ public class KlantenController : Controller
                                 regelsModels
                             ),
                         }.ToList();
+                        FileNameString = "Offerte_Vlag_Mast.pdf";
                     }
                     break;
 
@@ -1302,7 +1306,8 @@ public class KlantenController : Controller
                                  offer, 
                                  regelsModels 
                              ), 
-                         }.ToList(); 
+                         }.ToList();
+                        FileNameString = "Offerte_Bedrukte_Vlag.pdf";
                     }
                     break;
 
@@ -1359,6 +1364,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
+                        FileNameString = "Order_Vlag_Mast.pdf";
                     }
                     break;
 
@@ -1427,6 +1433,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
+                        FileNameString = "Order_Bedrukte_Vlag.pdf";
                     }
                     break;
 
@@ -1481,6 +1488,7 @@ public class KlantenController : Controller
                          {
                         _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),
                     }.ToList();
+                        FileNameString = "Huurcontract.pdf";
                     }
                     break;
 
@@ -1521,7 +1529,6 @@ public class KlantenController : Controller
                             Verstuurd = factuurDto.Verstuurd ?? false,
                         };
 
-                        // 3) map each FactuurRegelsDTO → FactuurRegelsModel
                         var regelsModels = regelsDto
                             .Select(dto => new FactuurRegelsModel
                             {
@@ -1542,6 +1549,7 @@ public class KlantenController : Controller
                         );
 
                         rawPdfs = new List<byte[]> { pdfBytes };
+                        FileNameString = "Factuur.pdf";
                     }
                     break;
 
@@ -1568,6 +1576,7 @@ public class KlantenController : Controller
                         {
                             _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
+                        FileNameString = "Herinnering.pdf";
                     }
                     break;
 
@@ -1580,11 +1589,11 @@ public class KlantenController : Controller
                 .Select(
                     (bytes, idx) => 
                         new EmailAttachmentDto
-                        { 
-                            FileName = $"{pdfKind}_{idx + 1}.pdf", 
+                        {  
+                             FileName = FileNameString,
                              Content = bytes, 
                              ContentType = "application/pdf", 
-                         } 
+                        } 
                  ) 
                  .ToArray(); 
 
