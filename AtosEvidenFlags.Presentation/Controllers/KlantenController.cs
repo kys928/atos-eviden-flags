@@ -8,7 +8,6 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1175,171 +1174,6 @@ public class KlantenController : Controller
         return RedirectToAction("CreatePrintedFlagOrder");
     }
 
-    [HttpPost]
-    public async Task<IActionResult> UpdateOrderPrintedFlag(
-    #region 500 parameters
-        string? EmailAdres,
-        string? Contactpersoon,
-        int Order,
-        string? NaamVlag,
-        decimal Prijsopgave,
-        string? Bevestiging,
-        int Herhaalorder,
-        string? Materiaal,
-        string? Ordernummer,
-        string? Betaling,
-        DateTime OrderDatum,
-        int Leverancier,
-        DateTime ProductieKlaar,
-        string? Verpakking,
-        DateTime AfleverDatum,
-        string? Beeldmateriaal,
-        string? Afwerking,
-        string? Referentie,
-        string? NotitiesInkoop,
-        string? ExtraInfoOrderbon,
-        int klantId,
-        string? Labels,
-        string? Levering,
-        int Regel,
-        string? Kleuren,
-        string? Formaat,
-        string? Afbeelding,
-        string? Type,
-        int Hoeveelheid,
-        decimal Prijs,
-        decimal Btw,
-        decimal ExtraLevering,
-        string? ExtraLeveringInfo,
-        decimal Inkoopprijs,
-        string? OpmerkingBevestiging
-    #endregion
-        )
-
-    {
-        #region Nullable bullshit
-        EmailAdres ??= "";
-        Contactpersoon ??= "";
-        NaamVlag ??= "";
-        Bevestiging ??= "";
-        Materiaal ??= "";
-        Ordernummer ??= "";
-        Betaling ??= "";
-        Verpakking ??= "";
-        Beeldmateriaal ??= "";
-        Afwerking ??= "";
-        Referentie ??= "";
-        NotitiesInkoop ??= "";
-        ExtraInfoOrderbon ??= "";
-        Labels ??= "";
-        Levering ??= "";
-        Kleuren ??= "";
-        Formaat ??= "";
-        Afbeelding ??= "";
-        Type ??= "";
-        ExtraLeveringInfo ??= "";
-        OpmerkingBevestiging ??= "";
-        #endregion
-
-        Console.WriteLine(klantId);
-        var allorders = await _orderbedruktevlaggenservice.GetAllPrintedOrders();
-        var allleveranciers = await _leverancierService.GetAllLeveranciers();
-
-        bool alreadyExists = allorders.Any(x => x.OrderId == Order);
-
-        if (alreadyExists)
-        {
-            OrderBedrukteVlaggenModel model = new()
-            {
-                OrderId = Order,
-                EmailAdres = EmailAdres,
-                Contactpersoon = Contactpersoon,
-                NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
-                Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
-                Materiaal = Materiaal,
-                Ordernummer = Ordernummer,
-                Betaling = Betaling,
-                Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
-                Produktiedatum = ProductieKlaar,
-                Verpakking = Verpakking,
-                Afleverdatum = AfleverDatum,
-                Beeldmateriaal = Beeldmateriaal,
-                Afwerking = Afwerking,
-                NotitiesInkoop = NotitiesInkoop,
-                Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
-                Label = Labels,
-                Levering = Levering,
-                LokatieVlag = Kleuren,
-                Gefactureerd = Formaat,
-                Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
-            };
-            OrderBedrukteVlaggenRegelsModel regel = new()
-            {
-                OrderId = model.OrderId ?? 0,
-                OrderRegelId = Regel,
-                Afbeelding = Afbeelding,
-                Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
-                ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
-            };
-            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
-        }
-        else {
-            OrderBedrukteVlaggenModel model = new()
-            {
-                EmailAdres = EmailAdres,
-                Contactpersoon = Contactpersoon,
-                NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
-                Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
-                Materiaal = Materiaal,
-                Ordernummer = Ordernummer,
-                Betaling = Betaling,
-                Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
-                Produktiedatum = ProductieKlaar,
-                Verpakking = Verpakking,
-                Afleverdatum = AfleverDatum,
-                Beeldmateriaal = Beeldmateriaal,
-                Afwerking = Afwerking,
-                NotitiesInkoop = NotitiesInkoop,
-                Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
-                Label = Labels,
-                Levering = Levering,
-                LokatieVlag = Kleuren,
-                Gefactureerd = Formaat,
-                Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
-            };
-            OrderBedrukteVlaggenRegelsModel regel = new() {
-                OrderId = Order,
-                Afbeelding = Afbeelding,
-                Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
-                ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
-            };
-            await _orderbedruktevlaggenservice.AddOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.AddRowAsync(regel);
-        }
-        return RedirectToAction("CreatePrintedFlagOrder");
-    }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -1355,7 +1189,6 @@ public class KlantenController : Controller
         int selectedReminderId
     )
     {
-        
         try
         {
             var klantDto = await GetClientFromSessionAsync();
@@ -1424,8 +1257,26 @@ public class KlantenController : Controller
 
                 case "PrintedFlagOffers":
                     {
-                        var offer = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
+                        var offerDto = await _bedrukteVlaggen.GetOfferById(bedrukteOfferId);
                         var regelsDto = await _bedrukteVlaggen.GetPrintedOfferRules(bedrukteOfferId);
+                        var offerModel = new PrijsopgaveBedrukteVlaggenModel
+                        {
+                            PrijsopgaveId = offerDto.PrijsopgaveId,
+                            Afwerking = offerDto.Afwerking,
+                            Bijzonderheden = offerDto.Bijzonderheden,
+                            DatumPrijsopgave = offerDto.DatumPrijsopgave,
+                            KlantId = offerDto.KlantId,
+                            Levertijd = offerDto.Levertijd,
+                            Materiaal = offerDto.Materiaal,
+                            Verpakking = offerDto.Verpakking,
+                            WerknemerId = offerDto.WerknemerId,
+                            BTW = offerDto.BTW,
+                            Notities = offerDto.Notities,
+                            Geprint = offerDto.Geprint,
+                            OfferteInfo = offerDto.OfferteInfo,
+                            EmailAdres = offerDto.EmailAdres,
+                            Contactpersoon = offerDto.Contactpersoon
+                        };
                         var regelsModels = regelsDto
                             .Select(dto => new PrijsopgaveBedrukteVlaggenRegelsModel
                              { 
@@ -1443,7 +1294,7 @@ public class KlantenController : Controller
                          { 
                              _pdfService.PrijsopgaveBedrukteVlaggenToPDF( 
                                  klantModel, 
-                                 offer, 
+                                 offerModel, 
                                  regelsModels 
                              ), 
                          }.ToList();
@@ -1504,7 +1355,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Vlag_Mast.pdf";
+                        FileNameString = "Order_Vlaggen_En_Masten.pdf";
                     }
                     break;
 
@@ -1573,7 +1424,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Bedrukte_Vlag.pdf";
+                        FileNameString = "Order_Bedrukte_Vlad.pdf";
                     }
                     break;
 
@@ -1716,7 +1567,7 @@ public class KlantenController : Controller
                         {
                             _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
-                        FileNameString = "Herinnering.pdf";
+                        FileNameString = "Herrinering.pdf";
                     }
                     break;
 
@@ -1725,24 +1576,22 @@ public class KlantenController : Controller
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
 
-            var attachments = rawPdfs 
-                .Select(
-                    (bytes, idx) => 
-                        new EmailAttachmentDto
-                        {  
-                             FileName = FileNameString,
-                             Content = bytes, 
-                             ContentType = "application/pdf", 
-                        } 
-                 ) 
-                 .ToArray(); 
+            var attachments = rawPdfs
+            .Select((bytes, idx) => new EmailAttachmentDto
+            {
+                FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf",
+                Content = bytes,
+                ContentType = "application/pdf",
+            })
+            .ToArray();
 
-             await _emailService.SendEmailAsync(
-                 klantDto.EmailAdres, 
-                 subject: "Uw prijsopgave", 
-                 body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>", 
-                 attachments: attachments 
-             ); 
+            await _emailService.SendEmailAsync(
+                to: klantDto.EmailAdres,
+                subject: "Uw prijsopgave",
+                body: "<p>Beste klant, in de bijlage vindt u uw document(en).</p>",
+                attachments: attachments
+            );
+
 
             TempData["Message"] = "Document per e-mail succesvol verzonden!";
         }
