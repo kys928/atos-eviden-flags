@@ -1,28 +1,29 @@
-@model FlagMastOffersViewModel
+@using System.Text.Json
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 
 @{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
-    ViewData["Title"] = "Create Offer";
+    ViewData["Title"] = "Flag Mast Offers";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
 <div id="page-container">
     <section id="table-section">
-        <section id="search-container">
+        <div id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-               <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
-               <input
-                  type="text"
-                  id="search-client"
-                  name="clientName"
-                  placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
-               />
-
-               <button type="submit" style="display:none;">Submit</button>
-           </form>
-        </section>
+                <input style="display: none;" type="text" value="@currentAction" name="currentAction"/>
+                <input
+                    type="text"
+                    id="search-client"
+                    name="clientName"
+                    placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" 
+                />
+                <button type="submit" style="display:none;">Submit</button>
+            </form>
+        </div>
         <table id="client-table">
             <thead>
+                <tr>
                     <th>Datum</th>
                     <th>Referentie</th>
                     <th>Contactpersoon</th>
@@ -31,75 +32,68 @@
                 </tr>
             </thead>
             <tbody>
-                 @if (Model.FlagMastOffers != null && Model.FlagMastOffers.Any())
-                {
-                    foreach (var offer in Model.FlagMastOffers)
+                    @foreach (var offer in Model.FlagMastOffers)
                     {
-                        <tr style="cursor: pointer;" onclick="submitShowOfferDetailsForm(@offer.PrijsopgaveId)">
+                        <tr class="offer-row" data-id="@offer.PrijsopgaveId">
                             <td>@offer.DatumPrijsopgave.ToString("yyyy-MM-dd")</td>
                             <td>@offer.OfferteInfo</td>
                             <td>@offer.Contactpersoon</td>
                             <td>@offer.EmailAdres</td>
                             <td>@offer.WerknemerId</td>
                         </tr>
-                }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="5">No offers available.</td>
-                </tr>
-            }
-        </tbody>
+                    }
+            </tbody>
         </table>
     </section>
     <div class="button-container">
-        <button onclick="openModal()">Nieuwe prijsopgave...</button>
-        <button onclick="openSecondModal()">Voorbeeld Offerte</button>
-
+        <button onclick="openModal('new')">Nieuwe prijsopgave...</button>
+        <button onclick="openModal('preview')">Voorbeeld Offerte</button>
     </div>
 </div>
 
 <div id="offerModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe prijsopgave</h2>
-        <form asp-action="NewFlagMastOffer" asp-controller="Klanten" method="post">
+        <h2 id="modalTitle">Nieuwe prijsopgave</h2>
+        
+        <form id="offerForm" asp-action="HandleOffer" asp-controller="Klanten" method="post">
             @Html.AntiForgeryToken()
+            <input type="hidden" id="actionType" name="actionType" value="new" />
+            
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres: *</label>
-                    <input required asp-for="NewOffer.EmailAdres" type="email" class="form-control" />
+                    <input required id="EmailAdres" name="NewOffer.EmailAdres" type="email" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Contactpersoon: *</label>
-                    <input required asp-for="NewOffer.Contactpersoon" type="text" class="form-control" />
+                    <input required id="Contactpersoon" name="NewOffer.Contactpersoon" type="text" class="form-control" />
                 </div>
             </div>
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <label>Prijsopgave *</label>
-                    <input required asp-for="NewOffer.PrijsopgaveId" type="text" value="" class="form-control" />
+                    <input required readonly id="PrijsopgaveId" name="NewOffer.PrijsopgaveId" type="text" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Datum *</label>
-                    <input required asp-for="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
+                    <input required id="DatumPrijsopgave" name="NewOffer.DatumPrijsopgave" type="date" class="form-control" />
                 </div>
                 <div class="form-pair">
                     <label>Afgehandeld door *</label>
-                    <select required asp-for="NewOffer.WerknemerId" class="form-select">
-                    <option value="">Selecteer...</option>
-                    @foreach (var employee in Model.FlagMastOffers)
-                    {
-                        <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
-                    }
+                    <select required id="WerknemerId" name="NewOffer.WerknemerId" class="form-select">
+                        <option value="">Selecteer...</option>
+                        @foreach (var employee in Model.FlagMastOffers)
+                        {
+                            <option value="@employee.WerknemerId">@employee.Contactpersoon</option>
+                        }
                     </select>
                 </div>
                 <div class="form-pair">
                     <label>Levertijd *</label>
-                    <select required asp-for="NewOffer.Levertijd" class="form-select">
-                    <option value="">Selecteer...</option>
+                    <select required id="Levertijd" name="NewOffer.Levertijd" class="form-select">
+                        <option value="">Selecteer...</option>
                         <option value="1 week">1 week</option>
                         <option value="1 month">1 month</option>
                         <option value="2 months">2 months</option>    
@@ -110,66 +104,58 @@
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Referentie</label>
-                    <select class="form-select"></select>
+                    <select id="Referentie" name="NewOffer.Referentie" class="form-select"></select>
                 </div>
                 <div class="form-pair notes-row">
                     <label>Notities:</label>
-                    <textarea asp-for="NewOffer.Notities" rows="2" class="form-control"></textarea>
-                    <button type="submit">Opslaan</button>
-                </div>
-            </div>
-
-           <div class="grid-row grid-cols-2">
-            <table class="table mt-3 full-width">
-            <thead>
-                <tr>
-                <th>Artikelnummer</th>
-                <th>Omschrijving</th>
-                <th>Aantal</th>
-                <th>Prijs</th>
-                <th>Totaal</th>
-                <th>Sorteervolgorde</th>
-                </tr>
-            </thead>
-            <tbody id="inside-lines-body">
-                <tr>
-        <td><input asp-for="NewLine.Artikelnummer" class="form-control" /></td>
-        <td><input asp-for="NewLine.Omschrijving"   class="form-control" /></td>
-        <td><input asp-for="NewLine.Hoeveelheid"    class="form-control" type="number" /></td>
-        <td><input asp-for="NewLine.Prijs"          class="form-control" type="number" step="0.01" /></td>
-        <td><!-- calc client-side if needed --></td>
-        <td><input asp-for="NewLine.Sorteervolgorde" class="form-control" type="number" /></td>
-      </tr>
-            </tbody>
-            </table>
-
-            <div class="grid-row grid-cols-4">
-                <div class="form-pair">
-                    <label>Controlegetal</label>
-                    <input type="number" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>Netto totaal</label>
-                    <input type="number" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>B.T.W.% *</label>
-                    <input asp-for="NewOffer.BTW" required type="number" value="" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>B.T.W. bedrag</label>
-                    <input type="number" class="form-control" />
+                    <textarea id="Notities" name="NewOffer.Notities" rows="2" class="form-control"></textarea>
                 </div>
             </div>
 
             <div class="grid-row grid-cols-2">
+                <table class="table mt-3 full-width">
+                    <thead>
+                        <tr>
+                            <th>Artikelnummer</th>
+                            <th>Omschrijving</th>
+                            <th>Aantal</th>
+                            <th>Prijs</th>
+                            <th>Totaal</th>
+                            <th>Sorteervolgorde</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inside-lines-body">
+                        <!-- Lines will be populated by JavaScript -->
+                    </tbody>
+                </table>
+
+                <div class="grid-row grid-cols-4">
+                    <div class="form-pair">
+                        <label>Controlegetal</label>
+                        <input type="number" id="Controlegetal" class="form-control" />
+                    </div>
+                    <div class="form-pair">
+                        <label>Netto totaal</label>
+                        <input type="number" id="NettoTotaal" class="form-control" />
+                    </div>
+                    <div class="form-pair">
+                        <label>B.T.W.% *</label>
+                        <input required id="BTW" name="NewOffer.BTW" type="number" class="form-control" />
+                    </div>
+                    <div class="form-pair">
+                        <label>B.T.W. bedrag</label>
+                        <input type="number" id="BTWBedrag" class="form-control" />
+                    </div>
+                </div>
+
+            <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Voor</label>
-                    <select class="form-select"></select>
+                        <select id="Template" name="NewOffer.Template" class="form-select"></select>
                 </div>
                 <div class="form-pair">
                     <label>Totaal</label>
-                    <input type="number" class="form-control" />
+                        <input type="number" id="Totaal" name="NewOffer.Totaal" class="form-control" />
                 </div>
             </div>
 
@@ -179,351 +165,47 @@
                 <button type="submit" name="pdfKind" value="FlagAndMastOffer" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Prijsopgave Gmail</button>
             </div>
 
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Geprint</label>
-                    <select asp-for="NewOffer.Geprint" class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
-                    </select>
+                <div class="grid-row grid-cols-2">
+                    <div class="form-pair">
+                        <label>Geprint</label>
+                        <select id="Geprint" name="NewOffer.Geprint" class="form-select">
+                            <option value="Nee">Nee</option>
+                            <option value="Ja">Ja</option>
+                        </select>
+                    </div>
+                    <div class="form-pair">
+                        <label>Offerte Info:</label>
+                        <textarea id="OfferteInfo" name="NewOffer.OfferteInfo" class="form-control"></textarea>
+                    </div>
                 </div>
-                <div></div>
             </div>
-        </form>
 
-        <form method="get" asp-action="GenerateFlagMastOfferPdf" asp-controller="Klanten" target="_blank">
-           <!-- BUG: KlantID is Hard Coded --> 
-           <input type="hidden" value="37360" name="KlantId">
-           <button type="submit">Prijsopgave afdrukken</button>
-        </form>
-    </div>
-</div>
-
-<div id="OfferDetailsModal" class="modal bottombutton" style="display: none;">
-    <div class="modal-content">
-        <span class="close" onclick="closeOfferDetailsModal()">&times;</span>
-        <h2>Bewerk Prijsopgave</h2>
-        <form asp-action="EditFlagMastOffer" asp-controller="Klanten" method="post">
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Prijsopgave ID:</label>
-                    <input name="SelectedOffer.PrijsopgaveId" type="text" class="form-control" readonly />
-                </div>
-                <div class="form-pair">
-                    <label>Email adres:</label>
-                    <input name="SelectedOffer.EmailAdres" type="email" class="form-control" />
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Contactpersoon:</label>
-                    <input name="SelectedOffer.Contactpersoon" type="text" class="form-control" />
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Levertijd:</label>
-                    <input name="SelectedOffer.Levertijd" type="text" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>Referentie:</label>
-                    <input name="SelectedOffer.Referentie" type="text" class="form-control" />
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Werknemer ID:</label>
-                    <input name="SelectedOffer.WerknemerId" type="text" class="form-control" readonly />
-                </div>
-                <div class="form-pair">
-                    <label>Geprint:</label>
-                    <select name="SelectedOffer.Geprint" class="form-select">
-                        <option value="Nee">Nee</option>
-                        <option value="Ja">Ja</option>
-                    </select>
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2"></div>
-            <table class="table mt-3 full-width">
-            <thead>
-                <tr>
-                <th>Artikelnummer</th>
-                <th>Omschrijving</th>
-                <th>Aantal</th>
-                <th>Prijs</th>
-                <th>Totaal</th>
-                <th>Sorteervolgorde</th>
-                </tr>
-            </thead>
-            <tbody id="inside-lines-body">
-                @Html.Partial("_InsideLinesTable", Model.InsideLines)
-                <tr>
-        <td><input asp-for="NewLine.Artikelnummer" class="form-control" /></td>
-        <td><input asp-for="NewLine.Omschrijving"   class="form-control" /></td>
-        <td><input asp-for="NewLine.Hoeveelheid"    class="form-control" type="number" /></td>
-        <td><input asp-for="NewLine.Prijs"          class="form-control" type="number" step="0.01" /></td>
-        <td><!-- calc client-side if needed --></td>
-        <td><input asp-for="NewLine.Sorteervolgorde" class="form-control" type="number" /></td>
-      </tr>
-            </tbody>
-            </table>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Offerte Info:</label>
-                    <textarea name="SelectedOffer.OfferteInfo" class="form-control"></textarea>
-                </div>
-                <div class="form-pair">
-                    <label>Klant ID:</label>
-                    <input name="SelectedOffer.KlantId" type="text" class="form-control" readonly />
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Datum Prijsopgave:</label>
-                    <input name="SelectedOffer.DatumPrijsopgave" type="date" class="form-control" />
-                </div>
-                <div class="form-pair">
-                    <label>BTW:</label>
-                    <input name="SelectedOffer.BTW" type="text" class="form-control" />
-                </div>
-            </div>
-            <div class="grid-row grid-cols-2">
-                <div class="form-pair">
-                    <label>Notities:</label>
-                    <textarea name="SelectedOffer.Notities" class="form-control"></textarea>
-                </div>
-            </div>
             <div class="button-row">
-
-                <button type="button" class="btn btn-primary" onclick="editOffer()">Opslaan</button>
-                <button type="button" class="btn btn-danger" onclick="deleteOffer()">Verwijderen</button>
+                <button type="submit" name="submitType" value="save">Opslaan</button>
+                <button type="button" id="deleteButton" class="btn btn-danger" onclick="confirmDelete()" style="display:none;">Verwijderen</button>
+                <button type="submit" name="submitType" value="email">Prijsopgave mailen</button>
+                <button type="submit" name="submitType" value="gmail">Prijsopgave Gmail</button>
             </div>
+        </form>
+
+        <form id="printForm" method="get" asp-action="GenerateFlagMastOfferPdf" asp-controller="Klanten" target="_blank">
+            <input type="hidden" id="printKlantId" name="KlantId" />
+            <button type="submit">Prijsopgave afdrukken</button>
         </form>
     </div>
 </div>
 
-
 <script>
-    function openModal() {
-       document.getElementById('offerModal').style.display = 'flex';
-    }
-
-    function closeModal() {
-       document.getElementById('offerModal').style.display = 'none';
-    }
-
-    @* function openOfferDetailsModal(offerId) {
-        document.getElementById('OfferDetailsModal').style.display = 'flex';
-    }
-
-    function closeOfferDetailsModal() {
-        document.getElementById('OfferDetailsModal').style.display = 'none';
-    } *@
-</script>
-
-
-<script>
-    function submitShowOfferDetailsForm(prijsopgaveId) {
-        console.log('Fetching offer details for ID:', prijsopgaveId);
-
-        fetch(`/Klanten/GetOfferDetails?prijsopgaveId=${prijsopgaveId}`)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Offer details fetched:', data);
-
-                // Populate the modal fields with the offer details
-                const prijsopgaveIdField = document.querySelector('input[name="SelectedOffer.PrijsopgaveId"]');
-                if (prijsopgaveIdField) prijsopgaveIdField.value = data.prijsopgaveId || '';
-
-                const emailAdresField = document.querySelector('input[name="SelectedOffer.EmailAdres"]');
-                if (emailAdresField) emailAdresField.value = data.emailAdres || '';
-
-                const contactpersoonField = document.querySelector('input[name="SelectedOffer.Contactpersoon"]');
-                if (contactpersoonField) contactpersoonField.value = data.contactpersoon || '';
-
-                const levertijdField = document.querySelector('input[name="SelectedOffer.Levertijd"]');
-                if (levertijdField) levertijdField.value = data.levertijd || '';
-
-                const referentieField = document.querySelector('input[name="SelectedOffer.Referentie"]');
-                if (referentieField) referentieField.value = data.referentie || '';
-
-                const werknemerIdField = document.querySelector('input[name="SelectedOffer.WerknemerId"]');
-                if (werknemerIdField) werknemerIdField.value = data.werkenmerId || '';
-
-                const geprintField = document.querySelector('select[name="SelectedOffer.Geprint"]');
-                if (geprintField) geprintField.value = data.geprint || 'Nee';
-
-                const offerteInfoField = document.querySelector('textarea[name="SelectedOffer.OfferteInfo"]');
-                if (offerteInfoField) offerteInfoField.value = data.offerteInfo || '';
-
-                const klantIdField = document.querySelector('input[name="SelectedOffer.KlantId"]');
-                if (klantIdField) klantIdField.value = data.klantId || '';
-
-                const datumPrijsopgaveField = document.querySelector('input[name="SelectedOffer.DatumPrijsopgave"]');
-                if (datumPrijsopgaveField) datumPrijsopgaveField.value = data.datumPrijsopgave || '';
-
-                const btwField = document.querySelector('input[name="SelectedOffer.BTW"]');
-                if (btwField) btwField.value = data.btw || '';
-
-                const notitiesField = document.querySelector('textarea[name="SelectedOffer.Notities"]');
-                if (notitiesField) notitiesField.value = data.notities || '';
-
-                document.getElementById('OfferDetailsModal').style.display = 'flex';
-            })
-            .catch(error => console.error('Error fetching offer details:', error));
-    }
-
-    function closeOfferDetailsModal() {
-        document.getElementById('OfferDetailsModal').style.display = 'none';
-    }
-</script>
-
-<script>
-    function deleteOffer() {
-        const prijsopgaveId = document.querySelector('input[name="SelectedOffer.PrijsopgaveId"]').value;
-
+    // Pass server-side data to JS
+    window.offerData = @Html.Raw(Json.Serialize(Model.FlagMastOffers));
+    window.insideLinesData = @Html.Raw(Json.Serialize(Model.InsideLines));
+    
+    // Delete confirmation
+    function confirmDelete() {
         if (confirm('Weet je zeker dat je deze prijsopgave wilt verwijderen?')) {
-            fetch(`/Klanten/DeleteFlagMastOffer?prijsopgaveId=${prijsopgaveId}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Offer deleted:', data);
-                alert('Prijsopgave succesvol verwijderd.');
-                location.reload(); 
-            })
-            .catch(error => {
-                console.error('Error deleting offer:', error);
-                alert('Er is een fout opgetreden bij het verwijderen van de prijsopgave.');
-            });
+            document.getElementById('actionType').value = 'delete';
+            document.getElementById('offerForm').submit();
         }
     }
 </script>
-
-<script>
-   function editOffer() {
-    const prijsopgaveIdField = document.querySelector('input[name="SelectedOffer.PrijsopgaveId"]');
-    const emailAdresField = document.querySelector('input[name="SelectedOffer.EmailAdres"]');
-    const contactpersoonField = document.querySelector('input[name="SelectedOffer.Contactpersoon"]');
-    const datumPrijsopgaveField = document.querySelector('input[name="SelectedOffer.DatumPrijsopgave"]');
-
-    // Check if required fields exist
-    if (!prijsopgaveIdField || !emailAdresField || !contactpersoonField || !datumPrijsopgaveField) {
-        alert('Een of meer verplichte velden ontbreken in het formulier.');
-        return;
-    }
-
-    const offerData = {
-        PrijsopgaveId: parseInt(prijsopgaveIdField.value) || 0,
-        EmailAdres: emailAdresField.value.trim(),
-        Contactpersoon: contactpersoonField.value.trim(),
-        DatumPrijsopgave: datumPrijsopgaveField.value,
-        Levertijd: document.querySelector('input[name="SelectedOffer.Levertijd"]')?.value.trim() || '',
-        BTW: parseFloat(document.querySelector('input[name="SelectedOffer.BTW"]')?.value) || 0,
-        Notities: document.querySelector('textarea[name="SelectedOffer.Notities"]')?.value.trim() || '',
-        Geprint: document.querySelector('select[name="SelectedOffer.Geprint"]')?.value.trim() || '',
-        OfferteInfo: document.querySelector('textarea[name="SelectedOffer.OfferteInfo"]')?.value.trim() || '',
-        KlantId: parseInt(document.querySelector('input[name="SelectedOffer.KlantId"]')?.value) || 0,
-        WerknemerId: parseInt(document.querySelector('input[name="SelectedOffer.WerknemerId"]')?.value) || 0,
-        Referentie: document.querySelector('input[name="SelectedOffer.Referentie"]')?.value.trim() || '',
-        Template: document.querySelector('input[name="SelectedOffer.Template"]')?.value.trim() || ''
-    };
-
-    // Validate the data before sending it to the server
-    if (!offerData.PrijsopgaveId || !offerData.EmailAdres || !offerData.Contactpersoon || !offerData.DatumPrijsopgave) {
-        alert('Vul alle verplichte velden in.');
-        return;
-    }
-
-    // Send the data to the server
-    fetch('/Klanten/EditFlagMastOffer', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
-        },
-        body: JSON.stringify(offerData)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert('Prijsopgave succesvol bijgewerkt.');
-            location.reload();
-        } else {
-            alert(data.message);
-        }
-    })
-    .catch(error => {
-        console.error('Error updating offer:', error);
-        alert('Er is een fout opgetreden bij het bijwerken van de prijsopgave.');
-    });
-}
-</script>
-@section Scripts {
-<script>
-  const tbody = document.getElementById('inside-lines-body');
-
-  // whenever any input in the new‐line loses focus…
-  tbody.addEventListener('focusout', async e => {
-    const row = document.getElementById('new-line');
-    // check if all required fields have a value
-    const artikel = row.querySelector('.input-artikelnummer').value.trim();
-    const omschr  = row.querySelector('.input-omschrijving').value.trim();
-    const qty     = parseFloat(row.querySelector('.input-hoeveelheid').value) || 0;
-    const prijs   = parseFloat(row.querySelector('.input-prijs').value) || 0;
-    const sort    = parseInt(row.querySelector('.input-sorteer').value) || 0;
-
-    if (!artikel || !omschr || qty <= 0 || prijs <= 0) {
-      return; // still incomplete
-    }
-
-    // prepare DTO
-    const newLine = {
-      PrijsopgaveId: @Model.SelectedOffer?.PrijsopgaveId ?? 0,
-      Artikelnummer: artikel,
-      Omschrijving:  omschr,
-      Hoeveelheid:   qty,
-      Prijs:         prijs,
-      Sorteervolgorde: sort
-    };
-
-    // send to server
-    const resp = await fetch('@Url.Action("AddOfferLine","Klanten")', {
-      method: 'POST',
-      headers: {
-        'Content-Type':'application/json',
-        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
-      },
-      body: JSON.stringify(newLine)
-    });
-
-    const result = await resp.json();
-    if (result.success) {
-      // clear inputs
-      row.querySelectorAll('input').forEach(i=>i.value='');
-      // reload the table
-      loadInsideLines();
-    } else {
-      alert(result.message || 'Kon regel niet opslaan.');
-    }
-  });
-</script>
-}
-
-
-
-
-
+<script src="~/js/FlagMastOfferScript.js"></script>

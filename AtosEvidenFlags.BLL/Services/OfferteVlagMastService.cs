@@ -116,16 +116,21 @@ namespace AtosEvidenFlags.BLL.Services
 
         public async Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetAllOfferRulesAsync(
             int offerId
-)
+        )
         {
             var regels = await _prijsopgaveVlaggenEnMastenRepo.GetAllOfferRules(offerId);
             return regels.Select(r => new PrijsopgaveVlaggenEnMastenRegelsDTO(r)).ToList();
         }
-		public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetOffersByKlantId(int klantId)
-		{
-			var offers = await _prijsopgaveVlaggenEnMastenRepo.GetOffersByKlantId(klantId);
-			return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
-		}
-	}
-}
 
+        public async Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetOffersByKlantId(int klantId)
+        {
+            var offers = await _prijsopgaveVlaggenEnMastenRepo.GetOffersByKlantId(klantId);
+            return offers.Select(x => new PrijsopgaveVlaggenEnMastenDTO(x)).ToList();
+        }
+
+        public async Task<int> GetMaxOfferIdAsync()
+        {
+            return await _prijsopgaveVlaggenEnMastenRepo.GetMaxOfferIdAsync();
+        }
+    }
+}

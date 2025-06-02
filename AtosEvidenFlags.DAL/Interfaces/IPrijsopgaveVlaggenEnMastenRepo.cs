@@ -14,8 +14,10 @@ namespace AtosEvidenFlags.DAL.Interfaces
         Task UpdateOffer(PrijsopgaveVlaggenEnMastenModel offerModel);
         Task<bool> DeleteOffer(int offerId);
         Task<List<PrijsopgaveVlaggenEnMastenRegelsModel>> GetOfferLines();
-        Task<PrijsopgaveVlaggenEnMastenRegelsModel> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsModel line);
-		Task<List<PrijsopgaveVlaggenEnMastenModel>> GetOffersByKlantId(int klantId);
-
-	}
+        Task<PrijsopgaveVlaggenEnMastenRegelsModel> AddOfferLine(
+            PrijsopgaveVlaggenEnMastenRegelsModel line
+        );
+        Task<List<PrijsopgaveVlaggenEnMastenModel>> GetOffersByKlantId(int klantId);
+        Task<int> GetMaxOfferIdAsync();
+    }
 };
