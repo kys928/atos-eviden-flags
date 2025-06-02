@@ -133,16 +133,13 @@
           Totaal: invoice.totaal,
         };
 
-        // Set default netto value
-        const nettoValue = "100"; // TODO: Replace with actual value from invoice if available
-        document.getElementById("NettoTotal").value = nettoValue;
-
         // Populate form fields
         Object.entries(fieldMap).forEach(([id, value]) => {
           const el = document.getElementById(id);
           if (el) el.value = value || "";
         });
 
+          console.log("gfsgf");
         // Set dropdown values
         document.querySelector('select[name="NewInvoice.Betaald"]').value =
           invoice.betaald === true ? "true" : "false";
@@ -154,17 +151,23 @@
         document.querySelector('select[name="NewInvoice.Verstuurd"]').value =
           invoice.verstuurd === true ? "true" : "false";
 
+          //Builds the table correctly
+          BuildTable(id);
+
+          //Does the netto value thing
+          //document.getElementById('NettoTotal').value = netto;
+
+        document.getElementById("firstModal").style.display = "flex";
+        calculateTotals();
         // Clear and repopulate invoice items table if needed
         const invoiceItemsTableBody = document.querySelector(
           "#firstModal .table tbody",
         );
-        if (invoiceItemsTableBody) {
-          invoiceItemsTableBody.innerHTML = "";
-          // TODO: Add logic to populate invoice items if available
-        }
+        //if (invoiceItemsTableBody) {
+        //  invoiceItemsTableBody.innerHTML = "";
+        //  // TODO: Add logic to populate invoice items if available
+        //  }
 
-        document.getElementById("firstModal").style.display = "flex";
-        calculateTotals();
       });
     });
 

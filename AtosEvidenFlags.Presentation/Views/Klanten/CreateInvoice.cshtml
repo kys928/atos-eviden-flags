@@ -128,11 +128,10 @@
                         <th>Artikelnumer</th>
                         <th>Omschrijving</th>
                         <th>Prijs</th>
-                        <th>S</th>
                         <th>Totaal</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="rowThing">
                 </tbody>
             </table>
 
@@ -149,7 +148,7 @@
                 </div>
                 <div class="form-pair">
                    <label>Netto totaal*</label>
-                   <input type="text" class="form-control" id="NettoTotal" value="100" required readonly />
+                   <input type="text" class="form-control" id="NettoTotal" required readonly />
                 </div>
             </div>
 
@@ -225,6 +224,8 @@
                 <input type="hidden" value="@(Model.SelectedInvoice?.FactuurId ?? -1)" name="selectedFactuurId" id="selectedFactuurId"/>
                 <button type="submit" name="pdfKind" value="Invoice" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Digitaal versturen (email)</button>
             </div>
+            <input type="hidden" id="HiddenInvoiceItems" name="FilteredRows" />
+
         </form>
     </div>
 </div>
@@ -276,7 +277,7 @@
                 </thead>
                 <tbody>
                   @foreach(var flagMast in Model.FlagMastOrders){
-                     <tr class="flagMast-row" data-id="@flagMast.OrderId">
+                     <tr class="flagMast-row" data-id="@flagMast.OrderId" onclick="FlagMastToInvoice(@flagMast.PrijsopgaveId)">
                         <td>@flagMast.OrderId</td>
                         <td>@flagMast.Referentie</td>
                         <td>@flagMast.Ordernummer</td>
@@ -306,7 +307,7 @@
                 </thead>
                 <tbody>
                   @foreach(var contract in Model.Contracts){
-                     <tr class="contract-row" data-id="@contract.HuurcontractId">
+                     <tr class="contract-row" data-id="@contract.HuurcontractId" onclick="ContractToInvoice(@contract.HuurcontractId)">
                         <td>@contract.HuurcontractId</td>
                         <td>@contract.Orderdatum?.ToString("yyyy-MM-dd")</td>
                         <td>@contract.HurenVanaf?.ToString("yyyy-MM-dd")</td>
@@ -361,7 +362,34 @@
     let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedFlagOrders, new JsonSerializerOptions{
         PropertyNamingPolicy = null
     }));
+    let allinvoices = @Html.Raw(JsonSerializer.Serialize(Model.AllInvoices, new JsonSerializerOptions{
+        PropertyNamingPolicy = null
+    }));
+    let allflagorders = @Html.Raw(JsonSerializer.Serialize(Model.FlagMastOrders, new JsonSerializerOptions{
+            PropertyNamingPolicy = null
+    }));
+    let allcontracts = @Html.Raw(JsonSerializer.Serialize(Model.Contracts, new JsonSerializerOptions
+                   {
+                       PropertyNamingPolicy = null
+                   }));
 
+    let allorderrows = @Html.Raw(JsonSerializer.Serialize(Model.PrintedFlagOrderRegels, new JsonSerializerOptions
+                  {
+                      PropertyNamingPolicy = null
+                  }));
+    let allflagrows = @Html.Raw(JsonSerializer.Serialize(Model.FlagMastOrderRegels, new JsonSerializerOptions
+                 {
+                     PropertyNamingPolicy = null
+                 }));
+    let allcontractrows = @Html.Raw(JsonSerializer.Serialize(Model.ContractRegels, new JsonSerializerOptions
+                 {
+                     PropertyNamingPolicy = null
+                 }));
+    let allinvoicerows = @Html.Raw(JsonSerializer.Serialize(Model.FactuurRegels, new JsonSerializerOptions
+                    {
+                        PropertyNamingPolicy = null
+                    }));
+    
     const input = document.getElementById('search-client');
     const autocomplete = document.getElementById('autocomplete');
    
@@ -393,8 +421,14 @@
     });
 
     function PrintedToInvoice(orderId){
+        let tbody = document.querySelector("#rowThing");
         let data = allorders.find(x => x.OrderId == orderId) ?? {};
         let rightClient = clients.find(x => x.KlantId == data.KlantId) ?? {};
+        let filteredRows = allorderrows.filter(x => x.OrderId == orderId);
+        document.getElementById('HiddenInvoiceItems').value = JSON.stringify(filteredRows);
+
+
+        ClearModal();
         closeSecondModal();
         openModal();
 
@@ -403,6 +437,50 @@
         document.getElementById('FactuurReferentie').value = data.Referentie ?? "";
         document.getElementById('Betaling').value = data.Betaling ?? "";
 
+        //Client info
+        document.getElementById('FactuurPostcode').value = rightClient.Postcode ?? "";
+        document.getElementById('FactuurNaam').value = rightClient.Naam ?? "";
+        document.getElementById('FactuurAdres').value = rightClient.Adres ?? "";
+        document.getElementById('FactuurContactpersoon').value = rightClient.Contactpersoon ?? "";
+        document.getElementById('FactuurWoonplaats').value = rightClient.Woonplaats ?? ""; 
+        
+        //table
+        let netto = 0;
+        for (const dataRow of filteredRows) {
+            let row = document.createElement("tr");
+            let totaal = dataRow.Hoeveelheid * dataRow.Prijs;
+            netto += totaal;
+
+            row.innerHTML = `
+                <td>${dataRow.Hoeveelheid}</td>
+                <td>${dataRow.OrderRegelId}</td>
+                <td>${dataRow.Type}</td>
+                <td>${dataRow.Prijs}</td>
+                <td>${totaal.toFixed(2)}</td>`;
+
+               tbody.appendChild(row);
+        }
+
+        //La matematica
+        document.getElementById('NettoTotal').value = netto;
+    }
+
+     function FlagMastToInvoice(prijsId){
+         let tbody = document.querySelector("#rowThing");
+        let data = allflagorders.find(x => x.PrijsopgaveId == prijsId) ?? {};
+        let rightClient = clients.find(x => x.KlantId == data.KlantId) ?? {};
+        let filteredRows = allflagrows.filter(x => x.PrijsopgaveId = prijsId);
+        console.log(filteredRows);
+        console.log(data.Referentie);
+        console.log(data.Betaling);
+        ClearModal();
+        closeThirdModal();
+        openModal();
+
+        //General data from the Order
+        document.getElementById('EmailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('FactuurReferentie').value = data.Referentie ?? "";
+        document.getElementById('Betaling').value = data.Betaling ?? "";
 
         //Client info
         document.getElementById('FactuurPostcode').value = rightClient.Postcode ?? "";
@@ -411,26 +489,104 @@
         document.getElementById('FactuurContactpersoon').value = rightClient.Contactpersoon ?? "";
         document.getElementById('FactuurWoonplaats').value = rightClient.Woonplaats ?? "";
 
-        //Dates
-       
+        //table
+        let netto = 0;
+        for (const dataRow of filteredRows) {
+            let row = document.createElement("tr");
+            let totaal = dataRow.Hoeveelheid * dataRow.Prijs;
+            netto += totaal;
+
+            row.innerHTML = `
+                <td>${dataRow.Hoeveelheid}</td>
+                <td>${dataRow.OrderRegelId}</td>
+                <td>${dataRow.Omschrijving}</td>
+                <td>${dataRow.Prijs}</td>
+                <td>${totaal.toFixed(2)}</td>`;
+
+               tbody.appendChild(row);
+               
+        }
+
+        //La matematica
+        document.getElementById('NettoTotal').value = netto;
     }
 
-      document.addEventListener('DOMContentLoaded', function () {
-      var invoiceRows = document.querySelectorAll('.invoice-row');
-      invoiceRows.forEach(function (row) {
-        row.addEventListener('click', function () {
-          // 1) Read data-id (the FactuurId)
-          var chosenId = row.getAttribute('data-id');
+     function ContractToInvoice(contractId){
+         let tbody = document.querySelector("#rowThing");
+        let data = allcontracts.find(x => x.HuurcontractId == contractId) ?? {};
+        let rightClient = clients.find(x => x.KlantId == data.KlantId) ?? {};
+        let filteredRows = allcontractrows.filter(x => x.HuurcontractId == contractId);
+        ClearModal();
+        closeFourthModal();
+        openModal();
 
-          // 2) Copy it into the hidden field
-          var hiddenInput = document.getElementById('selectedFactuurId');
-          if (hiddenInput) {
-            hiddenInput.value = chosenId;
+        //General data from the Order
+        document.getElementById('EmailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('FactuurReferentie').value = data.Referentie ?? "";
+        document.getElementById('Betaling').value = data.Betaling ?? "";
+
+        //Client info
+        document.getElementById('FactuurPostcode').value = rightClient.Postcode ?? "";
+        document.getElementById('FactuurNaam').value = rightClient.Naam ?? "";
+        document.getElementById('FactuurAdres').value = rightClient.Adres ?? "";
+        document.getElementById('FactuurContactpersoon').value = rightClient.Contactpersoon ?? "";
+        document.getElementById('FactuurWoonplaats').value = rightClient.Woonplaats ?? "";
+
+        //table
+        let netto = 0;
+        for (const dataRow of filteredRows) {
+            let row = document.createElement("tr");
+            let totaal = dataRow.Hoeveelheid * dataRow.Prijs;
+            netto += totaal;
+
+            row.innerHTML = `
+                <td>${dataRow.Hoeveelheid}</td>
+                <td>${dataRow.HuurcontractRegelId}</td>
+                <td>${dataRow.Omschrijving}</td>
+                <td>${dataRow.Prijs}</td>
+                <td>${totaal.toFixed(2)}</td>`;
+
+               tbody.appendChild(row);
+        }
+        //La matematica
+        document.getElementById('NettoTotal').value = netto;
+     }
+
+     function ClearModal(){
+        //General data from the Order
+        document.getElementById('EmailAdres').value = "";
+        document.getElementById('FactuurReferentie').value ="";
+        document.getElementById('Betaling').value =  "";
+
+        //Client info
+        document.getElementById('FactuurPostcode').value = "";
+        document.getElementById('FactuurNaam').value = "";
+        document.getElementById('FactuurAdres').value = "";
+        document.getElementById('FactuurContactpersoon').value = "";
+        document.getElementById('FactuurWoonplaats').value = "";
+     }
+
+     function BuildTable(invoiceId){
+        let tbody = document.querySelector("#rowThing");
+        tbody.innerHTML = '';
+        let filteredRows = allinvoicerows.filter(x => x.FactuurId == invoiceId);
+
+          let netto = 0;
+          for (const dataRow of filteredRows) {
+              let row = document.createElement("tr");
+              let totaal = dataRow.Hoeveelheid * dataRow.Prijs;
+              netto += totaal;
+
+              row.innerHTML = `
+                <td>${dataRow.Hoeveelheid}</td>
+                <td>${dataRow.Artikelnummer}</td>
+                <td>${dataRow.Omschrijving}</td>
+                <td>${dataRow.Prijs}</td>
+                <td>${totaal.toFixed(2)}</td>`;
+
+              tbody.appendChild(row);
           }
-
-        });
-      });
-    });
+     }
 </script>
 <script src="~/js/InvoiceScript.js"></script>
 
