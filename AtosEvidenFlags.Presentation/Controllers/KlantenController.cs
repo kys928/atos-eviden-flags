@@ -1,13 +1,14 @@
+using System;
 using System.Diagnostics;
 using System.Text.Json;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
@@ -813,6 +814,7 @@ public class KlantenController : Controller
     public async Task<IActionResult> CreateInvoice()
     {
         KlantDTO client = await GetClientFromSessionAsync();
+        var clients = await _clientService.GetAllClients();
 
         if (client?.KlantId == null)
         {
@@ -821,6 +823,7 @@ public class KlantenController : Controller
                 {
                     AllInvoices = new List<FactuurDTO>(),
                     NewInvoice = new FactuurDTO(),
+                    AllClients = clients,
                     MaxId = await _factuurService.GetMaxInvoiceIdAsync() + 1,
                 }
             );
@@ -841,6 +844,7 @@ public class KlantenController : Controller
             PrintedFlagOrders = printedFlagOrders,
             FlagMastOrders = flagMastOrders,
             Contracts = contracts,
+            AllClients = clients
         };
 
         return View(model);
@@ -1110,18 +1114,18 @@ public class KlantenController : Controller
         {
             OrderBedrukteVlaggenModel model = new()
             {
-                OrderId = Order,
+                OrderId = int.TryParse(Order.ToString(), out var o) ? o : 0,
                 EmailAdres = EmailAdres,
                 Contactpersoon = Contactpersoon,
                 NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
+                PrijsopgaveId = int.TryParse((Prijsopgave.ToString() ?? "").Replace(",", "."), out var p) ? p : null,
                 Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
+                HerhaalOrderId = int.TryParse(Herhaalorder.ToString(), out var h) ? h : 0,
                 Materiaal = Materiaal,
                 Ordernummer = Ordernummer,
                 Betaling = Betaling,
                 Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
+                LeverancierId = int.TryParse(Leverancier.ToString(), out var l) ? l : 0,
                 Produktiedatum = ProductieKlaar,
                 Verpakking = Verpakking,
                 Afleverdatum = AfleverDatum,
@@ -1129,7 +1133,7 @@ public class KlantenController : Controller
                 Afwerking = Afwerking,
                 NotitiesInkoop = NotitiesInkoop,
                 Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
+                KlantId = int.TryParse(klantId.ToString(), out var k) ? k : 0,
                 Label = Labels,
                 Levering = Levering,
                 LokatieVlag = Kleuren,
@@ -1137,21 +1141,22 @@ public class KlantenController : Controller
                 Bijzonderheden = OpmerkingBevestiging,
                 Referentie = Referentie,
             };
+
             OrderBedrukteVlaggenRegelsModel regel = new()
             {
-                OrderRegelId = Regel,
+                OrderRegelId = int.TryParse(Regel.ToString(), out var r) ? r : 0,
                 OrderId = model.OrderId ?? 0,
                 Afbeelding = Afbeelding,
                 Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
+                Hoeveelheid = int.TryParse(Hoeveelheid.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var hoev) ? hoev : 0,
+                Prijs = decimal.TryParse(Prijs.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var pr) ? pr : 0,
+                BTW = double.TryParse(Btw.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var b) ? b : 0,
+                ExtraLeveringPrijs = decimal.TryParse(ExtraLevering.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var el) ? el : 0,
                 ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
+                Inkoopprijs = decimal.TryParse(Inkoopprijs.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var ink) ? ink : 0
             };
-            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
+        await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
+        await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
         }
         else
         {
@@ -1250,7 +1255,6 @@ public class KlantenController : Controller
             };
 
             List<byte[]> rawPdfs;
-            string FileNameString;
             string FileNameString;
             switch (pdfKind)
             {
@@ -1383,7 +1387,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
-                        FileNameString = "Order_Vlag_Mast.pdf";
+                        FileNameString = "Order_Vlaggen_En_Masten.pdf";
                     }
                     break;
 
@@ -1452,6 +1456,7 @@ public class KlantenController : Controller
                             orderModel,
                             regelsModels
                         );
+                        FileNameString = "Order_Bedrukte_Vlad.pdf";
                     }
                     break;
 
@@ -1595,7 +1600,6 @@ public class KlantenController : Controller
                             _pdfService.HerinneringToPDF(klantModel, model),
                         }.ToList();
                         FileNameString = "Herrinering.pdf";
-                        FileNameString = "Herinnering.pdf";
                     }
                     break;
 
