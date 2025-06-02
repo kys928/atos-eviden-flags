@@ -55,8 +55,10 @@
 <div id="firstModal" class="modal bottombutton" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
+
         <h2>Nieuwe Huurcontract</h2>
         <form asp-action="CreateContract" asp-controller="Klanten" method="post">
+         @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-2">
                 <div class="form-pair">
                     <label>Email adres*:</label>
@@ -278,7 +280,7 @@
                 <button type="button">Offerte afdrukken</button>
                 <button type="button">Offerte e-ailen</button>
                 <button type="button">Huurcontract afdrukten</button>
-                <input type="hidden" value="@(Model.SelectedRentingContract?.HuurcontractId ?? -1)" name="selectedFlagAndMastOrderId" />
+                <input type="hidden" id="selectedContractId" name="selectedContractId" value="@(Model.SelectedRentingContract?.HuurcontractId ?? -1)" />
                 <button type="submit" name="pdfKind" value="RentingContract" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Huurcontract e-mailen</button>
             </div>
 

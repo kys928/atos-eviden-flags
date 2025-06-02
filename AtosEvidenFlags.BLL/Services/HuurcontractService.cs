@@ -140,4 +140,12 @@ public class HuurcontractService : IHuurcontractService
         }
         return true;
     }
+
+    public async Task<List<HuurcontractRegelsDTO>> GetContractRegelsAsync(int contractId)
+    {
+        var regels = await _huurcontractRepo.GetContractRegelsAsync(contractId);
+        return regels
+            .Select(r => new HuurcontractRegelsDTO(r))
+            .ToList();
+    }
 }

@@ -10,5 +10,5 @@ public interface IHuurcontractRepo
     Task UpdateContractAsync(HuurcontractModel huurcontract);
     Task DeleteContractAsync(int huurcontractId);
     Task<int> GetMaxContractIdAsync();
-    /* Task<List<HuurcontractRegelsModel>> GetContractRegelsAsync(int contractId); */
+    Task<List<HuurcontractRegelsModel>> GetContractRegelsAsync(int contractId);
 }

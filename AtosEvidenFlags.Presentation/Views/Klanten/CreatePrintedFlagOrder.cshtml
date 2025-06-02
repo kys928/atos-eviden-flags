@@ -406,6 +406,10 @@
                 </div>
             </div>
 
+            <label>Opmerking bevestiging</label>
+            <textarea rows="2" class="form-control" id="opmerkingBevestiging" name="opmerkingBevestiging"></textarea>
+            <input type="hidden" id="selectedPrintedFlagOrderId" value="0" name="selectedPrintedFlagOrderId" />
+            <button type="submit" name="pdfKind" value="PrintedFlagOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging mailen</button>
             <button type="button" id="mailBevestiging">Orderbevestiging mailen</button>
             <button type="button" id="orderEnPakbon">Order en pakbon</button>
             <button type="button" id="mailLeverancier">Leverancier mailen</button>
@@ -428,8 +432,10 @@
             </div>
                 <button type="submit" id="save" formaction="@Url.Action("UpdateOrderPrintedFlag","Klanten")" formmethod="post">Opslaan</button>
         </form>
-    </div>
+      </div>
+  </div>
 </div>
+
 
 
 <div id="secondModal" class="modal bottombutton" style="display: none;">
