@@ -1,7 +1,4 @@
 @model AtosEvidenFlags.Presentation.Models.FactuurViewModel
-@{
-    var allclients = JsonSerializer.Serialize(Model.AllClients.Select(name => name.Naam));
-}
 @using System.Text.Json
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 
@@ -248,7 +245,7 @@
                     </thead>
                     <tbody>
                        @foreach(var printedFlag in Model.PrintedFlagOrders){
-                           <tr class="printedFlag-row" data-id="@printedFlag.OrderId">
+                           <tr class="printedFlag-row" data-id="@printedFlag.OrderId" onclick="PrintedToInvoice(@printedFlag.OrderId)">
                                <td>@printedFlag.OrderId</td>
                                <td>@printedFlag.Ordernummer</td>
                                <td>@printedFlag.Orderdatum?.ToString("yyyy-MM-dd")</td>
@@ -357,16 +354,24 @@
        document.getElementById('FourthModal').style.display = 'none';
     }
     
-    const klanten = @Html.Raw(Json.Serialize(Model.AllClients.Select(name => name.Naam)));
-    
+    let clients = @Html.Raw(JsonSerializer.Serialize(Model.AllClients, new JsonSerializerOptions{
+        PropertyNamingPolicy = null
+    }));
+    let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedFlagOrders, new JsonSerializerOptions{
+        PropertyNamingPolicy = null
+    }));
+
     const input = document.getElementById('search-client');
     const autocomplete = document.getElementById('autocomplete');
+   
 
     input.addEventListener("input", function() {
+        console.log(clients);
         const typedText = this.value.toLowerCase();
         autocomplete.innerHTML = "";
 
         if (!typedText) return;
+        let klanten = clients.map(name => name.Naam);
 
         const candidates = klanten.filter(x => x.toLowerCase().includes(typedText));
 
@@ -385,6 +390,29 @@
             autocomplete.appendChild(option);
         });
     });
+
+    function PrintedToInvoice(orderId){
+        let data = allorders.find(x => x.OrderId == orderId) ?? {};
+        let rightClient = clients.find(x => x.KlantId == data.KlantId) ?? {};
+        closeSecondModal();
+        openModal();
+
+        //General data from the Order
+        document.getElementById('EmailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('FactuurReferentie').value = data.Referentie ?? "";
+        document.getElementById('Betaling').value = data.Betaling ?? "";
+
+
+        //Client info
+        document.getElementById('FactuurPostcode').value = rightClient.Postcode ?? "";
+        document.getElementById('FactuurNaam').value = rightClient.Naam ?? "";
+        document.getElementById('FactuurAdres').value = rightClient.Adres ?? "";
+        document.getElementById('FactuurContactpersoon').value = rightClient.Contactpersoon ?? "";
+        document.getElementById('FactuurWoonplaats').value = rightClient.Woonplaats ?? "";
+
+        //Dates
+       
+    }
 </script>
 <script src="~/js/InvoiceScript.js"></script>
 
@@ -426,7 +454,16 @@
         margin-bottom: 4rem;
     }
 
-    .rowthatshouldbeclickable {
+    .printedFlag-row {
         cursor: pointer;
     }
+
+    .flagMast-row {
+        cursor: pointer;
+    }
+
+    .contract-row {
+        cursor: pointer;
+    }
+
 </style>
