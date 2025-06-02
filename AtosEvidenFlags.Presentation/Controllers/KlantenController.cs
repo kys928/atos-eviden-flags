@@ -1608,17 +1608,6 @@ public class KlantenController : Controller
                     return RedirectToAction("CreatePrintedFlagOffer");
             }
 
-            var attachments = rawPdfs 
-                .Select(
-                    (bytes, idx) => 
-                        new EmailAttachmentDto
-                        {  
-                             FileName = FileNameString,
-                             Content = bytes, 
-                             ContentType = "application/pdf", 
-                        } 
-                 ) 
-                 .ToArray(); 
             var attachments = rawPdfs
             .Select((bytes, idx) => new EmailAttachmentDto
             {
