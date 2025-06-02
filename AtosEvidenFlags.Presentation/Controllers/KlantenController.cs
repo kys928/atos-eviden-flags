@@ -911,7 +911,8 @@ public class KlantenController : Controller
 
         if (client?.KlantId != null)
         {
-            var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
+			var employees = await _employeeService.GetAllEmployeesAsync();
+			var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
             var factuurherinering = await _herinneringService.GetAllHerinneringFactuurAsync();
             int MaxID = await _herinneringService.GetMaxReminderId() + 1;
             var reminders = await _herinneringService.GetRemindersForClient(client);
@@ -922,6 +923,7 @@ public class KlantenController : Controller
                 MaxId = MaxID,
                 AllFactuurs = factuur,
                 AllHerinneringFactuur = factuurherinering,
+                AllWerkenemrs = employees,
             };
         }
 
@@ -947,7 +949,6 @@ public class KlantenController : Controller
         //}
 
         model.NewReminder.KlantId = client.KlantId;
-        model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
         try
         {
