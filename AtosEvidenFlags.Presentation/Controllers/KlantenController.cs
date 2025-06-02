@@ -1499,7 +1499,7 @@ public class KlantenController : Controller
                             Sorteervolgorde = dto.Sorteervolgorde ?? 0,
                         })
                         .ToList();
-
+                        
                          rawPdfs = new[]
                          {
                         _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),
@@ -1604,7 +1604,7 @@ public class KlantenController : Controller
             var attachments = rawPdfs
             .Select((bytes, idx) => new EmailAttachmentDto
             {
-                FileName = $"{pdfKind}_{selectedOfferId}_{idx + 1}.pdf",
+                FileName = FileNameString,
                 Content = bytes,
                 ContentType = "application/pdf",
             })
