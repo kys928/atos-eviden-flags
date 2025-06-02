@@ -296,5 +296,18 @@
         // Pass server-side data to JS
         window.contractData = @Html.Raw(Json.Serialize(Model.AllContracts));
         window.maxContractId = @Model.MaxId;
+            document.addEventListener('DOMContentLoaded', function () {
+      var contractRows = document.querySelectorAll('.contract-row');
+
+      contractRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          var contractId = row.getAttribute('data-id');
+          var hiddenInput = document.getElementById('selectedContractId');
+          if (hiddenInput) {
+            hiddenInput.value = contractId;
+          }
+        });
+      });
+    });
     </script>
     <script src="~/js/RentingContractScript.js"></script>
