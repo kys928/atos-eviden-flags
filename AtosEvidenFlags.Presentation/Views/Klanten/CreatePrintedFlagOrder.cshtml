@@ -92,17 +92,19 @@
             <label>Email adres:</label>
             <input type="email" class="form-control" id="emailAdres" name="emailAdres"/>
 
+            <label>Email adres:</label>
+            <input type="email" class="form-control" />
             <label>Contactpersoon:</label>
-            <input type="text" class="form-control" id="contactpersoon" name="contactpersoon"/>
+            <input type="text" class="form-control" id="contactpersoon" name="contactpersoon" />
 
             <label>Order</label>
-            <input type="number" class="form-control" id="order" name="order" readonly/>
+            <input type="number" class="form-control" id="order" name="order" readonly />
 
             <label>NaamVlag</label>
-            <input type="text" class="form-control" id="naamVlag" name="naamVlag"/>
+            <input type="text" class="form-control" id="naamVlag" name="naamVlag" />
 
             <label>Prijsopgave</label>
-            <input type="number" class="form-control" id="prijsopgave" name="prijsopgave" readonly/>
+            <input type="number" class="form-control" id="prijsopgave" name="prijsopgave" readonly />
 
             <label>Bevestiging</label>
             <input list="Bevestiging" name="bevestiging" id="bevestiging">
@@ -114,7 +116,7 @@
             </datalist>
 
             <label>Herhaalorder</label>
-            <input type="number" class="form-control" id="herhaalorder" name="herhaalorder" readonly/>
+            <input type="number" class="form-control" id="herhaalorder" name="herhaalorder" readonly />
 
             <label>Materiaal</label>
             <input list="Materiaal" name="materiaal" id="materiaal">
@@ -132,7 +134,7 @@
             </datalist>
 
             <label>Ordernummer</label>
-            <input type="text" class="form-control" id="ordernummer" name="ordernummer" readonly/>
+            <input type="text" class="form-control" id="ordernummer" name="ordernummer" readonly />
 
             <label>Betaling</label>
             <input list="Betaling" name="betaling" id="betaling">
@@ -153,7 +155,7 @@
             </datalist>
 
             <label>Order datum</label>
-            <input type="date" class="form-control" id="orderDatum" name="orderDatum"/>
+            <input type="date" class="form-control" id="orderDatum" name="orderDatum" />
 
             <label>Leverancier</label>
             <input list="Leverancier" name="leverancier" id="leverancier">
@@ -165,7 +167,7 @@
             </datalist>
 
             <label>Produktie klaar</label>
-            <input type="date" class="form-control" id="productieKlaar" name="productieKlaar"/>
+            <input type="date" class="form-control" id="productieKlaar" name="productieKlaar" />
 
             <label>Verpakking</label>
             <input list="Verpakking" name="verpakking" id="verpakking">
@@ -179,7 +181,7 @@
             </datalist>
 
             <label>Aflever datum</label>
-            <input type="date" class="form-control" id="afleverDatum" name="afleverDatum"/>
+            <input type="date" class="form-control" id="afleverDatum" name="afleverDatum" />
 
             <label>Beeldmateriaal</label>
             <input list="Beeldmateriaal" name="beeldmateriaal" id="beeldmateriaal">
@@ -255,73 +257,73 @@
                 <option value="OPHANGEN (samen met huurmasten)">OPHANGEN (samen met huurmasten)</option>
             </datalist>
 
-                <label>Regel</label>
-                <input type="number" class="form-control" id="regel" name="regel" readonly/>
+            <label>Regel</label>
+            <input type="number" class="form-control" id="regel" name="regel" readonly />
 
-                <label>Kleuren</label>
-                <textarea rows="4" class="form-control" id="kleuren" name="kleuren"></textarea>
+            <label>Kleuren</label>
+            <textarea rows="4" class="form-control" id="kleuren" name="kleuren"></textarea>
 
-                <label>Formaat</label>
-                <input type="text" name="formaat" id="formaat">
+            <label>Formaat</label>
+            <input type="text" name="formaat" id="formaat">
 
-                <label>Afbeelding</label>
-                <textarea rows="4" class="form-control" id="afbeelding" name="afbeelding"></textarea>
+            <label>Afbeelding</label>
+            <textarea rows="4" class="form-control" id="afbeelding" name="afbeelding"></textarea>
 
-                <label>Type</label>
-                <input list="Type" name="type" id="type">
-                <datalist id="Type">
-                    <option value="Zeefdruk">Zeefdruk</option>
-                    <option value="W-Zeefdruk met raster">W-Zeefdruk met raster</option>
-                    <option value="Digitaal">Digitaal</option>
-                    <option value="Zeefdruk met raster">Zeefdruk met raster</option>
-                    <option value="W-Digitaal">W-Digitaal</option>
-                    <option value="Autovlag">Autovlag</option>
-                    <option value="Tafelvlag">Tafelvlag</option>
-                    <option value="W-Tafelvlag">W-Tafelvlag</option>
-                    <option value="W-Beachflag">W-Beachflag</option>
-                    <option value="W-Quickbanner">W-Quickbanner</option>
-                    <option value="W-Roll-up banner lux">W-Roll-up banner lux</option>
-                    <option value="Zeefdruk Azie">Zeefdruk Azie</option>
-                    <option value="W-Autovlag">W-Autovlag</option>
-                    <option value="Beachflag">Beachflag</option>
-                    <option value="Quickbanner">Quickbanner</option>
-                    <option value="W-Roll-up banner eco">W-Roll-up banner eco</option>
-                    <option value="Roll up banner luxe">Roll up banner luxe</option>
-                    <option value="Roll up banner eco">Roll up banner eco</option>
-                    <option value="Zeefdruk FC">Zeefdruk FC</option>
-                    <option value="W-Zeefdruk FC">W-Zeefdruk FC</option>
-                    <option value="W-Zeefdruk Azie">W-Zeefdruk Azie</option>
-                    <option value="TW-Beachflag">TW-Beachflag</option>
-                </datalist>
+            <label>Type</label>
+            <input list="Type" name="type" id="type">
+            <datalist id="Type">
+                <option value="Zeefdruk">Zeefdruk</option>
+                <option value="W-Zeefdruk met raster">W-Zeefdruk met raster</option>
+                <option value="Digitaal">Digitaal</option>
+                <option value="Zeefdruk met raster">Zeefdruk met raster</option>
+                <option value="W-Digitaal">W-Digitaal</option>
+                <option value="Autovlag">Autovlag</option>
+                <option value="Tafelvlag">Tafelvlag</option>
+                <option value="W-Tafelvlag">W-Tafelvlag</option>
+                <option value="W-Beachflag">W-Beachflag</option>
+                <option value="W-Quickbanner">W-Quickbanner</option>
+                <option value="W-Roll-up banner lux">W-Roll-up banner lux</option>
+                <option value="Zeefdruk Azie">Zeefdruk Azie</option>
+                <option value="W-Autovlag">W-Autovlag</option>
+                <option value="Beachflag">Beachflag</option>
+                <option value="Quickbanner">Quickbanner</option>
+                <option value="W-Roll-up banner eco">W-Roll-up banner eco</option>
+                <option value="Roll up banner luxe">Roll up banner luxe</option>
+                <option value="Roll up banner eco">Roll up banner eco</option>
+                <option value="Zeefdruk FC">Zeefdruk FC</option>
+                <option value="W-Zeefdruk FC">W-Zeefdruk FC</option>
+                <option value="W-Zeefdruk Azie">W-Zeefdruk Azie</option>
+                <option value="TW-Beachflag">TW-Beachflag</option>
+            </datalist>
 
-                <label>Hoeveelheid</label>
-                <input type="number" class="form-control" id="hoeveelheid" name="hoeveelheid"/>
+            <label>Hoeveelheid</label>
+            <input type="number" class="form-control" id="hoeveelheid" name="hoeveelheid" />
 
-                <label>Prijs</label>
-                <input type="number" class="form-control" id="prijs" step="0.01" name="prijs"/>
+            <label>Prijs</label>
+            <input type="number" class="form-control" id="prijs" step="0.01" name="prijs" />
 
-                <label>Totaal</label>
-                <input type="number" class="form-control" id="totaal" step="0.01" readonly/>
+            <label>Totaal</label>
+            <input type="number" class="form-control" id="totaal" step="0.01" readonly />
 
-                <label>B.T.W.%</label>
-                <input type="number" class="form-control" id="btw" step="0.01" name="btw"/>
+            <label>B.T.W.%</label>
+            <input type="number" class="form-control" id="btw" step="0.01" name="btw" />
 
-                <label>Totaal inc BTW</label>
-                <input type="number" class="form-control" id="totaalIncBtw" step="0.01" readonly/>
+            <label>Totaal inc BTW</label>
+            <input type="number" class="form-control" id="totaalIncBtw" step="0.01" readonly />
 
-                <label>Extra levering</label>
-                <input type="number" class="form-control" id="extraLevering" step="0.01" name="extraLevering"/>
+            <label>Extra levering</label>
+            <input type="number" class="form-control" id="extraLevering" step="0.01" name="extraLevering" />
 
-                <textarea rows="2" class="form-control" id="extraLeveringInfo" name="extraLeveringInfo"></textarea>
+            <textarea rows="2" class="form-control" id="extraLeveringInfo" name="extraLeveringInfo"></textarea>
 
-                <label>Inkoopprijs</label>
-                <input type="number" class="form-control" id="inkoopprijs" step="0.01" name="inkoopprijs"/>
+            <label>Inkoopprijs</label>
+            <input type="number" class="form-control" id="inkoopprijs" step="0.01" name="inkoopprijs" />
 
-                <label>Marge</label>
-                <input type="number" class="form-control" id="marge" step="0.01" readonly/>
+            <label>Marge</label>
+            <input type="number" class="form-control" id="marge" step="0.01" readonly />
 
-                <label>Opmerking bevestiging</label>
-                <textarea rows="2" class="form-control" id="opmerkingBevestiging" name="opmerkingBevestiging"></textarea>
+            <label>Opmerking bevestiging</label>
+            <textarea rows="2" class="form-control" id="opmerkingBevestiging" name="opmerkingBevestiging"></textarea>
             <input type="hidden" id="selectedPrintedFlagOrderId" value="0" name="selectedPrintedFlagOrderId" />
             <button type="submit" name="pdfKind" value="PrintedFlagOrders" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Orderbevestiging mailen</button>
             <button type="button" id="mailBevestiging">Orderbevestiging mailen</button>
@@ -339,11 +341,13 @@
                 <option value="Nee">Nee</option>
                 <option value="Ja">Ja</option>
             </select>
-            
-                <button type="submit" id="save" formaction="@Url.Action("UpdateOrderPrintedFlag","Klanten")" formmethod="post">Opslaan</button>
+
+            <button type="submit" id="save" formaction="@Url.Action("UpdateOrderPrintedFlag", "Klanten")" formmethod="post">Opslaan</button>
         </form>
-    </div>
+      </div>
+  </div>
 </div>
+
 
 
 <div id="secondModal" class="modal bottombutton" style="display: none;">

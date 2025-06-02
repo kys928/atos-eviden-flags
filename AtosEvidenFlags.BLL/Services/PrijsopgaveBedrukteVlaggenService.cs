@@ -49,6 +49,7 @@ namespace AtosEvidenFlags.BLL.Services
             return clientOffers.Select(r => new PrijsopgaveBedrukteVlaggenDTO(r)).ToList();
         }
 
+
         public async Task<PrijsopgaveBedrukteVlaggenDTO> GetOfferById(int offerId)
         {
             var offer = await _prijsopgaveBedrukteVlaggenRepo.GetOfferById(offerId);
@@ -57,7 +58,6 @@ namespace AtosEvidenFlags.BLL.Services
             {
                 return new PrijsopgaveBedrukteVlaggenDTO();
             }
-
             var offerDto = new PrijsopgaveBedrukteVlaggenDTO
             {
                 PrijsopgaveId = offer.PrijsopgaveId,
@@ -79,6 +79,14 @@ namespace AtosEvidenFlags.BLL.Services
 
             return offerDto;
         }
+        
+
+    //public async Task<List<PrijsopgaveBedrukteVlaggenRegelsDTO>> GetPrintedOfferRules(int offerId)
+    //{
+    //    var models = await _prijsopgaveBedrukteVlaggenRepo.GetAllOfferRules(offerId);
+    //    return models.Select(x => new PrijsopgaveBedrukteVlaggenRegelsDTO(x)).ToList();
+    //}
+
 
         public async Task<int> GetMaxPrijsopgaveId()
         {
