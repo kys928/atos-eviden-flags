@@ -36,10 +36,8 @@
       <a class="not-implemented" href="#Onderhoud">Onderhoud</a>
       <a asp-action="SearchInvoice" asp-controller="Search">Zoek factuur</a>
       <a asp-action="SearchOrder" asp-controller="Search">Zoek order</a>
-        <form asp-action="Logout" asp-controller="Account" method="post" style="display:inline;">
-            <button type="submit" class="logout">Afmelden</button>
-        </form>
-        @* need to update styling *@
+        <a href="javascript:void(0);" class="logout" onclick="document.getElementById('logoutForm').submit();">Afmelden</a>
+        <form id="logoutForm" asp-action="Logout" asp-controller="Account" method="post" style="display:none;"></form>
    </section>
    <main role="main">
       @RenderBody()

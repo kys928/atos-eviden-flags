@@ -1,5 +1,4 @@
 @model AtosEvidenFlags.Presentation.Models.FactuurViewModel
-
 @using System.Text.Json
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 
@@ -14,7 +13,8 @@
         <div id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
                 <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
-                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
+                <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" autocomplete="off"/>
+                <div id="autocomplete"></div>
                 <button type="submit" style="display:none;">Submit</button>
             </form>
         </div>
@@ -49,7 +49,7 @@
         </table>
     </section>
     <div class="button-container">
-        <button onclick="openFirstModal()">Nieuwe factuur...</button>
+        <button onclick="openModal()">Nieuwe factuur...</button>
         <button onclick="openSecondModal()">Factuur bedrukte vlag</button>
         <button onclick="openThirdModal()">Factuur vlaggen en masten</button>
         <button onclick="openFourthModal()">Factuur huurcontract</button>
@@ -246,7 +246,7 @@
                     </thead>
                     <tbody>
                        @foreach(var printedFlag in Model.PrintedFlagOrders){
-                           <tr class="printedFlag-row" data-id="@printedFlag.OrderId">
+                           <tr class="printedFlag-row" data-id="@printedFlag.OrderId" onclick="PrintedToInvoice(@printedFlag.OrderId)">
                                <td>@printedFlag.OrderId</td>
                                <td>@printedFlag.Ordernummer</td>
                                <td>@printedFlag.Orderdatum?.ToString("yyyy-MM-dd")</td>
@@ -354,5 +354,117 @@
     function closeFourthModal() {
        document.getElementById('FourthModal').style.display = 'none';
     }
+    
+    let clients = @Html.Raw(JsonSerializer.Serialize(Model.AllClients, new JsonSerializerOptions{
+        PropertyNamingPolicy = null
+    }));
+    let allorders = @Html.Raw(JsonSerializer.Serialize(Model.PrintedFlagOrders, new JsonSerializerOptions{
+        PropertyNamingPolicy = null
+    }));
+
+    const input = document.getElementById('search-client');
+    const autocomplete = document.getElementById('autocomplete');
+   
+
+    input.addEventListener("input", function() {
+        console.log(clients);
+        const typedText = this.value.toLowerCase();
+        autocomplete.innerHTML = "";
+
+        if (!typedText) return;
+        let klanten = clients.map(name => name.Naam);
+
+        const candidates = klanten.filter(x => x.toLowerCase().includes(typedText));
+
+        candidates.forEach(x => {
+            const option = document.createElement("div");
+            option.textContent = x;
+            option.style.padding = "5px";
+            option.style.cursor = "pointer";
+            option.className = "autocomplete-option";
+
+            option.addEventListener("click", function(){
+                input.value = x;
+                autocomplete.innerHTML = "";
+            });
+
+            autocomplete.appendChild(option);
+        });
+    });
+
+    function PrintedToInvoice(orderId){
+        let data = allorders.find(x => x.OrderId == orderId) ?? {};
+        let rightClient = clients.find(x => x.KlantId == data.KlantId) ?? {};
+        closeSecondModal();
+        openModal();
+
+        //General data from the Order
+        document.getElementById('EmailAdres').value = data.EmailAdres ?? "";
+        document.getElementById('FactuurReferentie').value = data.Referentie ?? "";
+        document.getElementById('Betaling').value = data.Betaling ?? "";
+
+
+        //Client info
+        document.getElementById('FactuurPostcode').value = rightClient.Postcode ?? "";
+        document.getElementById('FactuurNaam').value = rightClient.Naam ?? "";
+        document.getElementById('FactuurAdres').value = rightClient.Adres ?? "";
+        document.getElementById('FactuurContactpersoon').value = rightClient.Contactpersoon ?? "";
+        document.getElementById('FactuurWoonplaats').value = rightClient.Woonplaats ?? "";
+
+        //Dates
+       
+    }
 </script>
 <script src="~/js/InvoiceScript.js"></script>
+
+<style>
+    #search-client {
+        margin-bottom: 0rem !important;
+    }
+
+    #autocomplete {
+        display: flex;
+        flex-flow: column nowrap;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 999;
+    }
+
+    .autocomplete-option {
+        width: 58rem;
+        padding: 10px;
+        border: 1px solid var(--primary-color);
+        border-radius: 5px;
+        font-size: 16px;
+        background-color: var(--search-bar-bg);
+        color: var(--text-color);
+        outline: none;
+    }
+
+        .autocomplete-option:hover {
+            filter: brightness(1.25);
+        }
+
+    #search-container {
+        position: relative;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        margin-bottom: 4rem;
+    }
+
+    .printedFlag-row {
+        cursor: pointer;
+    }
+
+    .flagMast-row {
+        cursor: pointer;
+    }
+
+    .contract-row {
+        cursor: pointer;
+    }
+
+</style>

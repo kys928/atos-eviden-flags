@@ -54,7 +54,6 @@
                     <label>Herinnering</label>
                     <input type="text" class="form-control" name="NewReminder.HerinneringId" id="HerinneringId" readonly value="@Model.MaxId" />
                 </div>
-
                 <div class="form-pair">
                     <a href="/Klanten/Klanten" class="btn btn-primary">Wijzig klant...</a>
                 </div>
@@ -103,10 +102,12 @@
                     <input type="text" class="form-control" name="NewReminder.BriefTerAttentieVan" id="BriefTerAttentieVan" />
                 </div>
                 <div class="form-pair">
-                    <label>Afgehandeld</label>
-                    <select class="form-select" name="NewReminder.Afgehandeld" id="Afgehandeld">
-                        <option value="true">Ja</option>
-                        <option value="false">Nee</option>
+                    <label>Afgehandeld door</label>
+                    <select required id="WerknemerId" name="NewReminder.WerknemerId" class="form-select">
+                        @foreach (var employee in Model.AllWerkenemrs)
+                        {
+                            <option value="@employee.WerknemerId">@employee.Werknemer</option>
+                        }
                     </select>
                 </div>
                 <div class="form-pair"></div>
@@ -163,6 +164,7 @@
         const reminders = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllReminders));
         const allFactuurs = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllFactuurs));
         const allHerinneringFactuur = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllHerinneringFactuur));
+        const allWerkenemrs = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllWerkenemrs));
 
         function openModal() {
             document.getElementById('HerinneringId').value = '@Model.MaxId';
@@ -174,7 +176,7 @@
             document.getElementById('FactuurWoonplaats').value = '';
             document.getElementById('EmailAdres').value = '';
             document.getElementById('BriefTerAttentieVan').value = '';
-            document.getElementById('Afgehandeld').value = 'false';
+            document.getElementById('WerknemerId').value = '';
             document.getElementById('HerinneringText').value = '';
 
             const invoiceTableBody = document.querySelector("#invoicesModalTable tbody");
@@ -235,7 +237,7 @@
                 document.getElementById('FactuurWoonplaats').value = reminder.FactuurWoonplaats || '';
                 document.getElementById('EmailAdres').value = reminder.EmailAdres || '';
                 document.getElementById('BriefTerAttentieVan').value = reminder.BriefTerAttentieVan || '';
-                document.getElementById('Afgehandeld').value = reminder.Afgehandeld ? 'true' : 'false';
+                document.getElementById('WerknemerId').value = reminder.WerknemerId || '';
                 document.getElementById('HerinneringText').value = reminder.HerinneringText || '';
                 document.getElementById('selectedReminderId').value = reminder.HerinneringId;
 

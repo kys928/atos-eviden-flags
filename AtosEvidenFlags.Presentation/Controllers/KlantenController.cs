@@ -1,9 +1,9 @@
+using System;
 using System.Diagnostics;
 using System.Text.Json;
 using AtosEvidenFlags.BLL.DTO;
 using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.BLL.Services;
-using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
@@ -25,16 +25,17 @@ public class KlantenController : Controller
     private readonly IOrderVlaggenMastService _orderService;
     private readonly IOrderBedrukteVlaggenService _orderBedrukteVlaggen;
     private readonly IHerrinneringService _herinneringService;
-	private readonly IEmployeeService _employeeService;
+    private readonly IEmployeeService _employeeService;
     private readonly ILeverancierService _leverancierService;
     private readonly IOrderBedrukteVlaggenRegelsService _orderBedrukteVlaggenRegelsService;
     private readonly IPrijsopgaveBedrukteVlaggenService _offerBedrukteVlaggenService; //this one
     private readonly IPrijsopgaveBedrukteVlaggenRegelsService _offerRows;
-     private readonly IOrderBedrukteVlaggenService _orderbedruktevlaggenservice;
+    private readonly IOrderBedrukteVlaggenService _orderbedruktevlaggenservice;
     private readonly IFactuurService _factuurService;
     private readonly IHuurcontractService _huurcontractService;
     private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
     private readonly IOrderVlaggenMastService _orderVlaggenMastService;
+
     public KlantenController(
         ILogger<KlantenController> logger,
         IKlantenService clientService,
@@ -56,8 +57,6 @@ public class KlantenController : Controller
         ILeverancierService leverancierService,
         IOrderBedrukteVlaggenRegelsService orderBedrukteVlaggenRegelsService,
         IPrijsopgaveBedrukteVlaggenRegelsService prijsopgaveBedrukteVlaggenRegelsService
-
-
     )
     {
         _logger = logger;
@@ -86,7 +85,11 @@ public class KlantenController : Controller
     [HttpGet]
     public async Task<IActionResult> Klanten()
     {
-        var model = new KlantenViewModel { Client = await GetClientFromSessionAsync(), AllClients = await _clientService.GetAllClients() };
+        var model = new KlantenViewModel
+        {
+            Client = await GetClientFromSessionAsync(),
+            AllClients = await _clientService.GetAllClients(),
+        };
         return View(model);
     }
 
@@ -315,7 +318,7 @@ public class KlantenController : Controller
         {
             offer.Bijzonderheden ??= string.Empty;
             await _offerService.UpdateOffer(offer);
-    
+
             return Json(new { success = true, message = "Offer updated successfully." });
         }
         catch (Exception ex)
@@ -684,20 +687,41 @@ public class KlantenController : Controller
         List<OrderBedrukteVlaggenDTO> orders = await _clientService.GetPrintedOrdersAsync(clientId);
         List<KlantDTO> klanten = await _clientService.GetAllClients();
         List<LeverancierDTO> levers = await _leverancierService.GetAllLeveranciers();
-        List<OrderBedrukteVlaggenRegelsDTO> rows = await _orderBedrukteVlaggenRegelsService.GetAllRows();
-        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven = await _offerBedrukteVlaggenService.GetAllOffers(clientId);
-        List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven.Where(x => x.KlantId == clientId).ToList();
+        List<OrderBedrukteVlaggenRegelsDTO> rows =
+            await _orderBedrukteVlaggenRegelsService.GetAllRows();
+        List<PrijsopgaveBedrukteVlaggenDTO> prijsopgaven =
+            await _offerBedrukteVlaggenService.GetAllOffers(clientId);
+        List<PrijsopgaveBedrukteVlaggenDTO> filteredopgaven = prijsopgaven
+            .Where(x => x.KlantId == clientId)
+            .ToList();
         List<PrijsopgaveBedrukteVlaggenRegelsDTO> prijsrows = await _offerRows.GetAllRows();
         List<WerknemersDTO> emps = (await _employeeService.GetAllEmployeesAsync()).ToList();
-
 
         PrintedOrdersViewModel model = new();
         if (client != null)
         {
-            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps, client);
+            model = new PrintedOrdersViewModel(
+                klanten,
+                orders,
+                levers,
+                rows,
+                filteredopgaven,
+                prijsrows,
+                emps,
+                client
+            );
         }
-        else {
-            model = new PrintedOrdersViewModel(klanten, orders, levers, rows, filteredopgaven, prijsrows, emps);
+        else
+        {
+            model = new PrintedOrdersViewModel(
+                klanten,
+                orders,
+                levers,
+                rows,
+                filteredopgaven,
+                prijsrows,
+                emps
+            );
         }
 
         return View(model);
@@ -789,6 +813,7 @@ public class KlantenController : Controller
     public async Task<IActionResult> CreateInvoice()
     {
         KlantDTO client = await GetClientFromSessionAsync();
+        var clients = await _clientService.GetAllClients();
 
         if (client?.KlantId == null)
         {
@@ -797,6 +822,7 @@ public class KlantenController : Controller
                 {
                     AllInvoices = new List<FactuurDTO>(),
                     NewInvoice = new FactuurDTO(),
+                    AllClients = clients,
                     MaxId = await _factuurService.GetMaxInvoiceIdAsync() + 1,
                 }
             );
@@ -817,6 +843,7 @@ public class KlantenController : Controller
             PrintedFlagOrders = printedFlagOrders,
             FlagMastOrders = flagMastOrders,
             Contracts = contracts,
+            AllClients = clients
         };
 
         return View(model);
@@ -885,7 +912,8 @@ public class KlantenController : Controller
 
         if (client?.KlantId != null)
         {
-            var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
+			var employees = await _employeeService.GetAllEmployeesAsync();
+			var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
             var factuurherinering = await _herinneringService.GetAllHerinneringFactuurAsync();
             int MaxID = await _herinneringService.GetMaxReminderId() + 1;
             var reminders = await _herinneringService.GetRemindersForClient(client);
@@ -896,6 +924,7 @@ public class KlantenController : Controller
                 MaxId = MaxID,
                 AllFactuurs = factuur,
                 AllHerinneringFactuur = factuurherinering,
+                AllWerkenemrs = employees,
             };
         }
 
@@ -921,7 +950,6 @@ public class KlantenController : Controller
         //}
 
         model.NewReminder.KlantId = client.KlantId;
-        model.NewReminder.WerknemerId = int.Parse(HttpContext.Session.GetString("UserId"));
 
         try
         {
@@ -1012,45 +1040,44 @@ public class KlantenController : Controller
 
     [HttpPost]
     public async Task<IActionResult> UpdateOrderPrintedFlag(
-    #region 500 parameters
-        string? EmailAdres,
-        string? Contactpersoon,
+        #region 500 parameters
+        string EmailAdres,
+        string Contactpersoon,
         int Order,
-        string? NaamVlag,
+        string NaamVlag,
         decimal Prijsopgave,
-        string? Bevestiging,
+        string Bevestiging,
         int Herhaalorder,
-        string? Materiaal,
-        string? Ordernummer,
-        string? Betaling,
+        string Materiaal,
+        string Ordernummer,
+        string Betaling,
         DateTime OrderDatum,
         int Leverancier,
         DateTime ProductieKlaar,
-        string? Verpakking,
+        string Verpakking,
         DateTime AfleverDatum,
-        string? Beeldmateriaal,
-        string? Afwerking,
-        string? Referentie,
-        string? NotitiesInkoop,
-        string? ExtraInfoOrderbon,
+        string Beeldmateriaal,
+        string Afwerking,
+        string Referentie,
+        string NotitiesInkoop,
+        string ExtraInfoOrderbon,
         int klantId,
-        string? Labels,
-        string? Levering,
+        string Labels,
+        string Levering,
         int Regel,
-        string? Kleuren,
-        string? Formaat,
-        string? Afbeelding,
-        string? Type,
+        string Kleuren,
+        string Formaat,
+        string Afbeelding,
+        string Type,
         int Hoeveelheid,
         decimal Prijs,
         decimal Btw,
         decimal ExtraLevering,
-        string? ExtraLeveringInfo,
+        string ExtraLeveringInfo,
         decimal Inkoopprijs,
-        string? OpmerkingBevestiging
-    #endregion
-        )
-
+        string OpmerkingBevestiging
+        #endregion
+    )
     {
         #region Nullable bullshit
         EmailAdres ??= "";
@@ -1086,18 +1113,18 @@ public class KlantenController : Controller
         {
             OrderBedrukteVlaggenModel model = new()
             {
-                OrderId = Order,
+                OrderId = int.TryParse(Order.ToString(), out var o) ? o : 0,
                 EmailAdres = EmailAdres,
                 Contactpersoon = Contactpersoon,
                 NaamVlag = NaamVlag,
-                PrijsopgaveId = (int?)Prijsopgave,
+                PrijsopgaveId = int.TryParse((Prijsopgave.ToString() ?? "").Replace(",", "."), out var p) ? p : null,
                 Bevestiging = Bevestiging,
-                HerhaalOrderId = Herhaalorder,
+                HerhaalOrderId = int.TryParse(Herhaalorder.ToString(), out var h) ? h : 0,
                 Materiaal = Materiaal,
                 Ordernummer = Ordernummer,
                 Betaling = Betaling,
                 Orderdatum = OrderDatum,
-                LeverancierId = Leverancier,
+                LeverancierId = int.TryParse(Leverancier.ToString(), out var l) ? l : 0,
                 Produktiedatum = ProductieKlaar,
                 Verpakking = Verpakking,
                 Afleverdatum = AfleverDatum,
@@ -1105,31 +1132,33 @@ public class KlantenController : Controller
                 Afwerking = Afwerking,
                 NotitiesInkoop = NotitiesInkoop,
                 Notities = ExtraInfoOrderbon,
-                KlantId = klantId,
+                KlantId = int.TryParse(klantId.ToString(), out var k) ? k : 0,
                 Label = Labels,
                 Levering = Levering,
                 LokatieVlag = Kleuren,
                 Gefactureerd = Formaat,
                 Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
+                Referentie = Referentie,
             };
+
             OrderBedrukteVlaggenRegelsModel regel = new()
             {
-                OrderRegelId = Regel,
+                OrderRegelId = int.TryParse(Regel.ToString(), out var r) ? r : 0,
                 OrderId = model.OrderId ?? 0,
                 Afbeelding = Afbeelding,
                 Type = Type,
-                Hoeveelheid = Hoeveelheid,
-                Prijs = Prijs,
-                BTW = (double)Btw,
-                ExtraLeveringPrijs = ExtraLevering,
+                Hoeveelheid = int.TryParse(Hoeveelheid.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var hoev) ? hoev : 0,
+                Prijs = decimal.TryParse(Prijs.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var pr) ? pr : 0,
+                BTW = double.TryParse(Btw.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var b) ? b : 0,
+                ExtraLeveringPrijs = decimal.TryParse(ExtraLevering.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var el) ? el : 0,
                 ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = Inkoopprijs,
+                Inkoopprijs = decimal.TryParse(Inkoopprijs.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var ink) ? ink : 0
             };
-            await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
-            await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
+        await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
+        await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);
         }
-        else {
+        else
+        {
             OrderBedrukteVlaggenModel model = new()
             {
                 EmailAdres = EmailAdres,
@@ -1156,9 +1185,10 @@ public class KlantenController : Controller
                 LokatieVlag = Kleuren,
                 Gefactureerd = Formaat,
                 Bijzonderheden = OpmerkingBevestiging,
-                Referentie = Referentie
+                Referentie = Referentie,
             };
-            OrderBedrukteVlaggenRegelsModel regel = new() {
+            OrderBedrukteVlaggenRegelsModel regel = new()
+            {
                 OrderId = Order,
                 Afbeelding = Afbeelding,
                 Type = Type,
@@ -1174,7 +1204,6 @@ public class KlantenController : Controller
         }
         return RedirectToAction("CreatePrintedFlagOrder");
     }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
