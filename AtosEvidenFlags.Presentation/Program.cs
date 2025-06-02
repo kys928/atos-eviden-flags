@@ -21,6 +21,8 @@ builder.Services.AddScoped<IPasswordHasher<WerknemersModel>, PasswordHasher<Werk
 builder.Services.AddScoped<IOfferteVlagMastService, OfferteVlagMastService>();
 builder.Services.AddScoped<IOrderVlaggenMastService, OrderVlaggenMastService>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+builder.Services.AddScoped<IHuurcontractRegelsService, HuurcontractRegelsService>();
+builder.Services.AddScoped<IFactuurRegelsService, FactuurRegelsService>();
 
 /* builder.Services.AddScoped<IPrijsopgaveVlaggenEnMastenService, PrijsopgaveVlaggenEnMastenService>(); */
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenService, PrijsopgaveBedrukteVlaggenService>();
@@ -31,6 +33,7 @@ builder.Services.AddScoped<IOrderBedrukteVlaggenService, OrderBedrukteVlaggenSer
 builder.Services.AddScoped<ILeverancierService, LeverancierService>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsService, OrderBedrukteVlaggenRegelsService>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsService, PrijsopgaveBedrukteVlaggenRegelsService>();
+builder.Services.AddScoped<IOrderVlaggenEnMastenRegelsService, OrderVlaggenEnMastenRegelsService>();
 
 // Inject Repos
 builder.Services.AddScoped<IKlantenRepo, KlantenRepo>();
@@ -47,6 +50,9 @@ builder.Services.AddScoped<ILeverancierRepo, LeverancierRepo>();
 builder.Services.AddScoped<IOrderBedrukteVlaggenRegelsRepo, OrderBedrukteVlaggenRegelsRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRepo, PrijsopgaveBedrukteVlaggenRepo>();
 builder.Services.AddScoped<IPrijsopgaveBedrukteVlaggenRegelsRepo, PrijsopgaveBedrukteVlaggenRegelsRepo>();
+builder.Services.AddScoped<IOrderVlaggenEnMastenRegelsRepo, OrderVlaggenEnMastenRegelsRepo>();
+builder.Services.AddScoped<IHuurcontractRegelsRepo, HuurcontractRegelsRepo>();
+builder.Services.AddScoped<IFactuurRegelsRepo, FactuurRegelsRepo>();
 
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<IEmailService, EmailService>();

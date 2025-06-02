@@ -36,6 +36,9 @@ public class KlantenController : Controller
     private readonly IHuurcontractService _huurcontractService;
     private readonly IPrijsopgaveBedrukteVlaggenService _prijsopgaveService;
     private readonly IOrderVlaggenMastService _orderVlaggenMastService;
+    private readonly IOrderVlaggenEnMastenRegelsService _orderVlaggenEnMastenRegelsService;
+    private readonly IHuurcontractRegelsService _huurcontractRegelsService;
+    private readonly IFactuurRegelsService _factuurRegelsService;
 
     public KlantenController(
         ILogger<KlantenController> logger,
@@ -57,7 +60,11 @@ public class KlantenController : Controller
         IOrderBedrukteVlaggenService orderbedruktevlaggenservice,
         ILeverancierService leverancierService,
         IOrderBedrukteVlaggenRegelsService orderBedrukteVlaggenRegelsService,
-        IPrijsopgaveBedrukteVlaggenRegelsService prijsopgaveBedrukteVlaggenRegelsService
+        IPrijsopgaveBedrukteVlaggenRegelsService prijsopgaveBedrukteVlaggenRegelsService,
+        IOrderVlaggenEnMastenRegelsService orderVlaggenEnMastenRegelsService,
+        IHuurcontractRegelsService huurcontractRegelsService,
+        IFactuurRegelsService factuurRegelsService
+
     )
     {
         _logger = logger;
@@ -81,6 +88,9 @@ public class KlantenController : Controller
         _orderBedrukteVlaggenRegelsService = orderBedrukteVlaggenRegelsService;
         _offerBedrukteVlaggenService = bedrukteVlaggen;
         _offerRows = prijsopgaveBedrukteVlaggenRegelsService;
+        _orderVlaggenEnMastenRegelsService = orderVlaggenEnMastenRegelsService;
+        _huurcontractRegelsService = huurcontractRegelsService;
+        _factuurRegelsService = factuurRegelsService;
     }
 
     [HttpGet]
@@ -750,6 +760,12 @@ public class KlantenController : Controller
         var printedFlagOrders = await _clientService.GetPrintedOrdersAsync(client.KlantId.Value);
         var flagMastOrders = await _clientService.GetFlagOrdersAsync(client.KlantId.Value);
         var contracts = await _contractService.GetContractsByClientIdAsync(client.KlantId.Value);
+        //Regels
+        var printedFlagrows = await _orderBedrukteVlaggenRegelsService.GetAllRows();
+        var flagMastRows = await _orderVlaggenEnMastenRegelsService.GetAllRows();
+        var contractRow = await _huurcontractRegelsService.GetAllRows();
+        var invoiceRows = await _factuurRegelsService.GetAllRows();
+
         var model = new FactuurViewModel
         {
             AllInvoices = invoices,
@@ -759,7 +775,11 @@ public class KlantenController : Controller
             PrintedFlagOrders = printedFlagOrders,
             FlagMastOrders = flagMastOrders,
             Contracts = contracts,
-            AllClients = clients
+            AllClients = clients,
+            PrintedFlagOrderRegels = printedFlagrows,
+            FlagMastOrderRegels = flagMastRows,
+            ContractRegels = contractRow,
+            FactuurRegels = invoiceRows
         };
 
         return View(model);
@@ -770,6 +790,7 @@ public class KlantenController : Controller
     public async Task<IActionResult> CreateInvoice(FactuurViewModel model)
     {
         KlantDTO client = await GetClientFromSessionAsync();
+        var rows = JsonSerializer.Deserialize<List<FactuurRegelsModel>>(model.FilteredRows);
 
         if (client?.KlantId == null)
         {
@@ -813,6 +834,11 @@ public class KlantenController : Controller
         {
             // New contract - create
             await _factuurService.CreateFactuurAsync(model.NewInvoice);
+            foreach (FactuurRegelsModel x in rows)
+            {
+                x.FactuurId = model.NewInvoice.FactuurId;
+                await _factuurRegelsService.CreateNewRow(x);
+                }
             TempData["ServiceResponse"] = "Contract successfully created.";
         }
 
