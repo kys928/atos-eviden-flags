@@ -94,12 +94,15 @@ public class KlantenController : Controller
     }
 
     [HttpPost]
-    public IActionResult Klanten(KlantenViewModel model)
+    public async Task<IActionResult> Klanten(KlantenViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            return View();
+            model.AllClients = await _clientService.GetAllClients();
+            return View(model);
         }
+
+        model.AllClients = await _clientService.GetAllClients();
 
         return View(model);
     }
@@ -824,8 +827,8 @@ public class KlantenController : Controller
 
         if (client?.KlantId != null)
         {
-			var employees = await _employeeService.GetAllEmployeesAsync();
-			var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
+            var employees = await _employeeService.GetAllEmployeesAsync();
+            var factuur = await _herinneringService.GetFactuurByKlantIdAsync(client.KlantId.Value);
             var factuurherinering = await _herinneringService.GetAllHerinneringFactuurAsync();
             int MaxID = await _herinneringService.GetMaxReminderId() + 1;
             var reminders = await _herinneringService.GetRemindersForClient(client);
@@ -1064,7 +1067,9 @@ public class KlantenController : Controller
                 BTW = double.TryParse(Btw.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var b) ? b : 0,
                 ExtraLeveringPrijs = decimal.TryParse(ExtraLevering.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var el) ? el : 0,
                 ExtraLevering = ExtraLeveringInfo,
-                Inkoopprijs = decimal.TryParse(Inkoopprijs.ToString().Replace(",", "."), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var ink) ? ink : 0
+                Inkoopprijs = Inkoopprijs,
+                Kleuren = Kleuren,
+                Formaat = Formaat,
             };
         await _orderbedruktevlaggenservice.UpdateOrderAsync(model);
         await _orderBedrukteVlaggenRegelsService.UpdateRowAsync(regel);

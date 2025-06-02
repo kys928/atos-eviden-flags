@@ -602,7 +602,7 @@
         document.getElementById('afbeelding').value = firstRow.Afbeelding ?? "";
         document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid ?? 0;
         document.getElementById('prijs').value = (firstRow.Prijs ?? 0).toFixed(2);
-        document.getElementById('btw').value = ((firstRow.BTW ?? 0) * 100).toFixed(2);
+        document.getElementById('btw').value = (firstRow.BTW ?? 0).toFixed(2);
         document.getElementById('inkoopprijs').value = (firstRow.Inkoopprijs ?? 0).toFixed(2);
         document.getElementById('extraLevering').value = (firstRow.ExtraLeveringPrijs ?? 0).toFixed(2);
         document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering ?? "";
@@ -667,7 +667,7 @@
         document.getElementById('kleuren').value = firstRow.Kleuren;
         document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid;
         document.getElementById('prijs').value = firstRow.Prijs.toFixed(2);
-        document.getElementById('btw').value = (data.BTW * 100).toFixed(2);
+        document.getElementById('btw').value = (data.BTW).toFixed(2);
         document.getElementById('inkoopprijs').value = firstRow.Inkoopprijs.toFixed(2);
         document.getElementById('extraInfoOrderbon').value = data.Notities;
         document.getElementById('opmerkingBevestiging').value = data.Bijzonderheden;
@@ -681,7 +681,11 @@
         document.getElementById('referentie').value = data.Referentie ?? "";
 
         //Math
-        updateMath();
+        const totaal = (firstRow.Hoeveelheid * firstRow.Prijs);
+        document.getElementById('totaal').value = totaal.toFixed(2);
+      document.getElementById('totaalIncBtw').value = (totaal + (totaal * (firstRow.BTW / 100))).toFixed(2);
+        const margeValue = ((firstRow.Prijs - firstRow.Inkoopprijs) / firstRow.Prijs) * 100;
+        document.getElementById('marge').value = margeValue.toFixed(2);
 
         closeThirdModal();
         openFirstModal();
@@ -709,7 +713,7 @@
         document.getElementById('afbeelding').value = firstRow.Afbeelding ?? "";
         document.getElementById('hoeveelheid').value = firstRow.Hoeveelheid ?? 0;
         document.getElementById('prijs').value = (firstRow.Prijs ?? 0).toFixed(2);
-        document.getElementById('btw').value = ((firstRow.BTW ?? 0) * 100).toFixed(2);
+        document.getElementById('btw').value = (firstRow.BTW ?? 0).toFixed(2);
         document.getElementById('inkoopprijs').value = (firstRow.Inkoopprijs ?? 0).toFixed(2);
         document.getElementById('extraLevering').value = (firstRow.ExtraLeveringPrijs ?? 0).toFixed(2);
         document.getElementById('extraLeveringInfo').value = firstRow.ExtraLevering ?? "";
@@ -744,7 +748,16 @@
         document.getElementById('productieKlaar').value = dateOnly;
 
         // Math
-        updateMath();
+        const prijs = firstRow.Prijs ?? 0;
+        const hoeveelheid = firstRow.Hoeveelheid ?? 0;
+        const btw = firstRow.BTW ?? 0;
+        const inkoop = firstRow.Inkoopprijs ?? 0;
+        const totaal = prijs * hoeveelheid;
+
+        document.getElementById('totaal').value = totaal.toFixed(2);
+      document.getElementById('totaalIncBtw').value = (totaal + (totaal * (firstRow.BTW / 100))).toFixed(2);
+        const margeValue = prijs !== 0 ? ((prijs - inkoop) / prijs) * 100 : 0;
+        document.getElementById('marge').value = margeValue.toFixed(2);
 
         openFirstModal();
     }
@@ -755,17 +768,16 @@
         btw.addEventListener("input", updateMath);
         inkoopprijs.addEventListener("input", updateMath);
     function updateMath(){
-        console.log("HELLO");
-         const parseNumber = (val) => parseFloat(val.replace(',', '.')) || 0;
-         const hoeveel = parseNumber(document.getElementById('hoeveelheid').value);
-         const prijs = parseNumber(document.getElementById('prijs').value);
-         const btw = parseNumber(document.getElementById('btw').value);
-         const inkoop = parseNumber(document.getElementById('inkoopprijs').value);
+        const parseNumber = (val) => parseFloat(val.replace(',', '.')) || 0;
+        const hoeveel = document.getElementById('hoeveelheid').value;
+        const prijs = document.getElementById('prijs').value;
+        const btw = document.getElementById('btw').value;
+        const inkoop = document.getElementById('inkoopprijs').value;
 
         const totaal = hoeveel * prijs;
         document.getElementById('totaal').value = totaal.toFixed(2);
-        document.getElementById('totaalIncBtw').value = (totaal + (totaal * (btw / 100))).toFixed(2);
-        document.getElementById('marge').value = prijs !== 0 ? (((prijs - inkoop) / prijs) * 100).toFixed(2) : '0.00';
+      document.getElementById('totaalIncBtw').value = (totaal + (totaal * (firstRow.BTW / 100))).toFixed(2);
+        document.getElementById('marge').value = ((prijs - inkoop) / prijs) * 100;
     }
 
     function clearForm() {

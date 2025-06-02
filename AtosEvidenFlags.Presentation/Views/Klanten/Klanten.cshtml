@@ -2,10 +2,8 @@
 @using System.Text.Json
 @using AtosEvidenFlags.BLL.DTO;
 @{
-    var allclients = JsonSerializer.Serialize(Model.AllClients.Select(name => name.Naam));
-}
+   var allclients = JsonSerializer.Serialize(Model.AllClients?.Select(name => name.Naam) ?? new List<string>());
 
-@{
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
     ViewData["Title"] = "Klanten";
     ViewData["Stylesheet"] = "KlantenPageStyle";
