@@ -18,8 +18,10 @@ namespace AtosEvidenFlags.BLL.Interfaces
         Task UpdateOffer(PrijsopgaveVlaggenEnMastenDTO offerModel);
         Task<bool> DeleteOffer(int offerId);
         Task<List<PrijsopgaveVlaggenEnMastenRegelsDTO>> GetOfferLines();
-        Task<PrijsopgaveVlaggenEnMastenRegelsDTO> AddOfferLine(PrijsopgaveVlaggenEnMastenRegelsDTO line);
-		Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetOffersByKlantId(int klantId);
-
-	}
+        Task<PrijsopgaveVlaggenEnMastenRegelsDTO> AddOfferLine(
+            PrijsopgaveVlaggenEnMastenRegelsDTO line
+        );
+        Task<List<PrijsopgaveVlaggenEnMastenDTO>> GetOffersByKlantId(int klantId);
+        Task<int> GetMaxOfferIdAsync();
+    }
 }
