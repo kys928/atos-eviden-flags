@@ -8,6 +8,7 @@ using AtosEvidenFlags.DAL.Models;
 using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1189,6 +1190,7 @@ public class KlantenController : Controller
         int selectedReminderId
     )
     {
+        
         try
         {
             var klantDto = await GetClientFromSessionAsync();
