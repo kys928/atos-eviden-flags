@@ -1540,6 +1540,11 @@ namespace AtosEvidenFlags.BLL.Services
             var mainPage = document.AddPage();
             var drawer = XGraphics.FromPdfPage(mainPage);
 
+            XFont title = new XFont("Verdana", 18, XFontStyle.Bold);
+            XFont mainfont = new XFont("Verdana", 12, XFontStyle.Regular);
+            XFont smalltitle = new XFont("Verdana", 14, XFontStyle.Bold);
+            XFont bold = new XFont("Verdana", 12, XFontStyle.Bold);
+
             //Title
             drawer.DrawString("Herinnering", title, XBrushes.Black, new XPoint(50, 50));
             drawer.DrawString(

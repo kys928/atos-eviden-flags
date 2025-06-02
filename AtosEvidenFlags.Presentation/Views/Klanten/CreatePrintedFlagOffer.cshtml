@@ -321,7 +321,10 @@
                 document.getElementById('Geprint').value = offer.Geprint || 'Nee';
                 document.getElementById('bedrukteOfferId').value = offer.PrisopgaveId;
 
-				
+                const tableBody = document.querySelector("#offerModal .table tbody");
+                if (tableBody) {
+                    tableBody.innerHTML = '';
+                }
 
 				const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
 				if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {

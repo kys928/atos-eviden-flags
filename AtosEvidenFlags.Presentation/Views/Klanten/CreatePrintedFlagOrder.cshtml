@@ -87,6 +87,7 @@
         <span class="close" onclick="closeFirstModal()">&times;</span>
         <h2>Nieuwe order</h2>
         <form>
+           @Html.AntiForgeryToken()
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
                     <input type="hidden" name="klantId" value="@Model.selectedClient?.KlantId">

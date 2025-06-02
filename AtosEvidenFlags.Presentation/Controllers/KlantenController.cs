@@ -9,6 +9,7 @@ using AtosEvidenFlags.Presentation.Filters;
 using AtosEvidenFlags.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Client;
+using Microsoft.Identity.Client;
 
 namespace AtosEvidenFlags.Presentation.Controllers;
 
@@ -1422,7 +1423,7 @@ public class KlantenController : Controller
                             Sorteervolgorde = dto.Sorteervolgorde ?? 0,
                         })
                         .ToList();
-                        
+
                          rawPdfs = new[]
                          {
                         _pdfService.HuurContractToPDF(klantModel, contractModel, regelsModels),

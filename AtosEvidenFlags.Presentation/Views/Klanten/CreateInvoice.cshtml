@@ -222,7 +222,7 @@
 
             <div class="button-row">
                 <button type="button">Factuur afdrukken</button>
-                <input type="hidden" value="@(Model.SelectedInvoice?.FactuurId ?? -1)" name="selectedFlagAndMastOrderId" />
+                <input type="hidden" value="@(Model.SelectedInvoice?.FactuurId ?? -1)" name="selectedFactuurId" id="selectedFactuurId"/>
                 <button type="submit" name="pdfKind" value="Invoice" formaction="@Url.Action("SendOfferEmail", "Klanten")" formmethod="post">Digitaal versturen (email)</button>
             </div>
         </form>
@@ -414,6 +414,23 @@
         //Dates
        
     }
+
+      document.addEventListener('DOMContentLoaded', function () {
+      var invoiceRows = document.querySelectorAll('.invoice-row');
+      invoiceRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          // 1) Read data-id (the FactuurId)
+          var chosenId = row.getAttribute('data-id');
+
+          // 2) Copy it into the hidden field
+          var hiddenInput = document.getElementById('selectedFactuurId');
+          if (hiddenInput) {
+            hiddenInput.value = chosenId;
+          }
+
+        });
+      });
+    });
 </script>
 <script src="~/js/InvoiceScript.js"></script>
 
