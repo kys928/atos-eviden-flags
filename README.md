@@ -28,6 +28,7 @@
 
 ## File Structure
 
+```plaintext
 AtosEvidenFlags.sln
 |
 ├── AtosEvidenFlags.Presentation/
