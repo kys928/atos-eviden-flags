@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AtosEvidenFlags.MSTests.Managers;
-using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
+﻿using AtosEvidenFlags.BLL.Interfaces.TestingInterfaces;
 using AtosEvidenFlags.BLL.Services;
 using AtosEvidenFlags.DAL.Models;
+using AtosEvidenFlags.MSTests.Managers;
 
 namespace AtosEvidenFlags.MSTests
 {
@@ -17,18 +12,18 @@ namespace AtosEvidenFlags.MSTests
         private OrderFlagMastService _orderFlagMastService;
 
         [TestInitialize]
-        public void setup() {
+        public void setup()
+        {
             _orderFlagMastManager = new OrderFlagMastManager();
             _orderFlagMastService = new OrderFlagMastService(_orderFlagMastManager);
         }
 
-
         //Test for getting all orders with a valid client Id
         [TestMethod]
-        public async Task GetAllOrdersWithExistingId() {
+        public async Task GetAllOrdersWithExistingId()
+        {
             await _orderFlagMastService.GetClientFlagMastOrders(1);
         }
-
 
         //Test for getting all orders with an invalid client Id
         [TestMethod]
@@ -38,10 +33,10 @@ namespace AtosEvidenFlags.MSTests
             await _orderFlagMastService.GetClientFlagMastOrders(0);
         }
 
-
         //Test for creating an order with correct parameters
         [TestMethod]
-        public async Task CreateOrderWithCorrectInput() {
+        public async Task CreateOrderWithCorrectInput()
+        {
             OrderVlaggenEnMastenModel input = new OrderVlaggenEnMastenModel
             {
                 OrderId = 2,
@@ -66,11 +61,10 @@ namespace AtosEvidenFlags.MSTests
                 AfleverNaam = "Organisatie B",
                 WerknemerId = 2,
                 EmailAdres = "lisa@orgb.nl",
-                Contactpersoon = "Lisa Vermeer"
+                Contactpersoon = "Lisa Vermeer",
             };
             _orderFlagMastService.CreateFlagMastOrder(input);
         }
-
 
         //Test for creating an order with an ordernummer thats too long
         [TestMethod]
@@ -80,7 +74,8 @@ namespace AtosEvidenFlags.MSTests
             OrderVlaggenEnMastenModel input = new OrderVlaggenEnMastenModel
             {
                 OrderId = 2,
-                Ordernummer = "ORD1002fbdskjafglksdjgfnasdgfjhsdgfjhasdgfhjgsdajkhfgsdahjfghjasdgfjhsdagfjhasgfhjgsafjkhgsadjhfgsjakfgjashgfjkhsagdfjhgadhjadfjhdagsjfghaskh",
+                Ordernummer =
+                    "ORD1002fbdskjafglksdjgfnasdgfjhsdgfjhasdgfhjgsdajkhfgsdahjfghjasdgfjhsdagfjhasgfhjgsafjkhgsadjhfgsjakfgjashgfjkhsagdfjhgadhjadfjhdagsjfghaskh",
                 Orderdatum = new DateTime(2025, 4, 5),
                 Afleverdatum = new DateTime(2025, 4, 15),
                 KlantId = 2,
@@ -101,15 +96,15 @@ namespace AtosEvidenFlags.MSTests
                 AfleverNaam = "Organisatie B",
                 WerknemerId = 2,
                 EmailAdres = "lisa@orgb.nl",
-                Contactpersoon = "Lisa Vermeer"
+                Contactpersoon = "Lisa Vermeer",
             };
             await _orderFlagMastService.CreateFlagMastOrder(input);
         }
 
-
         //Test for deleting an order that exists
         [TestMethod]
-        public async Task DeleteExistingOrder() {
+        public async Task DeleteExistingOrder()
+        {
             OrderVlaggenEnMastenModel input = new OrderVlaggenEnMastenModel
             {
                 OrderId = 2,
@@ -134,11 +129,10 @@ namespace AtosEvidenFlags.MSTests
                 AfleverNaam = "Organisatie B",
                 WerknemerId = 2,
                 EmailAdres = "lisa@orgb.nl",
-                Contactpersoon = "Lisa Vermeer"
+                Contactpersoon = "Lisa Vermeer",
             };
             await _orderFlagMastService.DeleteFlagMastOrder(input);
         }
-
 
         //Test for deleting an order that does not exists
         [TestMethod]
@@ -169,7 +163,7 @@ namespace AtosEvidenFlags.MSTests
                 AfleverNaam = "Organisatie B",
                 WerknemerId = 2,
                 EmailAdres = "lisa@orgb.nl",
-                Contactpersoon = "Lisa Vermeer"
+                Contactpersoon = "Lisa Vermeer",
             };
             await _orderFlagMastService.DeleteFlagMastOrder(input);
         }

@@ -4,7 +4,6 @@ using AtosEvidenFlags.BLL.Interfaces;
 using AtosEvidenFlags.DAL.Interfaces;
 using AtosEvidenFlags.DAL.Models;
 using Microsoft.AspNetCore.Identity;
-using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.BLL.Services
 {

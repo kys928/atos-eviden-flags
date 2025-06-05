@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Metadata;
+﻿using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -14,333 +13,374 @@ namespace AtosEvidenFlags.DAL.Migrations
         {
             migrationBuilder.DropForeignKey(
                 name: "FK_ArtikelModel_Artikelgroep_ArtikelgroepModelArtikelGroepId",
-                table: "ArtikelModel");
+                table: "ArtikelModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_ArtikelModel_Artikelsubgroep_ArtikelsubgroepModelArtikelsubg~",
-                table: "ArtikelModel");
+                table: "ArtikelModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Factuur_Klant_KlantModelKlantId",
-                table: "Factuur");
+                table: "Factuur"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Herinnering_Klant_KlantModelKlantId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Herinnering_WerknemersModel_WerknemersModelWerknemerId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Huurcontract_Klant_KlantModelKlantId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Huurcontract_WerknemersModel_WerknemersModelWerknemerId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Klant_KlantModelKlantId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggen_WerknemersModel_WerknemersModelWerkneme~",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggen_OrderBedrukt~",
-                table: "OrderBedrukteVlaggenRegels");
+                table: "OrderBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Klant_KlantModelKlantId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMasten_WerknemersModel_WerknemersModelWerkneme~",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMastenRegels_OrderVlaggenEnMasten_OrderVlaggen~",
-                table: "OrderVlaggenEnMastenRegels");
+                table: "OrderVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenModel_Klant_KlantModelKlantId",
-                table: "PrijsopgaveBedrukteVlaggenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenModel_WerknemersModel_WerknemersMo~",
-                table: "PrijsopgaveBedrukteVlaggenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggenM~",
-                table: "PrijsopgaveBedrukteVlaggenRegels");
+                table: "PrijsopgaveBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenModel_Klant_KlantModelKlantId",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenModel_WerknemersModel_WerknemersMo~",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMastenM~",
-                table: "PrijsopgaveVlaggenEnMastenRegels");
+                table: "PrijsopgaveVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMastenM~",
-                table: "PrijsopgaveVlaggenEnMastenRegels");
+                table: "PrijsopgaveVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggenM~",
-                table: "PrijsopgaveBedrukteVlaggenRegels");
+                table: "PrijsopgaveBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMastenRegels_OrderVlaggenEnMastenModelOrderId",
-                table: "OrderVlaggenEnMastenRegels");
+                table: "OrderVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMasten_KlantModelKlantId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMasten_WerknemersModelWerknemerId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggenModelOrderId",
-                table: "OrderBedrukteVlaggenRegels");
+                table: "OrderBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggen_KlantModelKlantId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggen_WerknemersModelWerknemerId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_Huurcontract_KlantModelKlantId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_Huurcontract_WerknemersModelWerknemerId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_Herinnering_KlantModelKlantId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_Herinnering_WerknemersModelWerknemerId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
-            migrationBuilder.DropIndex(
-                name: "IX_Factuur_KlantModelKlantId",
-                table: "Factuur");
+            migrationBuilder.DropIndex(name: "IX_Factuur_KlantModelKlantId", table: "Factuur");
 
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_WerknemersModel",
-                table: "WerknemersModel");
+            migrationBuilder.DropPrimaryKey(name: "PK_WerknemersModel", table: "WerknemersModel");
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_PrijsopgaveVlaggenEnMastenModel",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenModel_KlantModelKlantId",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenModel_WerknemersModelWerknemerId",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_PrijsopgaveBedrukteVlaggenModel",
-                table: "PrijsopgaveBedrukteVlaggenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenModel_KlantModelKlantId",
-                table: "PrijsopgaveBedrukteVlaggenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenModel_WerknemersModelWerknemerId",
-                table: "PrijsopgaveBedrukteVlaggenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_ArtikelModel",
-                table: "ArtikelModel");
+            migrationBuilder.DropPrimaryKey(name: "PK_ArtikelModel", table: "ArtikelModel");
 
             migrationBuilder.DropColumn(
                 name: "PrijsopgaveVlaggenEnMastenModelPrijsopgaveId",
-                table: "PrijsopgaveVlaggenEnMastenRegels");
+                table: "PrijsopgaveVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropColumn(
                 name: "PrijsopgaveBedrukteVlaggenModelPrijsopgaveId",
-                table: "PrijsopgaveBedrukteVlaggenRegels");
+                table: "PrijsopgaveBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropColumn(
                 name: "OrderVlaggenEnMastenModelOrderId",
-                table: "OrderVlaggenEnMastenRegels");
+                table: "OrderVlaggenEnMastenRegels"
+            );
 
-            migrationBuilder.DropColumn(
-                name: "KlantModelKlantId",
-                table: "OrderVlaggenEnMasten");
+            migrationBuilder.DropColumn(name: "KlantModelKlantId", table: "OrderVlaggenEnMasten");
 
             migrationBuilder.DropColumn(
                 name: "WerknemersModelWerknemerId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropColumn(
                 name: "OrderBedrukteVlaggenModelOrderId",
-                table: "OrderBedrukteVlaggenRegels");
+                table: "OrderBedrukteVlaggenRegels"
+            );
 
-            migrationBuilder.DropColumn(
-                name: "KlantModelKlantId",
-                table: "OrderBedrukteVlaggen");
-
-            migrationBuilder.DropColumn(
-                name: "WerknemersModelWerknemerId",
-                table: "OrderBedrukteVlaggen");
-
-            migrationBuilder.DropColumn(
-                name: "KlantModelKlantId",
-                table: "Huurcontract");
+            migrationBuilder.DropColumn(name: "KlantModelKlantId", table: "OrderBedrukteVlaggen");
 
             migrationBuilder.DropColumn(
                 name: "WerknemersModelWerknemerId",
-                table: "Huurcontract");
+                table: "OrderBedrukteVlaggen"
+            );
+
+            migrationBuilder.DropColumn(name: "KlantModelKlantId", table: "Huurcontract");
+
+            migrationBuilder.DropColumn(name: "WerknemersModelWerknemerId", table: "Huurcontract");
+
+            migrationBuilder.DropColumn(name: "KlantModelKlantId", table: "Herinnering");
+
+            migrationBuilder.DropColumn(name: "WerknemersModelWerknemerId", table: "Herinnering");
+
+            migrationBuilder.DropColumn(name: "KlantModelKlantId", table: "Factuur");
 
             migrationBuilder.DropColumn(
                 name: "KlantModelKlantId",
-                table: "Herinnering");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropColumn(
                 name: "WerknemersModelWerknemerId",
-                table: "Herinnering");
+                table: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.DropColumn(
                 name: "KlantModelKlantId",
-                table: "Factuur");
-
-            migrationBuilder.DropColumn(
-                name: "KlantModelKlantId",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
             migrationBuilder.DropColumn(
                 name: "WerknemersModelWerknemerId",
-                table: "PrijsopgaveVlaggenEnMastenModel");
+                table: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
-            migrationBuilder.DropColumn(
-                name: "KlantModelKlantId",
-                table: "PrijsopgaveBedrukteVlaggenModel");
-
-            migrationBuilder.DropColumn(
-                name: "WerknemersModelWerknemerId",
-                table: "PrijsopgaveBedrukteVlaggenModel");
-
-            migrationBuilder.RenameTable(
-                name: "WerknemersModel",
-                newName: "Werknemer");
+            migrationBuilder.RenameTable(name: "WerknemersModel", newName: "Werknemer");
 
             migrationBuilder.RenameTable(
                 name: "PrijsopgaveVlaggenEnMastenModel",
-                newName: "PrijsopgaveVlaggenEnMasten");
+                newName: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.RenameTable(
                 name: "PrijsopgaveBedrukteVlaggenModel",
-                newName: "PrijsopgaveBedrukteVlaggen");
+                newName: "PrijsopgaveBedrukteVlaggen"
+            );
 
-            migrationBuilder.RenameTable(
-                name: "ArtikelModel",
-                newName: "Artikel");
+            migrationBuilder.RenameTable(name: "ArtikelModel", newName: "Artikel");
 
             migrationBuilder.RenameIndex(
                 name: "IX_ArtikelModel_ArtikelsubgroepModelArtikelsubgroepId",
                 table: "Artikel",
-                newName: "IX_Artikel_ArtikelsubgroepModelArtikelsubgroepId");
+                newName: "IX_Artikel_ArtikelsubgroepModelArtikelsubgroepId"
+            );
 
             migrationBuilder.RenameIndex(
                 name: "IX_ArtikelModel_ArtikelgroepModelArtikelGroepId",
                 table: "Artikel",
-                newName: "IX_Artikel_ArtikelgroepModelArtikelGroepId");
+                newName: "IX_Artikel_ArtikelgroepModelArtikelGroepId"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderVlaggenEnMastenRegels",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderVlaggenEnMastenRegels",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderVlaggenEnMasten",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderVlaggenEnMasten",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "OrderVlaggenEnMasten",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "OrderVlaggenEnMasten",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bevestiging",
-                table: "OrderVlaggenEnMasten",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bevestiging",
+                    table: "OrderVlaggenEnMasten",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "OrderBetaling",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "OrderBetaling",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderBedrukteVlaggenRegels",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderBedrukteVlaggenRegels",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "ExtraLevering",
-                table: "OrderBedrukteVlaggenRegels",
-                type: "varchar(70)",
-                maxLength: 70,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(70)",
-                oldMaxLength: 70)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "ExtraLevering",
+                    table: "OrderBedrukteVlaggenRegels",
+                    type: "varchar(70)",
+                    maxLength: 70,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(70)",
+                    oldMaxLength: 70
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -350,29 +390,34 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Verpakking",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Verpakking",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Sticker",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Sticker",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -382,7 +427,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "ProduktieKlaar",
@@ -390,7 +436,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "PrijsopgaveId",
@@ -398,17 +445,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Ordernummer",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(10)",
-                maxLength: 10,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(10)",
-                oldMaxLength: 10)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Ordernummer",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(10)",
+                    maxLength: 10,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(10)",
+                    oldMaxLength: 10
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -418,73 +468,86 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NotitiesInkoop",
-                table: "OrderBedrukteVlaggen",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NotitiesInkoop",
+                    table: "OrderBedrukteVlaggen",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderBedrukteVlaggen",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderBedrukteVlaggen",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NaamVlag",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NaamVlag",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Materiaal",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Materiaal",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "LokatieVlag",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "LokatieVlag",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levering",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levering",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -494,17 +557,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Label",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(5)",
-                maxLength: 5,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(5)",
-                oldMaxLength: 5)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Label",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(5)",
+                    maxLength: 5,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(5)",
+                    oldMaxLength: 5
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -514,7 +580,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "HerhaalOrderId",
@@ -522,7 +589,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -530,101 +598,118 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Gefactureerd",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Gefactureerd",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bevestiging",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bevestiging",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Beeldmateriaal",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Beeldmateriaal",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afwerking",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afwerking",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -634,7 +719,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Afgeleverd",
@@ -642,25 +728,30 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AddColumn<string>(
-                name: "Referentie",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true)
+            migrationBuilder
+                .AddColumn<string>(
+                    name: "Referentie",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "StateOrProvince",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "StateOrProvince",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -670,29 +761,34 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "double",
                 nullable: true,
                 oldClrType: typeof(double),
-                oldType: "double");
+                oldType: "double"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "PostalCode",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "PostalCode",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "PhoneNumber",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "PhoneNumber",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -702,17 +798,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FaxNumber",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FaxNumber",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -722,393 +821,460 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "DefaultInvoiceDescription",
-                table: "MyCompanyInformation",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "DefaultInvoiceDescription",
+                    table: "MyCompanyInformation",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Country",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Country",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "CompanyName",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "CompanyName",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "City",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "City",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Address",
-                table: "MyCompanyInformation",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Address",
+                    table: "MyCompanyInformation",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levertijd",
-                table: "LevertijdModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levertijd",
+                    table: "LevertijdModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levering",
-                table: "Levering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levering",
+                    table: "Levering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Woonplaats",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Woonplaats",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Telefoon",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Telefoon",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Postcode",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Postcode",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Leverancier",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Leverancier",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Naam",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Naam",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Fax",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Fax",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Adres",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Adres",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Woonplaats",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Woonplaats",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Telefoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Telefoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Postcode",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Postcode",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NotitiesContactpersoon",
-                table: "Klant",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NotitiesContactpersoon",
+                    table: "Klant",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Klant",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Klant",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Naam",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Naam",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "GevondenIn",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "GevondenIn",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Geblokkeerd",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Geblokkeerd",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Fax",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Fax",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurWoonplaats",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurWoonplaats",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurEmail",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurEmail",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurContactpersoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurContactpersoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurAdres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurAdres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1118,41 +1284,48 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BTWnummer",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BTWnummer",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Adres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Adres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1162,7 +1335,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<double>(
                 name: "Prijs",
@@ -1170,27 +1344,32 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "double",
                 nullable: true,
                 oldClrType: typeof(double),
-                oldType: "double");
+                oldType: "double"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "HuurcontractRegels",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "HuurcontractRegels",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "HuurcontractRegels",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "HuurcontractRegels",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1200,7 +1379,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Hoeveelheid",
@@ -1208,17 +1388,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Artikelnummer",
-                table: "HuurcontractRegels",
-                type: "varchar(20)",
-                maxLength: 20,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(20)",
-                oldMaxLength: 20)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Artikelnummer",
+                    table: "HuurcontractRegels",
+                    type: "varchar(20)",
+                    maxLength: 20,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(20)",
+                    oldMaxLength: 20
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1228,7 +1411,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "Orderdatum",
@@ -1236,25 +1420,30 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OfferteInfo",
-                table: "Huurcontract",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OfferteInfo",
+                    table: "Huurcontract",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Huurcontract",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Huurcontract",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1264,7 +1453,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "HurenVanaf",
@@ -1272,7 +1462,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "HurenTot",
@@ -1280,7 +1471,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -1288,65 +1480,76 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: true,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Gefactureerd",
-                table: "Huurcontract",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Gefactureerd",
+                    table: "Huurcontract",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "ContactPersoon",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "ContactPersoon",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1356,119 +1559,140 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "double",
                 nullable: true,
                 oldClrType: typeof(double),
-                oldType: "double");
+                oldType: "double"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverWoonplaats",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverWoonplaats",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverTelefoon",
-                table: "Huurcontract",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverTelefoon",
+                    table: "Huurcontract",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverNaam",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverNaam",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverContactpersoon",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverContactpersoon",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverAdres",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverAdres",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afgeleverd",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afgeleverd",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Acceptatie",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Acceptatie",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AddColumn<string>(
-                name: "AfleverPostcode",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true)
+            migrationBuilder
+                .AddColumn<string>(
+                    name: "AfleverPostcode",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringTextBrief",
-                table: "HerinneringText",
-                type: "TEXT",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "TEXT")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringTextBrief",
+                    table: "HerinneringText",
+                    type: "TEXT",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "TEXT"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringText",
-                table: "HerinneringText",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringText",
+                    table: "HerinneringText",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1478,7 +1702,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "FactuurBedrag",
@@ -1486,7 +1711,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "WerknemerId",
@@ -1494,17 +1720,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Onderwerp",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Onderwerp",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1514,7 +1743,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "Herinneringdatum",
@@ -1522,99 +1752,116 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringText",
-                table: "Herinnering",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringText",
+                    table: "Herinnering",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurWoonplaats",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurWoonplaats",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurAdres",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurAdres",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BriefTerAttentieVan",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BriefTerAttentieVan",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurText",
-                table: "FactuurText",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurText",
+                    table: "FactuurText",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1624,7 +1871,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<double>(
                 name: "Prijs",
@@ -1632,17 +1880,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "double",
                 nullable: true,
                 oldClrType: typeof(double),
-                oldType: "double");
+                oldType: "double"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "FactuurRegels",
-                type: "varchar(70)",
-                maxLength: 70,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(70)",
-                oldMaxLength: 70)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "FactuurRegels",
+                    type: "varchar(70)",
+                    maxLength: 70,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(70)",
+                    oldMaxLength: 70
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1652,7 +1903,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "FactuurId",
@@ -1660,17 +1912,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Artikelnummer",
-                table: "FactuurRegels",
-                type: "varchar(20)",
-                maxLength: 20,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(20)",
-                oldMaxLength: 20)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Artikelnummer",
+                    table: "FactuurRegels",
+                    type: "varchar(20)",
+                    maxLength: 20,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(20)",
+                    oldMaxLength: 20
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1680,7 +1935,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: true,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Order",
@@ -1688,7 +1944,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "OpenstaandBedrag",
@@ -1696,7 +1953,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "KlantId",
@@ -1704,7 +1962,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Huurcontract",
@@ -1712,7 +1971,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -1720,7 +1980,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Factuurnummer",
@@ -1728,75 +1989,88 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurText",
-                table: "Factuur",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurText",
+                    table: "Factuur",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurReferentie",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurReferentie",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurContactpersoon",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurContactpersoon",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1806,17 +2080,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1826,41 +2103,48 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: true,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BTWnummer",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BTWnummer",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "TypeCode",
-                table: "Druktype",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "TypeCode",
+                    table: "Druktype",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Type",
-                table: "Druktype",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Type",
+                    table: "Druktype",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1870,7 +2154,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "LeverancierId",
@@ -1878,7 +2163,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "Korting",
@@ -1886,29 +2172,34 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betalingsvorm",
-                table: "Betalingsvorm",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betalingsvorm",
+                    table: "Betalingsvorm",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Beeldmateriaal",
-                table: "Beeldmateriaal",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Beeldmateriaal",
+                    table: "Beeldmateriaal",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1918,29 +2209,34 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "Artikelsubgroep",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "Artikelsubgroep",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "Artikelgroep",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "Artikelgroep",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -1950,58 +2246,69 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "TINYINT(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "tinyint(1)");
+                oldType: "tinyint(1)"
+            );
 
-            migrationBuilder.AddColumn<string>(
-                name: "Referentie",
-                table: "PrijsopgaveVlaggenEnMasten",
-                type: "longtext",
-                nullable: true)
+            migrationBuilder
+                .AddColumn<string>(
+                    name: "Referentie",
+                    table: "PrijsopgaveVlaggenEnMasten",
+                    type: "longtext",
+                    nullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "PrijsopgaveBedrukteVlaggen",
-                type: "longtext",
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "longtext")
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "PrijsopgaveBedrukteVlaggen",
+                    type: "longtext",
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "longtext"
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "PrijsopgaveBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "PrijsopgaveBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "VoorraadArtikel",
-                table: "Artikel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "VoorraadArtikel",
+                    table: "Artikel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Verzendkosten",
-                table: "Artikel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Verzendkosten",
+                    table: "Artikel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -2011,41 +2318,48 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OmschrijvingVoorKoppeling",
-                table: "Artikel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OmschrijvingVoorKoppeling",
+                    table: "Artikel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OmschrijvingLang",
-                table: "Artikel",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OmschrijvingLang",
+                    table: "Artikel",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "Artikel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "Artikel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -2055,7 +2369,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "Inkoopprijs",
@@ -2063,7 +2378,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "FormaatId",
@@ -2071,7 +2387,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "DatumWijziging",
@@ -2079,7 +2396,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "ArtikelSubgroep",
@@ -2087,7 +2405,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "ArtikelGroep",
@@ -2095,17 +2414,20 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afbeelding",
-                table: "Artikel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: true,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afbeelding",
+                    table: "Artikel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: true,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -2115,7 +2437,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "decimal(65,30)",
                 nullable: true,
                 oldClrType: typeof(decimal),
-                oldType: "decimal(65,30)");
+                oldType: "decimal(65,30)"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "ActieVan",
@@ -2123,7 +2446,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "ActieTot",
@@ -2131,7 +2455,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "datetime(6)",
                 nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime(6)");
+                oldType: "datetime(6)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Aantal",
@@ -2139,625 +2464,826 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "int",
                 nullable: true,
                 oldClrType: typeof(int),
-                oldType: "int");
+                oldType: "int"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_Werknemer",
                 table: "Werknemer",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_PrijsopgaveVlaggenEnMasten",
                 table: "PrijsopgaveVlaggenEnMasten",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_PrijsopgaveBedrukteVlaggen",
                 table: "PrijsopgaveBedrukteVlaggen",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_Artikel",
                 table: "Artikel",
-                columns: new[] { "ArtikelId", "Artikelnummer" });
+                columns: new[] { "ArtikelId", "Artikelnummer" }
+            );
 
-            migrationBuilder.CreateTable(
-                name: "Afmeting",
-                columns: table => new
-                {
-                    FormaatId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Formaat = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Afmeting", x => x.FormaatId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Afmeting",
+                    columns: table => new
+                    {
+                        FormaatId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Formaat = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Afmeting", x => x.FormaatId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Brief",
-                columns: table => new
-                {
-                    BriefId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    KlantId = table.Column<int>(type: "int", nullable: true),
-                    Briefdatum = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    BriefTerAttentieVan = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Onderwerp = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    BriefText = table.Column<string>(type: "longtext", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    WerknemerId = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Brief", x => x.BriefId);
-                    table.ForeignKey(
-                        name: "FK_Brief_Klant_KlantId",
-                        column: x => x.KlantId,
-                        principalTable: "Klant",
-                        principalColumn: "KlantId");
-                    table.ForeignKey(
-                        name: "FK_Brief_Werknemer_WerknemerId",
-                        column: x => x.WerknemerId,
-                        principalTable: "Werknemer",
-                        principalColumn: "WerknemerId");
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Brief",
+                    columns: table => new
+                    {
+                        BriefId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        KlantId = table.Column<int>(type: "int", nullable: true),
+                        Briefdatum = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                        BriefTerAttentieVan = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Onderwerp = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        BriefText = table
+                            .Column<string>(type: "longtext", nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        WerknemerId = table.Column<int>(type: "int", nullable: true),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Brief", x => x.BriefId);
+                        table.ForeignKey(
+                            name: "FK_Brief_Klant_KlantId",
+                            column: x => x.KlantId,
+                            principalTable: "Klant",
+                            principalColumn: "KlantId"
+                        );
+                        table.ForeignKey(
+                            name: "FK_Brief_Werknemer_WerknemerId",
+                            column: x => x.WerknemerId,
+                            principalTable: "Werknemer",
+                            principalColumn: "WerknemerId"
+                        );
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Doeksoort",
-                columns: table => new
-                {
-                    DoeksoortId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Doeksoort = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Doeksoort", x => x.DoeksoortId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Doeksoort",
+                    columns: table => new
+                    {
+                        DoeksoortId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Doeksoort = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Doeksoort", x => x.DoeksoortId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "InternetOfferte",
-                columns: table => new
-                {
-                    OfferteId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    KlantId = table.Column<int>(type: "int", nullable: true),
-                    WerknemerId = table.Column<int>(type: "int", nullable: true),
-                    DatumOfferte = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Afwerking = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Verpakking = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Levertijd = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Geprint = table.Column<bool>(type: "TINYINT(1)", nullable: true),
-                    Bijzonderheden = table.Column<string>(type: "longtext", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    EmailAdres = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Betaling = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Contactpersoon = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_InternetOfferte", x => x.OfferteId);
-                    table.ForeignKey(
-                        name: "FK_InternetOfferte_Klant_KlantId",
-                        column: x => x.KlantId,
-                        principalTable: "Klant",
-                        principalColumn: "KlantId");
-                    table.ForeignKey(
-                        name: "FK_InternetOfferte_Werknemer_WerknemerId",
-                        column: x => x.WerknemerId,
-                        principalTable: "Werknemer",
-                        principalColumn: "WerknemerId");
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "InternetOfferte",
+                    columns: table => new
+                    {
+                        OfferteId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        KlantId = table.Column<int>(type: "int", nullable: true),
+                        WerknemerId = table.Column<int>(type: "int", nullable: true),
+                        DatumOfferte = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                        Afwerking = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Verpakking = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Levertijd = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Geprint = table.Column<bool>(type: "TINYINT(1)", nullable: true),
+                        Bijzonderheden = table
+                            .Column<string>(type: "longtext", nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        EmailAdres = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Betaling = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Contactpersoon = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_InternetOfferte", x => x.OfferteId);
+                        table.ForeignKey(
+                            name: "FK_InternetOfferte_Klant_KlantId",
+                            column: x => x.KlantId,
+                            principalTable: "Klant",
+                            principalColumn: "KlantId"
+                        );
+                        table.ForeignKey(
+                            name: "FK_InternetOfferte_Werknemer_WerknemerId",
+                            column: x => x.WerknemerId,
+                            principalTable: "Werknemer",
+                            principalColumn: "WerknemerId"
+                        );
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Keizen",
-                columns: table => new
-                {
-                    Kiezen = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Keizen", x => x.Kiezen);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Keizen",
+                    columns: table => new
+                    {
+                        Kiezen = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Keizen", x => x.Kiezen);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "KeizenII",
-                columns: table => new
-                {
-                    Kiezen = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_KeizenII", x => x.Kiezen);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "KeizenII",
+                    columns: table => new
+                    {
+                        Kiezen = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_KeizenII", x => x.Kiezen);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "MastStokLengte",
-                columns: table => new
-                {
-                    MastId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Lengte = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_MastStokLengte", x => x.MastId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "MastStokLengte",
+                    columns: table => new
+                    {
+                        MastId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Lengte = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_MastStokLengte", x => x.MastId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "OrderBevestiging",
-                columns: table => new
-                {
-                    BevestigingId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Bevestiging = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_OrderBevestiging", x => x.BevestigingId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "OrderBevestiging",
+                    columns: table => new
+                    {
+                        BevestigingId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Bevestiging = table
+                            .Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_OrderBevestiging", x => x.BevestigingId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Prijslijst",
-                columns: table => new
-                {
-                    PrijslijstId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    FormaatId = table.Column<int>(type: "int", nullable: false),
-                    Hoeveelheid = table.Column<int>(type: "int", nullable: false),
-                    TypeId = table.Column<int>(type: "int", nullable: false),
-                    Kleuren = table.Column<int>(type: "int", nullable: false),
-                    Prijs = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    ArtikelCode = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Prijslijst", x => x.PrijslijstId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Prijslijst",
+                    columns: table => new
+                    {
+                        PrijslijstId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        FormaatId = table.Column<int>(type: "int", nullable: false),
+                        Hoeveelheid = table.Column<int>(type: "int", nullable: false),
+                        TypeId = table.Column<int>(type: "int", nullable: false),
+                        Kleuren = table.Column<int>(type: "int", nullable: false),
+                        Prijs = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                        ArtikelCode = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Prijslijst", x => x.PrijslijstId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "ReferentieText",
-                columns: table => new
-                {
-                    ReferentieId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    ReferentieText = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_ReferentieText", x => x.ReferentieId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "ReferentieText",
+                    columns: table => new
+                    {
+                        ReferentieId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        ReferentieText = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_ReferentieText", x => x.ReferentieId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Sticker",
-                columns: table => new
-                {
-                    StickerId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Sticker = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Sticker", x => x.StickerId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Sticker",
+                    columns: table => new
+                    {
+                        StickerId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Sticker = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Sticker", x => x.StickerId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Transactie",
-                columns: table => new
-                {
-                    TransactieId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    TransactieDatum = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    TransactieBedrag = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Kassabonnummer = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Beschrijving = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    BetalingsvormId = table.Column<int>(type: "int", nullable: true),
-                    OrderIdVlaggenenMasten = table.Column<int>(type: "int", nullable: true),
-                    OrderIdBedrukteVlaggen = table.Column<int>(type: "int", nullable: true),
-                    FactuurId = table.Column<int>(type: "int", nullable: true),
-                    HuurcontractId = table.Column<int>(type: "int", nullable: true),
-                    WinkelVerkoopId = table.Column<int>(type: "int", nullable: true),
-                    WerknemerId = table.Column<int>(type: "int", nullable: true),
-                    Verwerkt = table.Column<bool>(type: "TINYINT(1)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Transactie", x => x.TransactieId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Transactie",
+                    columns: table => new
+                    {
+                        TransactieId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        TransactieDatum = table.Column<DateTime>(
+                            type: "datetime(6)",
+                            nullable: false
+                        ),
+                        TransactieBedrag = table.Column<decimal>(
+                            type: "decimal(18,2)",
+                            nullable: false
+                        ),
+                        Kassabonnummer = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Beschrijving = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        BetalingsvormId = table.Column<int>(type: "int", nullable: true),
+                        OrderIdVlaggenenMasten = table.Column<int>(type: "int", nullable: true),
+                        OrderIdBedrukteVlaggen = table.Column<int>(type: "int", nullable: true),
+                        FactuurId = table.Column<int>(type: "int", nullable: true),
+                        HuurcontractId = table.Column<int>(type: "int", nullable: true),
+                        WinkelVerkoopId = table.Column<int>(type: "int", nullable: true),
+                        WerknemerId = table.Column<int>(type: "int", nullable: true),
+                        Verwerkt = table.Column<bool>(type: "TINYINT(1)", nullable: true),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Transactie", x => x.TransactieId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "VlagAfwerking",
-                columns: table => new
-                {
-                    AfwerkingId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Afwerking = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_VlagAfwerking", x => x.AfwerkingId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "VlagAfwerking",
+                    columns: table => new
+                    {
+                        AfwerkingId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Afwerking = table
+                            .Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_VlagAfwerking", x => x.AfwerkingId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "VlagMaterial",
-                columns: table => new
-                {
-                    MateriaalId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Materiaal = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_VlagMaterial", x => x.MateriaalId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "VlagMaterial",
+                    columns: table => new
+                    {
+                        MateriaalId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Materiaal = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_VlagMaterial", x => x.MateriaalId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "VlagVerpakking",
-                columns: table => new
-                {
-                    VerpakkingId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Verpakking = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_VlagVerpakking", x => x.VerpakkingId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "VlagVerpakking",
+                    columns: table => new
+                    {
+                        VerpakkingId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        Verpakking = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_VlagVerpakking", x => x.VerpakkingId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "VoorraadText",
-                columns: table => new
-                {
-                    VoorraadTextId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    VoorraadText = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_VoorraadText", x => x.VoorraadTextId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "VoorraadText",
+                    columns: table => new
+                    {
+                        VoorraadTextId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        VoorraadText = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_VoorraadText", x => x.VoorraadTextId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "Winkelverkoop",
-                columns: table => new
-                {
-                    WinkelVerkoopId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    DatumWinkelverkoop = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Kassabonnummer = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Referentie = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Notities = table.Column<string>(type: "longtext", nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    KlantId = table.Column<int>(type: "int", nullable: true),
-                    Naam = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Adres = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Woonplaats = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Postcode = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Geprint = table.Column<bool>(type: "TINYINT(1)", nullable: true),
-                    Betalingsvorm = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Werknemer = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    BTW = table.Column<double>(type: "double", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Winkelverkoop", x => x.WinkelVerkoopId);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "Winkelverkoop",
+                    columns: table => new
+                    {
+                        WinkelVerkoopId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        DatumWinkelverkoop = table.Column<DateTime>(
+                            type: "datetime(6)",
+                            nullable: false
+                        ),
+                        Kassabonnummer = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Referentie = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Notities = table
+                            .Column<string>(type: "longtext", nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        KlantId = table.Column<int>(type: "int", nullable: true),
+                        Naam = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Adres = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Woonplaats = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Postcode = table
+                            .Column<string>(type: "varchar(20)", maxLength: 20, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Geprint = table.Column<bool>(type: "TINYINT(1)", nullable: true),
+                        Betalingsvorm = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Werknemer = table
+                            .Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        BTW = table.Column<double>(type: "double", nullable: false),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_Winkelverkoop", x => x.WinkelVerkoopId);
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "InternetOfferteRegels",
-                columns: table => new
-                {
-                    OfferteRegelId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    OfferteId = table.Column<int>(type: "int", nullable: false),
-                    Hoogte = table.Column<int>(type: "int", nullable: false),
-                    Breedte = table.Column<int>(type: "int", nullable: false),
-                    Aantal = table.Column<int>(type: "int", nullable: false),
-                    Stuksprijs = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
-                    Omschrijving = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    InternetOfferteOfferteId = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_InternetOfferteRegels", x => x.OfferteRegelId);
-                    table.ForeignKey(
-                        name: "FK_InternetOfferteRegels_InternetOfferte_InternetOfferteOfferte~",
-                        column: x => x.InternetOfferteOfferteId,
-                        principalTable: "InternetOfferte",
-                        principalColumn: "OfferteId");
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "InternetOfferteRegels",
+                    columns: table => new
+                    {
+                        OfferteRegelId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        OfferteId = table.Column<int>(type: "int", nullable: false),
+                        Hoogte = table.Column<int>(type: "int", nullable: false),
+                        Breedte = table.Column<int>(type: "int", nullable: false),
+                        Aantal = table.Column<int>(type: "int", nullable: false),
+                        Stuksprijs = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                        Omschrijving = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        InternetOfferteOfferteId = table.Column<int>(type: "int", nullable: true),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_InternetOfferteRegels", x => x.OfferteRegelId);
+                        table.ForeignKey(
+                            name: "FK_InternetOfferteRegels_InternetOfferte_InternetOfferteOfferte~",
+                            column: x => x.InternetOfferteOfferteId,
+                            principalTable: "InternetOfferte",
+                            principalColumn: "OfferteId"
+                        );
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.CreateTable(
-                name: "WinkelverkoopRegels",
-                columns: table => new
-                {
-                    WinkelVerkoopRegelId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    WinkelVerkoopId = table.Column<int>(type: "int", nullable: false),
-                    Artikelnummer = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Hoeveelheid = table.Column<int>(type: "int", nullable: false),
-                    Omschrijving = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    Prijs = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Sorteervolgorde = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_WinkelverkoopRegels", x => x.WinkelVerkoopRegelId);
-                    table.ForeignKey(
-                        name: "FK_WinkelverkoopRegels_Winkelverkoop_WinkelVerkoopId",
-                        column: x => x.WinkelVerkoopId,
-                        principalTable: "Winkelverkoop",
-                        principalColumn: "WinkelVerkoopId",
-                        onDelete: ReferentialAction.Cascade);
-                })
+            migrationBuilder
+                .CreateTable(
+                    name: "WinkelverkoopRegels",
+                    columns: table => new
+                    {
+                        WinkelVerkoopRegelId = table
+                            .Column<int>(type: "int", nullable: false)
+                            .Annotation(
+                                "MySql:ValueGenerationStrategy",
+                                MySqlValueGenerationStrategy.IdentityColumn
+                            ),
+                        WinkelVerkoopId = table.Column<int>(type: "int", nullable: false),
+                        Artikelnummer = table
+                            .Column<string>(type: "varchar(50)", maxLength: 50, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Hoeveelheid = table.Column<int>(type: "int", nullable: false),
+                        Omschrijving = table
+                            .Column<string>(type: "varchar(255)", maxLength: 255, nullable: true)
+                            .Annotation("MySql:CharSet", "utf8mb4"),
+                        Prijs = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                        Sorteervolgorde = table.Column<int>(type: "int", nullable: false),
+                    },
+                    constraints: table =>
+                    {
+                        table.PrimaryKey("PK_WinkelverkoopRegels", x => x.WinkelVerkoopRegelId);
+                        table.ForeignKey(
+                            name: "FK_WinkelverkoopRegels_Winkelverkoop_WinkelVerkoopId",
+                            column: x => x.WinkelVerkoopId,
+                            principalTable: "Winkelverkoop",
+                            principalColumn: "WinkelVerkoopId",
+                            onDelete: ReferentialAction.Cascade
+                        );
+                    }
+                )
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveId",
                 table: "PrijsopgaveVlaggenEnMastenRegels",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveId",
                 table: "PrijsopgaveBedrukteVlaggenRegels",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMastenRegels_OrderId",
                 table: "OrderVlaggenEnMastenRegels",
-                column: "OrderId");
+                column: "OrderId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMasten_KlantId",
                 table: "OrderVlaggenEnMasten",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMasten_WerknemerId",
                 table: "OrderVlaggenEnMasten",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggenRegels_OrderId",
                 table: "OrderBedrukteVlaggenRegels",
-                column: "OrderId");
+                column: "OrderId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggen_KlantId",
                 table: "OrderBedrukteVlaggen",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggen_WerknemerId",
                 table: "OrderBedrukteVlaggen",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_HuurcontractRegels_HuurcontractId",
                 table: "HuurcontractRegels",
-                column: "HuurcontractId");
+                column: "HuurcontractId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Huurcontract_KlantId",
                 table: "Huurcontract",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Huurcontract_WerknemerId",
                 table: "Huurcontract",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Herinnering_KlantId",
                 table: "Herinnering",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Herinnering_WerknemerId",
                 table: "Herinnering",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_FactuurRegels_FactuurId",
                 table: "FactuurRegels",
-                column: "FactuurId");
+                column: "FactuurId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Factuur_KlantId",
                 table: "Factuur",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Druktype_LeverancierId",
                 table: "Druktype",
-                column: "LeverancierId");
+                column: "LeverancierId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMasten_KlantId",
                 table: "PrijsopgaveVlaggenEnMasten",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMasten_WerknemerId",
                 table: "PrijsopgaveVlaggenEnMasten",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggen_KlantId",
                 table: "PrijsopgaveBedrukteVlaggen",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggen_WerknemerId",
                 table: "PrijsopgaveBedrukteVlaggen",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Brief_KlantId",
                 table: "Brief",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Brief_WerknemerId",
                 table: "Brief",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_InternetOfferte_KlantId",
                 table: "InternetOfferte",
-                column: "KlantId");
+                column: "KlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_InternetOfferte_WerknemerId",
                 table: "InternetOfferte",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_InternetOfferteRegels_InternetOfferteOfferteId",
                 table: "InternetOfferteRegels",
-                column: "InternetOfferteOfferteId");
+                column: "InternetOfferteOfferteId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_WinkelverkoopRegels_WinkelVerkoopId",
                 table: "WinkelverkoopRegels",
-                column: "WinkelVerkoopId");
+                column: "WinkelVerkoopId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Artikel_Artikelgroep_ArtikelgroepModelArtikelGroepId",
                 table: "Artikel",
                 column: "ArtikelgroepModelArtikelGroepId",
                 principalTable: "Artikelgroep",
-                principalColumn: "ArtikelGroepId");
+                principalColumn: "ArtikelGroepId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Artikel_Artikelsubgroep_ArtikelsubgroepModelArtikelsubgroepId",
                 table: "Artikel",
                 column: "ArtikelsubgroepModelArtikelsubgroepId",
                 principalTable: "Artikelsubgroep",
-                principalColumn: "ArtikelsubgroepId");
+                principalColumn: "ArtikelsubgroepId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Druktype_Leverancier_LeverancierId",
                 table: "Druktype",
                 column: "LeverancierId",
                 principalTable: "Leverancier",
-                principalColumn: "LeverancierId");
+                principalColumn: "LeverancierId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Factuur_Klant_KlantId",
                 table: "Factuur",
                 column: "KlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_FactuurRegels_Factuur_FactuurId",
                 table: "FactuurRegels",
                 column: "FactuurId",
                 principalTable: "Factuur",
-                principalColumn: "FactuurId");
+                principalColumn: "FactuurId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Herinnering_Klant_KlantId",
                 table: "Herinnering",
                 column: "KlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Herinnering_Werknemer_WerknemerId",
                 table: "Herinnering",
                 column: "WerknemerId",
                 principalTable: "Werknemer",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Huurcontract_Klant_KlantId",
                 table: "Huurcontract",
                 column: "KlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Huurcontract_Werknemer_WerknemerId",
                 table: "Huurcontract",
                 column: "WerknemerId",
                 principalTable: "Werknemer",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_HuurcontractRegels_Huurcontract_HuurcontractId",
                 table: "HuurcontractRegels",
                 column: "HuurcontractId",
                 principalTable: "Huurcontract",
-                principalColumn: "HuurcontractId");
+                principalColumn: "HuurcontractId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Klant_KlantId",
                 table: "OrderBedrukteVlaggen",
                 column: "KlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Werknemer_WerknemerId",
                 table: "OrderBedrukteVlaggen",
                 column: "WerknemerId",
                 principalTable: "Werknemer",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggen_OrderId",
@@ -2765,7 +3291,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "OrderId",
                 principalTable: "OrderBedrukteVlaggen",
                 principalColumn: "OrderId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Klant_KlantId",
@@ -2773,7 +3300,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "KlantId",
                 principalTable: "Klant",
                 principalColumn: "KlantId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Werknemer_WerknemerId",
@@ -2781,7 +3309,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "WerknemerId",
                 principalTable: "Werknemer",
                 principalColumn: "WerknemerId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMastenRegels_OrderVlaggenEnMasten_OrderId",
@@ -2789,7 +3318,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "OrderId",
                 principalTable: "OrderVlaggenEnMasten",
                 principalColumn: "OrderId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggen_Klant_KlantId",
@@ -2797,7 +3327,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "KlantId",
                 principalTable: "Klant",
                 principalColumn: "KlantId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggen_Werknemer_WerknemerId",
@@ -2805,7 +3336,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "WerknemerId",
                 principalTable: "Werknemer",
                 principalColumn: "WerknemerId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggen_~",
@@ -2813,7 +3345,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "PrijsopgaveId",
                 principalTable: "PrijsopgaveBedrukteVlaggen",
                 principalColumn: "PrijsopgaveId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMasten_Klant_KlantId",
@@ -2821,7 +3354,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "KlantId",
                 principalTable: "Klant",
                 principalColumn: "KlantId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMasten_Werknemer_WerknemerId",
@@ -2829,7 +3363,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "WerknemerId",
                 principalTable: "Werknemer",
                 principalColumn: "WerknemerId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMasten_~",
@@ -2837,7 +3372,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 column: "PrijsopgaveId",
                 principalTable: "PrijsopgaveVlaggenEnMasten",
                 principalColumn: "PrijsopgaveId",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
         }
 
         /// <inheritdoc />
@@ -2845,310 +3381,306 @@ namespace AtosEvidenFlags.DAL.Migrations
         {
             migrationBuilder.DropForeignKey(
                 name: "FK_Artikel_Artikelgroep_ArtikelgroepModelArtikelGroepId",
-                table: "Artikel");
+                table: "Artikel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Artikel_Artikelsubgroep_ArtikelsubgroepModelArtikelsubgroepId",
-                table: "Artikel");
+                table: "Artikel"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Druktype_Leverancier_LeverancierId",
-                table: "Druktype");
+                table: "Druktype"
+            );
 
-            migrationBuilder.DropForeignKey(
-                name: "FK_Factuur_Klant_KlantId",
-                table: "Factuur");
+            migrationBuilder.DropForeignKey(name: "FK_Factuur_Klant_KlantId", table: "Factuur");
 
             migrationBuilder.DropForeignKey(
                 name: "FK_FactuurRegels_Factuur_FactuurId",
-                table: "FactuurRegels");
+                table: "FactuurRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Herinnering_Klant_KlantId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Herinnering_Werknemer_WerknemerId",
-                table: "Herinnering");
+                table: "Herinnering"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Huurcontract_Klant_KlantId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Huurcontract_Werknemer_WerknemerId",
-                table: "Huurcontract");
+                table: "Huurcontract"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_HuurcontractRegels_Huurcontract_HuurcontractId",
-                table: "HuurcontractRegels");
+                table: "HuurcontractRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Klant_KlantId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Werknemer_WerknemerId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggen_OrderId",
-                table: "OrderBedrukteVlaggenRegels");
+                table: "OrderBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Klant_KlantId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Werknemer_WerknemerId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_OrderVlaggenEnMastenRegels_OrderVlaggenEnMasten_OrderId",
-                table: "OrderVlaggenEnMastenRegels");
+                table: "OrderVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggen_Klant_KlantId",
-                table: "PrijsopgaveBedrukteVlaggen");
+                table: "PrijsopgaveBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggen_Werknemer_WerknemerId",
-                table: "PrijsopgaveBedrukteVlaggen");
+                table: "PrijsopgaveBedrukteVlaggen"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggen_~",
-                table: "PrijsopgaveBedrukteVlaggenRegels");
+                table: "PrijsopgaveBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMasten_Klant_KlantId",
-                table: "PrijsopgaveVlaggenEnMasten");
+                table: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMasten_Werknemer_WerknemerId",
-                table: "PrijsopgaveVlaggenEnMasten");
+                table: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMasten_~",
-                table: "PrijsopgaveVlaggenEnMastenRegels");
+                table: "PrijsopgaveVlaggenEnMastenRegels"
+            );
 
-            migrationBuilder.DropTable(
-                name: "Afmeting");
+            migrationBuilder.DropTable(name: "Afmeting");
 
-            migrationBuilder.DropTable(
-                name: "Brief");
+            migrationBuilder.DropTable(name: "Brief");
 
-            migrationBuilder.DropTable(
-                name: "Doeksoort");
+            migrationBuilder.DropTable(name: "Doeksoort");
 
-            migrationBuilder.DropTable(
-                name: "InternetOfferteRegels");
+            migrationBuilder.DropTable(name: "InternetOfferteRegels");
 
-            migrationBuilder.DropTable(
-                name: "Keizen");
+            migrationBuilder.DropTable(name: "Keizen");
 
-            migrationBuilder.DropTable(
-                name: "KeizenII");
+            migrationBuilder.DropTable(name: "KeizenII");
 
-            migrationBuilder.DropTable(
-                name: "MastStokLengte");
+            migrationBuilder.DropTable(name: "MastStokLengte");
 
-            migrationBuilder.DropTable(
-                name: "OrderBevestiging");
+            migrationBuilder.DropTable(name: "OrderBevestiging");
 
-            migrationBuilder.DropTable(
-                name: "Prijslijst");
+            migrationBuilder.DropTable(name: "Prijslijst");
 
-            migrationBuilder.DropTable(
-                name: "ReferentieText");
+            migrationBuilder.DropTable(name: "ReferentieText");
 
-            migrationBuilder.DropTable(
-                name: "Sticker");
+            migrationBuilder.DropTable(name: "Sticker");
 
-            migrationBuilder.DropTable(
-                name: "Transactie");
+            migrationBuilder.DropTable(name: "Transactie");
 
-            migrationBuilder.DropTable(
-                name: "VlagAfwerking");
+            migrationBuilder.DropTable(name: "VlagAfwerking");
 
-            migrationBuilder.DropTable(
-                name: "VlagMaterial");
+            migrationBuilder.DropTable(name: "VlagMaterial");
 
-            migrationBuilder.DropTable(
-                name: "VlagVerpakking");
+            migrationBuilder.DropTable(name: "VlagVerpakking");
 
-            migrationBuilder.DropTable(
-                name: "VoorraadText");
+            migrationBuilder.DropTable(name: "VoorraadText");
 
-            migrationBuilder.DropTable(
-                name: "WinkelverkoopRegels");
+            migrationBuilder.DropTable(name: "WinkelverkoopRegels");
 
-            migrationBuilder.DropTable(
-                name: "InternetOfferte");
+            migrationBuilder.DropTable(name: "InternetOfferte");
 
-            migrationBuilder.DropTable(
-                name: "Winkelverkoop");
+            migrationBuilder.DropTable(name: "Winkelverkoop");
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveId",
-                table: "PrijsopgaveVlaggenEnMastenRegels");
+                table: "PrijsopgaveVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveId",
-                table: "PrijsopgaveBedrukteVlaggenRegels");
+                table: "PrijsopgaveBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMastenRegels_OrderId",
-                table: "OrderVlaggenEnMastenRegels");
+                table: "OrderVlaggenEnMastenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMasten_KlantId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderVlaggenEnMasten_WerknemerId",
-                table: "OrderVlaggenEnMasten");
+                table: "OrderVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggenRegels_OrderId",
-                table: "OrderBedrukteVlaggenRegels");
+                table: "OrderBedrukteVlaggenRegels"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggen_KlantId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_OrderBedrukteVlaggen_WerknemerId",
-                table: "OrderBedrukteVlaggen");
+                table: "OrderBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_HuurcontractRegels_HuurcontractId",
-                table: "HuurcontractRegels");
+                table: "HuurcontractRegels"
+            );
 
-            migrationBuilder.DropIndex(
-                name: "IX_Huurcontract_KlantId",
-                table: "Huurcontract");
+            migrationBuilder.DropIndex(name: "IX_Huurcontract_KlantId", table: "Huurcontract");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Huurcontract_WerknemerId",
-                table: "Huurcontract");
+            migrationBuilder.DropIndex(name: "IX_Huurcontract_WerknemerId", table: "Huurcontract");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Herinnering_KlantId",
-                table: "Herinnering");
+            migrationBuilder.DropIndex(name: "IX_Herinnering_KlantId", table: "Herinnering");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Herinnering_WerknemerId",
-                table: "Herinnering");
+            migrationBuilder.DropIndex(name: "IX_Herinnering_WerknemerId", table: "Herinnering");
 
-            migrationBuilder.DropIndex(
-                name: "IX_FactuurRegels_FactuurId",
-                table: "FactuurRegels");
+            migrationBuilder.DropIndex(name: "IX_FactuurRegels_FactuurId", table: "FactuurRegels");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Factuur_KlantId",
-                table: "Factuur");
+            migrationBuilder.DropIndex(name: "IX_Factuur_KlantId", table: "Factuur");
 
-            migrationBuilder.DropIndex(
-                name: "IX_Druktype_LeverancierId",
-                table: "Druktype");
+            migrationBuilder.DropIndex(name: "IX_Druktype_LeverancierId", table: "Druktype");
 
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_Werknemer",
-                table: "Werknemer");
+            migrationBuilder.DropPrimaryKey(name: "PK_Werknemer", table: "Werknemer");
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_PrijsopgaveVlaggenEnMasten",
-                table: "PrijsopgaveVlaggenEnMasten");
+                table: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMasten_KlantId",
-                table: "PrijsopgaveVlaggenEnMasten");
+                table: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveVlaggenEnMasten_WerknemerId",
-                table: "PrijsopgaveVlaggenEnMasten");
+                table: "PrijsopgaveVlaggenEnMasten"
+            );
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_PrijsopgaveBedrukteVlaggen",
-                table: "PrijsopgaveBedrukteVlaggen");
+                table: "PrijsopgaveBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggen_KlantId",
-                table: "PrijsopgaveBedrukteVlaggen");
+                table: "PrijsopgaveBedrukteVlaggen"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggen_WerknemerId",
-                table: "PrijsopgaveBedrukteVlaggen");
+                table: "PrijsopgaveBedrukteVlaggen"
+            );
 
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_Artikel",
-                table: "Artikel");
+            migrationBuilder.DropPrimaryKey(name: "PK_Artikel", table: "Artikel");
 
-            migrationBuilder.DropColumn(
-                name: "Referentie",
-                table: "OrderBedrukteVlaggen");
+            migrationBuilder.DropColumn(name: "Referentie", table: "OrderBedrukteVlaggen");
 
-            migrationBuilder.DropColumn(
-                name: "AfleverPostcode",
-                table: "Huurcontract");
+            migrationBuilder.DropColumn(name: "AfleverPostcode", table: "Huurcontract");
 
-            migrationBuilder.DropColumn(
-                name: "Referentie",
-                table: "PrijsopgaveVlaggenEnMasten");
+            migrationBuilder.DropColumn(name: "Referentie", table: "PrijsopgaveVlaggenEnMasten");
 
-            migrationBuilder.RenameTable(
-                name: "Werknemer",
-                newName: "WerknemersModel");
+            migrationBuilder.RenameTable(name: "Werknemer", newName: "WerknemersModel");
 
             migrationBuilder.RenameTable(
                 name: "PrijsopgaveVlaggenEnMasten",
-                newName: "PrijsopgaveVlaggenEnMastenModel");
+                newName: "PrijsopgaveVlaggenEnMastenModel"
+            );
 
             migrationBuilder.RenameTable(
                 name: "PrijsopgaveBedrukteVlaggen",
-                newName: "PrijsopgaveBedrukteVlaggenModel");
+                newName: "PrijsopgaveBedrukteVlaggenModel"
+            );
 
-            migrationBuilder.RenameTable(
-                name: "Artikel",
-                newName: "ArtikelModel");
+            migrationBuilder.RenameTable(name: "Artikel", newName: "ArtikelModel");
 
             migrationBuilder.RenameIndex(
                 name: "IX_Artikel_ArtikelsubgroepModelArtikelsubgroepId",
                 table: "ArtikelModel",
-                newName: "IX_ArtikelModel_ArtikelsubgroepModelArtikelsubgroepId");
+                newName: "IX_ArtikelModel_ArtikelsubgroepModelArtikelsubgroepId"
+            );
 
             migrationBuilder.RenameIndex(
                 name: "IX_Artikel_ArtikelgroepModelArtikelGroepId",
                 table: "ArtikelModel",
-                newName: "IX_ArtikelModel_ArtikelgroepModelArtikelGroepId");
+                newName: "IX_ArtikelModel_ArtikelgroepModelArtikelGroepId"
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "PrijsopgaveVlaggenEnMastenModelPrijsopgaveId",
                 table: "PrijsopgaveVlaggenEnMastenRegels",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "PrijsopgaveBedrukteVlaggenModelPrijsopgaveId",
                 table: "PrijsopgaveBedrukteVlaggenRegels",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderVlaggenEnMastenRegels",
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderVlaggenEnMastenRegels",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderVlaggenEnMastenRegels",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3156,23 +3688,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "OrderVlaggenEnMastenModelOrderId",
                 table: "OrderVlaggenEnMastenRegels",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderVlaggenEnMasten",
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderVlaggenEnMasten",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderVlaggenEnMasten",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3181,30 +3717,35 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Bijzonderheden",
                 keyValue: null,
                 column: "Bijzonderheden",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "OrderVlaggenEnMasten",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "OrderVlaggenEnMasten",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bevestiging",
-                table: "OrderVlaggenEnMasten",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bevestiging",
+                    table: "OrderVlaggenEnMasten",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3212,23 +3753,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "KlantModelKlantId",
                 table: "OrderVlaggenEnMasten",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "OrderVlaggenEnMasten",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "OrderBetaling",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "OrderBetaling",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3237,16 +3782,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderBedrukteVlaggenRegels",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderBedrukteVlaggenRegels",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3255,18 +3803,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "ExtraLevering",
                 keyValue: null,
                 column: "ExtraLevering",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "ExtraLevering",
-                table: "OrderBedrukteVlaggenRegels",
-                type: "varchar(70)",
-                maxLength: 70,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(70)",
-                oldMaxLength: 70,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "ExtraLevering",
+                    table: "OrderBedrukteVlaggenRegels",
+                    type: "varchar(70)",
+                    maxLength: 70,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(70)",
+                    oldMaxLength: 70,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3274,7 +3825,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "OrderBedrukteVlaggenModelOrderId",
                 table: "OrderBedrukteVlaggenRegels",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "WerknemerId",
@@ -3284,25 +3836,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderBedrukteVlaggen",
                 keyColumn: "Verpakking",
                 keyValue: null,
                 column: "Verpakking",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Verpakking",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Verpakking",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3311,18 +3867,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Sticker",
                 keyValue: null,
                 column: "Sticker",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Sticker",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Sticker",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3334,7 +3893,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "ProduktieKlaar",
@@ -3342,7 +3902,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "PrijsopgaveId",
@@ -3352,25 +3913,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderBedrukteVlaggen",
                 keyColumn: "Ordernummer",
                 keyValue: null,
                 column: "Ordernummer",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Ordernummer",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(10)",
-                maxLength: 10,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(10)",
-                oldMaxLength: 10,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Ordernummer",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(10)",
+                    maxLength: 10,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(10)",
+                    oldMaxLength: 10,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3382,23 +3947,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderBedrukteVlaggen",
                 keyColumn: "NotitiesInkoop",
                 keyValue: null,
                 column: "NotitiesInkoop",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NotitiesInkoop",
-                table: "OrderBedrukteVlaggen",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NotitiesInkoop",
+                    table: "OrderBedrukteVlaggen",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3407,16 +3976,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "OrderBedrukteVlaggen",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "OrderBedrukteVlaggen",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3425,18 +3997,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "NaamVlag",
                 keyValue: null,
                 column: "NaamVlag",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NaamVlag",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NaamVlag",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3445,18 +4020,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Materiaal",
                 keyValue: null,
                 column: "Materiaal",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Materiaal",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Materiaal",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3465,18 +4043,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "LokatieVlag",
                 keyValue: null,
                 column: "LokatieVlag",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "LokatieVlag",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "LokatieVlag",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3485,18 +4066,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Levering",
                 keyValue: null,
                 column: "Levering",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levering",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levering",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3508,25 +4092,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderBedrukteVlaggen",
                 keyColumn: "Label",
                 keyValue: null,
                 column: "Label",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Label",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(5)",
-                maxLength: 5,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(5)",
-                oldMaxLength: 5,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Label",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(5)",
+                    maxLength: 5,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(5)",
+                    oldMaxLength: 5,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3538,7 +4126,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "HerhaalOrderId",
@@ -3548,7 +4137,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -3556,25 +4146,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.UpdateData(
                 table: "OrderBedrukteVlaggen",
                 keyColumn: "Gefactureerd",
                 keyValue: null,
                 column: "Gefactureerd",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Gefactureerd",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Gefactureerd",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3583,18 +4177,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3603,18 +4200,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Contactpersoon",
                 keyValue: null,
                 column: "Contactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3623,18 +4223,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Bijzonderheden",
                 keyValue: null,
                 column: "Bijzonderheden",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3643,18 +4246,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Bevestiging",
                 keyValue: null,
                 column: "Bevestiging",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bevestiging",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bevestiging",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3663,18 +4269,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Betaling",
                 keyValue: null,
                 column: "Betaling",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3683,18 +4292,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Beeldmateriaal",
                 keyValue: null,
                 column: "Beeldmateriaal",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Beeldmateriaal",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Beeldmateriaal",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3703,18 +4315,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Afwerking",
                 keyValue: null,
                 column: "Afwerking",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afwerking",
-                table: "OrderBedrukteVlaggen",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afwerking",
+                    table: "OrderBedrukteVlaggen",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3726,7 +4341,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Afgeleverd",
@@ -3734,37 +4350,43 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "KlantModelKlantId",
                 table: "OrderBedrukteVlaggen",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "OrderBedrukteVlaggen",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "MyCompanyInformation",
                 keyColumn: "StateOrProvince",
                 keyValue: null,
                 column: "StateOrProvince",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "StateOrProvince",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "StateOrProvince",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3776,25 +4398,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0.0,
                 oldClrType: typeof(double),
                 oldType: "double",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "MyCompanyInformation",
                 keyColumn: "PostalCode",
                 keyValue: null,
                 column: "PostalCode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "PostalCode",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "PostalCode",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3803,18 +4429,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "PhoneNumber",
                 keyValue: null,
                 column: "PhoneNumber",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "PhoneNumber",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "PhoneNumber",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3826,25 +4455,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "MyCompanyInformation",
                 keyColumn: "FaxNumber",
                 keyValue: null,
                 column: "FaxNumber",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FaxNumber",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FaxNumber",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3856,25 +4489,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "MyCompanyInformation",
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3883,16 +4520,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "DefaultInvoiceDescription",
                 keyValue: null,
                 column: "DefaultInvoiceDescription",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "DefaultInvoiceDescription",
-                table: "MyCompanyInformation",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "DefaultInvoiceDescription",
+                    table: "MyCompanyInformation",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3901,18 +4541,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Country",
                 keyValue: null,
                 column: "Country",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Country",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Country",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3921,18 +4564,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "CompanyName",
                 keyValue: null,
                 column: "CompanyName",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "CompanyName",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "CompanyName",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3941,18 +4587,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "City",
                 keyValue: null,
                 column: "City",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "City",
-                table: "MyCompanyInformation",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "City",
+                    table: "MyCompanyInformation",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3961,18 +4610,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Address",
                 keyValue: null,
                 column: "Address",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Address",
-                table: "MyCompanyInformation",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Address",
+                    table: "MyCompanyInformation",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -3981,18 +4633,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Levertijd",
                 keyValue: null,
                 column: "Levertijd",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levertijd",
-                table: "LevertijdModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levertijd",
+                    table: "LevertijdModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4001,18 +4656,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Levering",
                 keyValue: null,
                 column: "Levering",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Levering",
-                table: "Levering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Levering",
+                    table: "Levering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4021,18 +4679,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Woonplaats",
                 keyValue: null,
                 column: "Woonplaats",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Woonplaats",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Woonplaats",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4041,18 +4702,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Telefoon",
                 keyValue: null,
                 column: "Telefoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Telefoon",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Telefoon",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4061,18 +4725,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Postcode",
                 keyValue: null,
                 column: "Postcode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Postcode",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Postcode",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4081,16 +4748,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Leverancier",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Leverancier",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4099,18 +4769,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Naam",
                 keyValue: null,
                 column: "Naam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Naam",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Naam",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4119,18 +4792,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Fax",
                 keyValue: null,
                 column: "Fax",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Fax",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Fax",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4139,18 +4815,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4159,18 +4838,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Contactpersoon",
                 keyValue: null,
                 column: "Contactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4179,18 +4861,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Adres",
                 keyValue: null,
                 column: "Adres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Adres",
-                table: "Leverancier",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Adres",
+                    table: "Leverancier",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4199,18 +4884,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Woonplaats",
                 keyValue: null,
                 column: "Woonplaats",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Woonplaats",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Woonplaats",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4219,18 +4907,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Telefoon",
                 keyValue: null,
                 column: "Telefoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Telefoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Telefoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4239,18 +4930,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Postcode",
                 keyValue: null,
                 column: "Postcode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Postcode",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Postcode",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4259,16 +4953,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "NotitiesContactpersoon",
                 keyValue: null,
                 column: "NotitiesContactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "NotitiesContactpersoon",
-                table: "Klant",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "NotitiesContactpersoon",
+                    table: "Klant",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4277,16 +4974,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Klant",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Klant",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4295,18 +4995,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Naam",
                 keyValue: null,
                 column: "Naam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Naam",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Naam",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4315,18 +5018,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "GevondenIn",
                 keyValue: null,
                 column: "GevondenIn",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "GevondenIn",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "GevondenIn",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4335,18 +5041,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Geblokkeerd",
                 keyValue: null,
                 column: "Geblokkeerd",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Geblokkeerd",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Geblokkeerd",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4355,18 +5064,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Fax",
                 keyValue: null,
                 column: "Fax",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Fax",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Fax",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4375,18 +5087,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurWoonplaats",
                 keyValue: null,
                 column: "FactuurWoonplaats",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurWoonplaats",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurWoonplaats",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4395,18 +5110,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurPostcode",
                 keyValue: null,
                 column: "FactuurPostcode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4415,18 +5133,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurNaam",
                 keyValue: null,
                 column: "FactuurNaam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4435,18 +5156,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurEmail",
                 keyValue: null,
                 column: "FactuurEmail",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurEmail",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurEmail",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4455,18 +5179,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurContactpersoon",
                 keyValue: null,
                 column: "FactuurContactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurContactpersoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurContactpersoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4475,18 +5202,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurAdres",
                 keyValue: null,
                 column: "FactuurAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurAdres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurAdres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4495,18 +5225,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4518,25 +5251,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Klant",
                 keyColumn: "Contactpersoon",
                 keyValue: null,
                 column: "Contactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4545,18 +5282,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "BTWnummer",
                 keyValue: null,
                 column: "BTWnummer",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BTWnummer",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BTWnummer",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4565,18 +5305,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Adres",
                 keyValue: null,
                 column: "Adres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Adres",
-                table: "Klant",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Adres",
+                    table: "Klant",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4588,7 +5331,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<double>(
                 name: "Prijs",
@@ -4598,25 +5342,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0.0,
                 oldClrType: typeof(double),
                 oldType: "double",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "HuurcontractRegels",
                 keyColumn: "Omschrijving",
                 keyValue: null,
                 column: "Omschrijving",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "HuurcontractRegels",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "HuurcontractRegels",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4625,16 +5373,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "HuurcontractRegels",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "HuurcontractRegels",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4646,7 +5397,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Hoeveelheid",
@@ -4656,25 +5408,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "HuurcontractRegels",
                 keyColumn: "Artikelnummer",
                 keyValue: null,
                 column: "Artikelnummer",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Artikelnummer",
-                table: "HuurcontractRegels",
-                type: "varchar(20)",
-                maxLength: 20,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(20)",
-                oldMaxLength: 20,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Artikelnummer",
+                    table: "HuurcontractRegels",
+                    type: "varchar(20)",
+                    maxLength: 20,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(20)",
+                    oldMaxLength: 20,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4686,7 +5442,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "Orderdatum",
@@ -4696,23 +5453,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Huurcontract",
                 keyColumn: "OfferteInfo",
                 keyValue: null,
                 column: "OfferteInfo",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OfferteInfo",
-                table: "Huurcontract",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OfferteInfo",
+                    table: "Huurcontract",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4721,16 +5482,19 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "Huurcontract",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "Huurcontract",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4742,7 +5506,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "HurenVanaf",
@@ -4752,7 +5517,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "HurenTot",
@@ -4762,7 +5528,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -4772,25 +5539,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: false,
                 oldClrType: typeof(bool),
                 oldType: "TINYINT(1)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Huurcontract",
                 keyColumn: "Gefactureerd",
                 keyValue: null,
                 column: "Gefactureerd",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Gefactureerd",
-                table: "Huurcontract",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Gefactureerd",
+                    table: "Huurcontract",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4799,18 +5570,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4819,18 +5593,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "ContactPersoon",
                 keyValue: null,
                 column: "ContactPersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "ContactPersoon",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "ContactPersoon",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4839,18 +5616,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Bijzonderheden",
                 keyValue: null,
                 column: "Bijzonderheden",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4859,18 +5639,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Betaling",
                 keyValue: null,
                 column: "Betaling",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betaling",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betaling",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4882,25 +5665,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0.0,
                 oldClrType: typeof(double),
                 oldType: "double",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Huurcontract",
                 keyColumn: "AfleverWoonplaats",
                 keyValue: null,
                 column: "AfleverWoonplaats",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverWoonplaats",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverWoonplaats",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4909,18 +5696,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "AfleverTelefoon",
                 keyValue: null,
                 column: "AfleverTelefoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverTelefoon",
-                table: "Huurcontract",
-                type: "varchar(15)",
-                maxLength: 15,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(15)",
-                oldMaxLength: 15,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverTelefoon",
+                    table: "Huurcontract",
+                    type: "varchar(15)",
+                    maxLength: 15,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(15)",
+                    oldMaxLength: 15,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4929,18 +5719,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "AfleverNaam",
                 keyValue: null,
                 column: "AfleverNaam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverNaam",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverNaam",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4949,18 +5742,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "AfleverContactpersoon",
                 keyValue: null,
                 column: "AfleverContactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverContactpersoon",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverContactpersoon",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4969,18 +5765,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "AfleverAdres",
                 keyValue: null,
                 column: "AfleverAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "AfleverAdres",
-                table: "Huurcontract",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "AfleverAdres",
+                    table: "Huurcontract",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -4989,18 +5788,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Afgeleverd",
                 keyValue: null,
                 column: "Afgeleverd",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afgeleverd",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afgeleverd",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5009,18 +5811,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Acceptatie",
                 keyValue: null,
                 column: "Acceptatie",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Acceptatie",
-                table: "Huurcontract",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Acceptatie",
+                    table: "Huurcontract",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5028,29 +5833,34 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "KlantModelKlantId",
                 table: "Huurcontract",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "Huurcontract",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "HerinneringText",
                 keyColumn: "HerinneringTextBrief",
                 keyValue: null,
                 column: "HerinneringTextBrief",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringTextBrief",
-                table: "HerinneringText",
-                type: "TEXT",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "TEXT",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringTextBrief",
+                    table: "HerinneringText",
+                    type: "TEXT",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "TEXT",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5059,18 +5869,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "HerinneringText",
                 keyValue: null,
                 column: "HerinneringText",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringText",
-                table: "HerinneringText",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringText",
+                    table: "HerinneringText",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5082,7 +5895,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "FactuurBedrag",
@@ -5092,7 +5906,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "WerknemerId",
@@ -5102,25 +5917,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Herinnering",
                 keyColumn: "Onderwerp",
                 keyValue: null,
                 column: "Onderwerp",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Onderwerp",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Onderwerp",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5132,7 +5951,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "Herinneringdatum",
@@ -5142,23 +5962,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Herinnering",
                 keyColumn: "HerinneringText",
                 keyValue: null,
                 column: "HerinneringText",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "HerinneringText",
-                table: "Herinnering",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "HerinneringText",
+                    table: "Herinnering",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5167,18 +5991,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurWoonplaats",
                 keyValue: null,
                 column: "FactuurWoonplaats",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurWoonplaats",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurWoonplaats",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5187,18 +6014,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurPostcode",
                 keyValue: null,
                 column: "FactuurPostcode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5207,18 +6037,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurNaam",
                 keyValue: null,
                 column: "FactuurNaam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5227,18 +6060,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurAdres",
                 keyValue: null,
                 column: "FactuurAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurAdres",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurAdres",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5247,18 +6083,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5267,18 +6106,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "BriefTerAttentieVan",
                 keyValue: null,
                 column: "BriefTerAttentieVan",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BriefTerAttentieVan",
-                table: "Herinnering",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BriefTerAttentieVan",
+                    table: "Herinnering",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5286,31 +6128,36 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "KlantModelKlantId",
                 table: "Herinnering",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "Herinnering",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "FactuurText",
                 keyColumn: "FactuurText",
                 keyValue: null,
                 column: "FactuurText",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurText",
-                table: "FactuurText",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurText",
+                    table: "FactuurText",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5322,7 +6169,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<double>(
                 name: "Prijs",
@@ -5332,25 +6180,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0.0,
                 oldClrType: typeof(double),
                 oldType: "double",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "FactuurRegels",
                 keyColumn: "Omschrijving",
                 keyValue: null,
                 column: "Omschrijving",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "FactuurRegels",
-                type: "varchar(70)",
-                maxLength: 70,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(70)",
-                oldMaxLength: 70,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "FactuurRegels",
+                    type: "varchar(70)",
+                    maxLength: 70,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(70)",
+                    oldMaxLength: 70,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5362,7 +6214,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "FactuurId",
@@ -5372,25 +6225,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "FactuurRegels",
                 keyColumn: "Artikelnummer",
                 keyValue: null,
                 column: "Artikelnummer",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Artikelnummer",
-                table: "FactuurRegels",
-                type: "varchar(20)",
-                maxLength: 20,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(20)",
-                oldMaxLength: 20,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Artikelnummer",
+                    table: "FactuurRegels",
+                    type: "varchar(20)",
+                    maxLength: 20,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(20)",
+                    oldMaxLength: 20,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5402,7 +6259,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: false,
                 oldClrType: typeof(bool),
                 oldType: "TINYINT(1)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Order",
@@ -5412,7 +6270,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "OpenstaandBedrag",
@@ -5422,7 +6281,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "KlantId",
@@ -5432,7 +6292,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Huurcontract",
@@ -5442,7 +6303,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<bool>(
                 name: "Geprint",
@@ -5450,7 +6312,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Factuurnummer",
@@ -5460,23 +6323,27 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Factuur",
                 keyColumn: "FactuurText",
                 keyValue: null,
                 column: "FactuurText",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurText",
-                table: "Factuur",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurText",
+                    table: "Factuur",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5485,18 +6352,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurReferentie",
                 keyValue: null,
                 column: "FactuurReferentie",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurReferentie",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurReferentie",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5505,18 +6375,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurPostcode",
                 keyValue: null,
                 column: "FactuurPostcode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurPostcode",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurPostcode",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5525,18 +6398,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurNaam",
                 keyValue: null,
                 column: "FactuurNaam",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurNaam",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurNaam",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5545,18 +6421,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "FactuurContactpersoon",
                 keyValue: null,
                 column: "FactuurContactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "FactuurContactpersoon",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "FactuurContactpersoon",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5565,18 +6444,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "EmailAdres",
                 keyValue: null,
                 column: "EmailAdres",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "EmailAdres",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "EmailAdres",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5586,25 +6468,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.UpdateData(
                 table: "Factuur",
                 keyColumn: "Contactpersoon",
                 keyValue: null,
                 column: "Contactpersoon",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Contactpersoon",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Contactpersoon",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5616,25 +6502,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: false,
                 oldClrType: typeof(bool),
                 oldType: "TINYINT(1)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Factuur",
                 keyColumn: "BTWnummer",
                 keyValue: null,
                 column: "BTWnummer",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "BTWnummer",
-                table: "Factuur",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "BTWnummer",
+                    table: "Factuur",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5642,25 +6532,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "KlantModelKlantId",
                 table: "Factuur",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Druktype",
                 keyColumn: "TypeCode",
                 keyValue: null,
                 column: "TypeCode",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "TypeCode",
-                table: "Druktype",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "TypeCode",
+                    table: "Druktype",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5669,18 +6563,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Type",
                 keyValue: null,
                 column: "Type",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Type",
-                table: "Druktype",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Type",
+                    table: "Druktype",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5692,7 +6589,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "LeverancierId",
@@ -5702,7 +6600,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "Korting",
@@ -5712,25 +6611,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Betalingsvorm",
                 keyColumn: "Betalingsvorm",
                 keyValue: null,
                 column: "Betalingsvorm",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Betalingsvorm",
-                table: "Betalingsvorm",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Betalingsvorm",
+                    table: "Betalingsvorm",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5739,18 +6642,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Beeldmateriaal",
                 keyValue: null,
                 column: "Beeldmateriaal",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Beeldmateriaal",
-                table: "Beeldmateriaal",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Beeldmateriaal",
+                    table: "Beeldmateriaal",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5762,25 +6668,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "Artikelsubgroep",
                 keyColumn: "Omschrijving",
                 keyValue: null,
                 column: "Omschrijving",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "Artikelsubgroep",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "Artikelsubgroep",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5789,18 +6699,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Omschrijving",
                 keyValue: null,
                 column: "Omschrijving",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "Artikelgroep",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "Artikelgroep",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5810,35 +6723,41 @@ namespace AtosEvidenFlags.DAL.Migrations
                 type: "tinyint(1)",
                 nullable: false,
                 oldClrType: typeof(bool),
-                oldType: "TINYINT(1)");
+                oldType: "TINYINT(1)"
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "KlantModelKlantId",
                 table: "PrijsopgaveVlaggenEnMastenModel",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "PrijsopgaveVlaggenEnMastenModel",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "PrijsopgaveBedrukteVlaggenModel",
                 keyColumn: "Notities",
                 keyValue: null,
                 column: "Notities",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Notities",
-                table: "PrijsopgaveBedrukteVlaggenModel",
-                type: "longtext",
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "longtext",
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Notities",
+                    table: "PrijsopgaveBedrukteVlaggenModel",
+                    type: "longtext",
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "longtext",
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5847,18 +6766,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Bijzonderheden",
                 keyValue: null,
                 column: "Bijzonderheden",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Bijzonderheden",
-                table: "PrijsopgaveBedrukteVlaggenModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Bijzonderheden",
+                    table: "PrijsopgaveBedrukteVlaggenModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5866,31 +6788,36 @@ namespace AtosEvidenFlags.DAL.Migrations
                 name: "KlantModelKlantId",
                 table: "PrijsopgaveBedrukteVlaggenModel",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AddColumn<int>(
                 name: "WerknemersModelWerknemerId",
                 table: "PrijsopgaveBedrukteVlaggenModel",
                 type: "int",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "ArtikelModel",
                 keyColumn: "VoorraadArtikel",
                 keyValue: null,
                 column: "VoorraadArtikel",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "VoorraadArtikel",
-                table: "ArtikelModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "VoorraadArtikel",
+                    table: "ArtikelModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5899,18 +6826,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Verzendkosten",
                 keyValue: null,
                 column: "Verzendkosten",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Verzendkosten",
-                table: "ArtikelModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Verzendkosten",
+                    table: "ArtikelModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5922,25 +6852,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "ArtikelModel",
                 keyColumn: "OmschrijvingVoorKoppeling",
                 keyValue: null,
                 column: "OmschrijvingVoorKoppeling",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OmschrijvingVoorKoppeling",
-                table: "ArtikelModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OmschrijvingVoorKoppeling",
+                    table: "ArtikelModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5949,18 +6883,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "OmschrijvingLang",
                 keyValue: null,
                 column: "OmschrijvingLang",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "OmschrijvingLang",
-                table: "ArtikelModel",
-                type: "varchar(255)",
-                maxLength: 255,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(255)",
-                oldMaxLength: 255,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "OmschrijvingLang",
+                    table: "ArtikelModel",
+                    type: "varchar(255)",
+                    maxLength: 255,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(255)",
+                    oldMaxLength: 255,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5969,18 +6906,21 @@ namespace AtosEvidenFlags.DAL.Migrations
                 keyColumn: "Omschrijving",
                 keyValue: null,
                 column: "Omschrijving",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Omschrijving",
-                table: "ArtikelModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Omschrijving",
+                    table: "ArtikelModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -5992,7 +6932,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<decimal>(
                 name: "Inkoopprijs",
@@ -6002,7 +6943,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "FormaatId",
@@ -6012,7 +6954,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "DatumWijziging",
@@ -6022,7 +6965,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "ArtikelSubgroep",
@@ -6032,7 +6976,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "ArtikelGroep",
@@ -6042,25 +6987,29 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 table: "ArtikelModel",
                 keyColumn: "Afbeelding",
                 keyValue: null,
                 column: "Afbeelding",
-                value: "");
+                value: ""
+            );
 
-            migrationBuilder.AlterColumn<string>(
-                name: "Afbeelding",
-                table: "ArtikelModel",
-                type: "varchar(50)",
-                maxLength: 50,
-                nullable: false,
-                oldClrType: typeof(string),
-                oldType: "varchar(50)",
-                oldMaxLength: 50,
-                oldNullable: true)
+            migrationBuilder
+                .AlterColumn<string>(
+                    name: "Afbeelding",
+                    table: "ArtikelModel",
+                    type: "varchar(50)",
+                    maxLength: 50,
+                    nullable: false,
+                    oldClrType: typeof(string),
+                    oldType: "varchar(50)",
+                    oldMaxLength: 50,
+                    oldNullable: true
+                )
                 .Annotation("MySql:CharSet", "utf8mb4")
                 .OldAnnotation("MySql:CharSet", "utf8mb4");
 
@@ -6072,7 +7021,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0m,
                 oldClrType: typeof(decimal),
                 oldType: "decimal(65,30)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "ActieVan",
@@ -6082,7 +7032,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<DateTime>(
                 name: "ActieTot",
@@ -6092,7 +7043,8 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                 oldClrType: typeof(DateTime),
                 oldType: "datetime(6)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<int>(
                 name: "Aantal",
@@ -6102,245 +7054,286 @@ namespace AtosEvidenFlags.DAL.Migrations
                 defaultValue: 0,
                 oldClrType: typeof(int),
                 oldType: "int",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_WerknemersModel",
                 table: "WerknemersModel",
-                column: "WerknemerId");
+                column: "WerknemerId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_PrijsopgaveVlaggenEnMastenModel",
                 table: "PrijsopgaveVlaggenEnMastenModel",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_PrijsopgaveBedrukteVlaggenModel",
                 table: "PrijsopgaveBedrukteVlaggenModel",
-                column: "PrijsopgaveId");
+                column: "PrijsopgaveId"
+            );
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_ArtikelModel",
                 table: "ArtikelModel",
-                columns: new[] { "ArtikelId", "Artikelnummer" });
+                columns: new[] { "ArtikelId", "Artikelnummer" }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMastenM~",
                 table: "PrijsopgaveVlaggenEnMastenRegels",
-                column: "PrijsopgaveVlaggenEnMastenModelPrijsopgaveId");
+                column: "PrijsopgaveVlaggenEnMastenModelPrijsopgaveId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggenM~",
                 table: "PrijsopgaveBedrukteVlaggenRegels",
-                column: "PrijsopgaveBedrukteVlaggenModelPrijsopgaveId");
+                column: "PrijsopgaveBedrukteVlaggenModelPrijsopgaveId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMastenRegels_OrderVlaggenEnMastenModelOrderId",
                 table: "OrderVlaggenEnMastenRegels",
-                column: "OrderVlaggenEnMastenModelOrderId");
+                column: "OrderVlaggenEnMastenModelOrderId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMasten_KlantModelKlantId",
                 table: "OrderVlaggenEnMasten",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderVlaggenEnMasten_WerknemersModelWerknemerId",
                 table: "OrderVlaggenEnMasten",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggenModelOrderId",
                 table: "OrderBedrukteVlaggenRegels",
-                column: "OrderBedrukteVlaggenModelOrderId");
+                column: "OrderBedrukteVlaggenModelOrderId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggen_KlantModelKlantId",
                 table: "OrderBedrukteVlaggen",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderBedrukteVlaggen_WerknemersModelWerknemerId",
                 table: "OrderBedrukteVlaggen",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Huurcontract_KlantModelKlantId",
                 table: "Huurcontract",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Huurcontract_WerknemersModelWerknemerId",
                 table: "Huurcontract",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Herinnering_KlantModelKlantId",
                 table: "Herinnering",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Herinnering_WerknemersModelWerknemerId",
                 table: "Herinnering",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Factuur_KlantModelKlantId",
                 table: "Factuur",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenModel_KlantModelKlantId",
                 table: "PrijsopgaveVlaggenEnMastenModel",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveVlaggenEnMastenModel_WerknemersModelWerknemerId",
                 table: "PrijsopgaveVlaggenEnMastenModel",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenModel_KlantModelKlantId",
                 table: "PrijsopgaveBedrukteVlaggenModel",
-                column: "KlantModelKlantId");
+                column: "KlantModelKlantId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_PrijsopgaveBedrukteVlaggenModel_WerknemersModelWerknemerId",
                 table: "PrijsopgaveBedrukteVlaggenModel",
-                column: "WerknemersModelWerknemerId");
+                column: "WerknemersModelWerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_ArtikelModel_Artikelgroep_ArtikelgroepModelArtikelGroepId",
                 table: "ArtikelModel",
                 column: "ArtikelgroepModelArtikelGroepId",
                 principalTable: "Artikelgroep",
-                principalColumn: "ArtikelGroepId");
+                principalColumn: "ArtikelGroepId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_ArtikelModel_Artikelsubgroep_ArtikelsubgroepModelArtikelsubg~",
                 table: "ArtikelModel",
                 column: "ArtikelsubgroepModelArtikelsubgroepId",
                 principalTable: "Artikelsubgroep",
-                principalColumn: "ArtikelsubgroepId");
+                principalColumn: "ArtikelsubgroepId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Factuur_Klant_KlantModelKlantId",
                 table: "Factuur",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Herinnering_Klant_KlantModelKlantId",
                 table: "Herinnering",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Herinnering_WerknemersModel_WerknemersModelWerknemerId",
                 table: "Herinnering",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Huurcontract_Klant_KlantModelKlantId",
                 table: "Huurcontract",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Huurcontract_WerknemersModel_WerknemersModelWerknemerId",
                 table: "Huurcontract",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggen_Klant_KlantModelKlantId",
                 table: "OrderBedrukteVlaggen",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggen_WerknemersModel_WerknemersModelWerkneme~",
                 table: "OrderBedrukteVlaggen",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderBedrukteVlaggenRegels_OrderBedrukteVlaggen_OrderBedrukt~",
                 table: "OrderBedrukteVlaggenRegels",
                 column: "OrderBedrukteVlaggenModelOrderId",
                 principalTable: "OrderBedrukteVlaggen",
-                principalColumn: "OrderId");
+                principalColumn: "OrderId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMasten_Klant_KlantModelKlantId",
                 table: "OrderVlaggenEnMasten",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMasten_WerknemersModel_WerknemersModelWerkneme~",
                 table: "OrderVlaggenEnMasten",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_OrderVlaggenEnMastenRegels_OrderVlaggenEnMasten_OrderVlaggen~",
                 table: "OrderVlaggenEnMastenRegels",
                 column: "OrderVlaggenEnMastenModelOrderId",
                 principalTable: "OrderVlaggenEnMasten",
-                principalColumn: "OrderId");
+                principalColumn: "OrderId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenModel_Klant_KlantModelKlantId",
                 table: "PrijsopgaveBedrukteVlaggenModel",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenModel_WerknemersModel_WerknemersMo~",
                 table: "PrijsopgaveBedrukteVlaggenModel",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveBedrukteVlaggenRegels_PrijsopgaveBedrukteVlaggenM~",
                 table: "PrijsopgaveBedrukteVlaggenRegels",
                 column: "PrijsopgaveBedrukteVlaggenModelPrijsopgaveId",
                 principalTable: "PrijsopgaveBedrukteVlaggenModel",
-                principalColumn: "PrijsopgaveId");
+                principalColumn: "PrijsopgaveId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenModel_Klant_KlantModelKlantId",
                 table: "PrijsopgaveVlaggenEnMastenModel",
                 column: "KlantModelKlantId",
                 principalTable: "Klant",
-                principalColumn: "KlantId");
+                principalColumn: "KlantId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenModel_WerknemersModel_WerknemersMo~",
                 table: "PrijsopgaveVlaggenEnMastenModel",
                 column: "WerknemersModelWerknemerId",
                 principalTable: "WerknemersModel",
-                principalColumn: "WerknemerId");
+                principalColumn: "WerknemerId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_PrijsopgaveVlaggenEnMastenRegels_PrijsopgaveVlaggenEnMastenM~",
                 table: "PrijsopgaveVlaggenEnMastenRegels",
                 column: "PrijsopgaveVlaggenEnMastenModelPrijsopgaveId",
                 principalTable: "PrijsopgaveVlaggenEnMastenModel",
-                principalColumn: "PrijsopgaveId");
+                principalColumn: "PrijsopgaveId"
+            );
         }
     }
 }

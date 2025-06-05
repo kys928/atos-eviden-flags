@@ -8,6 +8,7 @@
     ViewData["Title"] = "Klanten";
     ViewData["Stylesheet"] = "KlantenPageStyle";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+   var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
 
     bool isReadOnly = !(Model?.IsEditing ?? false);
 }
@@ -20,6 +21,7 @@
     <div id="filler-div"></div>
     <form id="search-form" method="post" asp-action="SearchClient" asp-controller="Klanten">
         <input type="hidden" value="@currentAction" name="currentAction" />
+         <input type="hidden" value="@currentController" name="currentController" />
         @if (!Model.IsEditing)
         {
             <input

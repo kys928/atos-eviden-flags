@@ -4,13 +4,15 @@
     Layout = "~/Views/Shared/_KlantenLayout.cshtml";
     ViewData["Title"] = "Create Reminder";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+   var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
 }
 
 <div id="page-container">
     <section id="table-section">
         <div id="search-container">
             <form method="post" asp-action="SearchClient" asp-controller="Klanten">
-                <input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+                <input type="hidden" value="@currentAction" name="currentAction" />
+                <input type="hidden" value="@currentController" name="currentController" />
                 <input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
                 <button type="submit" style="display:none;">Submit</button>
             </form>
