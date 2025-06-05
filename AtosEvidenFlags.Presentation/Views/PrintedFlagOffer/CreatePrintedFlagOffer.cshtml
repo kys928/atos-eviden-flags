@@ -4,14 +4,15 @@
 	Layout = "~/Views/Shared/_KlantenLayout.cshtml";
 	ViewData["Title"] = "Create Offer";
 	var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-
+   var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
 }
 
 <div id="page-container">
 	<section id="table-section">
 		<div id="search-container">
 			<form method="post" asp-action="SearchClient" asp-controller="Klanten">
-				<input style="display: none;" type="text" value="@currentAction" name="currentAction" />
+            <input type="hidden" value="@currentAction" name="currentAction" />
+            <input type="hidden" value="@currentController" name="currentController" />
 				<input type="text" id="search-client" name="clientName" placeholder="@(TempData["ServiceResponse"]?.ToString() ?? "Zoek klant...")" />
 				<button type="submit" style="display:none;">Submit</button>
 			</form>
@@ -51,30 +52,31 @@
 </div>
 
 <div id="offerModal" class="modal bottombutton" style="display: none;">
-    <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <h2>Nieuwe prijsopgave</h2>
-        <form method="post" asp-action="CreatePrintedFlagOffer">
-            @Html.AntiForgeryToken()
-            <div class="grid-row grid-cols-4">
-                <div class="form-pair">
-                    <label>Email adres:</label>
-                    <input type="email" class="form-control" name="NewPrijsopgave.EmailAdres" id="EmailAdres" />
-                </div>
-                <div class="form-pair">
-                    <label>Contactpersoon:</label>
-                    <input type="text" class="form-control" name="NewPrijsopgave.Contactpersoon" id="Contactpersoon" />
-                </div>
-                <div class="form-pair">
-                    <label>Prijsopgave:</label>
-                    <input type="number" class="form-control" name="NewPrijsopgave.PrijsopgaveId" id="PrijsopgaveId" />
-                </div>
-                <div class="form-pair">
-                    <label>Datum:</label>
-                    <input type="date" class="form-control" name="NewPrijsopgave.DatumPrijsopgave" id="DatumPrijsopgave" />
-                </div>
-            </div>
- 
+	<div class="modal-content">
+		<span class="close" onclick="closeModal()">&times;</span>
+		<h2>Nieuwe prijsopgave</h2>
+		<form method="post" asp-action="CreatePrintedFlagOffer">
+			@Html.AntiForgeryToken()
+			<div class="grid-row grid-cols-4">
+				<div class="form-pair">
+               <input type="hidden" name="NewPrijsopgave.Inkoopprijs" id="Inkoopprijs">
+					<label>Email adres:</label>
+					<input type="email" class="form-control" name="NewPrijsopgave.EmailAdres" id="EmailAdres" />
+				</div>
+				<div class="form-pair">
+					<label>Contactpersoon:</label>
+					<input type="text" class="form-control" name="NewPrijsopgave.Contactpersoon" id="Contactpersoon" />
+				</div>
+				<div class="form-pair">
+					<label>Prijsopgave:</label>
+					<input type="number" class="form-control" name="NewPrijsopgave.PrijsopgaveId" id="PrijsopgaveId" readonly />
+				</div>
+				<div class="form-pair">
+					<label>Datum:</label>
+					<input type="date" class="form-control" name="NewPrijsopgave.DatumPrijsopgave" id="DatumPrijsopgave" />
+				</div>
+			</div>
+
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
@@ -125,30 +127,30 @@
                         <th>Totaal</th>
                     </tr>
                 </thead>
-                <tbody>
+				<tbody id="regels-table-body">
                 </tbody>
             </table>
      
 
-            <div class="grid-row grid-cols-4">
-                <div class="form-pair">
-                    <label>B.T.W. %:</label>
-                    <input type="number" class="form-control"  id="BTW" />
-                </div>
-                <div class="form-pair">
-                    <label>Netto totaal:</label>
-                    <input type="number" class="form-control" id="NettoTotaal" />
-                </div>
-                <div class="form-pair">
-                    <label>B.T.W. bedrag:</label>
-                    <input type="number" class="form-control" id="BTWBedrag" />
-                </div>
-                <div class="form-pair">
-                    <label>Totaal:</label>
-                    <input type="number" class="form-control" id="Totaal" />
-                </div>
-            </div>
-          
+			<div class="grid-row grid-cols-4">
+				<div class="form-pair">
+					<label>B.T.W. %:</label>
+					<input type="number" step="0.01" class="form-control" name="NewPrijsopgave.BTW" id="BTW" />
+				</div>
+				<div class="form-pair">
+					<label>Netto totaal:</label>
+					<input type="number" step="0.01" class="form-control" id="NettoTotaal" />
+				</div>
+				<div class="form-pair">
+					<label>B.T.W. bedrag:</label>
+					<input type="number" step="0.01" class="form-control" id="BTWBedrag" />
+				</div>
+				<div class="form-pair">
+					<label>Totaal:</label>
+					<input type="number" step="0.01" class="form-control" id="Totaal" />
+				</div>
+			</div>
+
 
             <div class="grid-row grid-cols-4">
                 <div class="form-pair">
@@ -182,52 +184,54 @@
 		const offers = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PrintedOffers));
 		const regelsPerOffer = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RegelsPerOffer))
 
-		function populateRegels(offerId) {
-			const tbody = document.getElementById('regels-table-body');
-			if (!tbody) return;
-			tbody.innerHTML = '';
+			function populateRegels(offerId) {
+				const tbody = document.getElementById('regels-table-body');
+				if (!tbody) return;
+				tbody.innerHTML = '';
 
-			if (!regelsPerOffer.hasOwnProperty(offerId) || regelsPerOffer[offerId].length === 0) {
-				const tr = document.createElement('tr');
-				const td = document.createElement('td');
-				td.colSpan = 5;
-				td.textContent = 'Geen regels gevonden.';
-				tr.appendChild(td);
-				tbody.appendChild(tr);
+				if (!regelsPerOffer.hasOwnProperty(offerId) || regelsPerOffer[offerId].length === 0) {
+					const tr = document.createElement('tr');
+					const td = document.createElement('td');
+					td.colSpan = 5;
+					td.textContent = 'Geen regels gevonden.';
+					tr.appendChild(td);
+					tbody.appendChild(tr);
 
-				return;
-			}
-
-			regelsPerOffer[offerId].forEach(regel => {
-				const tr = document.createElement('tr');
-
-				const tdType = document.createElement('td');
-				tdType.textContent = regel.Type || '';
-				tr.appendChild(tdType);
-
-				const tdFormaat = document.createElement('td');
-				tdFormaat.textContent = regel.Formaat || '';
-				tr.appendChild(tdFormaat);
-
-				const tdAantal = document.createElement('td');
-				tdAantal.textContent = regel.Hoeveelheid || '';
-				tr.appendChild(tdAantal);
-
-				const tdPrijs = document.createElement('td');
-				tdPrijs.textContent = regel.Prijs != null ? regel.Prijs.toFixed(2) : '';
-				tr.appendChild(tdPrijs);
-
-				const tdTotaal = document.createElement('td');
-				if (regel.Hoeveelheid != null && regel.Prijs != null) {
-					tdTotaal.textContent = (regel.Hoeveelheid * regel.Prijs).toFixed(2);
-				} else {
-					tdTotaal.textContent = '';
+					return;
 				}
-				tr.appendChild(tdTotaal);
 
-				tbody.appendChild(tr);
-			});
-		}
+				regelsPerOffer[offerId].forEach(regel => {
+					const tr = document.createElement('tr');
+
+					const tdType = document.createElement('td');
+					tdType.textContent = regel.Type || '';
+					tr.appendChild(tdType);
+
+					const tdFormaat = document.createElement('td');
+					tdFormaat.textContent = regel.Formaat || '';
+					tr.appendChild(tdFormaat);
+
+					const tdAantal = document.createElement('td');
+					tdAantal.textContent = regel.Hoeveelheid || '';
+					tr.appendChild(tdAantal);
+
+					const tdPrijs = document.createElement('td');
+					tdPrijs.textContent = regel.Prijs != null ? regel.Prijs.toFixed(2) : '';
+					tr.appendChild(tdPrijs);
+
+					const tdTotaal = document.createElement('td');
+					if (regel.Hoeveelheid != null && regel.Prijs != null) {
+						tdTotaal.textContent = (regel.Hoeveelheid * regel.Prijs).toFixed(2);
+					} else {
+						tdTotaal.textContent = '';
+					}
+					tr.appendChild(tdTotaal);
+
+					tbody.appendChild(tr);
+				});
+
+				calculateTotals();
+			}
 
 
 		function openModal() {
@@ -249,9 +253,6 @@
 			document.getElementById('Geprint').value = 'Nee';
 
 			const tbody = document.getElementById('regels-table-body');
-			
-
-			const newRow = document.createElement('tr');
 			tbody.innerHTML = '';
 			addEmptyRegelRow();
 
@@ -266,17 +267,15 @@
 
 		function addEmptyRegelRow() {
 			const tbody = document.getElementById('regels-table-body');
-			const index = tbody.children.length;
 
 			const tr = document.createElement('tr');
 			tr.innerHTML = `
-				<td><input type="text" name="NewRegels.Type" class="form-control" /></td>
-				<td><input type="text" name="NewRegels.Formaat" class="form-control" /></td>
-				<td><input type="number" name="NewRegels.Hoeveelheid" class="form-control" oninput="calculateTotaalCell(this)" /></td>
-				<td><input type="number" step="0.01" name="NewRegels.Prijs" class="form-control" oninput="calculateTotaalCell(this)" /></td>
-				<td><input type="text" class="form-control" readonly /></td>
-
-			`;
+							<td><input type="text" name="NewRegels.Type" class="form-control" /></td>
+							<td><input type="text" name="NewRegels.Formaat" class="form-control" /></td>
+							<td><input type="number" name="NewRegels.Hoeveelheid" class="form-control" oninput="calculateTotaalCell(this)" /></td>
+							<td><input type="number" step="0.01" name="NewRegels.Prijs" class="form-control" oninput="calculateTotaalCell(this)" /></td>
+							<td><input type="text" class="form-control" readonly /></td>
+						`;
 			tbody.appendChild(tr);
 		}
 
@@ -287,12 +286,147 @@
 			const prijs = parseFloat(row.children[3].firstElementChild.value) || 0;
 			const totaal = (hoeveelheid * prijs).toFixed(2);
 			row.children[4].firstElementChild.value = totaal;
+			calculateTotals();
 		}
+
+		function calculateTotals() {
+            const tbody = document.getElementById('regels-table-body');
+            const rows = tbody.querySelectorAll('tr');
+            let nettoTotaal = 0;
+
+            rows.forEach(row => {
+                const hoeveelheid = parseFloat(row.children[2].firstElementChild.value) || 0;
+                const prijs = parseFloat(row.children[3].firstElementChild.value) || 0;
+                nettoTotaal += hoeveelheid * prijs; 
+            });
+
+            
+            document.getElementById('NettoTotaal').value = nettoTotaal.toFixed(2);
+
+           
+            const btwPercentage = parseFloat(document.getElementById('BTW').value) || 0;
+            const btwBedrag = (nettoTotaal * (btwPercentage / 100)).toFixed(2);
+            document.getElementById('BTWBedrag').value = btwBedrag;
+
+    
+            const totaal = (nettoTotaal + parseFloat(btwBedrag)).toFixed(2);
+            document.getElementById('Totaal').value = totaal;
+        }
+
+        function calculateTotaalCell(input) {
+            const row = input.closest('tr');
+            const hoeveelheid = parseFloat(row.children[2].firstElementChild.value) || 0;
+            const prijs = parseFloat(row.children[3].firstElementChild.value) || 0;
+            const totaal = (hoeveelheid * prijs).toFixed(2);
+            row.children[4].firstElementChild.value = totaal;
+
+         
+            calculateTotals();
+        }
+
+
+
+		function calculateTotals() {
+            const tbody = document.getElementById('regels-table-body');
+            const rows = tbody.querySelectorAll('tr');
+            let nettoTotaal = 0;
+
+            rows.forEach(row => {
+                const hoeveelheid = parseFloat(row.children[2].firstElementChild.value) || 0;
+                const prijs = parseFloat(row.children[3].firstElementChild.value) || 0;
+                nettoTotaal += hoeveelheid * prijs; 
+            });
+
+            
+            document.getElementById('NettoTotaal').value = nettoTotaal.toFixed(2);
+
+           
+            const btwPercentage = parseFloat(document.getElementById('BTW').value) || 0;
+            const btwBedrag = (nettoTotaal * (btwPercentage / 100)).toFixed(2);
+            document.getElementById('BTWBedrag').value = btwBedrag;
+
+    
+            const totaal = (nettoTotaal + parseFloat(btwBedrag)).toFixed(2);
+            document.getElementById('Totaal').value = totaal;
+        }
+
+        function calculateTotaalCell(input) {
+            const row = input.closest('tr');
+            const hoeveelheid = parseFloat(row.children[2].firstElementChild.value) || 0;
+            const prijs = parseFloat(row.children[3].firstElementChild.value) || 0;
+            const totaal = (hoeveelheid * prijs).toFixed(2);
+            row.children[4].firstElementChild.value = totaal;
+
+         
+            calculateTotals();
+        }
+
+
 
 
 		function closeModal() {
 			document.getElementById('offerModal').style.display = 'none';
 		}
+
+
+		function normalizeFloat(value) {
+			const cleaned = value.replace(",", ".").trim();
+			return parseFloat(cleaned) || 0;
+		}
+
+
+		function calculateTotals() {
+			const btwInput = document.getElementById("BTW");
+			const btwBedragInput = document.getElementById("BTWBedrag");
+			const totaalInput = document.getElementById("Totaal");
+			const nettoInput = document.getElementById("NettoTotaal");
+
+			const tbody = document.getElementById("regels-table-body");
+			let netto = 0;
+
+			Array.from(tbody.children).forEach(row => {
+				const aantalInput = row.children[2]?.querySelector("input");
+				const prijsInput = row.children[3]?.querySelector("input");
+				const aantal = normalizeFloat(aantalInput?.value || "0");
+				const prijs = normalizeFloat(prijsInput?.value || "0");
+				netto += aantal * prijs;
+			});
+
+			if (nettoInput) nettoInput.value = netto.toFixed(2);
+
+			const btwPercentage = normalizeFloat(btwInput?.value || "0");
+
+			if (btwPercentage < 0 || btwPercentage > 100) {
+				btwInput?.classList.add("error");
+				if (btwBedragInput) btwBedragInput.value = '';
+				if (totaalInput) totaalInput.value = '';
+				return;
+			} else {
+				btwInput?.classList.remove("error");
+			}
+
+			const btwBedrag = netto * (btwPercentage / 100);
+			const totaal = netto + btwBedrag;
+
+			if (btwBedragInput) btwBedragInput.value = btwBedrag.toFixed(2);
+			if (totaalInput) totaalInput.value = totaal.toFixed(2);
+		}
+
+
+		document.addEventListener("DOMContentLoaded", function () {
+			const form = document.querySelector("form[asp-action='CreatePrintedFlagOffer']");
+			if (form) {
+				form.addEventListener("submit", function (e) {
+					const btwInput = document.getElementById("BTW");
+					if (btwInput) {
+						const percentage = parseFloat(btwInput.value);
+						if (!isNaN(percentage)) {							
+							btwInput.value = (percentage / 100).toFixed(4);
+						}
+					}
+				});
+			}
+		});
 
 		document.querySelectorAll('.offer-row').forEach(row => {
 			row.addEventListener('click', () => {
@@ -314,17 +448,12 @@
                 document.getElementById('Verpakking').value = offer.Verpakking || '';
                 document.getElementById('Referentie').value = offer.Referentie || '';
                 document.getElementById('NotitiesInkoop').value = offer.NotitiesInkoop || '';
-                document.getElementById('BTW').value = offer.BTW * 100 || '';
+                document.getElementById('BTW').value = offer.BTW || '';
                 document.getElementById('NettoTotaal').value = offer.NettoTotaal || '';
                 document.getElementById('BTWBedrag').value = offer.BTWBedrag || '';
                 document.getElementById('Totaal').value = offer.Totaal || '';
                 document.getElementById('Geprint').value = offer.Geprint || 'Nee';
                 document.getElementById('bedrukteOfferId').value = offer.PrisopgaveId;
-
-                const tableBody = document.querySelector("#offerModal .table tbody");
-                if (tableBody) {
-                    tableBody.innerHTML = '';
-                }
 
 				const totalInput = document.querySelector("#offerModal input[type='text'][class='form-control']");
 				if (totalInput && totalInput.previousElementSibling && totalInput.previousElementSibling.textContent === "Totaal van deze herinnering") {
@@ -335,8 +464,14 @@
 				console.log("Selected offer ID:", offer.PrijsopgaveId);
 				populateRegels(offer.PrijsopgaveId);
 				addEmptyRegelRow();
+            calculateTotals();
+            document.getElementById('Inkoopprijs').value = document.getElementById("Totaal").value;
 			});
 		});
+
+		
+		document.getElementById("BTW")?.addEventListener("input", calculateTotals);
 	</script>
+
 
 }

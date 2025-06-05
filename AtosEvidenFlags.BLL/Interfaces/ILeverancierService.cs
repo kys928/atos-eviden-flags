@@ -1,10 +1,4 @@
-﻿using AtosEvidenFlags.DAL.Models;
-using AtosEvidenFlags.BLL.DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AtosEvidenFlags.BLL.DTO;
 
 namespace AtosEvidenFlags.BLL.Interfaces
 {

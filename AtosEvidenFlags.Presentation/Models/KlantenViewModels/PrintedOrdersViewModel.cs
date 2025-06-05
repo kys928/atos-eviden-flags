@@ -11,15 +11,21 @@ public class PrintedOrdersViewModel
     public List<PrijsopgaveBedrukteVlaggenRegelsDTO> AllPrijsopgaveRows { get; set; } = new();
     public List<KlantDTO> AllClients { get; set; }
     public List<WerknemersDTO> AllEmployees { get; set; }
-    public KlantDTO? selectedClient { get; set; }
-    
+    public KlantDTO selectedClient { get; set; }
 
     public PrintedOrdersViewModel() { }
-    public PrintedOrdersViewModel(List<KlantDTO> allClients, List<OrderBedrukteVlaggenDTO> printedOrders,
-                                    List<LeverancierDTO> leveranciers, List<OrderBedrukteVlaggenRegelsDTO> orderRows, 
-                                    List<PrijsopgaveBedrukteVlaggenDTO> allPrijsopgaves, List<PrijsopgaveBedrukteVlaggenRegelsDTO> a,
-                                    List<WerknemersDTO> allemployees,
-                                    KlantDTO? selectedClient = null){
+
+    public PrintedOrdersViewModel(
+        List<KlantDTO> allClients,
+        List<OrderBedrukteVlaggenDTO> printedOrders,
+        List<LeverancierDTO> leveranciers,
+        List<OrderBedrukteVlaggenRegelsDTO> orderRows,
+        List<PrijsopgaveBedrukteVlaggenDTO> allPrijsopgaves,
+        List<PrijsopgaveBedrukteVlaggenRegelsDTO> a,
+        List<WerknemersDTO> allemployees,
+        KlantDTO selectedClient = null
+    )
+    {
         AllClients = allClients;
         AllLeveranciers = leveranciers;
         PrintedOrders = printedOrders;
@@ -29,6 +35,4 @@ public class PrintedOrdersViewModel
         AllEmployees = allemployees;
         AllPrijsopgaveRows = a;
     }
-
-    
 }
